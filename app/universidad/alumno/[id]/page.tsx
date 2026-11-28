@@ -19,13 +19,7 @@ import TarjetaMetricas from "@/app/alumno/_componentes/TarjetaMetricas";
 import { fortalezasDe } from "@/app/alumno/_componentes/ficha";
 import { alumnoUni, calcularMetricasUni } from "../../_lib/datos";
 import RutaComplemento from "../../_componentes/RutaComplemento";
-
-const COLORES: Record<string, string> = {
-  emerald: "border-emerald-300 bg-emerald-50",
-  sky: "border-sky-300 bg-sky-50",
-  amber: "border-amber-300 bg-amber-50",
-  rose: "border-rose-300 bg-rose-50",
-};
+import { Boton, EstadoVacio, FranjaMetricas, Icono, Insignia, Tarjeta } from "@/components/ui";
 
 const CALIDAD_TEXTO: Record<SesionClase["participaciones"][number]["calidad"], string> = {
   correcta: "bien dicha",
@@ -71,7 +65,7 @@ function resumenUni(alumnoId: string) {
 
 export default function FichaAlumnoUniversidad() {
   return (
-    <Suspense fallback={<p className="text-sm text-slate-500">Cargando ficha…</p>}>
+    <Suspense fallback={<p className="text-sm text-granito-500">Cargando ficha…</p>}>
       <Ficha />
     </Suspense>
   );
@@ -89,17 +83,19 @@ function Ficha() {
 
   const alumno = alumnoUni(id);
 
-  if (!vista) return <p className="text-sm text-slate-500">Cargando ficha…</p>;
+  if (!vista) return <p className="text-sm text-granito-500">Cargando ficha…</p>;
 
   if (!alumno) {
     return (
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <h1 className="text-2xl font-bold">No encontramos a este alumno</h1>
-        <p className="mt-2 text-sm text-slate-500">Revisa el enlace o vuelve al panel del grupo {GRUPO_UNI.grupo}.</p>
-        <Link href="/universidad" className="mt-4 inline-block text-sm font-semibold text-violet-700 hover:underline">
-          ← Panel
-        </Link>
-      </section>
+      <EstadoVacio
+        titulo="No encontramos a este alumno"
+        descripcion={`Revisa el enlace o vuelve al panel del grupo ${GRUPO_UNI.grupo}.`}
+        accion={
+          <Boton href="/universidad" variante="secundario">
+            Volver a Universidad
+          </Boton>
+        }
+      />
     );
   }
 
@@ -113,6 +109,7 @@ function Ficha() {
   const serie = [
     {
       nombre: alumno.nombre,
+      color: "#2340c8",
       puntos: puntosPapel(lineaDeTiempo(alumno.id, SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI)),
     },
   ];
@@ -123,157 +120,172 @@ function Ficha() {
   const cambioPts = (d: number) => Math.round(d * 100);
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <Link href="/universidad" className="text-sm text-slate-500 hover:underline">
-            ← Panel
+    <div className="space-y-16">
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-granito-600">
+          <Link href="/universidad" className="inline-flex items-center gap-1 hover:text-rey-950">
+            <Icono nombre="arrow_back" tamano={18} />
+            Universidad
           </Link>
-          <h1 className="mt-1 text-3xl font-bold">{alumno.nombre}</h1>
-          <p className="text-sm text-slate-500">
-            Le gusta: {alumno.intereses.join(", ")} · {alumno.carrera} · Grupo {GRUPO_UNI.grupo}
-          </p>
-          <Link href="/universidad/tutoria" className="text-sm text-slate-500 hover:underline">
-            Tutoría →
+          <Link href="/universidad/tutoria" className="hover:text-rey-950">
+            Alerta temprana
           </Link>
           {alumno.id === ALUMNO_ID && (
-            <Link href="/rutina" className="ml-4 text-sm text-slate-500 hover:underline">
-              Su rutina de hoy (visión) →
+            <Link href="/rutina" className="inline-flex items-center gap-1 hover:text-rey-950">
+              <Icono nombre="fitness_center" tamano={18} />
+              Su rutina de hoy
             </Link>
           )}
         </div>
-        <div className="flex flex-col items-end gap-2">
-          <div className={`rounded-xl border-2 px-4 py-2 ${COLORES[info.color]}`}>
-            <p className="text-sm font-semibold">{info.titulo}</p>
-            <p className="text-xs text-slate-600">Acción sugerida: {info.accion}</p>
-            {sinHojas && <p className="text-xs text-slate-500">Provisional: aún no hay exámenes de {alumno.nombre}.</p>}
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="space-y-2">
+            <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.035em] text-rey-950 sm:text-[3.25rem]">
+              {alumno.nombre}
+            </h1>
+            <p className="text-[0.9375rem] text-granito-600">
+              {alumno.carrera}, grupo {GRUPO_UNI.grupo}. Le gusta: {alumno.intereses.join(", ")}.
+            </p>
+          </div>
+          <div className="max-w-sm space-y-1.5 sm:text-right">
+            <Insignia cuadrante={cuadrante}>{info.titulo}</Insignia>
+            <p className="text-sm text-granito-600">Acción sugerida: {info.accion}</p>
+            {sinHojas && <p className="text-xs text-granito-500">Provisional: aún no hay exámenes de {alumno.nombre}.</p>}
           </div>
         </div>
       </header>
 
-      <div className="space-y-8">
-        <section>
-          <h2 className="mb-3 text-lg font-semibold">Participación y papel</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <TarjetaEstadistica
-              titulo="Intervenciones en clase"
-              valor={String(resumen.intervenciones)}
-              cambioPts={null}
-              grupo={`Solo para el tutor · promedio del grupo: ${Math.round(GRUPO.intervenciones)} por alumno`}
-            />
-            <TarjetaEstadistica
-              titulo="Calidad oral"
-              valor={pct(resumen.calidadOral?.actual ?? null)}
-              cambioPts={resumen.calidadOral ? cambioPts(resumen.calidadOral.cambio) : null}
-              detalleCambio={resumen.calidadOral ? `desde ${pct(resumen.calidadOral.inicio)}` : undefined}
-              grupo={`Solo para el tutor · promedio del grupo: ${pct(GRUPO.calidadOral)}`}
-            />
-            <TarjetaEstadistica
-              titulo="Desempeño en papel"
-              valor={pct(resumen.papel?.actual ?? null)}
-              cambioPts={resumen.papel ? cambioPts(resumen.papel.cambio) : null}
-              detalleCambio={resumen.papel ? `desde ${pct(resumen.papel.inicio)}` : undefined}
-              grupo={`Solo para el tutor · promedio del grupo: ${pct(GRUPO.papel)}`}
-            />
-          </div>
-        </section>
+      <section className="space-y-4">
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Participación y papel</h2>
+        <FranjaMetricas titulo="Participación y papel" className="lg:grid-cols-3!">
+          <TarjetaEstadistica
+            titulo="Intervenciones en clase"
+            valor={String(resumen.intervenciones)}
+            cambioPts={null}
+            grupo={`Solo para el tutor. Promedio del grupo: ${Math.round(GRUPO.intervenciones)} por alumno`}
+          />
+          <TarjetaEstadistica
+            titulo="Calidad oral"
+            valor={pct(resumen.calidadOral?.actual ?? null)}
+            cambioPts={resumen.calidadOral ? cambioPts(resumen.calidadOral.cambio) : null}
+            detalleCambio={resumen.calidadOral ? `desde ${pct(resumen.calidadOral.inicio)}` : undefined}
+            grupo={`Solo para el tutor. Promedio del grupo: ${pct(GRUPO.calidadOral)}`}
+          />
+          <TarjetaEstadistica
+            titulo="Desempeño en papel"
+            valor={pct(resumen.papel?.actual ?? null)}
+            cambioPts={resumen.papel ? cambioPts(resumen.papel.cambio) : null}
+            detalleCambio={resumen.papel ? `desde ${pct(resumen.papel.inicio)}` : undefined}
+            grupo={`Solo para el tutor. Promedio del grupo: ${pct(GRUPO.papel)}`}
+          />
+        </FranjaMetricas>
+      </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-4">
-          <h2 className="text-lg font-semibold">Progreso en papel</h2>
-          <p className="mb-3 text-sm text-slate-500">Avance de este alumno contra su propio punto de partida.</p>
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Progreso en papel</h2>
+          <p className="text-sm text-granito-600">Avance de este alumno contra su propio punto de partida.</p>
+        </div>
+        <Tarjeta relleno="amplio">
           <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={serie} />
-        </section>
+        </Tarjeta>
+      </section>
 
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold">Mi marca y señales de progreso</h2>
-          <TarjetaMetricas alumnoId={alumno.id} sesiones={SESIONES_DEMO_UNI} revisiones={REVISIONES_DEMO_UNI} nivel="universidad" />
-        </section>
+      <section className="space-y-4">
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Mi marca y señales de progreso</h2>
+        <TarjetaMetricas alumnoId={alumno.id} sesiones={SESIONES_DEMO_UNI} revisiones={REVISIONES_DEMO_UNI} nivel="universidad" />
+      </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-4">
-          <h2 className="text-lg font-semibold">Lo que domina</h2>
-          {fortalezas.hojasBien.length === 0 && fortalezas.frasesBien.length === 0 ? (
-            <p className="mt-2 text-sm text-slate-400">Todavía no hay fortalezas registradas.</p>
-          ) : (
-            <div className="mt-2 grid gap-4 text-sm md:grid-cols-2">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Exámenes con 70% o más: {fortalezas.hojasBien.length} de {fortalezas.hojas}
-                </p>
-                <ul className="mt-1 list-disc space-y-1 pl-5">
-                  {fortalezas.hojasBien.map((h, i) => (
-                    <li key={i}>
-                      {h.tema}: {h.aciertos} de {h.total} ({h.fecha})
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Frases bien dichas</p>
-                <ul className="mt-1 list-disc space-y-1 pl-5">
-                  {fortalezas.frasesBien.length === 0 && <li className="text-slate-400">—</li>}
-                  {fortalezas.frasesBien.slice(0, 3).map((f, i) => (
-                    <li key={i}>“{f.evidencia}”</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
-        </section>
-
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
-          <div>
-            <h2 className="text-lg font-semibold">Cosas a trabajar</h2>
-            <p className="text-sm text-slate-500">
-              Son hipótesis del modelo, no veredictos. Antes de confirmarlas, escucha lo que el alumno piensa.
-            </p>
+      <section className="space-y-4">
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Lo que domina</h2>
+        {fortalezas.hojasBien.length === 0 && fortalezas.frasesBien.length === 0 ? (
+          <p className="text-sm text-granito-500">Todavía no hay fortalezas registradas.</p>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2">
+            <Tarjeta>
+              <p className="text-[0.8125rem] font-medium text-granito-600">
+                Exámenes con 70 % o más: {fortalezas.hojasBien.length} de {fortalezas.hojas}
+              </p>
+              <ul className="mt-3 divide-y divide-hueso-300 text-sm">
+                {fortalezas.hojasBien.map((h, i) => (
+                  <li key={i} className="flex justify-between gap-4 py-2.5">
+                    <span className="text-rey-950">{h.tema}</span>
+                    <span className="tabular shrink-0 text-granito-600">
+                      {h.aciertos} de {h.total}, {h.fecha}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Tarjeta>
+            <Tarjeta>
+              <p className="text-[0.8125rem] font-medium text-granito-600">Frases bien dichas</p>
+              <ul className="mt-3 divide-y divide-hueso-300 text-sm">
+                {fortalezas.frasesBien.length === 0 && <li className="py-2.5 text-granito-500">Sin frases registradas.</li>}
+                {fortalezas.frasesBien.slice(0, 3).map((f, i) => (
+                  <li key={i} className="py-2.5 text-rey-950">
+                    “{f.evidencia}”
+                  </li>
+                ))}
+              </ul>
+            </Tarjeta>
           </div>
-          <MetacognicionAlumno key={alumno.id} alumnoId={alumno.id} nombre={alumno.nombre} inicial={causas[alumno.id] ?? ""} />
-          {errores.length === 0 ? (
-            <p className="text-sm text-slate-400">Sin errores registrados en papel.</p>
-          ) : (
-            <div className="space-y-3">
-              {errores.map((e) => (
-                <HipotesisError
-                  key={e.tipo}
-                  alumnoId={alumno.id}
-                  tipo={e.tipo}
-                  veces={e.veces}
-                  ejemplos={unicos(e.descripciones).slice(0, 3)}
-                  valor={confirmaciones[`${alumno.id}:${e.tipo}`]}
-                  nivel="universidad"
-                />
-              ))}
-            </div>
-          )}
-        </section>
+        )}
+      </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-4">
-          <h2 className="text-lg font-semibold">Lo que dijo en clase</h2>
-          {frases.length === 0 ? (
-            <p className="mt-2 text-sm text-slate-400">No hay participaciones registradas.</p>
-          ) : (
-            <ul className="mt-2 space-y-2 text-sm">
-              {frases.map((f, i) => (
-                <li key={i} className="flex flex-wrap items-baseline gap-2 border-t border-slate-100 pt-2">
-                  <span className="text-xs text-slate-400">{f.fecha}</span>
-                  <span className="text-xs font-medium text-slate-500">· {CALIDAD_TEXTO[f.calidad]}</span>
-                  <span className="w-full text-slate-700">“{f.evidencia}”</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Cosas a trabajar</h2>
+          <p className="text-sm text-granito-600">
+            Son hipótesis del modelo, no veredictos. Antes de confirmarlas, escucha lo que el alumno piensa.
+          </p>
+        </div>
+        <MetacognicionAlumno key={alumno.id} alumnoId={alumno.id} nombre={alumno.nombre} inicial={causas[alumno.id] ?? ""} />
+        {errores.length === 0 ? (
+          <p className="text-sm text-granito-500">Sin errores registrados en papel.</p>
+        ) : (
+          <div className="space-y-3">
+            {errores.map((e) => (
+              <HipotesisError
+                key={e.tipo}
+                alumnoId={alumno.id}
+                tipo={e.tipo}
+                veces={e.veces}
+                ejemplos={unicos(e.descripciones).slice(0, 3)}
+                valor={confirmaciones[`${alumno.id}:${e.tipo}`]}
+                nivel="universidad"
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-4">
-          <h2 className="text-lg font-semibold">Plan de trabajo</h2>
-          <p className="mb-3 text-sm text-slate-500">Pistas, no respuestas: el alumno llega a la solución con sus manos.</p>
-          <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} nivel="universidad" />
-        </section>
+      <section className="space-y-4">
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Lo que dijo en clase</h2>
+        {frases.length === 0 ? (
+          <p className="text-sm text-granito-500">No hay participaciones registradas.</p>
+        ) : (
+          <ul className="divide-y divide-hueso-300 border-y border-hueso-300 text-[0.9375rem]">
+            {frases.map((f, i) => (
+              <li key={i} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[7rem_6rem_minmax(0,1fr)]">
+                <span className="tabular text-sm text-granito-500">{f.fecha}</span>
+                <span className="text-sm text-granito-600">{CALIDAD_TEXTO[f.calidad]}</span>
+                <span className="text-rey-950">“{f.evidencia}”</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
-        <RutaComplemento carrera={alumno.carrera} />
-      </div>
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Plan de trabajo</h2>
+          <p className="text-sm text-granito-600">Pistas, no respuestas: el alumno llega a la solución con sus manos.</p>
+        </div>
+        <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} nivel="universidad" />
+      </section>
 
-      <p className="border-t border-slate-200 pt-4 text-xs text-slate-500">
+      <RutaComplemento carrera={alumno.carrera} />
+
+      <p className="border-t border-hueso-300 pt-4 text-xs text-granito-500">
         Espejo privado para el tutor. Grupo y datos ficticios. El tutor revisa y decide; el modelo no califica.
       </p>
     </div>
