@@ -232,10 +232,10 @@ function Ejercicio({
   return (
     <div className="mv-entra flex flex-1 flex-col">
       <div className="relative mt-2 overflow-hidden rounded-[4px] bg-[#172661] p-5 pb-16 text-[#fbf8f1] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)]">
-        <div className="flex items-center justify-between gap-3 text-[13px] text-[#bcc7f5]">
-          <span>{etiqueta}</span>
-          {e.tipo && <span className="truncate">{errorEnPalabrasDePapa(e.tipo)}</span>}
-        </div>
+        <p className="text-[13px] text-[#bcc7f5]">
+          <span className="block font-semibold text-[#fbf8f1]">{etiqueta}</span>
+          {e.tipo && <span className="block">Entrenas: {errorEnPalabrasDePapa(e.tipo)}</span>}
+        </p>
         <h1 ref={titulo} tabIndex={-1} className="mt-4 text-[26px] font-light leading-snug tracking-[-0.02em] outline-none">
           {e.enunciado}
         </h1>

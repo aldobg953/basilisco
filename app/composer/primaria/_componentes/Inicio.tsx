@@ -131,6 +131,7 @@ function Contenido({ alumno, datos }: { alumno: Alumno; datos: Datos }) {
         <div className="mt-4">
           <Racha titulo="Tu racha" racha={racha} dias={tiraDeDias(dias, hoy)} />
         </div>
+        {rutinas.length === 0 && <p className="mt-2 text-[13px] text-[#4d586b]">Tu racha empieza con tu primera rutina.</p>}
         {rutinas.length > 0 && !hechaHoy && racha === 0 && (
           <p className="mt-2 text-[13px] text-[#4d586b]">Un día sin rutina no borra lo que ya entrenaste. Tu mejor racha: {mejor} {mejor === 1 ? "día" : "días"}.</p>
         )}
