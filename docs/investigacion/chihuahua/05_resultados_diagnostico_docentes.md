@@ -17,7 +17,7 @@ Nota de método sobre los PDF de la SEP: `planeacion.sep.gob.mx` sirve su certif
 
 ### 1.1 PISA 2025 (México): confirmado en la fuente primaria de la OCDE
 
-La OCDE publicó los resultados el 8 de septiembre de 2026. Fuente principal: OCDE, *PISA 2025 Results (Volume I)*, Tabla I.1, p. 28 del PDF [V]. https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i_5265bfb1/73451bc5-en.pdf
+La OCDE publicó los resultados el 8 de septiembre de 2026. Fuente principal: OCDE, *PISA 2025 Results (Volume I)*, Tabla I.1, p. 30 del PDF (impresa 28) [V]. https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i_5265bfb1/73451bc5-en.pdf
 
 | Área | México 2025 | Cambio vs 2022 | México 2022 | Promedio OCDE 2025 |
 |---|---|---|---|---|

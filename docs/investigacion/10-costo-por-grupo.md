@@ -243,7 +243,7 @@ Por ciclo y por alumno, primaria (modelos + copias, est.): actual **MXN 201 (USD
 
 - **Sueldo de un maestro de primaria:** de ~MXN 13,300 (zona II) a ~MXN 17,350 (zona III) brutos al mes en una plaza federalizada (FONE), nacional (V) [8][9]. **Chihuahua no aparece en esas fuentes** y no se confirmó su zona ni el tabulador estatal (sin verificar). El aumento de 2026 se reporta distinto (9 % o 10 %) según la fuente [10].
 - **Costo por hora, con 40 horas a la semana:** MXN 13,322 ÷ 173.3 h = MXN 77; MXN 17,348 ÷ 173.3 h = MXN 100 (est.). Con 30 horas serían MXN 102 a 134. Se usa **MXN 77 a 100 por hora** como rango prudente.
-- **Horas de papeleo** (México, primaria, TALIS 2013, vía artículo de 2017 que cita al INEE): planeación ~6 h, calificación ~4 h y trabajo administrativo ~3 h **por semana** (V vía blog) [11]. Son datos de 2013. No hay cifra de México de TALIS 2024 (sin verificar).
+- **Horas de papeleo** (México, primaria, TALIS 2013, vía artículo de 2017 que cita al INEE): planeación ~6 h, calificación ~4 h y trabajo administrativo ~3 h **por semana** (B, vía blog) [11]. Son datos de 2013. No hay cifra de México de TALIS 2024 (sin verificar).
 - **Horas que ahorra Sinapsis: aún no medidas.** Hipótesis: 25 % a 50 % de esas 13 horas = **3 a 6.5 h por semana** (est.). Como referencia, calificar a mano 30 hojas al día a 1 o 2 minutos cada una son 30 a 60 minutos al día (est.), alrededor de las 4 h de calificación de TALIS.
 - No existe `docs/investigacion/09-papeleo-docente-y-costo.md` al momento de escribir esto. Si aparece, sus horas reemplazan este rango.
 
@@ -265,7 +265,7 @@ Es una **valuación del tiempo**, no un ahorro en efectivo: la maestra gana el m
 |---|---|---|---|
 | **Sinapsis, primaria, ciclo completo, actual** | **USD ~10 (MXN ~201)** | (est.) | este doc |
 | **Sinapsis, primaria, ciclo completo, optimizada** | **USD ~3.4 (MXN ~67)** | (est.) | este doc |
-| Tutor con SI y docente, Nigeria (Banco Mundial), 6 semanas, 0.31 DE | **~USD 48 (≈ MXN 944)**; no incluye electricidad ni infraestructura | (V) en doc chihuahua/02; (B) por el resumen de apoyo | [18] |
+| Tutor con SI y docente, Nigeria (Banco Mundial), 6 semanas, 0.31 DE | **~USD 48 (≈ MXN 944)**; no incluye electricidad ni infraestructura | (V) PDF p. 19, según `docs/pitch/cifras.md` §2 #10; la moneda no está escrita en el texto (USD supuesto, sin verificar) | [18] |
 | Enseñanza al nivel adecuado (*Teaching at the Right Level*), J-PAL | "a menudo menos de USD 10" por niño al año | (V) | [19] |
 | Tutoría uno a uno (EEF, Reino Unido), 15 h | GBP 167 a 180 | (B) | [20] |
 | Tutoría de alta dosis en EE. UU. | USD 2,000 a 4,000 al año | (B) | [21] |
@@ -282,7 +282,7 @@ Lectura honesta:
 ## 8. Para el pitch
 
 1. **"Con el modelo de hoy, un grupo de 30 alumnos cuesta unos 700 pesos al mes con todo y copias, unos 24 pesos por alumno; optimizado, unos 8 pesos por alumno, menos que una libreta de 100 hojas, que cuesta de 20 a 35 pesos (Profeco, agosto de 2026)."** (est.; costos de modelos y copias, sin celular ni maestro).
-2. **"Todo el ciclo escolar de un alumno cuesta alrededor de 200 pesos hoy y 67 optimizado (est.). El tutor con SI de Nigeria costó 48 dólares por alumno, unos 940 pesos, en solo 6 semanas."** (Nigeria: Banco Mundial; no son programas iguales, dilo antes de que pregunten).
+2. **"Todo el ciclo escolar de un alumno cuesta unos 201 pesos hoy y 67 optimizado (est.). El tutor con SI de Nigeria costó 48 dólares por alumno, unos 944 pesos, en solo 6 semanas."** (Nigeria: Banco Mundial; no son programas iguales, dilo antes de que pregunten).
 3. **"Si le devolvemos a la maestra solo 3 horas a la semana de calificar y planear, su tiempo vale unos 1,000 pesos al mes (est.): de 1.4 a 4 veces lo que cuesta Sinapsis hoy."** Es una hipótesis que el piloto debe medir.
 
 No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X horas" como dato (no está medido); ni cifras de la versión mínima (sin probar).
@@ -297,8 +297,8 @@ No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X hor
 4. **Lote:** requiere cambiar `lib/claude.ts` y `lib/gemini.ts` (la API de lotes rechaza `fallbacks`) y una pantalla de "resultados en unas horas". Es de Walter.
 5. **Confirmar los precios** de Gemini directo en su sitio (se leyeron con resumen y la página quedó cortada), y estar atentos al cambio del 1-ene-2027 y a los retiros de modelos.
 6. **Confirmar el sueldo en Chihuahua:** tabulador FONE (SEP) y estatal 2026, y la zona de Chihuahua. Pedirlo a la Sección 42 o a la Secretaría de Educación y Deporte.
-7. **Horas de papeleo:** TALIS 2024 para México (base de datos de la OCDE) o el doc 09. Y medir el ahorro con 1 maestra en un piloto.
-8. **Abrir el PDF del Banco Mundial** (WPS 11125) para confirmar los USD 48 y su desglose; el archivo pesa más de 10 MB y no se pudo leer en línea. El rango de EE. UU. del hilo coordinador (USD 1,000 a 2,500) no se confirmó; las fuentes dan 2,000 a 4,000.
+7. **Horas de papeleo:** la cifra más reciente de México es TALIS 2013 (México no aparece en la lista de participantes de TALIS 2024; ver doc 09). Y medir el ahorro con 1 maestra en un piloto.
+8. **PDF del Banco Mundial** (WPS 11125): la p. 19 ya se leyó (V, `docs/pitch/cifras.md` §2 #10); la moneda no está escrita en el texto. Falta confirmar el desglose. El rango de EE. UU. del hilo coordinador (USD 1,000 a 2,500) no se confirmó; las fuentes dan 2,000 a 4,000.
 9. **Precio de Khanmigo** y de otras plataformas: pedirlo a su equipo; el dato es de guías de terceros.
 10. **Costos que no se calcularon:** servidor (Vercel o equivalente), mantenimiento, capacitación, celular del maestro, consentimiento y aviso de privacidad (doc 03).
 11. **Gasto por alumno en MXN** de la SEP o INEGI (solo hay USD PPP de la OCDE).
@@ -341,7 +341,7 @@ No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X hor
 
 [17] Precio del paquete de 500 hojas carta: Office Depot (SKU 6891) MXN 139; Mercado Libre de MXN 95 a 160. Se busca en officedepot.com.mx y mercadolibre.com.mx por "papel bond carta 500 hojas" (consultados 2026-11-28) (B).
 
-[18] De Simone et al. (2025), Banco Mundial, documento de trabajo WPS 11125 (Nigeria). https://documents.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf (consultado 2026-11-28). La cifra de ~USD 48 por alumno viene de `docs/investigacion/chihuahua/00_resumen_ejecutivo.md` y `02` (marcada VERIFICADO allí); el PDF no se pudo leer completo aquí (B).
+[18] De Simone et al. (2025), Banco Mundial, documento de trabajo WPS 11125 (Nigeria). https://documents.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf (consultado 2026-11-28). La cifra de ~USD 48 por alumno viene de `docs/investigacion/chihuahua/00_resumen_ejecutivo.md` y `02` (marcada VERIFICADO allí); el PDF se leyó en la p. 19 (V, `docs/pitch/cifras.md` §2 #10); la moneda no está escrita en el texto.
 
 [19] J-PAL. "Teaching at the Right Level": costo "a menudo menos de USD 10 por niño". https://www.povertyactionlab.org/evidence-effect/teaching-at-the-right-level (consultado 2026-11-28) (V, leído por un subagente; sin año ni país).
 

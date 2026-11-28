@@ -18,7 +18,7 @@ Decisiones de producto de Jorge (dueño de alcance según `AGENTS.md`). Si algo 
 | Universidad: qué entra al gimnasio | **Clase de Cálculo I de unos 40 alumnos**: la voz es la clase y el papel son los ejercicios y exámenes. Es el mismo producto que ya funciona. La ruta de complemento y el semáforo van encima, como pilar 2. Solo es visión en el pitch: el demo es de primaria. | `investigacion/08` (ITCH: 56.19 % reprobó Cálculo Diferencial en ene–jun 2023, V) |
 | Mapa de brechas en el demo | **No se abre en pantalla.** En el pitch se dice en una frase como "prototipo de metodología para la institución". El HTML queda en `docs/` como respaldo si un juez pregunta. Razones: en 3 minutos no cabe una segunda historia; Aeronáutica sale como lo que más "sobra" en el estado del clúster aeroespacial; y no hay vacantes por carrera en Chihuahua. | `investigacion/chihuahua/03`, `pitch/cifras.md` §3 |
 | Petición final del pitch | **Un grupo piloto de 8 semanas**, con consentimiento de los tutores y llave de pago. Las métricas son las de `investigacion/02`. | `pitch/guion-demo.md` |
-| Límite de tarea (双减) | El 双减 fija un promedio de 60 min **al día** de tarea escrita en 3.º–6.º, y nada escrito en casa en 1.º–2.º. Sinapsis es más estricto: una misión de unos 15 min y evidencia en papel. | `investigacion/05` §1.4 |
+| Límite de tarea (双减) | El 双减 fija 60 min en promedio, del conjunto de tareas escritas, para 3.º–6.º, y nada escrito en casa en 1.º–2.º. Sinapsis es más estricto: una misión de unos 15 min y evidencia en papel. | `investigacion/05` §1.4 |
 
 ## Pendiente
 

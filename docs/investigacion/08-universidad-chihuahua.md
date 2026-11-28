@@ -220,7 +220,7 @@ Fuentes: [1], [3], [4], [6], [7], [8], [11], [12], [13], [14], [26], [27], [29],
 
 ## 4. Vínculo con la industria
 
-Ya cubierto en otros documentos y no se repite: CECyTECH–Coparmex, CONALEP dual, CENALTEC, ICATECH, clúster aeroespacial (17–19 mil empleos), Foxconn San Jerónimo (71 alumnos de la 4.ª generación, unos 500 desde el inicio, cerca de la mitad sigue) (V) [38], UTCJ dual con Foxconn, Siemens y Win-Win (B) [23], y que la cifra de "3,000 frente a 1,700 ingenieros" no está verificada. Ver [doc 04 de Chihuahua](chihuahua/04_politicas_programas_y_rutas.md) y [doc 03 de Chihuahua](chihuahua/03_mercado_laboral_y_brechas.md).
+Ya cubierto en otros documentos y no se repite: CECyTECH–Coparmex, CONALEP dual, CENALTEC, ICATECH, clúster aeroespacial (más de 17 mil empleos a octubre 2025, Alto Nivel, prensa) (B), Foxconn San Jerónimo (71 alumnos de la 4.ª generación, unos 500 desde el inicio, cerca de la mitad sigue) (V) [38], UTCJ dual con Foxconn, Siemens y Win-Win (B) [23], y que la cifra de "3,000 frente a 1,700 ingenieros" no está verificada. Ver [doc 04 de Chihuahua](chihuahua/04_politicas_programas_y_rutas.md) y [doc 03 de Chihuahua](chihuahua/03_mercado_laboral_y_brechas.md).
 
 ### 4.1 Figuras de vinculación: cuántos alumnos y cómo se evalúa
 

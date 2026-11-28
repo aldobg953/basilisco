@@ -304,7 +304,7 @@ PDF: https://educacion.chihuahua.gob.mx/sites/default/files/1_anexo_37-2022_plan
 **Evidencia internacional sobre tutoría y SI** (para el Pilar 1):
 - Bastani et al., PNAS 2025: con GPT-4 durante la práctica la calificación sube 48% (GPT Base) y 127% (GPT Tutor), pero al retirar el acceso el grupo GPT Base queda 17% por debajo de quienes nunca lo usaron. Las salvaguardas del tutor mitigan el daño. Cerca de 1,000 alumnos de preparatoria, matemáticas [DOC, resumen local]. https://www.pnas.org/doi/10.1073/pnas.2422633122
 - Nickow, Oreopoulos y Quan: tutoría de 0.37 DE en el documento de trabajo de 2020 y unos 0.29 DE en la versión publicada de 2024 [NO VERIFICADO: cifras de resúmenes secundarios]. Banco Mundial, Nigeria 2025: +0.31 DE con tutor de SI y guía docente en seis semanas [NO VERIFICADO: paper no abierto].
-- WEF *Future of Jobs 2025*: alrededor de 39% de las habilidades básicas cambiará hacia 2030 [NO VERIFICADO: la página dio 403].
+- WEF *Future of Jobs 2025*: alrededor de 39% de las habilidades básicas cambiará hacia 2030 (V; pp. 32 y 34 del PDF; ver `docs/pitch/cifras.md`, cifras #11 y #16).
 
 **No hubo cobertura de:** IMCO, México Evalúa, Banco Mundial y BID sobre NEM; Planea o evaluación diagnóstica de Chihuahua 2024-2026; Agenda Digital Educativa, Aprende México, SIGED, SIAT vigente; Mindspark, Matific, Khanmigo y Rori.
 

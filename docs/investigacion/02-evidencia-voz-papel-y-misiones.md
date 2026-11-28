@@ -87,7 +87,7 @@ La cifra famosa de Black y Wiliam (1998), efectos de 0.4 a 0.7 desviaciones est�
 ## 7. Tutores conversacionales y dependencia
 
 - **Turquía (Bastani et al., PNAS 2025).** Experimento de campo con casi mil alumnos de preparatoria. Con acceso a GPT-4 en la práctica las notas subieron 48% (versión estándar) y 127% (versión con guardas); al quitar el acceso, el grupo de la versión estándar rindió 17% peor que quienes nunca la usaron. Las guardas (pistas diseñadas por el maestro en vez de respuestas) mitigaron en gran parte el daño [24] (V).
-- **Nigeria (Banco Mundial, 2025).** Ensayo en nueve escuelas públicas de Edo, con 12 sesiones de 90 minutos en seis semanas, alumnos en parejas y con supervisión del maestro; efecto de 0.31 DE en la evaluación global y 0.23 en inglés [25] (B). No separa el efecto del tutor del paquete maestro más sesiones.
+- **Nigeria (Banco Mundial, 2025).** Ensayo en nueve escuelas públicas de Edo, con 12 sesiones de 90 minutos en seis semanas, alumnos en parejas y con supervisión del maestro; efecto de 0.31 DE en la evaluación global y 0.238 en inglés (0.23 en el resumen) [25] (V). No separa el efecto del tutor del paquete maestro más sesiones.
 - **Ghana (Rori).** Tutor de matemáticas por WhatsApp, unos 500 alumnos, una hora semanal en el estudio; efecto de 0.36, costo marginal aproximado de 5 USD por alumno. Los autores lo llaman evaluación preliminar de un año [26] (V).
 
 **Lección.** El mismo modelo ayuda o daña según el diseño: guiar sin dar respuestas, con el maestro en el ciclo.

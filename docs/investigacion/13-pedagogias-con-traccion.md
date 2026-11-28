@@ -86,7 +86,7 @@ Fecha de consulta de todas las fuentes: **2026-11-28**. Estado: **borrador de en
 
 **Mecanismo.** Una prueba corta ubica el nivel real (leer letra, palabra, párrafo, cuento; operaciones). Los grupos se arman por nivel durante un tiempo del día y se reacomodan según avanzan [12].
 
-**Evidencia** (cifras exactas ya en [`02`](02-evidencia-voz-papel-y-misiones.md) §5 y CSV ids 24–25; **allí hay una discrepancia 0.07–0.70 vs 0.08–0.71 que hay que unificar antes del pitch**).
+**Evidencia** (cifras exactas ya en [`02`](02-evidencia-voz-papel-y-misiones.md) §5 y CSV ids 24–25; **TaRL ya unificado en 0.08–0.71 DE, según el CSV (línea 25)**).
 - J-PAL: de los efectos más grandes entre programas evaluados con rigor, costo menor a 10 USD por niño al año, más de 80 millones de niños en India y África (V) [12]. Los Learning Camps de Uttar Pradesh duplicaron los niños que leen un párrafo o cuento (V) [12].
 - Banerjee et al. (2017, *JEP* 31(4)) resume seis ensayos (B) [14]. **Los autores son los mismos de J-PAL: no es independiente** del programa, aunque son ensayos aleatorizados.
 
@@ -313,7 +313,7 @@ Si sobra tiempo: **Tarjeta del tutor** (§10), porque tiene la evidencia externa
 
 ## 14. Pendientes y avisos a otros archivos
 
-- **TaRL:** `02` §5 dice 0.07–0.70 DE y `chihuahua/02` + CSV dicen 0.08–0.71. Unificar antes del pitch (Jorge).
+- **TaRL:** `02` §5, `chihuahua/02` y CSV coinciden en 0.08–0.71 DE. Discrepancia unificada.
 - **`03-contexto-mexico-legal-y-operativo.md`** (l. ~153 y ~193) dice que no hay cifras estatales de multigrado; el dato sí existe (44 %, SEP 2021-22). Está viejo (Jorge).
 - **`alcance.md`** l. 25 dice que el ciclo fuera de pantalla "espera 05"; el archivo ya existe (Jorge).
 - **Vocabulario NEM:** `lib/tipos.ts` l. 55 (`aprendizajeEsperado`) y `app/api/papeleo/route.ts` l. ~26 dicen "aprendizaje esperado"; AGENTS.md pide PDA. Es de Walter y de `lib/tipos.ts` (compartido).

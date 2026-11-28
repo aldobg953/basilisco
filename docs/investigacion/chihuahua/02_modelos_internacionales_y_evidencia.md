@@ -188,7 +188,7 @@ El detalle (definición, marco de origen con URL, instrumento de diagnóstico, i
 | Tutor CoPilot (Wang, Ribeiro, Robinson, Loeb, Demszky) | RCT por tutor; 783 tutores, 1,013 estudiantes, 4,136 sesiones | +4 pp de dominio (62%→66%; EE 0.015; p Romano-Wolf 0.010); +9 pp con tutores de baja calificación; ~USD 20 por tutor al año | La SI que apoya al humano es barata y mejora la pedagogía (~10% más preguntas de explicación). arXiv:2410.03017 (preprint) |
 | LearnLM + Eedi (Google, 2025) | RCT exploratorio; N=165; 5 escuelas del Reino Unido | Transferencia 66.2% vs 60.7% con tutor humano (ATE +5.5 pp; intervalo creíble −1.4 a +12.4); 74.4% de borradores aprobados sin edición | SI supervisada por humanos. arXiv:2512.23633 |
 | Eedi, segundo RCT (comunicado oct-2026) | 1,179 alumnos; 10 escuelas; 4 brazos | SI ≈ contenido estático en Star Maths; 94.7% de borradores aprobados sin cambios. Sin IC ni p publicados | https://www.eedi.com/news (comunicado, no revisión por pares) |
-| Khanmigo (Tennessee) | RCT por clúster; 18 escuelas | 0.049 a 0.08 SD por año | Ver B2 |
+| Khanmigo (Tennessee) | RCT por clúster; 18 escuelas | 0.06–0.08 SD por año (texto); 0.049 SD (tabla) | Ver B2 |
 
 No se encontró ningún RCT de SI tutora en escuelas de América Latina en 2025-2026 (NO VERIFICADO); el caso latinoamericano más cercano de plataforma adaptativa es PAM (Uruguay).
 

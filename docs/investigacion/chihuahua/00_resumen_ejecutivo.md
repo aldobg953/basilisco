@@ -57,7 +57,7 @@ Fecha de corte: 2026-11-28. Investigación con 5 frentes: planes oficiales, mode
 | GPT-4 sin límites en un RCT en Turquía (Bastani 2025, PNAS) | +48% en la práctica, **−17%** en el examen sin SI | **El tutor nunca da la respuesta.** Usa pistas socráticas y práctica sin SI. |
 | Tutor con SI y docente, Nigeria (Banco Mundial) | 0.31 SD en 6 semanas, ~USD 48/alumno | La supervisión docente forma parte del producto. |
 | Tutor CoPilot (Stanford) | +4 pp de dominio | Pilar 3: la SI asiste al docente. |
-| Khanmigo | 0.05–0.08 SD/año | La personalización sola no basta. |
+| Khanmigo | 0.06–0.08 SD/año (0.049 en la tabla) | La personalización sola no basta. |
 | Tutoría a escala | 0.55 SD con <100 alumnos → 0.14 SD con 1,000+ | Hay que medir la caída al escalar el piloto. |
 | EEF Toolkit | Metacognición +8 meses, feedback +6, tutoría individual +5 | Priorizar metacognición: es el "superhumano". |
 | Información de salarios y empleabilidad (RD, Chile, México, Georgia) | Efectos pequeños pero muy baratos | Respalda el pilar 2: guiar con datos, sin imponer. |

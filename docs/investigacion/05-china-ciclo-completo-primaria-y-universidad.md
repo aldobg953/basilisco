@@ -66,7 +66,7 @@ Abrí el texto del documento (26 de julio de 2021, reproducido por el Centro de 
 | Cláusula | Texto verificado | Lectura para Sinapsis |
 |---|---|---|
 | 4 | "严禁给家长布置或变相布置作业，严禁要求家长检查、批改作业" (Se prohíbe dejar tarea a los padres, incluso disfrazada, y pedirles que revisen o califiquen) | La misión en casa **no** puede depender de que el adulto corrija |
-| 5 | "小学一、二年级不布置家庭书面作业，可在校内适当安排巩固练习；小学三至六年级书面作业平均完成时间不超过60分钟" | 1.º–2.º: nada escrito en casa, solo práctica **en la escuela**. 3.º–6.º: promedio ≤ 60 min **al día**, sumando todas las materias |
+| 5 | "小学一、二年级不布置家庭书面作业，可在校内适当安排巩固练习；小学三至六年级书面作业平均完成时间不超过60分钟" | 1.º–2.º: nada escrito en casa, solo práctica **en la escuela**. 3.º–6.º: promedio ≤ 60 min, del conjunto de tareas escritas (todas las materias) |
 | 6 | "鼓励布置分层、弹性和个性化作业，坚决克服机械、无效作业，杜绝重复性、惩罚性作业" | El cuadernillo personalizado queda **dentro** de lo que la política pide, si no es repetitivo ni castigo |
 
 Dos precisiones. Primero, el límite de 60 minutos es del **conjunto** de tareas escritas, no de cada materia; un cuadernillo extra compite con la tarea normal. Segundo, el tope es un **promedio** de tiempo de realización, no un máximo individual.
@@ -114,7 +114,7 @@ Lo que **no** encontré: una definición nacional única del 学情分析 longit
 
 | Fecha | Dato | Fuente |
 |---|---|---|
-| Mar. 2018 | 114 países, 200,000 salones, 3.3 millones de usuarios | [7] (V) |
+| Mar. 2018 | 114 países, 200,000 salones, 3.3 millones de usuarios | [7] (B) (cifra de 2018; sin reconfirmar hoy) |
 | Primavera 2020 | Solo Tsinghua: más de **42,771** clases con la herramienta y más de **2.1 millones** de interacciones (respuestas, viñetas, envíos) | [8] (V) |
 | Dic. 2020 | Más de **43 millones** de usuarios acumulados; más de **1,100** instituciones con uso a escala | [8] (V) |
 | 2023 | Más de **1,500** universidades, **1,264** con uso por instituciones completas, 600 millones de respuestas en clase y 300 millones de viñetas en tres años; reporte de *China Higher Education* vía prensa | [26] (B) |
@@ -215,7 +215,7 @@ Detalle útil de [13]: el certificado **se funde con el plan de estudios**; la c
 1. **Ritmo semanal, no diario.** Un cuadernillo "mini" de una hoja por alumno cada semana (y reporte de 1 página al maestro). Es el ritmo documentado con más respaldo [1][2].
 2. **Separar la hoja del alumno de la del maestro.** Alumno: errores propios y 3 ejercicios parecidos. Maestro: "qué explicar mañana" y "a quién mirar". Mismo patrón que [1].
 3. **Dejar la causa del error al alumno primero.** Casilla "yo creo que me equivoqué porque…" antes de ver la hipótesis del modelo. Es lo que conserva la metacognición [16][1].
-4. **Cumplir los límites del 双减 como regla de diseño:** nada escrito en casa para 1.º–2.º, ≤ 60 min diarios en promedio para 3.º–6.º (Sinapsis usa un tope más estricto: una misión de ~15 min), sin que el adulto califique, y nunca publicar clasificaciones [4][5].
+4. **Cumplir los límites del 双减 como regla de diseño:** nada escrito en casa para 1.º–2.º, ≤ 60 min en promedio, del conjunto de tareas escritas, para 3.º–6.º (Sinapsis usa un tope más estricto: una misión de ~15 min), sin que el adulto califique, y nunca publicar clasificaciones [4][5].
 5. **Expediente semestral de proceso, sin ranking:** 3 a 5 hechos con foto de una hoja, confirmados por alumno y familia, más comparación contra su propio punto de partida [5][6].
 
 ### Universidad (prioridad media)

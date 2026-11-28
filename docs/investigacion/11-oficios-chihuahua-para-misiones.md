@@ -18,7 +18,7 @@ Los PDA son de la Fase 4 (3°–4°) y la Fase 5 (5°–6°) de los programas si
 
 | # | Oficio | Región | Qué tan común (dato y marca) | Matemáticas o ciencias del día a día (est.) | PDA que conecta |
 |---|---|---|---|---|---|
-| 1 | Ensamble en maquila | Juárez | Juárez: 258,759 personas en IMMEX en dic 2025, contra 275,892 en dic 2024 (V, El Bordo con INEGI [1]). Estado: 372,537 en sep 2026 (V, CSV del repo [2]) | Contar piezas por turno; revisar una muestra | Datos 3°.0; Mult. y div. 3°.2 |
+| 1 | Ensamble en maquila | Juárez | Juárez: 258,759 personas en IMMEX en dic 2025, contra 275,892 en dic 2024 (B, prensa: El Bordó, citando INEGI [1]). Estado: 372,537 en sep 2026 (V, CSV del repo [2]) | Contar piezas por turno; revisar una muestra | Datos 3°.0; Mult. y div. 3°.2 |
 | 2 | Soldadura y maquinado CNC | Juárez | Hay vacantes de maquinista CNC y herramentista (B [3]). Sin cifra de empleo del oficio: NO ENCONTRADO | Medir con tolerancias; leer planos; ángulos y coordenadas | Medición 3°.0; Figuras 3°.0; Perímetro y área 4°.0; Calor 4°.1 |
 | 3 | Costurera / confección | Juárez y estado (est.) | 28,941 trabajadores IMSS en confección en Chihuahua, jun 2026 (B, vía FashionNetwork; la página dio 403 [4]) | Escalar un molde; medir tela en medios y cuartos de metro | Medición 3°.0; Números 3°.3; Figuras 3°.0; Perímetro y área 4°.0 |
 | 4 | Tortillería y molino de nixtamal | Juárez, Cuauhtémoc, Delicias | Juárez: 55 negocios en un directorio comercial (B, no es censo [5]). Cuauhtémoc: 39 de nixtamal (B, directorio [6]). Total estatal DENUE: NO ENCONTRADO | Pesar masa por kilo; repartir en tortillas | Medición 3°.0; Mult. y div. 3°.1; Números 3°.3 |
@@ -64,7 +64,7 @@ Ciencias (Fase 4, 3° y 4°): Alimentación 3°.0 (Plato del Bien Comer); Herbí
 
 ## 2. Plantilla de misión de oficio
 
-Todas las misiones duran **15 minutos** y respetan la regla de tarea: nada escrito en casa en 1°–2°; en 3°–6°, el 双减 fija un promedio de 60 minutos al día de tarea escrita (todas las materias); Sinapsis se queda muy por debajo, con una misión de 15 minutos; no se pide a los padres calificar (referencia 双减, `investigacion/01` §8).
+Todas las misiones duran **15 minutos** y respetan la regla de tarea: nada escrito en casa en 1°–2°; en 3°–6°, el 双减 fija 60 minutos en promedio, del conjunto de tareas escritas (todas las materias); Sinapsis se queda muy por debajo, con una misión de 15 minutos; no se pide a los padres calificar (referencia 双减, `investigacion/01` §8).
 
 | Campo | Qué lleva |
 |---|---|
