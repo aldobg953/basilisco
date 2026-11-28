@@ -244,33 +244,41 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
 
   return (
     <section aria-label="Pídele algo a Sinapsis" className="space-y-4 print:hidden">
-      <Tarjeta className="space-y-3">
-        <form onSubmit={enviar} className="flex flex-col gap-2 sm:flex-row">
+      <div className="space-y-3">
+        <form
+          onSubmit={enviar}
+          className="flex items-center gap-2 rounded-2xl bg-white py-2 pr-2 pl-5 ring-1 ring-black/[0.08] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] transition-shadow focus-within:ring-black/[0.14] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-16px_rgb(0_0_0/0.18)]"
+        >
           <input
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             placeholder="Pídele algo a Sinapsis…"
             aria-label="Pídele algo a Sinapsis"
-            className={`${campo} h-10 flex-1 sm:text-[0.9375rem]`}
+            className="h-11 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-rey-950 placeholder:text-granito-400 focus:outline-none focus-visible:outline-none"
           />
-          <Boton type="submit" cargando={estado === "cargando"} disabled={!texto.trim()} icono={<Icono nombre="send" />}>
-            {estado === "cargando" ? "Armando…" : "Pedir"}
-          </Boton>
+          <button
+            type="submit"
+            disabled={!texto.trim() || estado === "cargando"}
+            aria-label={estado === "cargando" ? "Armando" : "Pedir"}
+            className="boton-plastico grid size-10 shrink-0 place-items-center rounded-full disabled:opacity-35"
+          >
+            <Icono nombre={estado === "cargando" ? "progress_activity" : "arrow_upward"} tamano={20} className={estado === "cargando" ? "animate-spin" : ""} />
+          </button>
         </form>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 pl-1">
           {sugerencias.map((s) => (
             <button
               key={s.etiqueta}
               type="button"
               disabled={estado === "cargando"}
               onClick={() => pedir(s.orden)}
-              className="rounded-full bg-white px-3 py-1.5 text-[0.8125rem] text-rey-950 ring-1 ring-inset ring-hueso-300 transition-colors hover:ring-hueso-400 disabled:opacity-45"
+              className="rounded-full bg-hueso-50 px-3 py-1.5 text-[0.8125rem] text-granito-600 transition-colors hover:bg-hueso-200 hover:text-rey-950 disabled:opacity-45"
             >
               {s.etiqueta}
             </button>
           ))}
         </div>
-      </Tarjeta>
+      </div>
 
       {estado === "cargando" && (
         <Cargando texto="Armando el borrador…" className="space-y-3 rounded-tarjeta bg-hueso-50 p-5">

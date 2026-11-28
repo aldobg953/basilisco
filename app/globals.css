@@ -273,6 +273,11 @@ p, li, dd { text-wrap: pretty; }
 :where(.sobre-noche) :focus-visible {
   outline-color: var(--color-foco);
 }
+/* Campos de texto: sin contorno grueso; un halo suave y neutro. */
+:where(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(35 64 200 / 0.12);
+}
 :where(a, button, summary, label) { touch-action: manipulation; }
 
 /* Números: siempre tabulares en datos (columnas que no bailan). */
