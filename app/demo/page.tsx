@@ -60,7 +60,7 @@ export default function Demo() {
             </span>
             <span className="relative hidden aspect-[4/3] overflow-hidden rounded-xl bg-hueso-200 md:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMAGEN[i]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={IMAGEN[i]} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </span>
             <div className="min-w-0 space-y-2">
               <h2 className="text-[1.5rem] leading-tight font-light tracking-[-0.025em] text-rey-950">{p.titulo}</h2>
