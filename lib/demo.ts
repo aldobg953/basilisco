@@ -276,17 +276,17 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       diagnostico: "En papel tiene 9/10 en sus dos exámenes de derivadas y responde bien en clase. La hipótesis a confirmar con ella: el signo de la resta en el numerador se le invierte cuando trabaja rápido. Está lista para un ejercicio de nivel más.",
       mision: {
         titulo: "La cubeta de la cocina",
-        instrucciones: "Con la llave de la cocina (o una jarra y una cubeta chica), llena un recipiente con agua a ritmo parejo. Cada 10 segundos marca hasta dónde llegó el agua y anota la altura. Compara cuánto subió el nivel en los primeros 10 segundos y en los últimos 10. Pista: la rapidez de cambio es lo que sube el nivel por cada segundo.",
-        evidencia: "Cuaderno con una gráfica (tiempo en horizontal, altura en vertical) y una frase: \"el agua sube más rápido cuando…\"",
+        instrucciones: "Con la llave de la cocina abierta a un flujo parejo, llena una cubeta graduada o una jarra medidora. Cada 10 segundos anota el volumen acumulado en litros (o mililitros), durante 2 minutos. Con esa tabla, calcula cuánto aumentó el volumen en los primeros 10 segundos y en los últimos 10. Pista: ¿el volumen aumenta igual de rápido en cada intervalo de 10 segundos?",
+        evidencia: "Tabla de tiempo y volumen, la gráfica (tiempo en horizontal, volumen en vertical) y una frase: \"el volumen aumenta más rápido cuando…\"",
       },
     },
     {
       alumnoId: "emilio",
       diagnostico: "Participa con seguridad en clase y en papel va de 7/10 a 8/10 en la semana de derivadas. El error nuevo es el signo en la regla del cociente, que aparece una sola vez; conviene confirmar si fue prisa o falta de práctica.",
       mision: {
-        titulo: "El carrito en la rampa",
-        instrucciones: "Con un cartón haz una rampa corta y suelta un carrito de juguete desde arriba. Marca con cinta cada segundo dónde está el carrito y mide la distancia recorrida. Dibuja cómo cambia la distancia con el tiempo. Pista: fíjate en cuánto avanza en cada segundo y si esa rapidez cambia.",
-        evidencia: "Cuaderno con la tabla de tiempo y distancia, el dibujo y una frase: \"en el segundo… el carrito iba…\"",
+        titulo: "La rampa del balero",
+        instrucciones: "Apoya una tabla o una regla larga (de unos 100 cm) sobre un libro para formar una rampa de pendiente fija. Suelta un balero o una canica desde la parte alta y pide a alguien que cuente los segundos en voz alta. Marca con cinta la posición al final de cada segundo y mide con cinta métrica la distancia recorrida en cada uno. Pista: ¿en cada segundo avanza la misma distancia que en el anterior?",
+        evidencia: "Tabla de tiempo y distancia, la gráfica de distancia contra tiempo y una frase: \"en el segundo… avanzó más porque…\"",
       },
     },
     {
@@ -294,7 +294,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       diagnostico: "Habla con confianza en clase, pero en papel bajó de 8/10 en límites a 5/10 y 6/10 en derivadas. La hipótesis a confirmar: aplica la regla de la cadena sin multiplicar por la derivada de lo de adentro, y también se le invierte el signo del cociente.",
       mision: {
         titulo: "La sombra de la lámpara",
-        instrucciones: "Pon una lámpara de mesa encendida y un objeto de unos 10 cm (un lápiz o un vaso). Acerca el objeto a la lámpara en pasos de 5 cm y anota cuánto mide su sombra en la pared en cada paso. Dibuja la gráfica de la sombra contra la distancia. Pista: ¿la sombra cambia igual de rápido en cada paso?",
+        instrucciones: "Como en un estudio de fotografía improvisado, enciende una lámpara de escritorio en un cuarto con poca luz y pon un objeto de unos 10 cm (un vaso o un lápiz) frente a una hoja blanca pegada a la pared. Acerca el objeto a la lámpara en pasos de 5 cm y mide con regla la longitud de su sombra en cada paso. Dibuja la gráfica de la sombra contra la distancia. Pista: ¿la sombra crece igual en cada paso de 5 cm?",
         evidencia: "Tabla de cinco mediciones, la gráfica y una frase: \"la sombra crece más cuando…\"",
       },
     },
@@ -302,9 +302,9 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       alumnoId: "jesus",
       diagnostico: "Participa en clase, pero en papel va de 4/10 a 6/10. La hipótesis a confirmar: en la regla de la cadena deriva solo la función de afuera, y en la definición de derivada sustituye h = 0 antes de simplificar. El avance en el último examen es real.",
       mision: {
-        titulo: "El rebote de la pelota",
-        instrucciones: "Suelta una pelota de esponja o de trapo (de béisbol, si tienes) desde la misma altura, por ejemplo 1 metro, y mide con una regla la altura de cada uno de sus primeros 4 rebotes. Anótalas en una tabla. Pista: compara cada rebote con el anterior, no con el primero.",
-        evidencia: "Tabla de los 4 rebotes, un dibujo y la frase: \"cada rebote es… más bajo porque…\"",
+        titulo: "La pendiente de la escalera",
+        instrucciones: "Elige una escalera de al menos 5 escalones (la de tu edificio, la de una cochera o una rampa de carga). Con una cinta métrica mide la huella (lo que avanza cada escalón) y el peralte (lo que sube) de cada uno. Calcula la pendiente de cada escalón como peralte entre huella. Pista: ¿la pendiente cambia de un escalón al siguiente o se mantiene?",
+        evidencia: "Tabla con huella, peralte y pendiente de cada escalón, y una frase: \"la pendiente es… porque…\"",
       },
     },
     {
@@ -320,9 +320,9 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       alumnoId: "adrian",
       diagnostico: "Participa poco en clase, pero en papel está en 7/10 y 8/10 en derivadas. Su pregunta sobre el coeficiente de lo de adentro es un buen indicio: la hipótesis a confirmar es que no tiene claro qué derivada toca en la regla de la cadena.",
       mision: {
-        titulo: "La carrera de cochecitos",
-        instrucciones: "Con un carrito o una moto de juguete, marca una salida y una llegada a 2 metros en el pasillo o el patio. Empújalo 3 veces con fuerza distinta y cronometra cada carrera. Calcula su rapidez en cada una: distancia entre tiempo. Pista: ¿cómo cambia la rapidez cuando empujas más fuerte?",
-        evidencia: "Tabla de las 3 carreras con su rapidez y una frase: \"la más rápida fue… porque…\"",
+        titulo: "La bici en el tramo",
+        instrucciones: "En una calle sin tráfico o en un estacionamiento vacío, marca con cinta un tramo recto de 20 m. Pedalea la bici con casco, de inicio a fin, mientras alguien mide el tiempo con cronómetro. Repite 3 veces con ritmos distintos: suave, medio y fuerte. Calcula la rapidez de cada recorrido como distancia entre tiempo. Pista: ¿qué cambió en la rapidez cuando pedaleaste más fuerte?",
+        evidencia: "Tabla de los 3 recorridos con su rapidez y una frase: \"el recorrido más rápido fue… porque…\"",
       },
     },
     {
@@ -330,7 +330,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       diagnostico: "Casi no habla en clase y en papel va de 4/10 a 3/10. La hipótesis a confirmar: sustituye h = 0 o x = 2 antes de simplificar, y la indeterminación 0/0 aparece en las dos semanas. El error de álgebra del primer examen ya no aparece.",
       mision: {
         titulo: "Gotas al ritmo",
-        instrucciones: "Usa una botella de plástico vacía con un agujerito pequeño en la tapa y llénala con agua. Mide cuánta agua queda cada 30 segundos, durante 3 minutos. Dibuja la gráfica del nivel contra el tiempo. Pista: ¿el nivel baja igual de rápido cuando la botella está llena que cuando casi está vacía?",
+        instrucciones: "Usa una botella de agua reciclada con un orificio pequeño en la tapa y llénala con agua. Pega en el costado una tira de papel milimétrico para leer el nivel. Mide cuánta agua queda cada 30 segundos, durante 3 minutos. Dibuja la gráfica del nivel contra el tiempo. Pista: ¿el nivel baja igual de rápido cuando la botella está llena que cuando casi está vacía?",
         evidencia: "Tabla de las mediciones y la gráfica del nivel contra el tiempo",
       },
     },
@@ -338,9 +338,9 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       alumnoId: "luis",
       diagnostico: "Participa poco en clase y en papel va de 3/10 a 4/10. El error que persiste es el álgebra al simplificar (pierde términos al desarrollar), y en su último examen aparece el signo de la regla del cociente. Conviene confirmarlo con él en un ejercicio corto.",
       mision: {
-        titulo: "El vuelo del avión de papel",
-        instrucciones: "Haz un avión de papel y lánzalo 3 veces desde la misma altura en el patio o un pasillo largo. Mide con pasos hasta dónde llega en cada tiro y cuánto tarda (con un cronómetro o el reloj de cocina). Para cada tiro, divide la distancia entre el tiempo. Pista: ¿qué tiro tuvo la mayor rapidez?",
-        evidencia: "Tabla de los 3 vuelos con su rapidez y una frase: \"el vuelo más rápido fue… porque…\"",
+        titulo: "El rebote de la pelota",
+        instrucciones: "Suelta una pelota de tenis desde 1 metro de altura sobre una superficie dura. Con una regla pegada a la pared o una cinta métrica, mide la altura máxima de cada uno de sus primeros 4 rebotes y anótalas en una tabla con el número de rebote. Pista: ¿cuánto cambia la altura de un rebote al siguiente? ¿Ese cambio es igual en todos?",
+        evidencia: "Tabla de los 4 rebotes con la variación entre uno y otro, la gráfica (número de rebote contra altura) y una frase: \"cada rebote pierde… porque…\"",
       },
     },
   ],
