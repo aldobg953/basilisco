@@ -12,7 +12,6 @@ export default function NoEncontrado() {
         <CurvasNivel className="mt-6 h-16" />
         <div className="mt-6 text-center">
           <Icono nombre="explore" tamano={36} className="text-[#2340c8]" />
-          <p className="mv-etiqueta mt-4">Sendero equivocado</p>
           <h1 className="mv-titular mt-3 text-[36px]">No encontramos a ese alumno</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#4d586b]">
             Puede que el enlace venga cortado. Pídale a la maestra el enlace de nuevo o elija aquí a su hijo o hija.

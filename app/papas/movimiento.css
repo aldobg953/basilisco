@@ -95,11 +95,11 @@ body:has(.vista-alumno) > main {
   border-radius: 4px;
   box-shadow: 0 0 0 1px rgb(14 23 64 / 0.06), 0 1px 2px 0 rgb(14 23 64 / 0.05), 0 4px 12px -6px rgb(14 23 64 / 0.1);
 }
+/* Etiqueta de sección: texto en oración, 13 px · 500 (igual que la utilidad .etiqueta de globals.css). */
 .mv-etiqueta {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   color: var(--mv-granito);
 }
 .mv-titular {
