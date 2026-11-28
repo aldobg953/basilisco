@@ -1,12 +1,20 @@
 "use client";
-// Módulo micrófono. Versión mínima funcional: grabar → /api/clase → guardar sesión.
-// UI: mejorar (onda de audio, contador, transcripción bonita), pero conserva agregarSesion().
-import { useRef, useState } from "react";
+// Módulo micrófono: grabar → /api/clase → guardar sesión con agregarSesion().
+// Graba a 16 kbps: Gemini baja el audio a 16 kbps de todos modos y así una clase larga cabe en la petición
+// (docs/investigacion/04 §4). El audio vive solo en memoria y se descarta al terminar.
+import { useEffect, useRef, useState } from "react";
 import { agregarSesion } from "@/lib/almacen";
-import { nombreDe } from "@/lib/grupo";
+import { ALUMNOS, nombreDe } from "@/lib/grupo";
 import type { SesionClase } from "@/lib/tipos";
 
 type Resultado = Omit<SesionClase, "id" | "fecha">;
+
+const CALIDAD: Record<string, string> = {
+  correcta: "bg-emerald-100 text-emerald-800",
+  parcial: "bg-amber-100 text-amber-800",
+  incorrecta: "bg-rose-100 text-rose-800",
+};
+const reloj = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export default function Clase() {
   const [grabando, setGrabando] = useState(false);
@@ -15,12 +23,25 @@ export default function Clase() {
   const [error, setError] = useState<string | null>(null);
   const grabadora = useRef<MediaRecorder | null>(null);
   const trozos = useRef<Blob[]>([]);
+  const [segundos, setSegundos] = useState(0);
+
+  useEffect(() => {
+    if (!grabando) return;
+    const t = setInterval(() => setSegundos((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [grabando]);
 
   async function iniciar() {
     setError(null);
     setResultado(null);
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const rec = new MediaRecorder(stream);
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      setError("No hay permiso para usar el micrófono. Actívalo en el navegador y vuelve a intentar.");
+      return;
+    }
+    const rec = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
     trozos.current = [];
     rec.ondataavailable = (e) => trozos.current.push(e.data);
     rec.onstop = async () => {
@@ -29,6 +50,7 @@ export default function Clase() {
     };
     rec.start();
     grabadora.current = rec;
+    setSegundos(0);
     setGrabando(true);
   }
 
@@ -59,7 +81,8 @@ export default function Clase() {
       <div>
         <h1 className="text-3xl font-bold">🎙 Escuchar la clase</h1>
         <p className="text-sm text-slate-500">
-          El audio se procesa y se descarta. Sin huella de voz: los turnos se atribuyen por el nombre que dice el maestro.
+          El audio se procesa en memoria y se descarta. Sin huella de voz: un turno es de un alumno solo si dices su nombre
+          (“A ver, Mateo…”).
         </p>
       </div>
 
@@ -68,8 +91,11 @@ export default function Clase() {
         disabled={procesando}
         className={`rounded-full px-8 py-4 text-lg font-semibold text-white disabled:opacity-50 ${grabando ? "animate-pulse bg-rose-600" : "bg-violet-600 hover:bg-violet-700"}`}
       >
-        {procesando ? "Analizando la clase…" : grabando ? "■ Terminar clase" : "● Empezar clase"}
+        {procesando ? "Analizando la clase…" : grabando ? `■ Terminar clase · ${reloj(segundos)}` : "● Empezar clase"}
       </button>
+      {grabando && segundos >= 180 && (
+        <p className="text-sm text-amber-700">Para el demo conviene un clip corto (1 a 3 minutos). Puedes terminar cuando quieras.</p>
+      )}
 
       {error && <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-800">{error}</p>}
 
@@ -79,13 +105,18 @@ export default function Clase() {
             <h2 className="font-semibold">Resumen</h2>
             <p className="mt-1 text-sm">{resultado.resumen}</p>
             <h2 className="mt-4 font-semibold">Participaciones</h2>
-            <ul className="mt-1 space-y-1 text-sm">
+            <ul className="mt-1 space-y-2 text-sm">
               {resultado.participaciones.map((p, i) => (
                 <li key={i}>
-                  <b>{nombreDe(p.alumnoId)}</b> · {p.calidad} · “{p.evidencia}”
+                  <b>{nombreDe(p.alumnoId)}</b>{" "}
+                  <span className={`rounded px-1.5 py-0.5 text-xs ${CALIDAD[p.calidad] ?? "bg-slate-100"}`}>{p.calidad}</span>{" "}
+                  <span className="text-xs text-slate-500">× {p.intervenciones}</span>
+                  <br />
+                  <span className="text-slate-600">“{p.evidencia}”</span>
                 </li>
               ))}
             </ul>
+            <Cobertura resultado={resultado} />
             <h2 className="mt-4 font-semibold">Dudas del grupo</h2>
             <ul className="mt-1 list-disc pl-5 text-sm">
               {resultado.dudasGrupo.map((d, i) => (
@@ -100,5 +131,20 @@ export default function Clase() {
         </div>
       )}
     </div>
+  );
+}
+
+// Cuántos alumnos tuvieron la palabra y cuántos turnos quedaron sin nombre. Es retroalimentación para el maestro,
+// no un juicio: decir el nombre también es una buena práctica (preguntas dirigidas).
+function Cobertura({ resultado }: { resultado: Resultado }) {
+  const conVoz = new Set(resultado.participaciones.map((p) => p.alumnoId).filter((id) => ALUMNOS.some((a) => a.id === id)));
+  const sinNombre = (resultado.transcripcion.match(/Alumno sin identificar:/g) ?? []).length;
+  const faltan = ALUMNOS.filter((a) => !conVoz.has(a.id)).map((a) => a.nombre);
+  return (
+    <p className="mt-3 rounded-lg bg-slate-50 p-2 text-xs text-slate-600">
+      Le diste la palabra a {conVoz.size} de {ALUMNOS.length} alumnos
+      {faltan.length > 0 && ` (faltó: ${faltan.join(", ")})`}.
+      {sinNombre > 0 && ` ${sinNombre} turno(s) quedaron sin nombre: di el nombre antes de preguntar.`}
+    </p>
   );
 }
