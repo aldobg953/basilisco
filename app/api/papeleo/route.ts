@@ -23,7 +23,8 @@ export async function POST(req: Request) {
 
           h("1. Planeación semanal"),
           p(`Campo formativo: ${analisis.planeacion.campoFormativo}`),
-          p(`Aprendizaje esperado: ${analisis.planeacion.aprendizajeEsperado}`),
+          p(`Contenido: ${analisis.planeacion.contenido}`),
+          p(`PDA: ${analisis.planeacion.pda}`),
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },
             rows: [

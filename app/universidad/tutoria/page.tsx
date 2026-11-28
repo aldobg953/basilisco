@@ -33,7 +33,7 @@ const metricas = calcularMetricasUni(ventana.sesiones, ventana.revisiones);
 // Se recorre ORDEN_UNI para que el orden sea el del grupo y nunca el de un puntaje.
 const alertas = ORDEN_UNI.flatMap((id) => {
   const m = metricas.find((x) => x.alumnoId === id);
-  return m && m.desempenoPapel !== null && EN_RIESGO.includes(m.cuadrante) ? [m] : [];
+  return m && m.cuadrante && EN_RIESGO.includes(m.cuadrante) ? [m] : [];
 });
 const sinAlerta = ORDEN_UNI.length - alertas.length;
 
@@ -59,7 +59,7 @@ export default function Tutoria() {
         <ul className="grid gap-4 md:grid-cols-2">
           {alertas.map((m: Metricas) => {
             const alumno = alumnoUni(m.alumnoId);
-            const info = CUADRANTES[m.cuadrante];
+            const info = CUADRANTES[m.cuadrante!];
             const marca = miMarca(lineaDeTiempo(m.alumnoId, SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI));
             const errores = erroresDe(m.alumnoId, REVISIONES_DEMO_UNI).slice(0, 2);
             return (
@@ -84,7 +84,7 @@ export default function Tutoria() {
                 ))}
                 <p className="rounded-lg bg-slate-50 p-3 text-sm">
                   <span className="font-semibold">Siguiente paso sugerido: </span>
-                  {SIGUIENTE_PASO[m.cuadrante]}
+                  {SIGUIENTE_PASO[m.cuadrante!]}
                 </p>
               </li>
             );

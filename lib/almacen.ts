@@ -22,12 +22,13 @@ function escribir<T>(k: string, v: T[]) {
 export const getSesiones = () => leer<SesionClase>(K_SES, SESIONES_DEMO);
 export const getRevisiones = () => leer<RevisionPapel>(K_REV, REVISIONES_DEMO);
 
+// Al guardar lo primero en vivo se descarta el demo de esa colección: se parte de lo guardado (vacío), no de la semilla.
 export const agregarSesion = (s: Omit<SesionClase, "id" | "fecha">) =>
-  escribir(K_SES, [...getSesiones(), { ...s, id: crypto.randomUUID(), fecha: new Date().toISOString() }]);
+  escribir(K_SES, [...leer<SesionClase>(K_SES, []), { ...s, id: crypto.randomUUID(), fecha: new Date().toISOString() }]);
 
 export const agregarRevisiones = (rs: Omit<RevisionPapel, "id" | "fecha">[]) =>
   escribir(K_REV, [
-    ...getRevisiones(),
+    ...leer<RevisionPapel>(K_REV, []),
     ...rs.map((r) => ({ ...r, id: crypto.randomUUID(), fecha: new Date().toISOString() })),
   ]);
 
@@ -50,31 +51,30 @@ export function alCambiar(cb: () => void) {
 export type Metricas = {
   alumnoId: string;
   intervenciones: number;
-  calidadOral: number; // 0..1
   desempenoPapel: number | null; // 0..1, null si no hay hojas
-  cuadrante: Cuadrante;
+  cuadrante: Cuadrante | null; // null si no hay hojas: sin papel no hay cruce voz × papel
 };
-
-const PESO = { correcta: 1, parcial: 0.5, incorrecta: 0 } as const;
 
 export function calcularMetricas(sesiones: SesionClase[], revisiones: RevisionPapel[]): Metricas[] {
   return ALUMNOS.map((a) => {
     const ps = sesiones.flatMap((s) => s.participaciones).filter((p) => p.alumnoId === a.id);
     const intervenciones = ps.reduce((n, p) => n + p.intervenciones, 0);
-    const calidadOral = ps.length ? ps.reduce((n, p) => n + PESO[p.calidad], 0) / ps.length : 0;
     const rs = revisiones.filter((r) => r.alumnoId === a.id && r.total > 0);
     const desempenoPapel = rs.length ? rs.reduce((n, r) => n + r.aciertos / r.total, 0) / rs.length : null;
 
     const habla = intervenciones >= 2;
     const bienPapel = (desempenoPapel ?? 0) >= 0.7;
-    const cuadrante: Cuadrante = habla
-      ? bienPapel
-        ? "domina"
-        : "parece-que-entiende"
-      : bienPapel
-        ? "callado-bien"
-        : "rezago-oculto";
-    return { alumnoId: a.id, intervenciones, calidadOral, desempenoPapel, cuadrante };
+    const cuadrante: Cuadrante | null =
+      desempenoPapel === null
+        ? null
+        : habla
+          ? bienPapel
+            ? "domina"
+            : "parece-que-entiende"
+          : bienPapel
+            ? "callado-bien"
+            : "rezago-oculto";
+    return { alumnoId: a.id, intervenciones, desempenoPapel, cuadrante };
   });
 }
 

@@ -95,7 +95,7 @@ export function frasesDe(alumnoId: string, sesiones: SesionClase[]) {
 /** Cobertura de atribución: cuántos turnos de la transcripción quedaron sin nombre. */
 export function turnosSinIdentificar(sesiones: SesionClase[]) {
   const lineas = sesiones.flatMap((s) => s.transcripcion.split("\n"));
-  const alumnos = lineas.filter((l) => !/^Maestr[oa]:/.test(l) && l.includes(":"));
+  const alumnos = lineas.filter((l) => !/^(Maestr[oa]|Profesor(a)?):/.test(l) && l.includes(":"));
   const sin = alumnos.filter((l) => l.startsWith("Alumno sin identificar"));
   return { total: alumnos.length, sinIdentificar: sin.length };
 }

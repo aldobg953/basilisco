@@ -190,7 +190,7 @@ export default function Panel() {
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <h3 className="font-semibold">Planeación de la semana</h3>
               <p className="text-sm text-slate-500">
-                {analisis.planeacion.campoFormativo} · {analisis.planeacion.aprendizajeEsperado}
+                {analisis.planeacion.campoFormativo} · {analisis.planeacion.contenido} · PDA: {analisis.planeacion.pda}
               </p>
               <table className="mt-3 w-full text-left text-sm">
                 <thead className="text-xs uppercase text-slate-400">
