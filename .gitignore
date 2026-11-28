@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# almacén local de fotos y audio (desarrollo)
+/.almacen/

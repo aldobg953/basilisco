@@ -7,13 +7,19 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "iconos": "bash scripts/iconos.sh"
+    "iconos": "bash scripts/iconos.sh",
+    "db:levantar": "docker compose -f db/compose.yaml up -d || podman compose -f db/compose.yaml up -d",
+    "db:esquema": "node scripts/db.mjs esquema",
+    "db:sembrar": "tsx scripts/sembrar.ts",
+    "db:probar": "node scripts/db.mjs probar",
+    "motor:probar": "node --test lib/motor/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@google/genai": "^3.6.1",
     "docx": "^9.16.2",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"
@@ -21,11 +27,13 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

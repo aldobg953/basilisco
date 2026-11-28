@@ -1,0 +1,14 @@
+# Postgres 17 local para desarrollo. Funciona con `docker compose` y con `podman compose`.
+# Puerto 54329 para no chocar con otro Postgres de la máquina. Datos en un volumen con nombre.
+services:
+  postgres:
+    image: docker.io/library/postgres:17
+    environment:
+      POSTGRES_PASSWORD: sinapsis
+      POSTGRES_DB: sinapsis
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - sinapsis-pg:/var/lib/postgresql/data
+volumes:
+  sinapsis-pg:
