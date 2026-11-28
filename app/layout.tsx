@@ -38,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/revision" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="document_scanner" /> Revisión</Link>
             <Link href="/grupo" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="group" /> Grupo</Link>
             <Link href="/universidad" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="school" /> Universidad</Link>
+            <Link href="/demo" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="play_circle" /> Demo</Link>
             <span className="ml-auto text-xs text-slate-400">Un gimnasio para la mente</span>
           </nav>
         </header>
