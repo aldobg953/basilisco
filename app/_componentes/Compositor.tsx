@@ -27,10 +27,10 @@ type Props = {
 };
 
 const TIPO: Record<Borrador["tipo"], { nombre: string; icono: string }> = {
-  ficha: { nombre: "Ficha", icono: "assignment" },
+  ficha: { nombre: "Ficha", icono: "edit_note" },
   mensaje: { nombre: "Mensaje", icono: "send" },
   planeacion: { nombre: "Planeación", icono: "schedule" },
-  "para-manana": { nombre: "Para mañana", icono: "lightbulb" },
+  "para-manana": { nombre: "Para mañana", icono: "co_present" },
   mision: { nombre: "Misión", icono: "flag" },
   respuesta: { nombre: "Respuesta", icono: "description" },
 };
@@ -52,7 +52,7 @@ function armarEjemplo(
     analisis.reportes.find((r) => t.includes(sinTildes(nombre(r.alumnoId)))) ?? analisis.reportes.find((r) => ids.includes(r.alumnoId)) ?? analisis.reportes[0];
   const n = nombre(reporte.alumnoId);
   const base = { alumnoIds: [reporte.alumnoId] };
-  const respuesta = "Este es un ejemplo armado con lo que ya tienes en el panel. Edítalo como quieras.";
+  const respuesta = "Ejemplo armado con lo que ya hay en el panel.";
   if (/semana|planea/.test(t)) {
     return {
       respuesta,
@@ -261,7 +261,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMisi
       {estado === "cargando" && (
         <Cargando texto="Armando el borrador…" className="space-y-3 rounded-tarjeta bg-hueso-50 p-5">
           <p className="text-chico text-granito-600">
-            Armando el borrador…{lento ? " Puede tardar casi un minuto." : ""}
+            Armando el borrador…{lento ? " Un poco más…" : ""}
           </p>
           <SkeletonTexto lineas={4} />
         </Cargando>
@@ -274,7 +274,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMisi
             {error}
           </span>
           <span className="flex gap-2">
-            <Boton tamano="chico" variante="secundario" onClick={() => pedir(texto)} icono={<Icono nombre="refresh" />}>
+            <Boton tamano="chico" variante="secundario" onClick={() => pedir(texto)}>
               Reintentar
             </Boton>
             <Boton tamano="chico" variante="fantasma" onClick={verEjemplo}>
