@@ -18,14 +18,14 @@ const IMAGEN = [
 ];
 
 const PASOS: { titulo: string; dice: string; ruta: string; clic: string }[] = [
-  { titulo: "Panel", dice: "Esto es lo que la maestra ve hoy: quién entiende y quién solo lo parece, cruzando voz y papel.", ruta: "/", clic: "Muestra los cuatro cuadrantes." },
-  { titulo: "Clase", dice: "La maestra da clase; el audio se procesa y se descarta. Un turno cuenta solo si dijo el nombre.", ruta: "/clase", clic: "\"Usar una clase de ejemplo\"." },
-  { titulo: "Revisión de hojas", dice: "Luego el papel: el modelo lee aciertos y propone el tipo de error como hipótesis.", ruta: "/revision", clic: "\"Usar hojas de ejemplo\" → \"Confirmar y guardar\". Mateo y Valentina pasan a \"domina\"." },
-  { titulo: "Panel: para mañana y papeleo", dice: "Sale qué explicar mañana, una misión fuera de la pantalla por alumno y el papeleo para firmar.", ruta: "/", clic: "Para mañana → Misiones → \"Imprimir misiones\" → descargar el Word." },
-  { titulo: "Fichas en papel", dice: "El ciclo vuelve al papel: hojas para el alumno, y el alumno escribe primero por qué cree que se equivocó.", ruta: "/fichas", clic: "Recorre los 5 tipos de hoja." },
-  { titulo: "Ficha de Mateo", dice: "Cada alumno contra sí mismo: su marca, los errores que se van y su plan.", ruta: "/alumno/mateo", clic: "Baja hasta el plan → \"Expediente para firmar\"." },
-  { titulo: "Grupo y Dirección", dice: "El grupo sin rankings; para el CTE, datos agregados sin nombres.", ruta: "/grupo", clic: "\"Ver como Dirección / CTE\"." },
-  { titulo: "Universidad", dice: "El mismo gimnasio en Cálculo I, con alerta temprana para tutoría y la ruta de complemento.", ruta: "/universidad", clic: "Tutoría → un alumno → semáforo en /universidad/semaforo. Cierre opcional: la rutina de Ximena en /rutina (visión, datos de ejemplo)." },
+  { titulo: "Panel", dice: "Quién entiende y quién solo lo parece, cruzando voz y papel.", ruta: "/", clic: "Muestra los cuatro cuadrantes." },
+  { titulo: "Clase", dice: "La maestra da clase; el audio se procesa y se descarta.", ruta: "/clase", clic: "\"Usar una clase de ejemplo\"." },
+  { titulo: "Revisión de hojas", dice: "El modelo lee las hojas y propone el tipo de error.", ruta: "/revision", clic: "\"Usar hojas de ejemplo\" → \"Confirmar y guardar\"." },
+  { titulo: "Panel: para mañana y papeleo", dice: "Qué explicar mañana, una misión por alumno y el papeleo.", ruta: "/", clic: "Para mañana → Misiones → \"Imprimir misiones\" → descargar el Word." },
+  { titulo: "Fichas en papel", dice: "Hojas para el alumno: primero escribe por qué se equivocó.", ruta: "/fichas", clic: "Recorre los 5 tipos de hoja." },
+  { titulo: "Ficha de Mateo", dice: "Su marca, sus errores y su plan.", ruta: "/alumno/mateo", clic: "Baja hasta el plan → \"Expediente para firmar\"." },
+  { titulo: "Grupo y Dirección", dice: "El grupo y, para el CTE, datos agregados.", ruta: "/grupo", clic: "\"Ver como Dirección / CTE\"." },
+  { titulo: "Universidad", dice: "Cálculo I: alerta temprana, semáforo y ruta de complemento.", ruta: "/universidad", clic: "Tutoría → un alumno → semáforo. Cierre: /rutina." },
 ];
 
 export default function Demo() {
@@ -35,8 +35,7 @@ export default function Demo() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="space-y-2">
           <p className="text-sm text-granito-500">{PASOS.length} pasos</p>
-          <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950">Recorrido del demo</h1>
-          <p className="text-[0.9375rem] text-granito-600">El camino del pitch, en orden. Datos ficticios, sin llaves de API.</p>
+          <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950">Guion del pitch</h1>
         </div>
         <Boton
           icono={<Icono nombre={listo ? "check" : "restart_alt"} />}

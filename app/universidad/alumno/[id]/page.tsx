@@ -161,37 +161,34 @@ function Ficha() {
             titulo="Intervenciones en clase"
             valor={String(resumen.intervenciones)}
             cambioPts={null}
-            grupo={`Solo para el tutor. Promedio del grupo: ${Math.round(GRUPO.intervenciones)} por alumno`}
+            grupo={`Promedio del grupo: ${Math.round(GRUPO.intervenciones)} por alumno`}
           />
           <TarjetaEstadistica
             titulo="Calidad oral"
             valor={pct(resumen.calidadOral?.actual ?? null)}
             cambioPts={resumen.calidadOral ? cambioPts(resumen.calidadOral.cambio) : null}
             detalleCambio={resumen.calidadOral ? `desde ${pct(resumen.calidadOral.inicio)}` : undefined}
-            grupo={`Solo para el tutor. Promedio del grupo: ${pct(GRUPO.calidadOral)}`}
+            grupo={`Promedio del grupo: ${pct(GRUPO.calidadOral)}`}
           />
           <TarjetaEstadistica
             titulo="Desempeño en papel"
             valor={pct(resumen.papel?.actual ?? null)}
             cambioPts={resumen.papel ? cambioPts(resumen.papel.cambio) : null}
             detalleCambio={resumen.papel ? `desde ${pct(resumen.papel.inicio)}` : undefined}
-            grupo={`Solo para el tutor. Promedio del grupo: ${pct(GRUPO.papel)}`}
+            grupo={`Promedio del grupo: ${pct(GRUPO.papel)}`}
           />
         </FranjaMetricas>
       </section>
 
       <section className="space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Progreso en papel</h2>
-          <p className="text-sm text-granito-600">Avance de este alumno contra su propio punto de partida.</p>
-        </div>
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Progreso en papel</h2>
         <Tarjeta relleno="amplio">
           <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={serie} />
         </Tarjeta>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Mi marca y señales de progreso</h2>
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Marca y progreso</h2>
         <TarjetaMetricas alumnoId={alumno.id} sesiones={SESIONES_DEMO_UNI} revisiones={REVISIONES_DEMO_UNI} nivel="universidad" />
       </section>
 
@@ -232,12 +229,7 @@ function Ficha() {
       </section>
 
       <section className="space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Cosas a trabajar</h2>
-          <p className="text-sm text-granito-600">
-            Son hipótesis del modelo, no veredictos. Antes de confirmarlas, escucha lo que el alumno piensa.
-          </p>
-        </div>
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Cosas a trabajar</h2>
         <MetacognicionAlumno key={alumno.id} alumnoId={alumno.id} nombre={alumno.nombre} inicial={causas[alumno.id] ?? ""} />
         {errores.length === 0 ? (
           <p className="text-sm text-granito-500">Sin errores registrados en papel.</p>
@@ -276,18 +268,11 @@ function Ficha() {
       </section>
 
       <section className="space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Plan de trabajo</h2>
-          <p className="text-sm text-granito-600">Pistas, no respuestas: el alumno llega a la solución con sus manos.</p>
-        </div>
+        <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Plan de trabajo</h2>
         <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} nivel="universidad" />
       </section>
 
       <RutaComplemento carrera={alumno.carrera} />
-
-      <p className="border-t border-hueso-300 pt-4 text-xs text-granito-500">
-        Espejo privado para el tutor. Grupo y datos ficticios. El tutor revisa y decide; el modelo no califica.
-      </p>
     </div>
   );
 }

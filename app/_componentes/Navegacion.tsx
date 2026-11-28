@@ -16,10 +16,6 @@ const ALUMNO = [
   { href: "/rutina", nombre: "Rutina", icono: "fitness_center" },
   { href: "/universidad", nombre: "Universidad", icono: "school" },
 ];
-const OTROS = [
-  { href: "/demo", nombre: "Demo", icono: "play_circle" },
-  { href: "/estilo", nombre: "Guía de estilo", icono: "palette" },
-];
 
 function Enlace({ href, nombre, icono }: { href: string; nombre: string; icono: string }) {
   const ruta = usePathname();
@@ -58,12 +54,7 @@ export function Navegacion() {
       </Link>
       <Grupo enlaces={PRINCIPAL} />
       <Grupo titulo="Alumnos y familias" enlaces={ALUMNO} />
-      <div className="mt-auto">
-        <Grupo enlaces={OTROS} />
-        <p className="mt-4 px-2.5 text-xs leading-relaxed text-granito-500">
-          El audio no se guarda. Sin biometría ni rankings. La maestra revisa y firma. Datos ficticios.
-        </p>
-      </div>
+      <p className="mt-auto px-2.5 text-xs text-granito-500">Datos ficticios para el demo</p>
     </aside>
   );
 }

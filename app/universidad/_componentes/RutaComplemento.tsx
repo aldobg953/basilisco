@@ -22,7 +22,7 @@ export default function RutaComplemento({ carrera }: { carrera: string }) {
       <div className="space-y-1">
         <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Ruta de complemento</h2>
         <p className="max-w-[64ch] text-sm text-granito-600">
-          Opciones para complementar {carrera}. Es una sugerencia para conversar con tu tutor o tutora, no una calificación.
+          Para {carrera}
         </p>
       </div>
 
@@ -36,7 +36,7 @@ export default function RutaComplemento({ carrera }: { carrera: string }) {
           Campo: {fila.campo}. {fila.porque}
         </p>
         <p className="text-xs text-granito-500">
-          Fuente: {fila.fuente}. Guía para conversar, no una prescripción.
+          Fuente: {fila.fuente}
         </p>
       </Tarjeta>
 
@@ -75,8 +75,7 @@ export default function RutaComplemento({ carrera }: { carrera: string }) {
             ))}
           </ul>
           <p className="text-xs text-granito-500">
-            Los montos en pesos son conversiones a {TIPO_DE_CAMBIO_SUPUESTO} MXN por USD (estimación). Lo marcado como “Sin verificar” no se
-            afirma como hecho.
+            Montos en pesos a {TIPO_DE_CAMBIO_SUPUESTO} MXN por USD (estimación).
           </p>
         </>
       )}

@@ -17,7 +17,7 @@ const SECCIONES = [
     img: "/universidad/tutoria.jpg",
     icono: "support_agent",
     titulo: "Alerta temprana",
-    texto: "Quién necesita una conversación esta semana, con el siguiente paso sugerido.",
+    texto: "A quién buscar esta semana.",
     obra: "Biblioteca de Leiden, Woudanus, 1610",
   },
   {
@@ -25,7 +25,7 @@ const SECCIONES = [
     img: "/universidad/semaforo.jpg",
     icono: "map",
     titulo: "Semáforo de carreras",
-    texto: "Señal de demanda por campo en Chihuahua. Guía para conversar, no un ranking.",
+    texto: "Demanda por campo en Chihuahua",
     obra: "Valle de México, José María Velasco, 1888",
   },
   {
@@ -33,7 +33,7 @@ const SECCIONES = [
     img: "/universidad/rutina.jpg",
     icono: "fitness_center",
     titulo: "Rutina del alumno",
-    texto: "Series de problemas como en el gimnasio: cada pista es una pregunta, nunca la respuesta.",
+    texto: "Series de problemas con pistas.",
     obra: "Gymnastiek, G. L. Funke, Rijksmuseum",
   },
 ];
@@ -60,11 +60,6 @@ export default function PanelUniversidad() {
         <h1 className="max-w-[22ch] text-[2.75rem] leading-[1.05] font-light tracking-[-0.035em] text-rey-950 sm:text-[3.25rem]">
           {GRUPO_UNI.tema}
         </h1>
-        <p className="max-w-[60ch] text-[0.9375rem] text-granito-600">
-          Tú eres el coach: Sinapsis te dice quién habla y no resuelve, quién resuelve y no habla, y qué rutina le toca a cada
-          quien. Datos ficticios: aquí hay {GRUPO_UNI.alumnos.length} alumnos; un grupo real de {GRUPO_UNI.materia} tendría
-          unos {GRUPO_UNI.tamanoReal}.
-        </p>
       </header>
 
       <section aria-label="Secciones" className="grid gap-6 md:grid-cols-3">
@@ -96,10 +91,7 @@ export default function PanelUniversidad() {
       <section className="space-y-5">
         <div className="space-y-1">
           <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Voz × Papel</h2>
-          <p className="max-w-[64ch] text-sm text-granito-600">
-            Lo que cada alumno dijo en clase cruzado con lo que hizo en papel
-            {ventana.desde ? `, desde el ${ventana.desde}` : ""}. Espejo privado para ti, no un ranking.
-          </p>
+          {ventana.desde && <p className="text-sm text-granito-600">Desde el {ventana.desde}</p>}
         </div>
         <VozPorPapel metricas={conDatos} grupo={GRUPO_UNI.alumnos} base="/universidad/alumno" sinPapel="sin exámenes" />
       </section>
@@ -108,9 +100,9 @@ export default function PanelUniversidad() {
 
       <section className="space-y-5">
         <div className="space-y-1">
-          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Misiones fuera de la pantalla</h2>
+          <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Misiones</h2>
           <p className="max-w-[64ch] text-sm text-granito-600">
-            Borrador: revisa y edita antes de firmar. Cada misión dura unos {MINUTOS_MISION} min y la evidencia regresa en papel.
+            Borrador · unos {MINUTOS_MISION} min cada una
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">

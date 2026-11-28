@@ -43,8 +43,7 @@ export default function Tutoria() {
         <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.035em] text-rey-950">Alerta temprana</h1>
         <p className="max-w-[64ch] text-[0.9375rem] text-granito-600">
           {GRUPO_UNI.materia}, grupo {GRUPO_UNI.grupo}
-          {ventana.desde ? `, última semana desde el ${ventana.desde}` : ""}. Espejo privado para quien tutora, no un ranking: los
-          alumnos van en el orden fijo del grupo. La lectura del modelo es una hipótesis; quien tutora decide y firma.
+          {ventana.desde ? `, desde el ${ventana.desde}` : ""}
         </p>
       </header>
 
@@ -53,13 +52,12 @@ export default function Tutoria() {
           etiqueta="En alerta"
           valor={alertas.length}
           de={ORDEN_UNI.length}
-          ayuda="Alumnos con exámenes en papel que caen en rezago oculto o parece que entiende."
+          ayuda="Rezago oculto o parece que entiende."
         />
-        <Metrica etiqueta="Sin alerta" valor={sinAlerta} de={ORDEN_UNI.length} ayuda="El resto del grupo en esta ventana." />
+        <Metrica etiqueta="Sin alerta" valor={sinAlerta} de={ORDEN_UNI.length} />
         <Metrica
           etiqueta="Sin exámenes aún"
           valor={sinExamenes}
-          ayuda="Sin hojas no hay cruce voz × papel; no entran a la alerta para no levantar una falsa alarma."
         />
       </FranjaMetricas>
 
@@ -117,8 +115,6 @@ export default function Tutoria() {
           })}
         </ul>
       )}
-
-      <p className="border-t border-hueso-300 pt-4 text-xs text-granito-500">Grupo y datos ficticios para el demo.</p>
     </div>
   );
 }

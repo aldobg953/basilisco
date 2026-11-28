@@ -129,7 +129,7 @@ export function Rutina() {
             <span className="mv-chip mv-chip--neutro">Visión universitaria</span>
           </div>
           <span className="text-[13px] text-[#4d586b]">
-            {ALUMNO}, {MATERIA} · datos de ejemplo
+            {ALUMNO}, {MATERIA}
           </span>
         </div>
 
@@ -139,8 +139,8 @@ export function Rutina() {
             <h1 className="mv-titular text-[64px] text-[#2340c8]">Tu rutina de hoy</h1>
             <p className="mt-3 max-w-[46ch] text-[17px] text-[#4d586b]">
               {descanso
-                ? "Hoy no toca rutina."
-                : "Sábado 28 de noviembre, día de derivadas: 3 series de 4 problemas. La SI no te da la respuesta; te hace la pregunta que te destraba."}
+                ? "Sábado 28 de noviembre"
+                : "Sábado 28 de noviembre · 3 series de 4 problemas"}
             </p>
           </div>
           <div className="mv-tarjeta w-full max-w-[380px] px-5 py-4">
@@ -151,7 +151,7 @@ export function Rutina() {
         {descanso ? (
           <section className="mv-tarjeta mt-10 overflow-hidden border border-dashed border-[#e2e2e6] p-12 pb-0 text-center">
             <h2 className="mv-titular text-[36px]">Hoy es día de descanso.</h2>
-            <p className="mt-3 text-[17px] text-[#4d586b]">El músculo también crece así. Tu racha no se rompe en días de descanso.</p>
+            <p className="mt-3 text-[17px] text-[#4d586b]">Tu racha sigue intacta.</p>
             <CurvasNivel className="mt-10 h-20" />
           </section>
         ) : (
@@ -265,7 +265,6 @@ export function Rutina() {
                         {guardando ? "Reintentando…" : "Lo resolví"}
                       </button>
                     </div>
-                    <p className="mt-4 text-[12px] text-[#8e9fec]">Tú marcas cuándo lo resolviste, como en el gym. Tu profe revisa la hoja, no la pantalla.</p>
                   </>
                 ) : (
                   <div className="py-6 text-center">
@@ -307,7 +306,6 @@ export function Rutina() {
                     );
                   })}
                 </ul>
-                <p className="mt-4 text-[12px] leading-relaxed text-[#4d586b]">Sube con cada problema resuelto; sube más si lo resuelves sin pistas.</p>
               </section>
 
               <section className="mv-tarjeta p-5" aria-labelledby="t-coach">
@@ -342,7 +340,6 @@ export function Rutina() {
                     );
                   })}
                 </div>
-                <p className="mt-3 text-[12px] leading-relaxed text-[#4d586b]">Tu profe ve constancia y esfuerzo. No ve rankings ni te compara con nadie.</p>
               </section>
             </aside>
           </div>

@@ -57,20 +57,13 @@ export default function SemaforoCarreras() {
         <img src="/universidad/semaforo.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.88)_0%,rgb(6_10_30/0.55)_45%,rgb(6_10_30/0.1)_100%)]" />
         <div className="relative flex min-h-64 flex-col justify-end gap-2 p-6 text-white sm:p-8">
-          <p className="text-sm text-white/80">Vista de la institución, Chihuahua</p>
+          <p className="text-sm text-white/80">Chihuahua</p>
           <h1 className="text-[2.5rem] leading-[1.05] font-light tracking-[-0.035em] sm:text-[3rem]">Semáforo de carreras</h1>
-          <p className="max-w-[62ch] text-sm text-white/85">
-            Prototipo de metodología, no dato oficial. Es una guía para conversar, no una prescripción ni un ranking.
-          </p>
           <p className="mt-2 text-[0.6875rem] text-white/60">Valle de México, José María Velasco, 1888</p>
         </div>
       </header>
 
       <section className="space-y-4">
-        <p className="max-w-[72ch] text-[0.9375rem] text-granito-600">
-          Solo se pintan campos de Chihuahua con confianza alta o media que no dependen del supuesto de stock; el resto va en gris,
-          sin señal clara. El orden es fijo: por color y luego alfabético por campo.
-        </p>
         <ul className="flex flex-wrap gap-x-8 gap-y-3 border-y border-hueso-300 py-4">
           {ORDEN_COLOR.map((c) => (
             <li key={c} className="flex items-center gap-3">

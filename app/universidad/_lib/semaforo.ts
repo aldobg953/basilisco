@@ -22,7 +22,7 @@ const FUENTE = "IMCO 2026 y ANUIES; docs/datos/brechas_carreras_chihuahua.csv (e
 export const ROTULO_COLOR: Record<ColorSemaforo, string> = {
   verde: "Hay señal de demanda por cubrir",
   amarillo: "En equilibrio",
-  rojo: "La oferta supera la señal de demanda; no significa cerrar el programa",
+  rojo: "La oferta supera la demanda",
   gris: "Sin señal clara",
 };
 
