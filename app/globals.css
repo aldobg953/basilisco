@@ -243,7 +243,7 @@ body {
 @theme {
   /* Sombras en capas: borde de 1 px + sombra corta + sombra larga y difusa (Clerk / Polaris). */
   --shadow-lamina: none; /* tarjetas planas: borde de 1 px o fondo gris, sin sombra */
-  --shadow-lamina-alta: 0 0 0 1px rgb(14 23 64 / 0.03), 0 2px 4px -1px rgb(14 23 64 / 0.06), 0 16px 32px -12px rgb(14 23 64 / 0.18);
+  --shadow-lamina-alta: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px 0 rgb(0 0 0 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.12);
   --shadow-boton: none;
   --shadow-boton-claro: none;
 
@@ -339,18 +339,14 @@ p, li, dd { text-wrap: pretty; }
    Degradado vertical (luz arriba), brillo interior de 1 px, borde inferior más oscuro
    y una sombra azul corta: se siente tocable, como plástico, sin verse "3D". */
 :root {
-  --boton-plastico:
-    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.32), transparent 60%),
-    linear-gradient(180deg, #4d6dff 0%, #2f52ec 48%, #2340c8 100%);
+  /* Sutil: el relieve se intuye, no se ve. Nunca sombras de color ni fuertes. */
+  --boton-plastico: linear-gradient(180deg, #2c4ad6 0%, #2340c8 100%);
   --boton-plastico-sombra:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.45),
-    inset 0 -2px 0 0 rgb(12 24 110 / 0.35),
-    0 0 0 1px rgb(28 51 163 / 0.9),
-    0 1px 1px 0 rgb(14 23 64 / 0.2),
-    0 8px 18px -8px rgb(35 64 200 / 0.7);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(0 0 0 / 0.06),
+    0 1px 2px 0 rgb(0 0 0 / 0.08);
   --boton-plastico-presionado:
-    inset 0 2px 4px 0 rgb(12 24 110 / 0.45),
-    0 0 0 1px rgb(28 51 163 / 0.9);
+    inset 0 1px 2px 0 rgb(0 0 0 / 0.16);
 }
 .boton-plastico,
 :where(button, a).bg-slate-900,
@@ -360,14 +356,13 @@ p, li, dd { text-wrap: pretty; }
   color: #fff !important;
   border-radius: 999px !important;
   box-shadow: var(--boton-plastico-sombra);
-  text-shadow: 0 1px 0 rgb(10 20 90 / 0.35);
   transition: filter 160ms ease, box-shadow 160ms ease, transform 120ms ease;
 }
 .boton-plastico:hover,
 :where(button, a).bg-slate-900:hover,
 :where(button, a).bg-violet-600:hover,
 :where(button, a).bg-primary:hover {
-  filter: brightness(1.06) saturate(1.05);
+  filter: brightness(1.05);
 }
 .boton-plastico:active,
 :where(button, a).bg-slate-900:active,

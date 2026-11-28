@@ -174,7 +174,7 @@ export function Rutina() {
                   return (
                     <li
                       key={s.tema}
-                      className={`mv-tarjeta p-4 transition-shadow ${activa ? "!shadow-[0_0_0_2px_#2340c8,0_12px_28px_-14px_rgb(35_64_200/0.5)]" : ""} ${bloqueada ? "opacity-60" : ""}`}
+                      className={`mv-tarjeta p-4 transition-shadow ${activa ? "!shadow-[0_0_0_1.5px_#2340c8]" : ""} ${bloqueada ? "opacity-60" : ""}`}
                       aria-current={activa ? "step" : undefined}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -220,7 +220,7 @@ export function Rutina() {
             {/* Problema activo */}
             <section className="lg:col-span-5" aria-labelledby="t-problema">
               <h2 id="t-problema" className="mv-etiqueta">Problema activo</h2>
-              <div className="relative mt-3 overflow-hidden rounded-[4px] bg-[#172661] p-6 pb-16 text-[#ffffff] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)]">
+              <div className="relative mt-3 overflow-hidden rounded-[4px] bg-[#172661] p-6 pb-16 text-[#ffffff] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_24px_-12px_rgb(0_0_0/0.12)]">
                 {problema ? (
                   <>
                     <div className="flex items-center justify-between text-[13px] text-[#bcc7f5]">
@@ -354,7 +354,7 @@ export function Rutina() {
         {aviso && (
           <p
             key={aviso.id}
-            className={`mv-linea rounded-full px-5 py-3 text-[15px] font-medium shadow-[0_12px_30px_-10px_rgb(14_23_64/0.5)] ${
+            className={`mv-linea rounded-full px-5 py-3 text-[15px] font-medium shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_24px_-12px_rgb(0_0_0/0.12)] ${
               aviso.tono === "error" ? "bg-[#fdf0dc] text-[#6e3905] ring-1 ring-[#e0952b]" : "bg-[#0e1740] text-[#ffffff]"
             }`}
           >

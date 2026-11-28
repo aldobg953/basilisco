@@ -369,7 +369,7 @@ function Mision({
     <section
       ref={tarjeta}
       key={sacude}
-      className={`mv-entra relative overflow-hidden rounded-[4px] bg-[#172661] p-5 text-[#ffffff] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)] ${sacude ? "mv-sacude" : ""}`}
+      className={`mv-entra relative overflow-hidden rounded-[4px] bg-[#172661] p-5 text-[#ffffff] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_24px_-12px_rgb(0_0_0/0.12)] ${sacude ? "mv-sacude" : ""}`}
       style={{ "--i": 2 } as React.CSSProperties}
       aria-labelledby="t-mision"
     >

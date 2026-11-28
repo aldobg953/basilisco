@@ -54,7 +54,7 @@ export function Progreso({
           style={{ width: `${pct}%` }}
         >
           {marcador && pct > 0 && pct < 100 && (
-            <span className={cx(colores.punto, "absolute top-1/2 right-0 size-3.5 translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-hueso-50 shadow-[0_1px_3px_rgb(14_23_64/0.3)]")} />
+            <span className={cx(colores.punto, "absolute top-1/2 right-0 size-3.5 translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-hueso-50 shadow-[0_1px_2px_rgb(0_0_0/0.12)]")} />
           )}
         </span>
       </div>

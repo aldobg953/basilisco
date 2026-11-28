@@ -37,7 +37,7 @@ export function Celebracion({
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#172661]/[0.985] px-6 text-[#ffffff]"
     >
       <div className="mv-hoja w-full max-w-[360px] text-center">
-        <figure className="overflow-hidden rounded-[4px] bg-[#ffffff] p-1.5 shadow-[0_20px_40px_-16px_rgb(0_0_0/0.6)]">
+        <figure className="overflow-hidden rounded-[4px] bg-[#ffffff] p-1.5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.18)]">
           <div className="mv-celebra mv-trama bg-[#ffffff]">
             {/* La creación de Adán (Miguel Ángel, c. 1512, dominio público) en tinta azul: las manos se acercan. */}
             <Image src={adanIzq} alt="" className="mv-mano mv-mano--i" priority sizes="320px" />
