@@ -101,7 +101,7 @@ export function PanelTareas({
               Práctica de hoy
             </h3>
             <p className="mt-1 text-[14px] leading-relaxed text-[#4d586b]">
-              5 reactivos, unos 8 minutos{foco.length ? `, sobre ${foco.join(" y ")}` : ""}.
+              Cinco reactivos cortos{foco.length ? ` sobre ${foco.join(" y ")}` : ""}.
             </p>
           </div>
           <span className={`mv-chip ${hoy ? "mv-chip--ok" : "mv-chip--neutro"}`}>{hoy ? "Hecha" : "Pendiente"}</span>
@@ -139,7 +139,7 @@ export function PanelTareas({
           descripcion="Cuando la deje, aparece aquí con lo que tienes que entregar."
           accion={
             <button type="button" className="mv-boton mv-boton--claro" onClick={onPracticar}>
-              Mientras, practica 8 minutos
+              Mientras, haz una práctica rápida
             </button>
           }
         />
@@ -261,6 +261,7 @@ export function PanelCalificaciones({ e, series, onPracticar }: { e: Expediente;
         {e.errores.length > 0 && (
           <div className="mt-5">
             <p className="text-[13px] text-[#4d586b]">Errores que se van</p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-[#4d586b]">Salen de tus hojas y son hipótesis: tu profe las confirma contigo.</p>
             <ul className="mt-2 grid gap-2">
               {e.errores.map((x) => (
                 <li key={x.tipo} className="flex items-center justify-between gap-3">
@@ -296,7 +297,7 @@ export function PanelCalificaciones({ e, series, onPracticar }: { e: Expediente;
             compacto
             className="!px-0 !py-2"
             titulo="Todavía no haces tu primera serie."
-            descripcion="Son 5 reactivos con tus propios errores, unos 8 minutos. Tu racha empieza ahí."
+            descripcion="Son cinco reactivos cortos con tus propios errores. Tu racha empieza ahí."
             accion={
               <button type="button" className="mv-boton mv-boton--claro" onClick={onPracticar}>
                 Empezar la práctica

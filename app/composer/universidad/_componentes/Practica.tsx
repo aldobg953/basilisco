@@ -2,6 +2,7 @@
 // Práctica rápida: 5 reactivos contra los errores del propio alumno, con el ritmo de una lección corta
 // (barra de avance por segmentos, comprobar, hoja de respuesta abajo) y el lenguaje de /rutina:
 // cada reactivo pesa 20 kg (4 discos) y cada pregunta guía quita un disco. Sin conteos ni rebotes (docs/refinamiento.md §11).
+// Si se acaban las pistas, no se revela la respuesta (AGENTS.md, pedagogía): el reactivo vuelve en otra serie.
 // Al terminar: la única chispa de la pantalla (las manos de La creación de Adán), la racha en palabras y la marca contra sí mismo.
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -39,7 +40,7 @@ type Final = {
 };
 
 const LETRAS = ["A", "B", "C", "D", "E"];
-const FRASES_CARGA = ["Leyendo tus hojas…", "Buscando dónde se te cruza…", "Armando 5 reactivos nuevos…"];
+const FRASES_CARGA = ["Leyendo tus hojas…", "Buscando dónde se te cruza…", "Armando tus 5 reactivos…"];
 
 export function Practica({ alumnoId, nombre, onCerrar }: { alumnoId: string; nombre: string; onCerrar: () => void }) {
   const [serie, setSerie] = useState<Serie | null>(null);
@@ -215,7 +216,7 @@ export function Practica({ alumnoId, nombre, onCerrar }: { alumnoId: string; nom
               Armando tu práctica
             </h2>
             <p key={frase} className="mv-linea text-[15px] text-[#4d586b]">
-              {FRASES_CARGA[frase]} <span className="text-[#aeb7c5]">Suele tardar unos 20 segundos.</span>
+              {FRASES_CARGA[frase]} <span className="text-[#aeb7c5]">Puede tardar unos segundos.</span>
             </p>
             <div className="mv-esqueleto mt-4 h-[260px] !rounded-[4px]" />
             <div className="mt-4 grid gap-2">
@@ -250,7 +251,7 @@ export function Practica({ alumnoId, nombre, onCerrar }: { alumnoId: string; nom
                           {parte}
                           {n < arr.length - 1 && (
                             <span className="mx-1 inline-block min-w-12 border-b-2 border-dashed border-[#25bda2] text-center text-[#25bda2]" aria-label="espacio por completar">
-                              {revision === "bien" || revision === "solucion" ? item.opciones[item.correcta] : " "}
+                              {revision === "bien" ? item.opciones[item.correcta] : " "}
                             </span>
                           )}
                         </span>
@@ -290,7 +291,7 @@ export function Practica({ alumnoId, nombre, onCerrar }: { alumnoId: string; nom
                 {item.opciones.map((o, k) => {
                   const elegida = eleccion === k;
                   const descartada = descartadas.includes(k);
-                  const correcta = (revision === "bien" || revision === "solucion") && k === item.correcta;
+                  const correcta = revision === "bien" && k === item.correcta;
                   return (
                     <label
                       key={k}
@@ -372,9 +373,10 @@ export function Practica({ alumnoId, nombre, onCerrar }: { alumnoId: string; nom
               </>
             ) : (
               <>
-                <p className="text-[18px] font-semibold tracking-[-0.01em]">Así se resuelve.</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-[#3c4555]">{item.explicacion}</p>
-                <p className="mt-1.5 text-[13px] text-[#4d586b]">Este tema vuelve en tu siguiente serie. Así se entrena.</p>
+                <p className="text-[18px] font-semibold tracking-[-0.01em]">Este todavía no sale, y está bien.</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[#3c4555]">
+                  No te doy la respuesta: lo guardo para tu siguiente serie. Si quieres destrabarlo antes, platícalo con Sinapsis en el chat.
+                </p>
               </>
             )}
             <button

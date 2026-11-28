@@ -165,7 +165,7 @@ export function Chat({
                   <Icono nombre="fitness_center" tamano={20} className="mt-0.5 text-[#2340c8]" />
                   <span>
                     <span className="block text-[15px] font-medium">Práctica rápida de 5</span>
-                    <span className="block text-[13px] text-[#4d586b]">Con tus propios errores, unos 8 minutos</span>
+                    <span className="block text-[13px] text-[#4d586b]">Cinco reactivos cortos con tus propios errores</span>
                   </span>
                 </button>
               </li>
