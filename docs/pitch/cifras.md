@@ -97,7 +97,7 @@ Cifras que circulan en `docs/` y tientan, pero no deben salir en el pitch.
 | Cifras de uso y resultados de las empresas chinas (millones de tareas, "456% más", récord Guinness, 97 millones de usuarios) | Son cifras de las propias empresas o están sin verificar. `china-aula.md` y `china-gobierno.md` ya las marcan. |
 | Efecto de los cuadernillos de errores (d ≈ 0.5–0.6; +7.84 puntos; g ≈ 0.14) | Son experimentos con universitarios o tesis de maestría vistas en un buscador (B). No hay evidencia independiente en primaria. |
 | "Solo 37% planifica cómo estudia" como déficit | El promedio OCDE de esa conducta también es 37%. Ver sección 4. |
-| "Rezago educativo de Chihuahua subió mientras el nacional bajó" | El 16.6% de 2024 sí está (V), pero el 16.1% de 2022 es de prensa (NV). Chihuahua está por debajo del nacional. |
+| "Rezago educativo de Chihuahua subió mientras el nacional bajó" | El 16.6% de 2024 sí está (V), pero el 16.1% de 2022 es de prensa (sin verificar). Chihuahua está por debajo del nacional. |
 | Rori: "0.36" y "5 dólares por alumno" | El resumen de arXiv dice 0.37 y no trae el costo. Hasta leer el PDF completo, no se usan. |
 | Khanmigo "0.049 DE" | No está en el resumen. Usa solo 0.06–0.08 por año. |
 | Alpha School (cifras de crecimiento y colegiatura) | Sin evaluación independiente. `chihuahua/02_...` dice "no usar". |
@@ -122,7 +122,7 @@ Cifras que circulan en `docs/` y tientan, pero no deben salir en el pitch.
 | Tutor CoPilot, muestra | La ficha de arXiv dice 900 tutores y 1,800 alumnos. | 783 tutores y 1,013 alumnos con sesiones (texto completo en HTML). |
 | Tutoría a escala | `chihuahua/02_...` da 0.55→0.14 y también 0.21→0.16. | Las dos son del mismo paper. Di cuál muestra usas (completa: 0.55→0.14; preferida: 0.21→0.16). |
 | TaRL, rango | Antes: 0.07–0.70 en `02-evidencia-...` contra 0.08–0.71 en `chihuahua/02_...`. | Resuelto: 0.08–0.71 DE. Lo confirma el CSV (`evidencia_intervenciones.csv`, línea 25); `02-evidencia-...` §5 ya dice lo mismo. |
-| Khanmigo | 0.049, 0.05–0.08 y 0.06–0.08 DE por año. | 0.06–0.08 (resumen, verificado). |
+| Khanmigo | 0.049, 0.05–0.08 y 0.06–0.08 DE por año. | 0.06–0.08 (V, solo el resumen). |
 | Abandono en media superior, Chihuahua | 10.7% (SEP), 13.6% (SEP, 2022/23), 13.7% (SEyD, prensa), 13.8% (INEGI, según prensa). | 10.7% para 2023/24 (SEP, p. 39). |
 | Beca Rita Cetina | El resumen ejecutivo mezcla "primaria 2,500 anuales" con "media superior 1,900 bimestrales". | Primaria: 2,500 anuales (V). Los 1,900 son de **secundaria, por familia**, sin periodicidad en la página. El monto de media superior no se verificó. |
 | Empleo aeroespacial | 16,000, 17,000, "17–19 mil" (resumen ejecutivo), 20 mil y +19,000. | "Más de 17 mil a octubre 2025" (Alto Nivel, prensa, con fecha). El +19,000 del sitio del clúster no trae fecha. |

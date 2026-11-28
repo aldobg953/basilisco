@@ -69,9 +69,9 @@
 
 ### 6. «¿Cuánto cuesta por grupo?»
 **Respuesta (2 líneas, para decir en voz alta):** Con el modelo de hoy, un grupo de 30 de primaria cuesta unos MXN 700 al mes con modelos y copias, unos 24 pesos por alumno; con la versión optimizada, unos MXN 236 al mes, unos 8 pesos por alumno (est.). No incluye celular, servidor, tiempo del maestro ni desarrollo, y no compramos hardware.
-**Respaldo:** `docs/investigacion/10-costo-por-grupo.md` §1 (resumen), §6.3 (grupo de 30 con copias: MXN 707 y 236 al mes; por alumno: MXN 23.57 y 7.88) y §8 (frase para el pitch). Principio de "sin hardware propio": `docs/alcance.md` y el track en `docs/investigacion/06-hackathon-reglas-y-rubrica.md`.
+**Respaldo:** `docs/investigacion/10-costo-por-grupo.md` §1 (resumen), §6.3 (grupo de 30 con copias: MXN 707 y 236 al mes; por alumno: MXN 23.57 y 7.88) y la sección «Para el pitch» (frase para el pitch). Principio de "sin hardware propio": `docs/alcance.md` y el track en `docs/investigacion/06-hackathon-reglas-y-rubrica.md`.
 **Contesta:** Walter.
-**Ojo:** Di siempre "(est.)" y "por mes". No des la versión mínima (sin probar) ni el rango de Nigeria como si fuera el mismo programa (doc 10 §8). Si insisten en el desglose, explica cómo se calcula (llamadas por clase, por hoja y por análisis, doc 10 §2). La llave de pago para un piloto no está incluida en esta cifra.
+**Ojo:** Di siempre "(est.)" y "por mes". No des la versión mínima (sin probar) ni el rango de Nigeria como si fuera el mismo programa (doc 10, sección «Para el pitch»). Si insisten en el desglose, explica cómo se calcula (llamadas por clase, por hoja y por análisis, doc 10 §2). La llave de pago para un piloto no está incluida en esta cifra.
 
 ### 7. «¿Por qué esto no es otra pantalla más?»
 **Respuesta (2 líneas, para decir en voz alta):** El niño no usa pantalla: la pantalla es del maestro, para revisar y firmar. La misión se hace fuera de la pantalla, en casa o en la calle, y la evidencia vuelve en papel; por eso encaja con el track "SI for the Real World", que pide entender lo que pasa afuera del salón.
@@ -118,7 +118,7 @@
 
 ### 14. «¿Cuál es el modelo de negocio y quién paga?»
 **Respuesta (2 líneas, para decir en voz alta):** Todavía no hay modelo validado. Hipótesis: la escuela o la secretaría estatal paga, y el maestro es quien lo usa; el padre no paga ni califica, y antes de cobrar proponemos un piloto que mida cuánto papeleo ahorra.
-**Respaldo:** `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` §1 (escuela pública = sujeto obligado; quién es responsable). Costo por alumno (est., solo modelos y copias): `docs/investigacion/10-costo-por-grupo.md` §6.3 (ver doc 10 §8).
+**Respaldo:** `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` §1 (escuela pública = sujeto obligado; quién es responsable). Costo por alumno (est., solo modelos y copias): `docs/investigacion/10-costo-por-grupo.md` §6.3 (ver doc 10, sección «Para el pitch»).
 **Contesta:** Jorge
 **Ojo:** Decir "hipótesis" y "piloto", no "modelo". El costo de doc 10 es costo variable, no precio de venta: no des precio ni horas ahorradas. Si citas el costo por alumno, di que es estimado (est.).
 

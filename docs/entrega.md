@@ -103,7 +103,7 @@ Privacidad desde el diseño: el audio se procesa en memoria y no se guarda; no h
 El diseño toma del sistema chino el ciclo papel → datos → papel y el maestro como centro, y deja fuera su vigilancia. Siguiente paso: que el alumno explique su propio error antes de ver la hipótesis del modelo. La metacognición suma +8 meses de progreso según el Teaching and Learning Toolkit de la Education Endowment Foundation (355 estudios); el propio EEF advierte que es difícil de lograr en la práctica.
 ```
 
-Fuente de la cifra: `docs/investigacion/chihuahua/02_modelos_internacionales_y_evidencia.md`, línea 99 (marcada VERIFICADO). Si no quieren cifras en la plataforma, borren la última frase.
+Fuente de la cifra: `docs/investigacion/chihuahua/02_modelos_internacionales_y_evidencia.md`, línea 99 (marca (V)). Si no quieren cifras en la plataforma, borren la última frase.
 
 ### URL
 

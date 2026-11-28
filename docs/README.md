@@ -4,7 +4,7 @@ Carpeta de Jorge: investigación, alcance y material para el pitch. Quien progra
 
 **Empieza por [`investigacion/README.md`](investigacion/README.md)**: índice y resumen de una página con lo que hay que cambiar antes del demo.
 
-Los datos marcados como "no verificado", "(sin verificar)", "(B)" o "(est.)" no se usan en el pitch sin confirmarlos.
+Los datos marcados como "(sin verificar)", "(B)" o "(est.)" no se usan en el pitch sin confirmarlos.
 
 ## Mapa
 

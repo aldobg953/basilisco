@@ -6,7 +6,7 @@ Fecha de corte: 2026-11-28. Segunda versión: amplía y corrige la primera (que 
 - **[DOC]** Lo leí en el documento oficial descargado (PDF o texto extraído).
 - **[WEB]** Lo leí abriendo la página oficial o el medio citado.
 - **[PRENSA]** Sale solo de una nota de prensa o de un resumen de búsqueda. Falta contrastarlo con la fuente oficial.
-- **[NO VERIFICADO]** No lo pude confirmar. No debe usarse como cifra.
+- **(sin verificar)** No lo pude confirmar. No debe usarse como cifra.
 
 Cómo se trabajó: los datos los levantaron subagentes. Yo revisé sus informes y verifiqué por mi cuenta, con búsquedas de texto sobre los documentos locales, las afirmaciones más importantes. Una auditoría independiente sobre 16 filas al azar de la base de IES dio 9 OK, 7 PARCIAL (municipio inferido, nivel o fuente imprecisa) y 0 ERROR (§3.3).
 
@@ -88,7 +88,7 @@ URL DOF: https://www.dof.gob.mx/nota_detalle.php?codigo=5703099&fecha=27/09/2023
 - **Asistencia (art. 7, I, d).** "se utiliza como un referente para la reflexión [...] no se considera como un criterio para la acreditación". **No hay ningún porcentaje.** Lo comprobé con búsqueda de texto sobre el PDF, que no encuentra "80".
 - **Socioemocional/Tutoría.** No cuenta para acreditar ni para promover (art. 9, secundaria, incisos b y f).
 - **Otros.** Boleta de evaluación como documento oficial (arts. 4 y 6); regularización según las Normas de Control Escolar (art. 10, no consultadas); certificados electrónicos (art. 11); promoción anticipada para aptitudes sobresalientes (art. 12).
-- **SCJN [PRENSA / NO VERIFICADO en fuente oficial].** El amparo en revisión 419/2025 (quejoso Colegio El Roble) lo habría resuelto el Pleno el 7-may-2026, validando el acuerdo. Lo reportan El Imparcial y La Silla Rota; un segundo revisor las abrió. No se pudo abrir el comunicado de la SCJN (error de certificado) ni la sentencia, y no hay votación confirmada. Engrose (proyecto) citado en búsqueda: https://www2.scjn.gob.mx/Juridica/Engroses/Cerrados/Publico/Proyecto/2026/04/AR419_2025.pdf (no se pudo leer; la descarga fue HTML).
+- **SCJN [PRENSA] (sin verificar en fuente oficial).** El amparo en revisión 419/2025 (quejoso Colegio El Roble) lo habría resuelto el Pleno el 7-may-2026, validando el acuerdo. Lo reportan El Imparcial y La Silla Rota; un segundo revisor las abrió. No se pudo abrir el comunicado de la SCJN (error de certificado) ni la sentencia, y no hay votación confirmada. Engrose (proyecto) citado en búsqueda: https://www2.scjn.gob.mx/Juridica/Engroses/Cerrados/Publico/Proyecto/2026/04/AR419_2025.pdf (no se pudo leer; la descarga fue HTML).
 - **Nota de Diario de Morelos** (https://www.diariodemorelos.com/noticias/scjn-avala-acuerdo-sep-no-se-reprobara-alumnos-educacion-basica-en-mexico): inexacta en tres puntos frente al texto del DOF. (1) "no se reprobará": en secundaria sí se repite. (2) Atribuye la repetición con 5 o más disciplinas a primaria, pero la regla es de secundaria. (3) El "80%" no está en el acuerdo; si existía en el Acuerdo 11/03/19, no lo consulté.
 - **Acuerdo nuevo que sustituya al 10/09/23:** no se encontró en búsqueda web. No revisé el índice del DOF 2025–2026.
 
@@ -165,7 +165,7 @@ Otras estructuras 2026 listadas en la DGB, que no abrí: Bachillerato General Mo
 
 ### 2.4 Carreras técnicas del Bachillerato Nacional
 - **[WEB]** El comunicado de Presidencia del 28-jul-2025 anuncia nuevas carreras. Este año serían siete: Ciberseguridad; Gestión e innovación turística; Comercio internacional y aduana; SI; Electromovilidad; **Robótica y automatización**; Semiconductores y microelectrónica. El año siguiente serían cinco: E-commerce; Sistemas de software embebido; Inteligencia de Negocios; Urbanismo y desarrollo sostenible; Nanotecnología y ciencia de materiales. https://www.gob.mx/presidencia/prensa/inicia-transformacion-profunda-del-bachillerato-nacional-presidenta-claudia-sheinbaum
-- **[NO VERIFICADO]** Las cifras "164 técnicas, 12 tecnológicas y 55 de formación laboral básica" que tenía la v1 de este informe **no las encontré en ninguna fuente**. No usarlas.
+- **(sin verificar)** Las cifras "164 técnicas, 12 tecnológicas y 55 de formación laboral básica" que tenía la v1 de este informe **no las encontré en ninguna fuente**. No usarlas.
 - **[PRENSA, una sola fuente]** La asignación de "Robótica y automatización" a Chihuahua y Guanajuato aparece en N+ (28-jul-2025), sin listado oficial. Infobae (17-dic-2025) lista las carreras sin estados. Hay planteles de Chihuahua que ya ofrecen robótica (CETis 117, CBTis 158, CECyTECH Villa Esperanza), según sus propios sitios; no los abrí.
 - Mecatrónica, programación, enfermería, aeronáutica y agropecuaria no están en la lista del anuncio. No hallé un catálogo oficial completo (falta "Marco de oferta"), así que no puedo decir si el Bachillerato Nacional las contempla.
 - Admisión: Chihuahua se sumó al modelo nacional de ingreso a EMS sin examen y 97.4% quedó en una de sus tres primeras opciones (21-abr-2026) [PRENSA, El Imparcial].
@@ -295,7 +295,7 @@ PDF: https://educacion.chihuahua.gob.mx/sites/default/files/1_anexo_37-2022_plan
 | Encuesta a 800 docentes de Jalisco: 78% de acuerdo con la NEM, 60% cree que se aprende mejor con proyectos, 58% rechaza los libros; encuesta original no localizada | 7-abr-2026 | [PRENSA] | misma URL |
 | La misma nota de Expansión da 407 puntos para PISA 2022, que contradice 395/415/410 | 7-abr-2026 | error de la nota | misma URL |
 | PISA 2025, nota país México: matemáticas bajó frente a 2022; lectura y ciencias sin cambio significativo; 30% llega al Nivel 2 en matemáticas, 50% en lectura y 50% en ciencias (OCDE: 65%, 69%, 74%); desde 2015 el porcentaje de bajo desempeño subió 13 puntos en matemáticas y 8 en lectura. La OCDE liga parte de la caída a la incorporación de estudiantes marginados al sistema | 2026 | [DOC] | https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i-country-notes_88d1164e/mexico_40016e3e/85702d30-en.pdf |
-| Puntajes PISA 2025: 388 / 408 / 414 (matemáticas, lectura, ciencias) | Educación Futura, 8-sep-2026 | [NO VERIFICADO] (están en gráficas; la nota local no los trae en texto) | https://www.educacionfutura.org/resultados-de-mexico-en-pisa-2025/ |
+| Puntajes PISA 2025: 388 / 408 / 414 (matemáticas, lectura, ciencias) | Educación Futura, 8-sep-2026 | (sin verificar: están en gráficas; la nota local no los trae en texto) | https://www.educacionfutura.org/resultados-de-mexico-en-pisa-2025/ |
 | PISA 2022 México: 395 (matemáticas), 415 (lectura), 410 (ciencias) | OCDE vía Educación Futura | [WEB] | misma URL |
 | Chihuahua: jueza de distrito declaró inconstitucional la elaboración de los libros 2023-2024 (amparo de padres); SCJN desechó antes la controversia de Chihuahua (oct-2023) | 2-abr-2024; oct-2023 | [PRENSA] (títulos) | https://mvsnoticias.com/nacional/2024/4/2/jueza-ampara-padres-de-familia-de-chihuahua-contra-libros-de-texto-628146.html · https://heraldodemexico.com.mx/nacional/2023/10/4/la-scjn-rechaza-la-controversia-por-los-libros-de-texto-gratuitos-podran-ser-entregados-en-chihuahua-543913.html |
 | SNTE Sección 8 apoya la NEM y pide incorporar la voz docente en los materiales | mar-2026 | [PRENSA] | https://eldiariodechihuahua.mx/local/2026/mar/01/snte-seccion-8-pide-actualizar-libros-con-voz-docente-775826.html |
@@ -303,7 +303,7 @@ PDF: https://educacion.chihuahua.gob.mx/sites/default/files/1_anexo_37-2022_plan
 
 **Evidencia internacional sobre tutoría y SI** (para el Pilar 1):
 - Bastani et al., PNAS 2025: con GPT-4 durante la práctica la calificación sube 48% (GPT Base) y 127% (GPT Tutor), pero al retirar el acceso el grupo GPT Base queda 17% por debajo de quienes nunca lo usaron. Las salvaguardas del tutor mitigan el daño. Cerca de 1,000 alumnos de preparatoria, matemáticas [DOC, resumen local]. https://www.pnas.org/doi/10.1073/pnas.2422633122
-- Nickow, Oreopoulos y Quan: tutoría de 0.37 DE en el documento de trabajo de 2020 y unos 0.29 DE en la versión publicada de 2024 [NO VERIFICADO: cifras de resúmenes secundarios]. Banco Mundial, Nigeria 2025: +0.31 DE con tutor de SI y guía docente en seis semanas [NO VERIFICADO: paper no abierto].
+- Nickow, Oreopoulos y Quan: tutoría de 0.37 DE en el documento de trabajo de 2020 y unos 0.29 DE en la versión publicada de 2024 (sin verificar: cifras de resúmenes secundarios). Banco Mundial, Nigeria 2025: +0.31 DE con tutor de SI y guía docente en seis semanas (sin verificar: paper no abierto).
 - WEF *Future of Jobs 2025*: alrededor de 39% de las habilidades básicas cambiará hacia 2030 (V; pp. 32 y 34 del PDF; ver `docs/pitch/cifras.md`, cifras #11 y #16).
 
 **No hubo cobertura de:** IMCO, México Evalúa, Banco Mundial y BID sobre NEM; Planea o evaluación diagnóstica de Chihuahua 2024-2026; Agenda Digital Educativa, Aprende México, SIGED, SIAT vigente; Mindspark, Matific, Khanmigo y Rori.
@@ -323,7 +323,7 @@ PDF: https://educacion.chihuahua.gob.mx/sites/default/files/1_anexo_37-2022_plan
 
 ---
 
-## PENDIENTE (no terminado o no verificado)
+## Pendiente
 
 1. **PDA:** Ciencias de F5; Biología, Física, Química e Inglés de F6; Fases 1 y 2. Revisar PDA de F3–F5 con segundo revisor sobre las imágenes (hoy solo cotejo automático de texto).
 2. **SCJN AR 419/2025:** sentencia o comunicado oficial (el sitio dio 403 y error de certificado); votación y fecha confirmadas en fuente oficial.
