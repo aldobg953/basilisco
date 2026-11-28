@@ -2,7 +2,8 @@
 // Expediente de progreso del alumno: una hoja carta, imprimible. Lee el almacén y los helpers de front; no escribe nada.
 // Progreso contra su propio punto de partida. Sin ranking ni promedio del grupo.
 import { Icono } from "@/components/ui/Icono";
-import Link from "next/link";
+import { Boton } from "@/components/ui/Boton";
+import type { ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { alCambiar, getRevisiones, getSesiones } from "@/lib/almacen";
@@ -86,6 +87,37 @@ function hechosDe(id: string, sesiones: SesionClase[], revisiones: RevisionPapel
   return hechos.slice(0, 5);
 }
 
+function Logo() {
+  return (
+    <span className="text-[1.375rem] leading-none tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
+      <span className="font-extrabold" aria-hidden>
+        SI
+      </span>
+      <span className="font-light" aria-hidden>
+        napsis
+      </span>
+    </span>
+  );
+}
+
+function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section className="space-y-3 break-inside-avoid-page">
+      <h2 className="border-b border-hueso-300 pb-2 text-[1.0625rem] font-medium tracking-[-0.015em] text-rey-950">{titulo}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Dato({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 border-b border-hueso-300 py-2">
+      <dt className="shrink-0 text-granito-500">{etiqueta}</dt>
+      <dd className="text-right text-rey-950">{children}</dd>
+    </div>
+  );
+}
+
 // useParams en un client component necesita Suspense para que el build de Next 16 no bloquee el prerender.
 export default function Expediente() {
   return (
@@ -125,14 +157,14 @@ function ExpedienteAlumno() {
 
   if (!alumno) {
     return (
-      <div className="mx-auto max-w-xl space-y-3 rounded-xl border border-slate-200 bg-white p-6">
-        <h1 className="text-xl font-bold">No encontramos a ese alumno</h1>
-        <p className="text-sm text-slate-600">
+      <div className="mx-auto max-w-xl space-y-3 rounded-tarjeta bg-hueso-50 p-8">
+        <h1 className="text-[1.75rem] font-light tracking-[-0.03em] text-rey-950">No encontramos a ese alumno</h1>
+        <p className="text-chico text-granito-600">
           El identificador «{id}» no está en el grupo {GRUPO}. Revisa la lista de alumnos en el panel.
         </p>
-        <Link href="/" className="inline-block text-sm font-semibold text-violet-700 hover:underline">
-          ← Volver al panel
-        </Link>
+        <Boton variante="secundario" href="/" icono={<Icono nombre="arrow_back" />}>
+          Volver al panel
+        </Boton>
       </div>
     );
   }
@@ -151,51 +183,54 @@ function ExpedienteAlumno() {
   const causa = causas[alumno.id];
 
   return (
-    <div className="space-y-4">
-      <style>{"@page { size: letter; margin: 12mm; }"}</style>
+    <div className="-mx-6 -my-8 min-h-screen bg-hueso-200 px-4 py-8 sm:px-8 md:-mx-10 print:m-0 print:bg-white print:p-0">
+      <style>{"@page { size: letter; margin: 14mm; }"}</style>
 
-      <nav className="mx-auto flex max-w-[8.5in] items-center justify-between print:hidden">
-        <Link href={`/alumno/${alumno.id}`} className="text-sm font-semibold text-violet-700 hover:underline">
-          ← Ficha del alumno
-        </Link>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
-        >
-          <Icono nombre="print" /> Imprimir expediente
-        </button>
+      <nav className="mx-auto mb-6 flex max-w-[8.5in] items-center justify-between gap-3 print:hidden">
+        <Boton variante="fantasma" href={`/alumno/${alumno.id}`} icono={<Icono nombre="arrow_back" />}>
+          Ficha de {alumno.nombre}
+        </Boton>
+        <Boton onClick={() => window.print()} icono={<Icono nombre="print" />}>
+          Imprimir expediente
+        </Boton>
       </nav>
 
-      <article className="mx-auto flex max-w-[8.5in] flex-col gap-4 bg-white p-8 text-[13px] leading-snug text-slate-900 shadow-lg print:max-w-none print:gap-3 print:p-0 print:shadow-none">
-        <header className="flex items-start justify-between border-b-2 border-slate-900 pb-2">
+      <article className="mx-auto flex min-h-[11in] max-w-[8.5in] flex-col gap-8 rounded-[4px] bg-white px-14 py-12 text-[13px] leading-relaxed text-rey-950 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_rgb(0_0_0/0.04)] print:min-h-0 print:max-w-none print:gap-6 print:rounded-none print:p-0 print:shadow-none">
+        <header className="flex items-start justify-between gap-6">
           <div>
-            <p className="text-xs text-slate-600">{ESCUELA}</p>
-            <h1 className="text-2xl font-bold tracking-tight">Expediente de progreso</h1>
+            <Logo />
+            <p className="mt-6 text-[0.8125rem] text-granito-500">{ESCUELA.replace(" · ", ", ")}</p>
+            <h1 className="mt-1 text-[2rem] leading-tight font-light tracking-[-0.035em]">Expediente de progreso</h1>
           </div>
-          <p className="text-right text-xl font-bold">{alumno.nombre}</p>
+          <div className="text-right">
+            <p className="text-[0.8125rem] text-granito-500">Alumno</p>
+            <p className="mt-0.5 text-[1.375rem] leading-tight font-medium tracking-[-0.02em]">{alumno.nombre}</p>
+          </div>
         </header>
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-          <div className="flex gap-2"><dt className="font-semibold">Grupo:</dt><dd>{GRUPO}</dd></div>
-          <div className="flex gap-2"><dt className="font-semibold">Maestra:</dt><dd>{MAESTRA}</dd></div>
-          <div className="flex gap-2"><dt className="font-semibold">Alumno:</dt><dd>{alumno.nombre}</dd></div>
-          <div className="flex gap-2"><dt className="font-semibold">Periodo:</dt><dd>{periodo}</dd></div>
-          <div className="flex gap-2"><dt className="font-semibold">Campo formativo:</dt><dd>{CAMPO_FORMATIVO}</dd></div>
-          <div className="flex gap-2"><dt className="font-semibold">Contenido:</dt><dd>{TEMA_ACTUAL}</dd></div>
+        <dl className="grid grid-cols-2 gap-x-10 text-[0.8125rem]">
+          <div>
+            <Dato etiqueta="Grupo">{GRUPO}</Dato>
+            <Dato etiqueta="Maestra">{MAESTRA}</Dato>
+            <Dato etiqueta="Periodo">{periodo}</Dato>
+          </div>
+          <div>
+            <Dato etiqueta="Alumno">{alumno.nombre}</Dato>
+            <Dato etiqueta="Campo formativo">{CAMPO_FORMATIVO}</Dato>
+            <Dato etiqueta="Contenido">{TEMA_ACTUAL}</Dato>
+          </div>
         </dl>
 
-        <section className="space-y-2">
-          <h2 className="border-b border-slate-300 pb-1 text-base font-bold">1. Su avance contra su propio punto de partida</h2>
+        <Seccion titulo="Su avance contra su propio punto de partida">
           {linea.length === 0 ? (
-            <p className="text-slate-500">Todavía no hay hojas ni clases con fecha para este alumno.</p>
+            <p className="text-granito-500">Todavía no hay hojas ni clases con fecha para este alumno.</p>
           ) : (
             <>
               <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={[{ nombre: alumno.nombre, puntos: puntosPapel(linea) }]} />
               <TarjetaMetricas alumnoId={alumno.id} sesiones={sesiones} revisiones={revisiones} />
               {avance ? (
                 <p>
-                  Papel: <b>{pct(avance.inicio)}</b> al inicio → <b>{pct(avance.actual)}</b> ahora
+                  Papel: <b className="font-medium">{pct(avance.inicio)}</b> al inicio, <b className="font-medium">{pct(avance.actual)}</b> ahora
                   {avance.hojas > 1 && (
                     <>
                       {" "}
@@ -206,61 +241,65 @@ function ExpedienteAlumno() {
                   .{avance.hojas === 1 && " Solo hay una hoja, así que todavía no hay cambio que medir."}
                 </p>
               ) : (
-                <p className="text-slate-500">Sin hojas revisadas todavía.</p>
+                <p className="text-granito-500">Sin hojas revisadas todavía.</p>
               )}
             </>
           )}
-        </section>
+        </Seccion>
 
-        <section className="space-y-2">
-          <h2 className="border-b border-slate-300 pb-1 text-base font-bold">2. Hechos de proceso</h2>
+        <Seccion titulo="Hechos de proceso">
           {hechos.length === 0 ? (
-            <p className="text-slate-500">Aún no hay hechos con fecha para mostrar.</p>
+            <p className="text-granito-500">Aún no hay hechos con fecha para mostrar.</p>
           ) : (
-            <ol className="list-decimal space-y-1 pl-5">
-              {hechos.map((h) => (
-                <li key={h}>{h}</li>
+            <ol>
+              {hechos.map((h, i) => (
+                <li key={h} className="flex gap-4 border-b border-hueso-300 py-2 last:border-b-0">
+                  <span className="w-4 shrink-0 text-granito-400 tabular-nums">{i + 1}</span>
+                  <span>{h}</span>
+                </li>
               ))}
             </ol>
           )}
-        </section>
+        </Seccion>
 
-        <section className="space-y-2">
-          <h2 className="border-b border-slate-300 pb-1 text-base font-bold">3. Lo que sigue</h2>
+        <Seccion titulo="Lo que sigue">
           {mision ? (
-            <div className="rounded-lg border border-slate-300 p-3">
-              <p className="font-semibold">
-                Misión (fuera de la pantalla, unos {MINUTOS_MISION} minutos): {mision.titulo}
+            <div className="rounded-[6px] bg-hueso-50 p-4 print:border print:border-hueso-300 print:bg-white">
+              <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
+                <Icono nombre="flag" tamano={16} />
+                Misión fuera de la pantalla, unos {MINUTOS_MISION} minutos
               </p>
-              <p>{mision.instrucciones}</p>
-              <p className="text-xs">
-                <b>Evidencia en papel:</b> {evidenciaEnPapel(mision.evidencia)}
+              <p className="mt-1.5 text-[0.9375rem] font-medium">{mision.titulo}</p>
+              <p className="mt-1">{mision.instrucciones}</p>
+              <p className="mt-2 flex items-start gap-1.5 text-[0.8125rem] text-granito-600">
+                <Icono nombre="edit_note" tamano={16} className="mt-px text-granito-400" />
+                <span>Evidencia en papel: {evidenciaEnPapel(mision.evidencia)}</span>
               </p>
             </div>
           ) : (
-            <p className="text-slate-500">Aún no hay misión para este alumno. Genérala desde el panel.</p>
+            <p className="text-granito-500">Aún no hay misión para este alumno. Genérala desde el panel.</p>
           )}
 
-          <p className="pt-1 font-semibold">Hipótesis de error y lo que confirmó la maestra</p>
+          <p className="pt-3 font-medium">Hipótesis de error y lo que confirmó la maestra</p>
           {hipotesis.length === 0 ? (
-            <p className="text-slate-500">Sin errores registrados en las hojas.</p>
+            <p className="text-granito-500">Sin errores registrados en las hojas.</p>
           ) : (
-            <table className="w-full border-collapse text-xs">
+            <table className="w-full border-collapse text-[0.8125rem]">
               <thead>
-                <tr className="border-b border-slate-400 text-left">
-                  <th className="py-1 pr-2">Tipo de error</th>
-                  <th className="py-1 pr-2">Lo que se vio en la hoja</th>
-                  <th className="py-1 pr-2">Confirmación</th>
+                <tr className="border-b border-hueso-300 text-left text-granito-500">
+                  <th className="py-2 pr-3 font-normal">Tipo de error</th>
+                  <th className="py-2 pr-3 font-normal">Lo que se vio en la hoja</th>
+                  <th className="py-2 font-normal">Confirmación</th>
                 </tr>
               </thead>
               <tbody>
                 {hipotesis.map((h) => {
                   const c = confirmaciones[`${alumno.id}:${h.tipo}`];
                   return (
-                    <tr key={h.tipo} className="border-b border-slate-200 align-top">
-                      <td className="py-1 pr-2 font-semibold">{h.tipo}</td>
-                      <td className="py-1 pr-2">{h.descripciones[h.descripciones.length - 1]}</td>
-                      <td className="py-1 pr-2">{ETIQUETA_CONFIRMACION[c ?? "sin-revisar"]}</td>
+                    <tr key={h.tipo} className="border-b border-hueso-300 align-top">
+                      <td className="py-2 pr-3 font-medium">{h.tipo}</td>
+                      <td className="py-2 pr-3">{h.descripciones[h.descripciones.length - 1]}</td>
+                      <td className="py-2 text-granito-600">{ETIQUETA_CONFIRMACION[c ?? "sin-revisar"]}</td>
                     </tr>
                   );
                 })}
@@ -268,40 +307,41 @@ function ExpedienteAlumno() {
             </table>
           )}
 
-          <p className="pt-1 text-xs">
-            <b>Lo que escribió el alumno sobre su error:</b>{" "}
-            {causa ? <span className="italic">«{causa}»</span> : <span className="text-slate-500">Todavía no hay texto del alumno.</span>}
+          <p className="pt-2 text-[0.8125rem]">
+            <span className="text-granito-500">Lo que escribió el alumno sobre su error: </span>
+            {causa ? <span className="italic">«{causa}»</span> : <span className="text-granito-400">Todavía no hay texto del alumno.</span>}
           </p>
-        </section>
+        </Seccion>
 
-        <section className="space-y-2">
-          <h2 className="border-b border-slate-300 pb-1 text-base font-bold">4. Lo que yo pienso de mi avance</h2>
-          <div className="space-y-4 rounded-lg border-2 border-dashed border-slate-400 p-3">
-            <div className="h-5 border-b border-slate-400" />
-            <div className="h-5 border-b border-slate-400" />
-            <div className="h-5 border-b border-slate-400" />
+        <Seccion titulo="Lo que yo pienso de mi avance">
+          <div className="space-y-6 pt-3">
+            <div className="h-px bg-hueso-400" />
+            <div className="h-px bg-hueso-400" />
+            <div className="h-px bg-hueso-400" />
           </div>
-        </section>
+        </Seccion>
 
-        <footer className="mt-auto space-y-4 pt-2">
-          <div className="grid grid-cols-2 gap-10 pt-6 text-center text-xs">
-            <div>
-              <div className="border-t border-slate-900 pt-1">
-                <p className="font-semibold">Firma del maestro</p>
-                <p className="text-slate-600">{MAESTRA}</p>
-              </div>
+        <footer className="mt-auto space-y-8 pt-10 break-inside-avoid-page">
+          <div className="grid grid-cols-2 gap-14 text-[0.8125rem]">
+            <div className="border-t border-rey-950 pt-2">
+              <p className="font-medium">Firma de la maestra</p>
+              <p className="text-granito-500">{MAESTRA}</p>
             </div>
-            <div>
-              <div className="border-t border-slate-900 pt-1">
-                <p className="font-semibold">Enterado: madre, padre o tutor</p>
-                <p className="text-slate-600">Confirma que leyó este expediente; no lo califica.</p>
-              </div>
+            <div className="border-t border-rey-950 pt-2">
+              <p className="font-medium">Enterado: madre, padre o tutor</p>
+              <p className="text-granito-500">Confirma que leyó este expediente; no lo califica.</p>
             </div>
           </div>
-          <p className="border-t border-slate-300 pt-2 text-[10px] text-slate-500">
-            Borrador generado con Sinapsis. El maestro revisó y decide. Sin clasificaciones ni comparaciones públicas. Datos
-            ficticios.
-          </p>
+          <div className="flex items-end justify-between gap-6 border-t border-hueso-300 pt-3 text-[10.5px] text-granito-500">
+            <p className="max-w-[34rem]">
+              Borrador generado con Sinapsis. La maestra revisó y decide. Sin clasificaciones ni comparaciones públicas. Datos
+              ficticios.
+            </p>
+            <span className="shrink-0 text-[0.8125rem] tracking-[-0.03em] text-rey-600" aria-hidden>
+              <span className="font-extrabold">SI</span>
+              <span className="font-light">napsis</span>
+            </span>
+          </div>
         </footer>
       </article>
     </div>

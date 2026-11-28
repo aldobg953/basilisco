@@ -1,6 +1,7 @@
 "use client";
 // Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
 import { Icono } from "@/components/ui/Icono";
+import { Boton } from "@/components/ui/Boton";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo } from "@/lib/almacen";
@@ -95,56 +96,65 @@ export default function Panel() {
 
   return (
     <>
-      <div className="space-y-8 print:hidden">
-        <section className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm text-slate-500">
-              {MAESTRA} · Grupo {GRUPO} · {ESCUELA}
-            </p>
-            <h1 className="text-3xl font-bold">{TEMA_ACTUAL}</h1>
-            <p className="text-sm text-slate-500">
-              {CAMPO_FORMATIVO} · {sesiones.length} clase(s) escuchada(s) · {revisiones.length} hoja(s) revisada(s)
-            </p>
+      <div className="space-y-16 print:hidden">
+        <header className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="min-w-0">
+              <p className="text-chico text-granito-500">
+                {MAESTRA}, grupo {GRUPO}, {ESCUELA.replace(" · ", ", ")}
+              </p>
+              <h1 className="mt-2 text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950 sm:text-[3.25rem]">
+                {TEMA_ACTUAL}
+              </h1>
+              <p className="mt-3 text-chico text-granito-500">
+                {CAMPO_FORMATIVO}. {sesiones.length} {sesiones.length === 1 ? "clase escuchada" : "clases escuchadas"},{" "}
+                {revisiones.length} {revisiones.length === 1 ? "hoja revisada" : "hojas revisadas"}.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Boton variante="secundario" onClick={reiniciar} icono={<Icono nombre="restart_alt" />}>
+                Reiniciar demo
+              </Boton>
+              <Boton variante="secundario" href="/fichas" icono={<Icono nombre="print" />}>
+                Fichas
+              </Boton>
+              <Boton onClick={analizar} cargando={cargando}>
+                {cargando ? "Analizando…" : "Generar diagnóstico y misiones"}
+              </Boton>
+            </div>
           </div>
-          <div className="flex gap-2">
-            <button onClick={reiniciar} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-white">
-              Reiniciar demo
-            </button>
-            <Link href="/fichas" className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white">
-              <Icono nombre="print" /> Fichas de entrenamiento
-            </Link>
-            <button
-              onClick={analizar}
-              disabled={cargando}
-              className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
-            >
-              {cargando ? "Analizando…" : "Generar diagnóstico y misiones"}
-            </button>
-          </div>
-        </section>
+          {esDemo && (
+            <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
+              <Icono nombre="info" tamano={16} className="text-granito-400" />
+              Grupo y datos ficticios para el demo. Lo que grabes o fotografíes se suma a estos datos.
+            </p>
+          )}
+        </header>
 
-        {esDemo && (
-          <p className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-500">
-            Grupo y datos <b>ficticios</b> para el demo. Lo que grabes o fotografíes se suma a estos datos.
+        {error && (
+          <p className="flex items-start gap-2 rounded-tarjeta bg-hueso-50 px-4 py-3 text-chico text-rey-950">
+            <Icono nombre="error" tamano={18} className="mt-px text-ambar-700" />
+            {error}
           </p>
         )}
 
-        {error && <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-800">{error}</p>}
-
         <section>
-          <h2 className="mb-1 text-lg font-semibold">Voz × Papel</h2>
-          <p className="mb-4 text-sm text-slate-500">
+          <h2 className="text-[1.75rem] leading-tight font-light tracking-[-0.03em] text-rey-950">Voz × Papel</h2>
+          <p className="mt-1 mb-6 max-w-2xl text-chico text-granito-500">
             Cruce de lo que cada alumno dijo en clase con lo que hizo en papel
             {ventana.desde ? ` desde el ${ventana.desde} (última semana)` : ""}. Es un espejo privado para ti, no un ranking.
           </p>
           <VozPorPapel metricas={conDatos} />
           {sinDatos.length > 0 && (
-            <p className="mt-3 rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-500">
-              <b>Sin hojas todavía:</b> {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}. Fotografía su trabajo en{" "}
+            <p className="mt-4 flex items-start gap-1.5 text-[0.8125rem] text-granito-500">
+              <Icono nombre="description" tamano={16} className="mt-px text-granito-400" />
+              <span>
+              <span className="text-rey-950">Sin hojas todavía:</span> {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}. Fotografía su trabajo en{" "}
               <Link href="/revision" className="underline">
                 Revisión
               </Link>{" "}
               para ubicarlos.
+              </span>
             </p>
           )}
         </section>
@@ -152,34 +162,32 @@ export default function Panel() {
         <ParaManana dudas={dudas} metricas={conDatos} />
 
         {analisis && (
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-semibold">Misiones fuera de la pantalla</h2>
-                {analisisDemo && (
-                  <p className="text-xs font-medium text-amber-700">
-                    Diagnóstico de ejemplo. Pulsa “Generar diagnóstico y misiones” para hacerlo con los datos de hoy.
-                  </p>
-                )}
-                <p className="text-sm text-slate-500">
+          <section className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <h2 className="text-[1.75rem] leading-tight font-light tracking-[-0.03em] text-rey-950">Misiones fuera de la pantalla</h2>
+                <p className="mt-1 text-chico text-granito-500">
                   Borrador: revisa y edita antes de imprimir o firmar. Cada misión dura unos {MINUTOS_MISION} min y la evidencia
                   regresa en papel.
                 </p>
+                {analisisDemo && (
+                  <p className="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
+                    <Icono nombre="info" tamano={16} className="text-granito-400" />
+                    Diagnóstico de ejemplo. Pulsa “Generar diagnóstico y misiones” para hacerlo con los datos de hoy.
+                  </p>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => window.print()}
-                  className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white"
-                >
-                  <Icono nombre="print" /> Imprimir misiones
-                </button>
-                <button onClick={descargarPapeleo} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
-                  <Icono nombre="description" /> Planeación + reporte para firmar (Word)
-                </button>
+                <Boton variante="secundario" onClick={() => window.print()} icono={<Icono nombre="print" />}>
+                  Imprimir misiones
+                </Boton>
+                <Boton variante="secundario" onClick={descargarPapeleo} icono={<Icono nombre="description" />}>
+                  Planeación y reporte (Word)
+                </Boton>
               </div>
             </div>
             <MisionesCarrusel reportes={analisis.reportes} />
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-2">
               {analisis.reportes.map((r) => (
                 <div key={r.alumnoId} id={`mision-${r.alumnoId}`} className="scroll-mt-6">
                   <MisionCard r={r} editar={(f) => editar(r.alumnoId, f)} />
@@ -187,25 +195,25 @@ export default function Panel() {
               ))}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <h3 className="font-semibold">Planeación de la semana</h3>
-              <p className="text-sm text-slate-500">
-                {analisis.planeacion.campoFormativo} · {analisis.planeacion.aprendizajeEsperado}
+            <div className="pt-10">
+              <h2 className="text-[1.75rem] leading-tight font-light tracking-[-0.03em] text-rey-950">Planeación de la semana</h2>
+              <p className="mt-1 text-chico text-granito-500">
+                {analisis.planeacion.campoFormativo}. {analisis.planeacion.aprendizajeEsperado}
               </p>
-              <table className="mt-3 w-full text-left text-sm">
-                <thead className="text-xs uppercase text-slate-400">
-                  <tr>
-                    <th className="py-1 pr-3">Día</th>
-                    <th className="py-1 pr-3">Actividad</th>
-                    <th className="py-1">Ajuste por el grupo</th>
+              <table className="mt-6 w-full text-left text-[0.9375rem]">
+                <thead>
+                  <tr className="border-b border-hueso-300 text-[0.8125rem] text-granito-500">
+                    <th className="w-28 py-2.5 pr-4 font-normal">Día</th>
+                    <th className="py-2.5 pr-4 font-normal">Actividad</th>
+                    <th className="py-2.5 font-normal">Ajuste por el grupo</th>
                   </tr>
                 </thead>
                 <tbody>
                   {analisis.planeacion.sesiones.map((s, i) => (
-                    <tr key={i} className="border-t border-slate-100 align-top">
-                      <td className="py-2 pr-3 font-medium">{s.dia}</td>
-                      <td className="py-2 pr-3">{s.actividad}</td>
-                      <td className="py-2 text-slate-600">{s.ajusteGrupo}</td>
+                    <tr key={i} className="border-b border-hueso-300 align-top">
+                      <td className="py-3.5 pr-4 font-medium text-rey-950">{s.dia}</td>
+                      <td className="py-3.5 pr-4 text-rey-950">{s.actividad}</td>
+                      <td className="py-3.5 text-granito-600">{s.ajusteGrupo}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -231,7 +239,7 @@ function HojasImprimibles({ reportes }: { reportes: Reporte[] }) {
           <header className="flex items-baseline justify-between border-b-2 border-black pb-2">
             <div>
               <p className="text-xs">
-                {ESCUELA} · Grupo {GRUPO}
+                {ESCUELA.replace(" · ", ", ")}, grupo {GRUPO}
               </p>
               <h1 className="text-2xl font-bold">Misión de {nombreDe(r.alumnoId)}</h1>
             </div>
