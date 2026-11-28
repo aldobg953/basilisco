@@ -235,3 +235,79 @@ body {
   background: var(--color-lago-200);
   color: var(--color-rey-950);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Refinamiento · detalles globales (ver docs/refinamiento.md)
+   No cambia la paleta: solo sombras, foco, números y texturas.
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  /* Sombras en capas: borde de 1 px + sombra corta + sombra larga y difusa (Clerk / Polaris). */
+  --shadow-lamina: 0 0 0 1px rgb(14 23 64 / 0.02), 0 1px 2px 0 rgb(14 23 64 / 0.05), 0 4px 12px -6px rgb(14 23 64 / 0.10);
+  --shadow-lamina-alta: 0 0 0 1px rgb(14 23 64 / 0.03), 0 2px 4px -1px rgb(14 23 64 / 0.06), 0 16px 32px -12px rgb(14 23 64 / 0.18);
+  --shadow-boton: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 1px 2px 0 rgb(14 23 64 / 0.24), 0 0 0 1px var(--color-rey-700);
+  --shadow-boton-claro: inset 0 -1px 0 0 rgb(14 23 64 / 0.06), 0 1px 2px 0 rgb(14 23 64 / 0.06);
+
+  --animate-brillo: brillo 1.6s var(--ease-chispa) infinite;
+  @keyframes brillo {
+    from { background-position: 150% 0; }
+    to   { background-position: -50% 0; }
+  }
+}
+
+html {
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-hueso-400) transparent;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+/* Foco visible: tinta azul (3:1 sobre hueso). La chispa verde solo sobre fondos oscuros. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-rey-600);
+  outline-offset: 2px;
+}
+:where(.sobre-noche) :focus-visible {
+  outline-color: var(--color-foco);
+}
+:where(a, button, summary, label) { touch-action: manipulation; }
+
+/* Números: siempre tabulares en datos (columnas que no bailan). */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11", "ss01";
+}
+/* Etiqueta de sección: 12 px · 600 · MAYÚSCULAS · +0.14em. */
+@utility etiqueta {
+  font-size: var(--text-etiqueta);
+  line-height: var(--text-etiqueta--line-height);
+  letter-spacing: var(--tracking-etiqueta);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Grano de papel: ruido SVG muy tenue, para bloques grandes (no para tarjetas de datos). */
+@utility grano {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05 0 0 0 0 .09 0 0 0 0 .25 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Rebote corto (botón que se vuelve campo, menú que crece desde su botón). */
+@theme {
+  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-aparecer: aparecer 180ms var(--ease-subida) both;
+  @keyframes aparecer {
+    from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+/* Achurado diagonal: el "espacio por subir" en barras de progreso (eco del puntillismo y del rezago). */
+@utility achurado {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 6px);
+}
