@@ -12,7 +12,7 @@ Fecha de corte: 2026-11-28. Todas las fuentes se consultaron ese día. Este docu
 4. **Quien da la clase suele ser de asignatura.** UTCJ 76% (est.), UACH 64.3% hora clase y UACJ 57.9% honorarios (est.) (V) [14][11][7].
 5. **Hay tutorías y registros, pero no hay alerta temprana publicada ni evaluación con grupo control.** El mejor estudio local es de 2012-2015 y no es de la tutoría institucional (V) [4].
 6. **Vínculo con la industria: cifras sueltas y evaluación al final.** Casi siempre se evalúa con un formato que llenan el asesor de la empresa y el académico al terminar (V) [19][21].
-7. **Los tres escenarios siguen abiertos.** Solo el (a) usa "voz + papel" del aula. Ver la sección 5.
+7. **Escenario (a) decidido.** [alcance](../alcance.md) fija la clase de Cálculo I (Cálculo Diferencial) de unos 40 alumnos como el caso del demo (datos de ejemplo); los escenarios (b) y (c) quedan como alternativas. Ver la sección 5.
 
 ---
 
@@ -266,13 +266,13 @@ Fuentes: [2], [3], [7], [8], [11], [19], [20], [21], [22], [23], [32], [34], [35
 
 ---
 
-## 5. Opciones para Sinapsis en universidad (sin decidir)
+## 5. Opciones para Sinapsis en universidad (decidido: escenario (a))
 
-[alcance](../alcance.md) deja la universidad dentro del demo. Falta definir qué hace "voz + papel" en este nivel. Los tres escenarios siguen abiertos y el equipo todavía no elige.
+[alcance](../alcance.md) deja la universidad dentro del demo. Se decidió el escenario (a): clase de Cálculo I (Cálculo Diferencial) con datos de ejemplo. Los escenarios (b) y (c) quedan como alternativas.
 
 ### (a) Clase de cálculo o física de 40 alumnos, voz + exámenes en papel
 
-**A quién sirve:** alumnos de Cálculo Diferencial, Física o Álgebra en grupos grandes, y profesores de asignatura que dan el curso.
+**A quién sirve:** alumnos de Cálculo I (Cálculo Diferencial), Física o Álgebra en grupos grandes, y profesores de asignatura que dan el curso.
 
 **Dato de entrada que existe en Chihuahua:**
 - Reprobación en Cálculo Diferencial del ITCH: 48.71% (ago-dic 2022) y 56.19% (ene-jun 2023); deserción en la materia 32.72% (ene-jun 2023, 177 alumnos) (V) [5].

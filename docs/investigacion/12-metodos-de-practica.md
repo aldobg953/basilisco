@@ -336,9 +336,9 @@ Riesgo de ansiedad: el tiempo **solo se compara contra el propio alumno**, nunca
 - **Programas completos de pago**: nuestra apuesta es que el papel lo genere el sistema y el maestro lo firme.
 - **Cualquier número de arriba en el pitch** sin abrir la fuente: casi todo está (B).
 
-## 13. En universidad (Cálculo I, unos 40 alumnos)
+## 13. En universidad (Cálculo I (Cálculo Diferencial), unos 40 alumnos)
 
-Las tarjetas 1 (escalera por tema), 6 (hoja revuelta de repaso acumulado) y 12 (boleto de salida con pronóstico) pasan casi sin cambios. En universidad el ejemplo desvanecido (11) ayuda más al principio del curso y estorba cuando ya dominan (inversión de la experticia, sin evidencia verificada aquí). Solo visión en el pitch; el demo es de primaria ([alcance](../alcance.md)).
+Las tarjetas 1 (escalera por tema), 6 (hoja revuelta de repaso acumulado) y 12 (boleto de salida con pronóstico) pasan casi sin cambios. En universidad el ejemplo desvanecido (11) ayuda más al principio del curso y estorba cuando ya dominan (inversión de la experticia, sin evidencia verificada aquí). La universidad entra al demo con datos de ejemplo ([alcance](../alcance.md)).
 
 ---
 

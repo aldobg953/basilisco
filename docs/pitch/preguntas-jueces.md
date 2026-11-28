@@ -106,10 +106,10 @@
 **Ojo:** Decir "casi desaparece", no "desaparece". No prometer que Sinapsis mejora calificaciones: del producto todavía no hay evidencia; se medirá en piloto con un examen corto sin ayuda.
 
 ### 12. «¿Y la universidad? Sinapsis parece de primaria.»
-**Respuesta (2 líneas, para decir en voz alta):** Sí, hoy el pitch es de primaria; la universidad es visión. Lo que sí podemos transferir de China es el botón anónimo de "no entendí" y una pregunta por bloque; en universidad el segundo pilar sería una ruta de complemento y un semáforo de carreras.
+**Respuesta (2 líneas, para decir en voz alta):** No, el demo tiene primaria y universidad: la universidad corre con datos de ejemplo en Cálculo I (Cálculo Diferencial), sin institución piloto. Lo que sí podemos transferir de China es el botón anónimo de "no entendí" y una pregunta por bloque; en universidad el segundo pilar sería una ruta de complemento y un semáforo de carreras.
 **Respaldo:** `docs/alcance.md` (fila de niveles y pilar 2 en universidad; pendientes); `docs/investigacion/05-china-ciclo-completo-primaria-y-universidad.md` §2.1 (Rain Classroom) y su lista de lo replicable. Sin cifras.
 **Contesta:** Jorge
-**Ojo:** No decir que ya funciona en universidad. Admitir que falta definir qué hace de "voz + papel" en un salón universitario.
+**Ojo:** No decir que ya funciona en universidad con una institución. Las pantallas de universidad usan datos de ejemplo; sin piloto no hay resultados.
 
 ### 13. «El mapa de brechas, ¿es un dato oficial?»
 **Respuesta (2 líneas, para decir en voz alta):** No. Es un prototipo de metodología. El índice usa un stock estatal de profesionistas estimado, porque IMCO no publica datos por entidad y no hay vacantes por carrera.
