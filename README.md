@@ -20,7 +20,7 @@ El maestro recibe la planeación y el reporte en Word, los revisa y los firma.
 - **Misiones.** Actividades en casa, cocina o patio, armadas con los intereses de cada niño.
 - **Papeleo.** Planeación semanal y reporte por alumno en `.docx`, marcados como borrador y con espacio para la firma.
 
-Demo con un grupo **ficticio** de 3° de primaria (5 alumnos, tema fracciones). Lo que es visión y no está en el demo (metacognición escrita por el alumno, progreso en varias sesiones, misiones impresas, universidad) está en [`docs/alcance.md`](docs/alcance.md).
+Demo con un grupo **ficticio** de 3° de primaria (5 alumnos, tema fracciones). Lo que es visión y no está en el demo (progreso medido en varias sesiones) está en [`docs/alcance.md`](docs/alcance.md). La universidad SÍ entra al demo, con datos de ejemplo.
 
 ## Cómo correrlo
 
@@ -30,7 +30,7 @@ cp .env.example .env.local   # llena ANTHROPIC_API_KEY y GEMINI_API_KEY (opciona
 npm run dev                  # http://localhost:3000
 ```
 
-Sin llaves, el panel funciona con los datos de demo; las rutas `/api/*` fallan.
+Sin llaves, el panel funciona con los datos de demo y las rutas `/api/*` fallan. El demo público (https://sinapsis-green.vercel.app) ya corre en vivo con las llaves cargadas.
 
 ## Páginas
 

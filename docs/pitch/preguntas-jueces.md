@@ -34,7 +34,7 @@
 | 18 | Atribución por nombre | Walter |
 | 19 | Etiquetar niños | Walter |
 | 20 | Celulares y la SEP | Jorge |
-| 21 | Por qué no se vio en vivo con el modelo | Walter |
+| 21 | Corre de verdad con el modelo o es maqueta | Walter |
 
 ---
 
@@ -63,7 +63,7 @@
 **Ojo:** No digas que el sistema "ya atiende multigrado". Es visión y siguiente paso.
 
 ### 5. «¿Qué pasa sin internet?»
-**Respuesta (2 líneas, para decir en voz alta):** Hoy no funciona: el análisis necesita conexión para llamar a los modelos, y solo el panel con datos de demo corre sin llaves. El diseño es una cola: se graba o fotografía en la escuela y se sube después, porque en Chihuahua hay escuelas sin internet; en los hogares, 79.7 % tiene internet (V), así que 1 de cada 5 no.
+**Respuesta (2 líneas, para decir en voz alta):** Hoy no hay modo sin conexión: grabar, leer hojas y generar el diagnóstico llaman a los modelos en la nube. Si falla la red, el demo tiene datos de ejemplo de respaldo. El diseño es una cola: se graba o fotografía en la escuela y se sube después, porque en Chihuahua hay escuelas sin internet; en los hogares, 79.7 % tiene internet (V), así que 1 de cada 5 no.
 **Respaldo:** `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` §1, punto 5 (escuelas sin internet; subir al llegar a casa) y su checklist (modo sin conexión, pendiente). Cifra de hogares: `docs/investigacion/chihuahua/05_resultados_diagnostico_docentes.md` §2.3 (ENDUTIH 2025, V).
 **Contesta:** Walter.
 **Ojo:** No digas "funciona sin conexión". La cola no existe en el código; es diseño.
@@ -159,11 +159,11 @@
 **Contesta:** Jorge
 **Ojo:** No decir "es legal". Chihuahua aún no publica lineamientos estatales (según prensa); confirmar con la supervisión de zona antes del piloto.
 
-### 21. «¿Por qué no lo vimos en vivo con el modelo?»
-**Respuesta (2 líneas, para decir en voz alta):** Porque el sitio público no tiene llaves de modelo ni depende de internet: la captura en vivo (grabar la clase, fotografiar hojas y generar el análisis) está construida y corre con llaves de Claude y Gemini, pero para el demo usamos una clase de ejemplo, hojas de ejemplo y un diagnóstico guardado, así que nada se cae si falla la conexión. Lo que se ve en pantalla es el flujo real con datos de ejemplo y alumnos ficticios.
-**Respaldo:** `AGENTS.md` (sección de comandos: sin llaves el panel corre con datos de `lib/demo.ts`); rutas `app/api/clase`, `app/api/revision` y `app/api/analisis`, que necesitan llaves; botones "Usar una clase de ejemplo" (`app/clase/page.tsx`) y "Usar hojas de ejemplo" (`app/revision/page.tsx`). Sin cifras.
+### 21. «¿Esto corre de verdad con el modelo o es una maqueta?»
+**Respuesta (2 líneas, para decir en voz alta):** Sí, corre en vivo: Claude lee la hoja en unos 7 s, Gemini transcribe la clase en unos 10 s, y el diagnóstico completo tarda unos 40 s. Tenemos datos de ejemplo de respaldo por si falla la red o el modelo (Gemini puede saturarse), y los alumnos son ficticios; la universidad corre con datos de ejemplo.
+**Respaldo:** Prueba en producción (https://sinapsis-green.vercel.app, 17:10): `/api/revision` (Claude, foto de hoja, ~7 s), `/api/clase` (Gemini, audio, ~10 s), `/api/analisis` (Claude, ~37 a 45 s); todas responden 200. Son tiempos de una sola prueba, no promedios. Botones de respaldo: "Usar una clase de ejemplo" (`app/clase/page.tsx`) y "Usar hojas de ejemplo" (`app/revision/page.tsx`).
 **Contesta:** Walter (técnico); el recorrido del demo lo cuenta Aldo.
-**Ojo:** No digas que el demo público "grabó en vivo" ni que el modelo analizó la clase del momento: esas llamadas no ocurren en el sitio sin llaves. Si preguntan por el corte sin internet, remite a la pregunta 5. No digas que se probó con un salón real: son 5 alumnos ficticios y un audio corto.
+**Ojo:** Di "corre en vivo" solo para clase, hojas, diagnóstico y Word. No digas que la universidad corre en vivo: usa datos de ejemplo. No digas que se probó con un salón real: son 5 alumnos ficticios y un audio corto. Si preguntan por el corte sin internet, remite a la pregunta 5.
 
 ---
 

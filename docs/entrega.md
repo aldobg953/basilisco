@@ -4,9 +4,9 @@ Textos listos para copiar y pegar en escuelitamaker.com → Hackathons → Super
 
 Última actualización: 2026-11-28. **Cierre de entregas y congelamiento de código: hoy a las 19:00 hora de Chihuahua** (`docs/investigacion/06` §1).
 
-**Demo público:** https://sinapsis-green.vercel.app (corre con datos de ejemplo; no necesita llaves de modelo).
+**Demo público:** https://sinapsis-green.vercel.app (corre en vivo con Claude y Gemini; hay datos de ejemplo de respaldo).
 
-**Regla de honestidad.** Los textos describen lo que el código hace hoy (`app/`, `lib/`). Lo que es visión se dice como visión. Lo que hoy corre solo con llaves de modelo (captura en vivo) se dice así. Si una función nueva llega a `main` antes de las 19:00, se puede mover a "hoy". Si no llega, no se menciona como hecha.
+**Regla de honestidad.** Los textos describen lo que el código hace hoy (`app/`, `lib/`). Lo que es visión se dice como visión. Lo que corre en vivo con modelos (voz, papel, diagnóstico y Word) se dice así, y lo que usa datos de ejemplo (la universidad y el respaldo) también se dice así. Si una función nueva llega a `main` antes de las 19:00, se puede mover a "hoy". Si no llega, no se menciona como hecha.
 
 ---
 
@@ -41,7 +41,7 @@ Recomendada: **la 2**. Dice qué hace y nombra lo que el maestro no alcanza a cr
 **Corta:**
 
 ```
-Sinapsis es un gimnasio para la mente. El maestro graba su clase con el celular y toma foto de las hojas escritas a mano. Sinapsis cruza lo que cada alumno dijo con lo que escribió, propone un diagnóstico y una misión fuera de la pantalla, y deja la planeación y el reporte en Word para que el maestro los revise y los firme. El demo público usa una clase y unas hojas de ejemplo.
+Sinapsis es un gimnasio para la mente. El maestro graba su clase con el celular y toma foto de las hojas escritas a mano. Sinapsis cruza lo que cada alumno dijo con lo que escribió, propone un diagnóstico y una misión fuera de la pantalla, y deja la planeación y el reporte en Word para que el maestro los revise y los firme. El demo público corre en vivo con Claude y Gemini; quedan una clase y unas hojas de ejemplo de respaldo.
 ```
 
 **Larga:**
@@ -61,8 +61,9 @@ Qué hay hoy en la app (demo con un grupo ficticio de 3° de primaria, tema frac
 - Recorrido guiado del demo (/demo).
 
 Qué corre en vivo y qué no:
-- Demo público de hoy: corre con datos de ejemplo guardados en el navegador (`lib/demo.ts`). "Usar una clase de ejemplo" y "Usar hojas de ejemplo" cargan los datos sin llamar a ningún modelo. El diagnóstico y las misiones de ejemplo ya están guardados, y el Word se genera con ellos.
-- Captura en vivo (implementada; necesita llaves de modelo): el audio de la clase va a Gemini, las fotos de las hojas van a Claude y "Generar diagnóstico y misiones" llama a Claude. Sin llaves, estas acciones muestran un aviso y no generan nada nuevo.
+- En vivo en el demo público (verificado en producción): el audio de la clase va a Gemini (`/clase`); las fotos de las hojas van a Claude (`/revision`); "Generar diagnóstico y misiones" llama a Claude (`/api/analisis`); el Word se genera en el servidor (`/api/papeleo`).
+- Respaldo: "Usar una clase de ejemplo" y "Usar hojas de ejemplo" cargan datos guardados sin llamar a ningún modelo, por si falla la red o el modelo (Gemini puede saturarse). Los datos de ejemplo están en `lib/demo.ts`, incluidos el diagnóstico y las misiones de ejemplo.
+- Universidad (`/universidad`): corre con datos de ejemplo fijos; su captura en vivo no está integrada todavía.
 
 El maestro revisa y firma; el modelo nunca pone la calificación final. No hay rankings ni marcadores públicos. El audio se procesa en memoria y no se guarda.
 
@@ -94,7 +95,7 @@ Por eso se le escapan dos casos. El alumno que participa y parece que entiende, 
 **Corta:**
 
 ```
-El maestro graba la clase y toma foto de las hojas. Sinapsis cruza la voz con el papel de cada alumno, propone un diagnóstico y una misión fuera de la pantalla con sus intereses, y entrega la planeación y el reporte en Word para que el maestro los firme. Sin biometría y sin rankings. El demo público usa datos de ejemplo.
+El maestro graba la clase y toma foto de las hojas. Sinapsis cruza la voz con el papel de cada alumno, propone un diagnóstico y una misión fuera de la pantalla con sus intereses, y entrega la planeación y el reporte en Word para que el maestro los firme. Sin biometría y sin rankings. El demo público corre en vivo con Claude y Gemini, con alumnos ficticios y datos de ejemplo de respaldo.
 ```
 
 **Larga:**
@@ -102,7 +103,7 @@ El maestro graba la clase y toma foto de las hojas. Sinapsis cruza la voz con el
 ```
 Sinapsis toma lo que ya pasa en el aula (voz y papel) y lo convierte en algo útil para el maestro, sin pedirle que cambie su clase.
 
-- Entra la voz: el celular graba la clase. Un modelo de audio (Gemini) identifica temas, dudas y participaciones. Solo atribuye un turno si el maestro dijo el nombre del alumno. (En el demo público se usa una clase de ejemplo; la grabación en vivo necesita llaves de modelo.)
+- Entra la voz: el celular graba la clase. Un modelo de audio (Gemini) identifica temas, dudas y participaciones. Solo atribuye un turno si el maestro dijo el nombre del alumno. (El demo público la graba en vivo; hay una clase de ejemplo de respaldo.)
 - Entra el papel: fotos de las hojas a mano. El modelo (Claude) cuenta aciertos y describe el tipo de error como hipótesis para el maestro, no como veredicto.
 - Sale un mapa voz × papel: quién domina, quién va bien callado, quién parece que entiende y quién tiene rezago oculto.
 - Sale una misión por alumno, fuera de la pantalla y con sus intereses (por ejemplo, dinosaurios, futbol o planetas).
@@ -151,24 +152,24 @@ Orden sugerido. Lo que no esté en GitHub a las 19:00 probablemente no cuente (`
 - [ ] Revisar la palabra prohibida: correr el grep de la sección "Rule #1" de `AGENTS.md`. No debe imprimir nada nuevo. Hay hits conocidos que no son nuestros: el nombre del paquete del SDK (`package.json`, `lib/claude.ts`) y los textos de `docs/investigacion/china-*.md`.
 - [ ] `git pull --rebase` y `git push` a `main` (hay commits locales sin subir).
 - [ ] Confirmar en GitHub que se ven `README.md` y `docs/`.
-- [ ] Abrir https://sinapsis-green.vercel.app y recorrer el demo sin llaves: `/clase` ("Usar una clase de ejemplo") → `/revision` ("Usar hojas de ejemplo") → `/` → descargar el Word.
+- [ ] Abrir https://sinapsis-green.vercel.app y recorrer el demo en vivo: `/clase` (grabar, o "Usar una clase de ejemplo" si falla la red) → `/revision` (foto, o "Usar hojas de ejemplo") → `/` → descargar el Word.
 
 **Despliegue en Vercel (ya existe: https://sinapsis-green.vercel.app)**
 
-- [ ] Para el demo de ejemplo no hacen falta llaves. Si se configuran `ANTHROPIC_API_KEY` y `GEMINI_API_KEY` (de `.env.example`; opcionales `CLAUDE_MODEL` y `GEMINI_MODEL`), se activa la captura en vivo. Nunca subir `.env.local`.
-- [ ] Límites de Vercel (`docs/investigacion/04` §4), solo para la captura en vivo:
+- [x] Llaves cargadas en Vercel: `ANTHROPIC_API_KEY` y `GEMINI_API_KEY` (de `.env.example`; opcionales `CLAUDE_MODEL` y `GEMINI_MODEL`). Verificado en producción a las 17:10. Nunca subir `.env.local`.
+- [ ] Límites de Vercel (`docs/investigacion/04` §4), para las rutas en vivo:
   - El cuerpo de la petición es de **4.5 MB** en el plan Hobby. Si se rebasa, falla con `413 FUNCTION_PAYLOAD_TOO_LARGE`.
   - **Audio:** `/clase` graba a 16 kbps; caben clips de **1 a 3 min** para el demo.
   - **Fotos:** la reducción en el navegador (lado largo 2,576 px) está en el código; conviene subir **1 o 2 hojas por vez**.
   - Duración: Hobby permite 300 s; las rutas usan `maxDuration = 120`, así que caben.
 - [ ] Los datos viven en el `localStorage` del navegador: cada navegador ve primero los datos de demo precargados (`lib/demo.ts`); lo que se grabe en vivo queda solo en ese navegador.
-- [ ] Si el demo público no abre, correrlo local con `npm run dev` (los datos de ejemplo funcionan sin llaves) y dejar la URL de Vercel en el campo.
+- [ ] Si el demo público no abre, correrlo local con `npm run dev` (sin llaves, el panel corre con los datos de ejemplo; para las rutas en vivo hacen falta las llaves en `.env.local`) y dejar la URL de Vercel en el campo.
 
 **Video demo (60–90 s)**
 
 La página pública de cada proyecto tiene un botón "Video Demo" (`06` §1). Si hay video, la URL de demo apunta al video.
 
-- [ ] Guion sin llaves: "Usar una clase de ejemplo" → "Usar hojas de ejemplo" → panel voz × papel → misión de un alumno → Word con la firma. Abrir con el papel, no con la pantalla. Si se muestra la captura en vivo, decir que necesita llaves de modelo.
+- [ ] Guion: grabar la clase (o "Usar una clase de ejemplo") → fotografiar hojas (o "Usar hojas de ejemplo") → panel voz × papel → misión de un alumno → Word con la firma. Abrir con el papel, no con la pantalla. Decir que corre en vivo con Claude y Gemini, y que los botones de ejemplo son el respaldo.
 - [ ] Subir sin listar (YouTube o Loom) y pegar el link en "URL de demo", si da tiempo.
 
 **En la plataforma (quien tenga la sesión)**
@@ -185,7 +186,7 @@ La página pública de cada proyecto tiene un botón "Video Demo" (`06` §1). Si
 
 - No hay rúbrica publicada (`06` §2). El pitch dura **2–3 min** según la edición anterior de la misma comunidad (`06` §1); la duración de hoy no está confirmada.
 - [ ] Guion de 2 min y uno de 30 s. Abrir con la hoja de papel física, cerrar con la privacidad (sin biometría, el maestro firma).
-- [ ] Contar solo lo que el demo hace hoy, con datos de ejemplo. La visión (progreso validado, captura en vivo como parte del demo público) va en una frase.
+- [ ] Contar solo lo que el demo hace hoy: corre en vivo con Claude y Gemini, con alumnos ficticios; la universidad usa datos de ejemplo. La visión (progreso validado en varias sesiones) va en una frase.
 - [ ] Llevar el video demo abierto y el demo local listo por si falla la red.
 
 **Después de las 19:00**
