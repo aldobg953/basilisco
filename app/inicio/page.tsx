@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Boton, CUADRANTES, GlifoCuadrante, Icono, cx } from "@/components/ui";
-import { Logo } from "@/app/papas/_piezas/Marca";
 import type { Cuadrante } from "@/lib/tipos";
 import { Rutina } from "./_Rutina";
 import "./inicio.css";
@@ -12,6 +11,16 @@ export const metadata: Metadata = {
   description:
     "El maestro graba la clase y fotografía las hojas; Sinapsis le dice quién entiende y quién solo lo parece. Hecho en Chihuahua.",
 };
+
+/** Logo propio de la portada: el de Marca.tsx pone aria-label en un span sin rol. */
+function Logo({ className = "" }: { className?: string }) {
+  return (
+    <span className={cx("tracking-[-0.03em] text-rey-600", className)}>
+      <span className="font-extrabold">SI</span>
+      <span className="font-normal">napsis</span>
+    </span>
+  );
+}
 
 const REPO = "https://github.com/aldobg953/basilisco";
 const contenedor = "mx-auto w-full max-w-6xl px-6 md:px-10";
@@ -58,19 +67,19 @@ const MUESTRA: { q: Cuadrante; alumno: string }[] = [
 
 function MaquetaPanel() {
   return (
-    <div className="relative mx-auto w-full max-w-[34rem] pb-24 sm:mb-24 sm:pb-0" role="img" aria-label="Vista de ejemplo del panel del maestro con los cuatro cuadrantes y una misión">
+    <div className="ini-entra relative mx-auto w-full max-w-[34rem] pb-24 sm:mb-24 sm:pb-0" style={{ ["--d" as string]: 0 }} role="img" aria-label="Vista de ejemplo del panel del maestro con los cuatro cuadrantes y una misión">
       <div className="rounded-tarjeta border border-hueso-300 bg-white p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <p className="text-[0.9375rem] font-semibold tracking-[-0.015em]">Fracciones en 3° B</p>
           <span className="rounded-full bg-hueso-200 px-2.5 py-0.5 text-xs text-granito-600">Datos de ejemplo</span>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3">
-          {MUESTRA.map(({ q, alumno }) => (
-            <div key={q} className={cx("flex min-h-[7.5rem] flex-col justify-between rounded-tarjeta p-3.5", CUADRANTES[q].caja)}>
+          {MUESTRA.map(({ q, alumno }, i) => (
+            <div key={q} className={cx("ini-pieza flex min-h-[7.5rem] flex-col justify-between rounded-tarjeta p-3.5", CUADRANTES[q].caja)} style={{ ["--d" as string]: i }}>
               <GlifoCuadrante cuadrante={q} tamano={28} />
               <div>
                 <p className="text-[0.9375rem] font-semibold leading-tight">{alumno}</p>
-                <p className="mt-0.5 text-[0.8125rem] leading-tight opacity-80">{CUADRANTES[q].corto}</p>
+                <p className="mt-0.5 text-[0.8125rem] leading-tight">{CUADRANTES[q].corto}</p>
               </div>
             </div>
           ))}
@@ -83,7 +92,7 @@ function MaquetaPanel() {
         </div>
       </div>
 
-      <div className="absolute right-3 bottom-0 w-[17.5rem] rounded-tarjeta bg-rey-900 p-4 text-white sm:-right-6 sm:-bottom-24 sm:w-[16.5rem]">
+      <div className="ini-ficha absolute right-3 bottom-0 w-[17.5rem] rounded-tarjeta bg-rey-900 p-4 text-white sm:-right-6 sm:-bottom-24 sm:w-[16.5rem]">
         <div className="flex items-center gap-3">
           <Image src="/misiones/sofia.jpg" alt="" width={44} height={44} priority sizes="44px" className="size-11 rounded-full object-cover" />
           <div className="min-w-0">
@@ -106,14 +115,19 @@ function Heroe() {
     <section className={cx(contenedor, "grid items-center gap-14 pt-14 pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-24 lg:pb-28")}>
       <div>
         <h1 className="text-[2.875rem] leading-[1.02] font-normal tracking-[-0.05em] text-rey-950 sm:text-[4.25rem]">
-          Un gimnasio
-          <br />
-          <span className="text-rey-600">para la mente.</span>
+          <span className="ini-linea">
+            <span style={{ ["--d" as string]: 0 }}>Un gimnasio</span>
+          </span>
+          <span className="ini-linea">
+            <span className="text-rey-600" style={{ ["--d" as string]: 1 }}>
+              para la mente.
+            </span>
+          </span>
         </h1>
-        <p className="mt-6 max-w-[34rem] text-[1.1875rem] leading-relaxed text-granito-600">
+        <p className="ini-entra mt-6 max-w-[34rem] text-[1.1875rem] leading-relaxed text-granito-600" style={{ ["--d" as string]: 1 }}>
           El maestro graba la clase y fotografía las hojas. Sinapsis le dice quién entiende y quién solo lo parece.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="ini-entra mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: 2 }}>
           <Boton href="/demo">Ver el demo</Boton>
           <Boton href="/" variante="secundario">
             Entrar al panel
@@ -148,7 +162,7 @@ function Franja() {
     <section className="border-y border-hueso-300 bg-hueso-50 py-6" aria-label="Funciona con">
       <div className={cx(contenedor, "flex flex-col items-center gap-4 md:flex-row md:gap-8")}>
         <p className="shrink-0 text-chico text-granito-500">Funciona con</p>
-        <div className="ini-marquee min-w-0 flex-1">
+        <div className="ini-marquee w-full min-w-0 flex-1">
           <div className="ini-marquee-pista">
             {grupo(false)}
             {grupo(true)}
@@ -179,7 +193,7 @@ function PasoVoz() {
   return (
     <div className="ini-onda" aria-hidden>
       {alturas.map((h, i) => (
-        <i key={i} style={{ height: h }} />
+        <i key={i} style={{ height: h, ["--k" as string]: i }} />
       ))}
     </div>
   );
@@ -202,7 +216,7 @@ function PasoSalida() {
   return (
     <ul className="space-y-2 text-[0.8125rem]" aria-hidden>
       {[
-        ["fact_check", "Diagnóstico por alumno"],
+        ["assignment", "Diagnóstico por alumno"],
         ["explore", "Una misión de 15 min"],
         ["description", "Word para firmar"],
       ].map(([i, t]) => (
@@ -242,6 +256,112 @@ function Como() {
   );
 }
 
+/* ───────── El ciclo papel → datos → papel, contado con el scroll ───────── */
+function Ciclo() {
+  const ink = "bg-rey-600";
+  return (
+    <section id="ciclo" className="border-t border-hueso-300 bg-white" aria-labelledby="ciclo-titulo">
+      <div className={cx(contenedor, "pt-20 sm:pt-28")}>
+        <h2 id="ciclo-titulo" className={cx(titulo, "ini-rev max-w-3xl")}>
+          Del papel a los datos, y de vuelta al papel.
+        </h2>
+      </div>
+      <div className="ini-ciclo mt-10 pb-20 sm:pb-28">
+        <div className="ini-ciclo-escena">
+          <div className={cx(contenedor, "w-full")}>
+            <ol className="ini-ciclo-actos">
+              <li className="ini-acto ini-acto-1">
+                <div>
+                  <h3 className="text-[1.5rem] leading-tight font-semibold tracking-[-0.025em] sm:text-[1.875rem]">Entra lo que ya pasa en el aula.</h3>
+                  <p className={cx(parrafo, "mt-3 max-w-md")}>Las hojas escritas a mano y la voz de la clase. El maestro no cambia su manera de dar clase.</p>
+                </div>
+                <div className="rounded-tarjeta border border-hueso-300 bg-hueso-50 p-5 sm:p-6">
+                  <div className="flex items-center justify-between text-[0.8125rem] text-granito-500">
+                    <span>Hoja de Mateo</span>
+                    <span>3° B</span>
+                  </div>
+                  <p className="mt-4 text-[1.0625rem] font-medium">Compara 3/4 y 3/8</p>
+                  <p className="mt-1 -rotate-1 text-[1.375rem] tracking-[-0.02em] text-rey-600 tabular">3/8 &gt; 3/4</p>
+                  <p className="mt-5 text-chico text-granito-600">Yo creo que me equivoqué porque…</p>
+                  <div className="mt-3 space-y-3.5" aria-hidden>
+                    {[100, 82, 46].map((w, i) => (
+                      <span key={i} className={cx("ini-trazo block h-[3px] rounded", ink)} style={{ width: `${w}%`, opacity: 0.8, ["--i" as string]: i }} />
+                    ))}
+                  </div>
+                </div>
+              </li>
+
+              <li className="ini-acto ini-acto-2">
+                <div>
+                  <h3 className="text-[1.5rem] leading-tight font-semibold tracking-[-0.025em] sm:text-[1.875rem]">Se cruzan en un mapa de voz y papel.</h3>
+                  <p className={cx(parrafo, "mt-3 max-w-md")}>Cada alumno cae en un cuadrante. Es una hipótesis para que el maestro la confirme.</p>
+                </div>
+                <div className="rounded-tarjeta border border-hueso-300 bg-white p-4 sm:p-5">
+                  <div className="space-y-2 text-[0.8125rem]">
+                    <p className="ini-turno rounded-lg bg-hueso-50 px-3 py-2 text-granito-600" style={{ ["--i" as string]: 0 }}>
+                      <span className="font-semibold text-rey-950">Maestra</span> ¿Qué es más grande, 1/4 o 1/2?
+                    </p>
+                    <p className="ini-turno rounded-lg bg-rey-50 px-3 py-2 text-rey-900" style={{ ["--i" as string]: 1 }}>
+                      <span className="font-semibold">Mateo</span> Un cuarto, porque cuatro es más que dos.
+                    </p>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2.5">
+                    {MUESTRA.map(({ q, alumno }, i) => (
+                      <div key={q} className={cx("ini-celda flex min-h-[5.25rem] flex-col justify-between rounded-tarjeta p-3", CUADRANTES[q].caja)} style={{ ["--i" as string]: i }}>
+                        <GlifoCuadrante cuadrante={q} tamano={22} />
+                        <p className="text-[0.875rem] font-semibold leading-tight">{alumno}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </li>
+
+              <li className="ini-acto ini-acto-3">
+                <div>
+                  <h3 className="text-[1.5rem] leading-tight font-semibold tracking-[-0.025em] sm:text-[1.875rem]">Y vuelve al papel, para el niño y para el maestro.</h3>
+                  <p className={cx(parrafo, "mt-3 max-w-md")}>Una misión de 15 minutos con sus intereses, y el papeleo listo para revisar y firmar.</p>
+                </div>
+                <div className="rounded-tarjeta border border-hueso-300 bg-hueso-50 p-5 sm:p-6">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[1.0625rem] font-semibold tracking-[-0.015em]">¿Qué pedazo es más grande?</p>
+                    <Icono nombre="print" tamano={20} className="text-granito-500" />
+                  </div>
+                  <p className="mt-0.5 text-[0.8125rem] text-granito-500">Misión de Mateo, 15 min</p>
+                  <ul className="mt-4 space-y-2.5 text-chico text-granito-700">
+                    {["Pide a alguien de casa que parta un queso en dos y en cuatro.", "Dibuja los pedazos y márcalos.", "Escribe por qué crees que te equivocaste."].map((t, i) => (
+                      <li key={t} className="ini-paso-ficha flex gap-2.5" style={{ ["--i" as string]: i }}>
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-hueso-400 text-[0.6875rem] text-granito-500 tabular">{i + 1}</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-5 flex items-center justify-between border-t border-dashed border-hueso-300 pt-3 text-[0.8125rem] text-granito-500">
+                    <span>Evidencia en papel</span>
+                    <span className="flex items-center gap-1 text-rey-600">
+                      <Icono nombre="draw" tamano={16} /> Firma del maestro
+                    </span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div className={cx(contenedor, "ini-riel")} aria-hidden>
+            <span className="ini-riel-1">Papel</span>
+            <span className="ini-riel-pista">
+              <i />
+            </span>
+            <span className="ini-riel-2">Datos</span>
+            <span className="ini-riel-pista">
+              <i />
+            </span>
+            <span className="ini-riel-3">Papel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── Voz × papel ───────── */
 const ORDEN: Cuadrante[] = ["domina", "callado-bien", "parece-que-entiende", "rezago-oculto"];
 
@@ -255,7 +375,7 @@ function VozPapel() {
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {ORDEN.map((q) => (
           <li key={q} className="ini-rev overflow-hidden rounded-tarjeta border border-hueso-300 bg-white">
-            <div className="relative aspect-square bg-hueso-100">
+            <div className="ini-par relative aspect-square overflow-hidden bg-hueso-100">
               <Image src={`/cuadrantes/${q}.jpg`} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="p-5">
@@ -593,6 +713,7 @@ export default function Inicio() {
         <Franja />
         <Valor />
         <Como />
+        <Ciclo />
         <VozPapel />
         <RutinaHoy />
         <Privacidad />

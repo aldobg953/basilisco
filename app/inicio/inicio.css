@@ -218,3 +218,293 @@ body:has(.ini) > div > div > main {
   max-width: none;
   padding: 0;
 }
+
+/* ───────── Entrada coreografiada del héroe (solo CSS, transform y opacity) ───────── */
+.ini-linea {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.ini-linea > span {
+  display: block;
+  animation: ini-linea 900ms var(--ease-subida) both;
+  animation-delay: calc(var(--d, 0) * 120ms + 80ms);
+}
+@keyframes ini-linea {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+.ini-entra {
+  animation: ini-entra 700ms var(--ease-subida) both;
+  animation-delay: calc(var(--d, 0) * 100ms + 300ms);
+}
+@keyframes ini-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ini-pieza {
+  animation: ini-pieza 650ms var(--ease-subida) both;
+  animation-delay: calc(var(--d, 0) * 110ms + 450ms);
+}
+@keyframes ini-pieza {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ini-ficha {
+  animation: ini-ficha 800ms var(--ease-subida) both;
+  animation-delay: 1.15s;
+}
+@keyframes ini-ficha {
+  from {
+    opacity: 0;
+    transform: translate(28px, 22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Voz: las barras respiran (transform), con alturas fijas distintas. */
+.ini-onda > i {
+  transform-origin: center;
+  animation: ini-voz 1.3s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k) * -190ms);
+}
+@keyframes ini-voz {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ───────── El ciclo papel → datos → papel ─────────
+   Por defecto (sin soporte, sin JavaScript o con movimiento reducido): tres bloques apilados y legibles.
+   Con animation-timeline: la escena se queda fija y el scroll cambia de acto. */
+.ini-ciclo-actos {
+  display: grid;
+  gap: 4rem;
+}
+.ini-acto {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .ini-acto {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .ini-acto:nth-child(2) > :first-child {
+    order: 2;
+  }
+}
+.ini-riel {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ini-ciclo {
+      view-timeline: --ini-ciclo block;
+      height: 400vh;
+      position: relative;
+    }
+    .ini-ciclo-escena {
+      position: sticky;
+      top: 4rem;
+      height: calc(100svh - 4rem);
+      display: grid;
+      align-items: center;
+      padding-bottom: 4.5rem;
+    }
+    .ini-acto {
+      grid-area: 1 / 1;
+      align-content: center;
+      gap: 1.25rem;
+    }
+    .ini-acto-1 {
+      animation: ini-acto-1 linear both;
+    }
+    .ini-acto-2 {
+      animation: ini-acto-2 linear both;
+    }
+    .ini-acto-3 {
+      animation: ini-acto-3 linear both;
+    }
+    .ini-acto-1,
+    .ini-acto-2,
+    .ini-acto-3 {
+      animation-timeline: --ini-ciclo;
+      animation-range: cover 20% cover 80%;
+    }
+    /* La hoja se escribe renglón por renglón mientras el acto 1 está en pantalla. */
+    .ini-trazo {
+      transform-origin: left;
+      animation: ini-trazo linear both;
+      animation-timeline: --ini-ciclo;
+      animation-range: cover calc(23% + var(--i) * 2.4%) cover calc(28% + var(--i) * 2.4%);
+    }
+    /* Los alumnos caen en su cuadrante uno por uno. */
+    .ini-celda {
+      animation: ini-celda linear both;
+      animation-timeline: --ini-ciclo;
+      animation-range: cover calc(40% + var(--i) * 1.8%) cover calc(45% + var(--i) * 1.8%);
+    }
+    .ini-turno {
+      animation: ini-celda linear both;
+      animation-timeline: --ini-ciclo;
+      animation-range: cover calc(37% + var(--i) * 2%) cover calc(42% + var(--i) * 2%);
+    }
+    .ini-paso-ficha {
+      animation: ini-trazo linear both;
+      transform-origin: left;
+      animation-timeline: --ini-ciclo;
+      animation-range: cover calc(58% + var(--i) * 2.4%) cover calc(63% + var(--i) * 2.4%);
+    }
+    .ini-riel {
+      display: flex;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--color-granito-500);
+    }
+    .ini-riel-pista {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      background: var(--color-hueso-300);
+      overflow: hidden;
+    }
+    .ini-riel-pista > i {
+      position: absolute;
+      inset: 0;
+      background: var(--color-rey-600);
+      transform-origin: left;
+      animation: ini-trazo linear both;
+      animation-timeline: --ini-ciclo;
+      animation-range: cover 22% cover 78%;
+    }
+    .ini-riel-1,
+    .ini-riel-2,
+    .ini-riel-3 {
+      animation: ini-riel-n linear both;
+      animation-timeline: --ini-ciclo;
+    }
+    .ini-riel-1 {
+      animation-range: cover 22% cover 40%;
+    }
+    .ini-riel-2 {
+      animation-range: cover 40% cover 60%;
+    }
+    .ini-riel-3 {
+      animation-range: cover 60% cover 78%;
+    }
+
+    /* Las imágenes de los cuadrantes se acomodan con un paralaje suave. */
+    .ini-par img {
+      animation: ini-par linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes ini-acto-1 {
+  0%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+@keyframes ini-acto-2 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  42%,
+  56% {
+    opacity: 1;
+    transform: none;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+@keyframes ini-acto-3 {
+  0%,
+  58% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  68%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ini-trazo {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ini-celda {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ini-riel-n {
+  0% {
+    color: var(--color-granito-500);
+  }
+  10%,
+  100% {
+    color: var(--color-rey-950);
+  }
+}
+@keyframes ini-par {
+  from {
+    transform: scale(1.14) translateY(-3%);
+  }
+  to {
+    transform: scale(1.02) translateY(3%);
+  }
+}
