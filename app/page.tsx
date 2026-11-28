@@ -7,6 +7,7 @@ import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo 
 import { CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
 import { VozPorPapel } from "./_componentes/VozPorPapel";
+import { MisionesCarrusel } from "./_componentes/MisionesCarrusel";
 import { evidenciaEnPapel, MINUTOS_MISION, ParaManana, MisionCard, type Reporte } from "./_componentes/panel";
 import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
@@ -177,9 +178,12 @@ export default function Panel() {
                 </button>
               </div>
             </div>
+            <MisionesCarrusel reportes={analisis.reportes} />
             <div className="grid gap-4 md:grid-cols-2">
               {analisis.reportes.map((r) => (
-                <MisionCard key={r.alumnoId} r={r} editar={(f) => editar(r.alumnoId, f)} />
+                <div key={r.alumnoId} id={`mision-${r.alumnoId}`} className="scroll-mt-6">
+                  <MisionCard r={r} editar={(f) => editar(r.alumnoId, f)} />
+                </div>
               ))}
             </div>
 
