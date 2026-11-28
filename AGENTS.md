@@ -1,43 +1,93 @@
 # Sinapsis — reglas del proyecto (léelas antes de escribir código)
 
-Hackathon "Super Intelligence", track **SI for the Real World** (Escuelita Maker). Equipo: Aldo, Walter, Jorge.
-Producto: **Sinapsis, un gimnasio para la mente.** El aula física (voz + papel) entra; sale diagnóstico por alumno, misiones fuera de la pantalla y el papeleo del maestro.
+Hackathon "Super Intelligence" Chihuahua 2026, track **SI for the Real World** (Escuelita Maker). Equipo "Basilisco": Aldo, Walter, Jorge. **Congelamiento de código y entrega: 28-nov-2026, 19:00 hora de Chihuahua.**
 
-## Regla #1 — palabra prohibida
-NUNCA escribas "AI", "IA" ni "inteligencia artificial" en código, UI, textos, commits, nombres de archivo ni prompts. Usa **"SI"** (Super Intelligence) o palabras neutras ("modelo", "motor"). Esto incluye nombres de variables y paquetes: no instales el paquete npm `ai` (Vercel); usa los SDK directos.
+**Sinapsis es un gimnasio para la mente.** Lo que pasa en el aula física (voz y papel) entra al sistema. Sale un diagnóstico por alumno (materia + metacognición), misiones fuera de la pantalla y el papeleo del maestro. El diseño se basa en el ciclo chino papel → datos → papel, sin su vigilancia.
 
-## Regla #2 — cero emojis: íconos de Material Symbols
-NUNCA uses emojis en la UI, textos de botones, títulos ni copy. Usa siempre `<Icono nombre="..." />` de `@/components/ui` (Material Symbols **Rounded**, Fill 0 · Weight 400 · Grade 0 · Optical size 24; la fuente se sirve desde `app/fonts/`). Nombres en https://fonts.google.com/icons (p. ej. `mic`, `print`, `flag`, `check`, `photo_camera`, `school`). Usa `relleno` para estados activos y `etiqueta` si el ícono va solo, sin texto.
+**Alcance:** [`docs/alcance.md`](docs/alcance.md) decide qué entra al demo y qué queda como visión. Si algo choca con ese archivo, gana ese archivo. Investigación y datos con fuentes: [`docs/README.md`](docs/README.md).
 
-## Contrato (no lo rompas)
-- `lib/tipos.ts` es el contrato compartido (esquemas Zod = tipos + formato de salida de los modelos). Si necesitas cambiar un campo, avisa al equipo.
-- `lib/almacen.ts` guarda todo en localStorage (`agregarSesion`, `agregarRevisiones`, `getSesiones`, `getRevisiones`, `calcularMetricas`). Las páginas se comunican SOLO por aquí.
-- `lib/grupo.ts` tiene el grupo ficticio (5 alumnos con intereses). Datos ficticios siempre.
+---
 
-## Roles y quién es dueño de qué (para no pisarnos en git)
-| Quién | Rol | Archivos |
+## Rule #1 — forbidden word
+NEVER write "AI", "IA" or "inteligencia artificial" anywhere: code, identifiers, UI, prompts, comments, commits, file names, docs, source titles, URLs. Use **"SI"** (Super Intelligence) or neutral words ("modelo", "motor"). Do not install the npm package `ai` (Vercel); use the vendor SDKs directly.
+Check before every commit: `grep -rniE '\b(ai|ia)\b|inteligencia artificial|artificial intelligence' --exclude-dir={node_modules,.next,.git} .` must print nothing new.
+
+## Rule #2 — no emojis: Material Symbols icons
+NEVER use emojis in UI, button text, titles or copy. Always use `<Icono nombre="..." />` from `@/components/ui` (Material Symbols **Rounded**, Fill 0 · Weight 400 · Grade 0 · Optical size 24; the font is served from `app/fonts/`). Names at https://fonts.google.com/icons (e.g. `mic`, `print`, `flag`, `check`, `photo_camera`, `school`). Use `relleno` for active states and `etiqueta` when the icon stands alone.
+
+## Commands
+```bash
+npm install
+cp .env.example .env.local   # ANTHROPIC_API_KEY, GEMINI_API_KEY (optional: CLAUDE_MODEL, GEMINI_MODEL)
+npm run dev                  # http://localhost:3000
+npm run build                # required before pushing code
+npm run lint
+```
+There are no tests. Verify by running `npm run build` and walking the flow: `/clase` → `/revision` → `/` → download the Word file.
+Without keys the panel (`/`) still works on demo data (`lib/demo.ts`); the `/api/*` routes fail.
+Production (https://sinapsis-green.vercel.app) has both keys and runs live; it uses `GEMINI_MODEL=gemini-3.6-flash` because `gemini-3.8-flash` returned 503 (high demand) on 28-nov. When testing locally, unset `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_BASE_URL` first (agent harness vars, never used by the product).
+
+## Code map
+| Path | What it does |
+|---|---|
+| `app/page.tsx` | Teacher panel: voice × paper quadrants, diagnosis, missions, Word download |
+| `app/clase/page.tsx` + `app/api/clase/route.ts` | Record the class (MediaRecorder) → Gemini → `SesionClase` |
+| `app/revision/page.tsx` + `app/api/revision/route.ts` | Photos of handwritten sheets → Claude → `RevisionPapel[]` |
+| `app/api/analisis/route.ts` | Diagnosis + mission per student + weekly plan (`Analisis`) |
+| `app/api/papeleo/route.ts` | Builds the `.docx` (package `docx`) for the teacher to review and sign |
+| `lib/tipos.ts` | **Shared contract**: Zod schemas = TS types + model output format |
+| `lib/almacen.ts` | localStorage store + `calcularMetricas` (quadrants). Pages talk to each other ONLY through here |
+| `lib/claude.ts` / `lib/gemini.ts` | Server-only model clients: `claudeJSON(schema, contenido, system)`, `geminiAudioJSON(schema, audio, instrucciones)` |
+| `lib/grupo.ts` / `lib/demo.ts` | Fictional groups (`ALUMNOS` primaria, `GRUPO_UNI` universidad) and seed data |
+| `lib/grupo-prompt.ts` | Picks the group for the prompts from `grupoId` (`primaria` default, `universidad`) |
+| `app/universidad/**`, `app/rutina/` | University client (example data) and the "Tu rutina de hoy" vision screen |
+| `docs/` | Research, data and scope. **Read-only for coding agents** |
+
+## Ownership (do not step on each other in git)
+| Who | Role | Files |
 |---|---|---|
-| **Walter** | Técnico: sistema, datos, modelos y la estructura de "mejora" (cómo se mide el progreso de cada alumno en el tiempo, como en un gimnasio) | `lib/**` (excepto `lib/grupo.ts` y `lib/demo.ts`), `app/api/**` |
-| **Jorge** | Investigación, documentación y alcance (qué entra al demo y qué queda como visión) | `docs/**`, `README.md`, `lib/grupo.ts`, `lib/demo.ts` (datos ficticios realistas) |
-| **Aldo** | Branding, identidad, personalidad y producto (cómo se ve, cómo habla y qué hace la experiencia) | `app/**/page.tsx`, `app/layout.tsx`, `app/globals.css`, `public/**`, componentes de UI |
-| Compartido (avisar antes) | | `lib/tipos.ts` (contrato), `AGENTS.md` |
+| **Walter** | Tech: system, data, models, and the "improvement" structure (how each student's progress is measured over time, gym-style) | `lib/**` (except `lib/grupo.ts`, `lib/demo.ts`), `app/api/**` |
+| **Jorge** | Research, docs and scope (what goes into the demo vs. vision) | `docs/**`, `README.md`, `lib/grupo.ts`, `lib/demo.ts` |
+| **Aldo** | Brand, identity, personality and product (look, voice, experience) | `app/**/page.tsx`, `app/layout.tsx`, `app/globals.css`, `public/**`, UI components |
+| Shared — ask first | | `lib/tipos.ts`, `AGENTS.md` |
 
-- Los textos que dice la SI (prompts en `app/api/**`) son de Walter, pero el **tono y la personalidad** los define Aldo. Si cambias la voz de Sinapsis, avisa a los dos.
-- Si tu tarea necesita un archivo de otro, pídeselo o avísale antes de tocarlo.
+- Prompts in `app/api/**` belong to Walter; their **tone and personality** are Aldo's. Changing Sinapsis's voice → tell both.
+- If your task needs someone else's file, ask the owner (or propose the diff) before touching it.
 
-## Modelos
-- **Claude** (`lib/claude.ts` → `claudeJSON(schema, contenido, system)`): leer fotos de hojas y redactar análisis y papeleo. Modelo por defecto `claude-opus-5-5`.
-- **Gemini** (`lib/gemini.ts` → `geminiAudioJSON(schema, audio, instrucciones)`): audio de la clase (Claude no recibe audio).
-- Llaves en `.env.local` (ver `.env.example`). Nunca subas `.env.local`.
+## Rules for coding agents
+1. Stay inside the paths of the person you are working for. Shared files: propose the change, don't commit it unannounced.
+2. Stage explicit paths only (`git add <paths>`); never `git add -A` / `git add .` — several agents share this tree. Small commits, `git pull --rebase` before every push, `npm run build` before pushing code.
+3. Never invent figures. Any number shown in UI, prompts or pitch must come from `docs/` with its source; items marked "(sin verificar)", "(B)" or "(est.)" are not stated as fact.
+4. Student data is always fictional. Never commit `.env.local` or real student photos/audio.
+5. All UI text in Mexican Spanish. Keep identifiers in Spanish, consistent with the existing code.
+6. Next.js 16 (see block below): read `node_modules/next/dist/docs/` before using a Next API; don't rely on memory.
+7. Changing a schema in `lib/tipos.ts` breaks pages and prompts at once: update every consumer in the same change and tell the team.
 
-## Privacidad (es parte del pitch, no la rompas)
-- El audio se procesa en memoria y no se guarda.
-- Sin huella de voz ni biometría: un turno se atribuye a un alumno SOLO si el maestro dijo su nombre.
-- El maestro revisa y firma; la SI no decide calificaciones finales.
+## Product invariants (part of the pitch — do not break)
+**Privacy**
+- Audio is processed in memory and never stored.
+- No voice fingerprint, cameras or biometrics. A turn is attributed to a student ONLY if the teacher said their name; otherwise "Alumno sin identificar".
+- The teacher reviews and signs; the model never decides final grades.
+- No student rankings or public scores, ever. Reports are a private mirror for the teacher.
 
-## Flujo de trabajo
-- Commits chicos y `git pull --rebase` seguido. Corre `npm run build` antes de hacer push.
-- Todo el texto de la UI en español de México.
+**Pedagogy**
+- Never hand the student the answer: hints and similar exercises only.
+- The error type the model detects is a **hypothesis** for the teacher to confirm (allow "no sé").
+- Metacognition: the student writes the cause of their error first ("yo creo que me equivoqué porque…"), before seeing the model's hypothesis.
+- Missions happen off-screen (home, street, yard), use the student's interests, and ask for minimal evidence on paper — not photos of the child. Primary-school homework limits (China's 双减 rules, our reference): nothing written at home for 1st–2nd grade, on average ≤ 60 min **per day** of written homework (all subjects) for 3rd–6th — Sinapsis is stricter: one mission of ~15 min, no asking parents to grade.
+- Curriculum vocabulary is NEM: *campo formativo*, *contenido*, *PDA* (Proceso de Desarrollo de Aprendizaje). Not "aprendizaje esperado" (2017 plan).
+
+## Known technical limits (verified in `docs/investigacion/04`)
+- Gemini inline request ≤ 20 MB; Gemini downsamples audio to 16 kbps → record at `audioBitsPerSecond: 16000` and keep live clips short.
+- Claude images: ≤ 10 MB each, useful long side 2,576 px → downscale in the browser (JPEG ~0.8) before upload.
+- Vercel request body ≤ 4.5 MB by default; route `maxDuration` is 120 s.
+- localStorage mixes live data with demo seed data (see `docs/investigacion/04` §2.5).
+
+## Glossary
+- **Cuadrante**: voice × paper bucket per student — `domina`, `callado-bien`, `parece-que-entiende`, `rezago-oculto` (`lib/almacen.ts`).
+- **Misión**: off-screen activity built on the student's interests; may connect to a local trade (*misiones de oficios*).
+- **Papeleo**: weekly plan + per-student report in Word for the teacher to sign.
+- **NEM / PDA / campo formativo**: Mexico's current curriculum (Nueva Escuela Mexicana) and its units.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
