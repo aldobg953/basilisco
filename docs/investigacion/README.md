@@ -1,0 +1,63 @@
+# Investigación de Sinapsis
+
+Carpeta de consulta para el equipo (Aldo, Walter, Jorge). Todo tiene fuentes con enlace y fecha de consulta (28-nov-2026). Lo que no se pudo comprobar está marcado "(sin verificar)" o "(B)". **Antes de citar una cifra en el pitch, revisa su marca.**
+
+## Documentos
+
+| # | Documento | Para qué sirve | Fuentes |
+|---|---|---|---|
+| 01 | [China: cómo la tecnología educativa sale de la pantalla](01-china-tecnologia-fuera-de-la-pantalla.md) | Mecanismos replicables: papel → datos → papel, doble maestro, análisis de clase, vínculo escuela–industria. Cada uno con "Cómo lo usaría Sinapsis". | 24, todas abiertas |
+| 02 | [Evidencia: voz, papel y misiones](02-evidencia-voz-papel-y-misiones.md) | Qué respalda la investigación (y qué no) para cada pieza del producto, los riesgos de diseño y las métricas de un piloto. | 29: 6 abiertas (V), 23 por búsqueda (B) |
+| 03 | [Contexto México: legal, curricular y operativo](03-contexto-mexico-legal-y-operativo.md) | Datos de menores, términos de las APIs, regla de celulares, formato NEM (PDA), realidad de Chihuahua y checklist antes de un piloto. No es asesoría legal. | 19 |
+| 04 | [Qué tenemos, qué falta y qué no sabíamos](04-que-tenemos-y-que-falta.md) | Revisión del código contra el reto y el pitch, límites técnicos verificados que pueden tumbar el demo y tareas por dueño. | 5 |
+
+Hay otra investigación en curso, en otro hilo, sobre planes SEP, mercado laboral de Chihuahua, programas y resultados educativos. Todavía no está en el repo: hoy vive en una carpeta local de Jorge. Cuando termine conviene agregarla aquí como `05-...`.
+
+---
+
+## Lo más importante en una página
+
+### 1. El reto se gana cerrando el ciclo fuera de la pantalla
+China no saca la tecnología de la pantalla con aparatos, sino con **papel**. El alumno escribe a mano, el sistema lee y diagnostica, y le **regresa un cuadernillo impreso** con sus propios errores [01]. Sinapsis ya hace la mitad del ciclo (foto de la hoja → diagnóstico). Falta la otra mitad:
+- **Imprimir** misiones y hojas de práctica por alumno.
+- Que la evidencia de la misión **regrese en papel** al salón y vuelva a entrar por `/revision`.
+- Mandar la misión a la familia por **WhatsApp** (91 % de los usuarios de internet en México lo usan) [04].
+
+### 2. Hay que cambiar ya (antes del demo)
+| Qué | Por qué | Dueño | Doc |
+|---|---|---|---|
+| Grabar a 16 kbps (`audioBitsPerSecond: 16000`) y usar clips cortos en vivo | Con el bitrate por defecto de Chrome (unos 128 kbps), unos 20 min de clase rebasan el límite de 20 MB de Gemini, y en Vercel el límite de 4.5 MB se alcanza en unos 4–5 min. | Walter | 04 |
+| Reducir las fotos en el navegador (2,576 px, JPEG 0.8) y mandarlas en lotes | Las fotos de celular pueden rebasar los 10 MB por imagen de Claude y los 4.5 MB de Vercel. | Jorge | 04 |
+| Separar los datos en vivo de los del demo | Hoy se promedian, así que un resultado en vivo puede no mover al alumno de cuadrante en el escenario. | Aldo | 04 |
+| "Sin datos" no es "rezago oculto" | Un alumno sin hojas cae hoy en "atención urgente". | Aldo | 04 |
+| `aprendizajeEsperado` → `pda` (+ contenido, fase) | En la NEM el elemento curricular es el Proceso de Desarrollo de Aprendizaje. Las fracciones de 3° están en "Estudio de los números" (programa sintético Fase 4, pp. 48–49). | Compartido (`lib/tipos.ts`), avisar | 03 |
+| Evidencia de la misión en papel, no foto del niño | Evita procesar imágenes de menores y de su casa. | Aldo (prompt de análisis) | 04 |
+
+### 3. Lo que la evidencia dice del diseño
+- **Nunca dar la respuesta al niño.** Un tutor generativo sin guardas bajó 17 % el resultado en el examen sin ayuda. Con pistas diseñadas por el maestro, el daño casi desaparece [02].
+- **El tipo de error es una hipótesis, no un veredicto.** Los modelos califican bien la aritmética escrita a mano, pero son poco fiables para explicar *por qué* falló el niño. El maestro confirma, y debe existir la opción "no sé" [02].
+- **Atribuir solo por nombre dicho es lo correcto.** Separar a los niños por su voz falla mucho (34–45 % de error). El costo es subregistro: "no atribuido" no significa "no participa" [02].
+- **El análisis de clase debe ser un espejo privado del maestro**, no un ranking. En China, las cámaras de atención y las diademas de EEG provocaron rechazo y suspensiones [01][02].
+- **Lo mejor respaldado es enseñar al nivel real del niño** (Teaching at the Right Level, Mindspark), pero solo funciona si se protege tiempo en el horario. Sinapsis debe decir *cuándo* agrupar, no solo *a quién* [02].
+
+### 4. Lo legal que nadie había leído
+- **Nivel gratuito de Gemini:** Google puede usar el contenido y revisores humanos pueden leerlo. Sirve solo para el demo con datos ficticios. Un piloto necesita una llave con facturación [03].
+- **Edad:** los términos de la API de Gemini exigen 18 años o más. Como el audio incluye voces de niños, es una pregunta para un abogado antes de un piloto [03].
+- **Escuela pública:** le aplica la LGPDPPSO. La autoridad ahora es la Secretaría Anticorrupción y Buen Gobierno (el INAI desapareció). Mandar voz y hojas de menores a EE. UU. requiere aviso de privacidad, contrato y consentimiento del tutor [03].
+- **Acuerdo SEP 09/09/26** (vigente desde el 3-nov-2026): los alumnos no pueden usar celular en toda la jornada. No limita al maestro, pero la grabación debe quedar **programada en la planeación con fin pedagógico** [03].
+
+### 5. Preguntas que pueden hacer los jueces (y la respuesta)
+| Pregunta | Respuesta corta | Doc |
+|---|---|---|
+| "¿Y si el maestro no dice nombres?" | El turno queda sin atribuir y no se inventa. Además, decir nombres es buena práctica docente, y Sinapsis se lo retroalimenta. | 02, 04 |
+| "¿Esto funciona en un salón real de 30?" | El demo es de 5 alumnos. Para escalar: audio por partes, fotos en lotes y piloto de 8 semanas con métricas definidas. | 02, 04 |
+| "¿Y la privacidad de los niños?" | Sin biometría, audio sin guardar, evidencia en papel, llave de pago y consentimiento del tutor en un piloto. | 03 |
+| "¿Hay evidencia de que funciona?" | De las piezas sí (retroalimentación, enseñar al nivel), del producto todavía no. No prometer cifras de impacto: las de China son de las propias empresas. | 01, 02 |
+| "¿Qué pasa sin internet?" | Cola de procesamiento: se graba o fotografía en la escuela y se sube después. | 03 |
+
+---
+
+## Reglas de esta carpeta
+- Español de México. Nunca uses las palabras prohibidas del proyecto (ver `AGENTS.md`); usa "SI" o "modelo".
+- Cada cifra con su fuente. Si no la abriste, márcala "(sin verificar)".
+- Los datos de alumnos en el demo son ficticios.
