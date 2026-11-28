@@ -2,7 +2,6 @@
 // Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
 import { Icono } from "@/components/ui/Icono";
 import { Boton } from "@/components/ui/Boton";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo } from "@/lib/almacen";
 import { ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
@@ -11,6 +10,12 @@ import { VozPorPapel } from "./_componentes/VozPorPapel";
 import { MisionesCarrusel } from "./_componentes/MisionesCarrusel";
 import { evidenciaEnPapel, MINUTOS_MISION, MisionCard, type Reporte } from "./_componentes/panel";
 import { Hoy } from "./_componentes/Hoy";
+import { Flujo, VistaFamilia } from "./_componentes/Flujo";
+import { TabsPill } from "@/components/ui/TabsPill";
+import { EstadoVacio } from "@/components/ui/EstadoVacio";
+import { getMisiones } from "./_lib/misiones";
+
+type Vista = "grupo" | "misiones" | "planeacion";
 import { Compositor } from "./_componentes/Compositor";
 import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
@@ -24,11 +29,14 @@ export default function Panel() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [seleccion, setSeleccion] = useState<string | null>(null);
+  const [vista, setVista] = useState<Vista>("grupo");
+  const [cumplidas, setCumplidas] = useState(0);
 
   useEffect(() => {
     const cargar = () => {
       setSesiones(getSesiones());
       setRevisiones(getRevisiones());
+      setCumplidas(Object.keys(getMisiones()).length);
     };
     const cargarVista = () => {
       setAnalisis(getAnalisis());
@@ -51,6 +59,15 @@ export default function Panel() {
   const conDatos = metricas.filter((m) => m.desempenoPapel !== null);
   const dudas = ventana.sesiones.flatMap((s) => s.dudasGrupo);
   const misionActiva = analisis?.reportes.find((r) => r.alumnoId === seleccion) ?? analisis?.reportes[0];
+  const atencion = conDatos.filter((m) => m.cuadrante === "rezago-oculto" || m.cuadrante === "parece-que-entiende").length;
+  const ultimaClase = sesiones.length
+    ? new Date(sesiones[sesiones.length - 1].fecha).toLocaleDateString("es-MX", { day: "numeric", month: "short" })
+    : null;
+
+  function irA(v: Vista) {
+    setVista(v);
+    document.getElementById("trabajo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   async function analizar() {
     setCargando(true);
@@ -109,14 +126,9 @@ export default function Panel() {
               Hola, {MAESTRA.split(" ")[1] ?? MAESTRA}
             </h1>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Boton variante="secundario" href="/revision" icono={<Icono nombre="document_scanner" />}>
-              Revisar hojas
-            </Boton>
-            <Boton href="/clase" icono={<Icono nombre="mic" />}>
-              Grabar clase
-            </Boton>
-          </div>
+          <Boton variante="secundario" href="/fichas" icono={<Icono nombre="assignment" />}>
+            Fichas
+          </Boton>
         </header>
 
         <Compositor
@@ -127,6 +139,62 @@ export default function Panel() {
           onUsarMision={(id, mision) => editar(id, (r) => ({ ...r, mision }))}
         />
 
+        <Flujo
+          activo={vista}
+          pasos={[
+            {
+              id: "clase",
+              titulo: "Escucha",
+              icono: "mic",
+              dato: `${sesiones.length} ${sesiones.length === 1 ? "clase" : "clases"}`,
+              detalle: ultimaClase ? `Última: ${ultimaClase}` : "Graba 1 a 3 minutos",
+              hecho: sesiones.length > 0,
+              accion: "Grabar",
+              href: "/clase",
+            },
+            {
+              id: "hojas",
+              titulo: "Revisa",
+              icono: "document_scanner",
+              dato: `${revisiones.length} ${revisiones.length === 1 ? "hoja" : "hojas"}`,
+              detalle: sinDatos.length ? `Faltan ${sinDatos.length} alumnos` : "Todo el grupo",
+              hecho: revisiones.length > 0 && sinDatos.length === 0,
+              accion: "Revisar",
+              href: "/revision",
+            },
+            {
+              id: "grupo",
+              titulo: "Decide",
+              icono: "visibility",
+              dato: atencion ? `${atencion} por mirar` : "Todos bien",
+              detalle: "Quién necesita qué",
+              hecho: Boolean(analisis),
+              accion: "Ver grupo",
+              onClick: () => irA("grupo"),
+            },
+            {
+              id: "misiones",
+              titulo: "Envía",
+              icono: "send",
+              dato: analisis ? `${cumplidas} de ${analisis.reportes.length}` : "Sin misiones",
+              detalle: "Misiones cumplidas",
+              hecho: Boolean(analisis) && cumplidas === analisis?.reportes.length,
+              accion: "Misiones",
+              onClick: () => irA("misiones"),
+            },
+            {
+              id: "planeacion",
+              titulo: "Firma",
+              icono: "draw",
+              dato: analisis ? (analisisDemo ? "Borrador" : "Lista") : "Pendiente",
+              detalle: "Planeación y reporte",
+              hecho: false,
+              accion: "Planeación",
+              onClick: () => irA("planeacion"),
+            },
+          ]}
+        />
+
         {error && (
           <p className="flex items-start gap-2 rounded-xl bg-hueso-50 px-4 py-3 text-chico text-rey-950">
             <Icono nombre="error" tamano={18} className="mt-px text-ambar-700" />
@@ -134,83 +202,89 @@ export default function Panel() {
           </p>
         )}
 
-        <section>
-          <h2 className="mb-4 text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Hoy</h2>
-          <Hoy dudas={dudas} metricas={conDatos} />
-        </section>
-
-        <section>
-          <div className="mb-4 flex items-baseline justify-between gap-4">
-            <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Tu grupo</h2>
-            <span className="text-[0.8125rem] text-granito-500">{ventana.desde ? `Desde el ${ventana.desde}` : ""}</span>
-          </div>
-          <VozPorPapel metricas={conDatos} />
-          {sinDatos.length > 0 && (
-            <p className="mt-3 text-[0.8125rem] text-granito-500">
-              Sin hojas: {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}.{" "}
-              <Link href="/revision" className="text-rey-600 hover:underline">
-                Revisar sus hojas
-              </Link>
-            </p>
-          )}
-        </section>
-
-        {analisis && (
-          <section className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Misiones de la semana</h2>
-                <p className="mt-0.5 text-[0.8125rem] text-granito-500">
-                  {analisisDemo ? "Borrador de ejemplo" : "Borrador"}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Boton variante="fantasma" onClick={() => window.print()} icono={<Icono nombre="print" />}>
-                  Imprimir
-                </Boton>
-                <Boton variante="fantasma" href="/fichas" icono={<Icono nombre="assignment" />}>
-                  Fichas
-                </Boton>
-                <Boton variante="secundario" onClick={analizar} cargando={cargando} icono={<Icono nombre="refresh" />}>
-                  {cargando ? "Actualizando…" : "Actualizar con lo de hoy"}
-                </Boton>
-              </div>
-            </div>
-            <MisionesCarrusel
-              reportes={analisis.reportes}
-              seleccion={misionActiva?.alumnoId}
-              onSeleccionar={setSeleccion}
+        <section id="trabajo" className="scroll-mt-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <TabsPill
+              etiqueta="Vista"
+              activa={vista}
+              onCambio={(id) => setVista(id as Vista)}
+              pestanas={[
+                { id: "grupo", etiqueta: "Tu grupo" },
+                { id: "misiones", etiqueta: "Misiones", cuenta: analisis?.reportes.length },
+                { id: "planeacion", etiqueta: "Planeación" },
+              ]}
             />
-            {misionActiva && (
-              <div className="max-w-3xl">
-                <MisionCard key={misionActiva.alumnoId} r={misionActiva} editar={(f) => editar(misionActiva.alumnoId, f)} />
-              </div>
-            )}
-          </section>
-        )}
+            <div className="flex flex-wrap items-center gap-2">
+              {vista === "misiones" && analisis && (
+                <>
+                  <Boton variante="fantasma" onClick={() => window.print()} icono={<Icono nombre="print" />}>
+                    Imprimir
+                  </Boton>
+                  <Boton variante="secundario" onClick={analizar} cargando={cargando} icono={<Icono nombre="refresh" />}>
+                    {cargando ? "Actualizando…" : "Actualizar"}
+                  </Boton>
+                </>
+              )}
+              {vista === "planeacion" && analisis && (
+                <Boton onClick={descargarPapeleo} icono={<Icono nombre="download" />}>
+                  Descargar para firmar
+                </Boton>
+              )}
+              {vista === "grupo" && ventana.desde && (
+                <span className="text-[0.8125rem] text-granito-500">Desde el {ventana.desde}</span>
+              )}
+            </div>
+          </div>
 
-        {analisis && (
-          <section id="planeacion" className="scroll-mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Planeación de la semana</h2>
-                <p className="mt-0.5 text-[0.8125rem] text-granito-500">{analisis.planeacion.campoFormativo}</p>
-              </div>
-              <Boton onClick={descargarPapeleo} icono={<Icono nombre="download" />}>
-                Descargar para firmar
-              </Boton>
+          {vista === "grupo" && (
+            <div className="space-y-10">
+              <Hoy dudas={dudas} metricas={conDatos} />
+              <VozPorPapel metricas={conDatos} />
             </div>
-            <div className="mt-5 overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06]">
-              {analisis.planeacion.sesiones.map((s, i) => (
-                <div key={i} className="grid gap-1 border-b border-hueso-300 px-5 py-4 last:border-0 sm:grid-cols-[7rem_1fr_1fr] sm:gap-6">
-                  <span className="font-medium text-rey-950">{s.dia}</span>
-                  <span className="text-rey-950">{s.actividad}</span>
-                  <span className="text-chico text-granito-500">{s.ajusteGrupo}</span>
+          )}
+
+          {vista === "misiones" &&
+            (analisis && misionActiva ? (
+              <div className="space-y-6">
+                <MisionesCarrusel reportes={analisis.reportes} seleccion={misionActiva.alumnoId} onSeleccionar={setSeleccion} />
+                <div className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
+                  <MisionCard key={misionActiva.alumnoId} r={misionActiva} editar={(f) => editar(misionActiva.alumnoId, f)} />
+                  <VistaFamilia
+                    nombre={nombreDe(misionActiva.alumnoId)}
+                    titulo={misionActiva.mision.titulo}
+                    instrucciones={misionActiva.mision.instrucciones}
+                    minutos={MINUTOS_MISION}
+                    maestra={MAESTRA}
+                    href={`/papas/${misionActiva.alumnoId}`}
+                  />
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
+              </div>
+            ) : (
+              <EstadoVacio
+                titulo="Aún no hay misiones"
+                descripcion="Salen del diagnóstico del grupo."
+                accion={<Boton onClick={analizar} cargando={cargando}>Generar misiones</Boton>}
+              />
+            ))}
+
+          {vista === "planeacion" &&
+            (analisis ? (
+              <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06]">
+                <div className="border-b border-hueso-300 px-5 py-3 text-[0.8125rem] text-granito-500">
+                  {analisis.planeacion.campoFormativo}
+                </div>
+                {analisis.planeacion.sesiones.map((s, i) => (
+                  <div key={i} className="grid gap-1 border-b border-hueso-300 px-5 py-4 last:border-0 sm:grid-cols-[7rem_1fr_1fr] sm:gap-6">
+                    <span className="font-medium text-rey-950">{s.dia}</span>
+                    <span className="text-rey-950">{s.actividad}</span>
+                    <span className="text-chico text-granito-500">{s.ajusteGrupo}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <EstadoVacio titulo="Aún no hay planeación" descripcion="Sale del diagnóstico del grupo." />
+            ))}
+        </section>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-hueso-300 pt-5 text-[0.8125rem] text-granito-500">
           <span>
