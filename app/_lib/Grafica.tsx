@@ -1,10 +1,11 @@
 export type Punto = { fecha: string; valor: number }; // valor 0..1
 export type Serie = { nombre: string; color?: string; puntos: Punto[] };
 
-const COLORES = ["#7c3aed", "#b45309", "#0284c7", "#059669"]; // violeta, ámbar, cielo, esmeralda
-const COLOR_TEXTO = "#475569"; // slate 600
-const COLOR_GUIA = "#e2e8f0"; // slate 200
-const COLOR_EJE = "#94a3b8"; // slate 400
+const COLORES = ["#2340c8", "#8792a4", "#0f7f6d", "#e0952b"]; // azul Sinapsis, granito, lago, ámbar
+const COLOR_TEXTO = "#8792a4"; // granito 400
+const COLOR_VALOR = "#4d586b"; // granito 600
+const COLOR_GUIA = "#efeff1"; // hueso 200
+const COLOR_EJE = "#e6e6e9"; // hueso 300
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const MAX_ETIQUETAS_X = 7;
 const GUIAS = [0, 0.25, 0.5, 0.75, 1];
@@ -34,7 +35,7 @@ export default function Grafica({
   const total = series.reduce((n, s) => n + s.puntos.length, 0);
   if (total === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">Sin datos aún</p>
+      <p className="rounded-tarjeta bg-hueso-50 px-5 py-8 text-center text-sm text-granito-500">Sin datos aún</p>
     );
   }
 
@@ -58,7 +59,7 @@ export default function Grafica({
         {GUIAS.map((g) => (
           <g key={g}>
             <line x1={x0} x2={x1} y1={yDe(g)} y2={yDe(g)} stroke={g === 0 ? COLOR_EJE : COLOR_GUIA} strokeWidth={1} />
-            <text x={x0 - 8} y={yDe(g)} dy="0.35em" textAnchor="end" fontSize={12} fill={COLOR_TEXTO}>
+            <text x={x0 - 10} y={yDe(g)} dy="0.35em" textAnchor="end" fontSize={11} fill={COLOR_TEXTO} style={{ fontVariantNumeric: "tabular-nums" }}>
               {`${Math.round(g * 100)}%`}
             </text>
           </g>
@@ -66,7 +67,7 @@ export default function Grafica({
 
         {fechas.map((f, i) =>
           i % paso === 0 ? (
-            <text key={f} x={xDe(f)} y={yAbajo + 20} textAnchor="middle" fontSize={12} fill={COLOR_TEXTO}>
+            <text key={f} x={xDe(f)} y={yAbajo + 22} textAnchor="middle" fontSize={11} fill={COLOR_TEXTO}>
               {etiqueta(f)}
             </text>
           ) : null,
@@ -78,12 +79,23 @@ export default function Grafica({
           const dash = k % 2 === 1 ? "8 6" : undefined;
           return (
             <g key={`${s.nombre}-${k}`}>
+              {series.length === 1 && puntos.length >= 2 && (
+                <polygon
+                  points={[
+                    `${xDe(puntos[0].fecha)},${yAbajo}`,
+                    ...puntos.map((p) => `${xDe(p.fecha)},${yDe(p.valor)}`),
+                    `${xDe(puntos[puntos.length - 1].fecha)},${yAbajo}`,
+                  ].join(" ")}
+                  fill={color}
+                  fillOpacity={0.06}
+                />
+              )}
               {puntos.length >= 2 && (
                 <polyline
                   points={puntos.map((p) => `${xDe(p.fecha)},${yDe(p.valor)}`).join(" ")}
                   fill="none"
                   stroke={color}
-                  strokeWidth={k === 0 ? 4 : 3}
+                  strokeWidth={k === 0 ? 2.5 : 2}
                   strokeDasharray={dash}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -94,7 +106,7 @@ export default function Grafica({
                   <circle
                     cx={xDe(p.fecha)}
                     cy={yDe(p.valor)}
-                    r={k === 0 ? 6 : 4}
+                    r={k === 0 ? 4 : 3}
                     fill={k === 0 ? color : "#ffffff"}
                     stroke={k === 0 ? "#ffffff" : color}
                     strokeWidth={2}
@@ -104,11 +116,12 @@ export default function Grafica({
                   {series.length === 1 && (
                     <text
                       x={xDe(p.fecha)}
-                      y={yDe(p.valor) - 10}
+                      y={yDe(p.valor) - 12}
                       textAnchor="middle"
-                      fontSize={12}
-                      fontWeight={600}
-                      fill="#334155"
+                      fontSize={11}
+                      fontWeight={500}
+                      fill={COLOR_VALOR}
+                      style={{ fontVariantNumeric: "tabular-nums" }}
                     >
                       {pct(p.valor)}
                     </text>
@@ -121,7 +134,7 @@ export default function Grafica({
       </svg>
 
       {series.length > 1 && (
-        <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+        <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-granito-600">
           {series.map((s, k) => {
             const color = s.color ?? COLORES[k % COLORES.length];
             return (
@@ -133,7 +146,7 @@ export default function Grafica({
                     x2="28"
                     y2="4"
                     stroke={color}
-                    strokeWidth={k === 0 ? 4 : 3}
+                    strokeWidth={k === 0 ? 2.5 : 2}
                     strokeDasharray={k % 2 === 1 ? "8 6" : undefined}
                     strokeLinecap="round"
                   />

@@ -32,15 +32,15 @@ const pts = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.r
 
 function Caja({ titulo, nota, children }: { titulo: string; nota?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{titulo}</p>
-      <div className="mt-2 space-y-1 text-sm">{children}</div>
-      {nota && <p className="mt-2 text-xs text-slate-500">{nota}</p>}
+    <div className="flex flex-col rounded-tarjeta bg-hueso-50 p-5">
+      <p className="text-[0.8125rem] font-medium text-granito-600">{titulo}</p>
+      <div className="mt-3 space-y-1.5 text-sm text-rey-950">{children}</div>
+      {nota && <p className="mt-auto pt-4 text-xs text-granito-500">{nota}</p>}
     </div>
   );
 }
 
-const Vacio = () => <p className="text-slate-400">{SIN_COMPARAR}</p>;
+const Vacio = () => <p className="text-granito-500">{SIN_COMPARAR}</p>;
 
 export default function TarjetaMetricas({
   alumnoId,
@@ -60,12 +60,12 @@ export default function TarjetaMetricas({
   const voz = vozConCalidad(linea);
 
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-3">
       <Caja titulo="Mi marca" nota={`Se compara solo contra ${t.propias}.`}>
         {marca ? (
           <>
-            <p className="text-lg font-bold">{ETIQUETA_MARCA[marca.etiqueta]}</p>
-            <p className="text-slate-600">
+            <p className="text-2xl leading-tight font-light tracking-[-0.03em] tabular-nums">{ETIQUETA_MARCA[marca.etiqueta]}</p>
+            <p className="text-granito-600">
               {t.ultima} {pct(marca.actual)} contra {pct(marca.marcaPrevia)} de {t.mejor} ({pts(marca.avance)}).
             </p>
           </>
@@ -77,13 +77,13 @@ export default function TarjetaMetricas({
       <Caja titulo="Errores que se van" nota="Hipótesis del modelo, no veredicto.">
         {errores ? (
           errores.length === 0 ? (
-            <p className="text-slate-600">{t.sinErrores}</p>
+            <p className="text-granito-600">{t.sinErrores}</p>
           ) : (
             <ul className="space-y-1">
               {errores.map((e) => (
-                <li key={e.tipo} className="flex justify-between gap-2">
-                  <span className="text-slate-700">{e.tipo}</span>
-                  <span className="font-semibold">{ETIQUETA_ERROR[e.estado]}</span>
+                <li key={e.tipo} className="flex items-center justify-between gap-2">
+                  <span className="text-granito-700">{e.tipo}</span>
+                  <span className="shrink-0 rounded-full bg-hueso-200 px-2 py-0.5 text-xs font-medium text-granito-700">{ETIQUETA_ERROR[e.estado]}</span>
                 </li>
               ))}
             </ul>
@@ -96,8 +96,8 @@ export default function TarjetaMetricas({
       <Caja titulo="Voz con calidad" nota="Última clase contra el promedio de sus clases previas.">
         {voz ? (
           <>
-            <p className="text-lg font-bold">{pct(voz.actual)}</p>
-            <p className="text-slate-600">
+            <p className="text-2xl leading-tight font-light tracking-[-0.03em] tabular-nums">{pct(voz.actual)}</p>
+            <p className="text-granito-600">
               Antes: {pct(voz.previo)} en promedio ({pts(voz.cambio)}).
             </p>
           </>

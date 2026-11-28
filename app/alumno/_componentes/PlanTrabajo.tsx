@@ -68,18 +68,19 @@ export default function PlanTrabajo({ nombre, cuadrante, reporte, nivel = "prima
     <div className="space-y-4">
       {reporte ? (
         <>
-          <p className="text-sm text-slate-600">{reporte.diagnostico}</p>
-          <div className="rounded-lg bg-violet-50 p-3 text-sm">
-            <p className="text-xs font-medium uppercase tracking-wide text-violet-700">
-              Misión fuera de la pantalla · unos {MINUTOS_MISION} min
+          <p className="text-sm leading-relaxed text-granito-700">{reporte.diagnostico}</p>
+          <div className="rounded-xl bg-white p-4 text-sm ring-1 ring-hueso-300">
+            <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
+              <Icono nombre="flag" tamano={16} className="text-rey-600" />
+              Misión fuera de la pantalla, unos {MINUTOS_MISION} min
             </p>
-            <p className="mt-1 font-semibold text-violet-800"><Icono nombre="flag" /> {reporte.mision.titulo}</p>
-            <p className="mt-1">{reporte.mision.instrucciones}</p>
-            <p className="mt-2 text-xs text-slate-600">Evidencia en papel: {evidenciaEnPapel(reporte.mision.evidencia, nivel)}</p>
+            <p className="mt-2 text-[0.9375rem] font-semibold tracking-[-0.015em] text-rey-950">{reporte.mision.titulo}</p>
+            <p className="mt-1 leading-relaxed text-granito-700">{reporte.mision.instrucciones}</p>
+            <p className="mt-3 text-xs text-granito-500">Evidencia en papel: {evidenciaEnPapel(reporte.mision.evidencia, nivel)}</p>
           </div>
         </>
       ) : (
-        <p className="rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-500">
+        <p className="rounded-xl bg-white p-4 text-sm text-granito-500 ring-1 ring-hueso-300">
           Aún no hay misión para {nombre}.{" "}
           {nivel === "universidad" ? (
             <>
@@ -96,10 +97,15 @@ export default function PlanTrabajo({ nombre, cuadrante, reporte, nivel = "prima
       )}
 
       <div>
-        <h4 className="font-semibold">Esta semana con {nombre}</h4>
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
-          {(nivel === "universidad" ? PASOS_UNIVERSIDAD : PASOS_POR_CUADRANTE)[cuadrante].map((p) => (
-            <li key={p}>{p}</li>
+        <h4 className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-rey-950">Esta semana con {nombre}</h4>
+        <ol className="mt-3 space-y-2.5 text-sm">
+          {(nivel === "universidad" ? PASOS_UNIVERSIDAD : PASOS_POR_CUADRANTE)[cuadrante].map((p, i) => (
+            <li key={p} className="flex gap-3">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-hueso-200 text-[0.6875rem] font-medium text-granito-600 tabular-nums">
+                {i + 1}
+              </span>
+              <span className="leading-relaxed text-granito-700">{p}</span>
+            </li>
           ))}
         </ol>
       </div>
