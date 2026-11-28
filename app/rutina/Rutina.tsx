@@ -18,6 +18,7 @@ import {
   SEMANA,
   SERIES,
   TEMA_DE_HOY,
+  TEMA_DE_MANANA,
 } from "./datos";
 import { CurvasNivel, Logo } from "../papas/_piezas/Marca";
 import { Icono, Racha, type DiaRacha } from "@/components/ui";
@@ -107,7 +108,7 @@ export function Rutina() {
         setRacha((r) => r + 1);
         avisar(`Serie ${s + 1} registrada. Racha: ${racha + 1} días seguidos.`);
       } else {
-        avisar(s === SERIES.length - 1 ? "Rutina registrada. Mañana toca integrales." : `Serie ${s + 1} registrada. ${TEMA_DE_HOY} sube ${sube} puntos.`);
+        avisar(s === SERIES.length - 1 ? `Rutina registrada. Mañana toca ${TEMA_DE_MANANA}.` : `Serie ${s + 1} registrada. ${TEMA_DE_HOY} sube ${sube} puntos.`);
       }
     } else {
       avisar(kg === PESO_INICIAL ? `${kg} kg registrados, sin pistas.` : `${kg} kg registrados. El siguiente, con una pista menos.`);
@@ -128,7 +129,7 @@ export function Rutina() {
             <span className="mv-chip mv-chip--neutro">Visión universitaria</span>
           </div>
           <span className="text-[13px] text-[#4d586b]">
-            {ALUMNO}, {MATERIA}
+            {ALUMNO}, {MATERIA} · datos de ejemplo
           </span>
         </div>
 
@@ -270,7 +271,7 @@ export function Rutina() {
                   <div className="py-6 text-center">
                     <p className="mv-titular text-[38px]">Rutina completa</p>
                     <p className="mt-3 text-[16px] text-[#dde3fb]">
-                      {kgHoy} kg levantados hoy en {SERIES.length * 4} problemas. Mañana: integrales.
+                      {kgHoy} kg levantados hoy en {SERIES.length * 4} problemas. Mañana: {TEMA_DE_MANANA}.
                     </p>
                   </div>
                 )}

@@ -4,8 +4,12 @@
 export type Problema = { enunciado: string; pistas: [string, string, string] };
 export type Serie = { tema: string; problemas: Problema[] };
 
-export const MATERIA = "Cálculo I";
-export const ALUMNO = "Andrea";
+import { GRUPO_UNI } from "@/lib/grupo";
+
+export const MATERIA = GRUPO_UNI.materia; // Cálculo I (Cálculo Diferencial)
+export const ALUMNO_ID = "ximena";
+export const ALUMNO = GRUPO_UNI.alumnos.find((a) => a.id === ALUMNO_ID)?.nombre ?? "Ximena";
+export const TEMA_DE_MANANA = "razones de cambio";
 export const PESO_INICIAL = 20; // kg = 4 discos de 5 kg
 export const KG_POR_PISTA = 5;
 export const RACHA_INICIAL = 11;
@@ -49,7 +53,7 @@ export const SERIES: Serie[] = [
       },
       {
         enunciado: "d/dx [ (x + 1) / (x − 1) ]",
-        pistas: ["¿Cuánto valen las derivadas de arriba y de abajo?", "¿Qué términos se cancelan en el numerador?", "¿Tu resultado tiene sentido si pruebas x = 2?"],
+        pistas: ["¿Cuánto valen las derivadas de arriba y de abajo?", "¿Qué pasa con los términos del numerador al restar?", "¿Tu resultado tiene sentido si pruebas x = 2?"],
       },
     ],
   },
@@ -70,7 +74,7 @@ export const SERIES: Serie[] = [
       },
       {
         enunciado: "eʸ = x² + 1,  dy/dx = ?",
-        pistas: ["¿Qué cadena aparece al derivar eʸ?", "¿Cuál es la derivada del lado derecho?", "¿Puedes cambiar eʸ por algo que ya conoces?"],
+        pistas: ["¿Qué cadena aparece al derivar eʸ?", "¿Cuál es la derivada del lado derecho?", "¿Cómo quedas con dy/dx solo, sin dejar eʸ en el camino?"],
       },
     ],
   },
@@ -82,8 +86,8 @@ export const HECHOS_INICIALES: number[][] = [[20, 15], [], []];
 export const FUERZA_INICIAL = [
   { tema: "Límites", valor: 82 },
   { tema: "Derivadas", valor: 54 },
-  { tema: "Integrales", valor: 31 },
-  { tema: "Series", valor: 12 },
+  { tema: "Razones de cambio", valor: 31 },
+  { tema: "Optimización", valor: 12 },
 ];
 export const TEMA_DE_HOY = "Derivadas";
 
