@@ -3,7 +3,19 @@
 import { useState } from "react";
 import { reiniciarDemo } from "@/lib/almacen";
 import { reiniciarVista } from "@/app/_lib/vista";
-import { Boton, Icono, Tarjeta, TarjetaEncabezado } from "@/components/ui";
+import { Boton, Icono } from "@/components/ui";
+
+// Una obra por paso para reconocerlo de un vistazo al presentar. Créditos en public/cuadrantes y public/misiones.
+const IMAGEN = [
+  "/cuadrantes/domina.jpg",
+  "/cuadrantes/callado-bien.jpg",
+  "/misiones/diego.jpg",
+  "/misiones/camila.jpg",
+  "/misiones/sofia.jpg",
+  "/misiones/mateo.jpg",
+  "/cuadrantes/rezago-oculto.jpg",
+  "/misiones/valentina.jpg",
+];
 
 const PASOS: { titulo: string; dice: string; ruta: string; clic: string }[] = [
   { titulo: "Panel", dice: "Esto es lo que la maestra ve hoy: quién entiende y quién solo lo parece, cruzando voz y papel.", ruta: "/", clic: "Muestra los cuatro cuadrantes." },
@@ -19,11 +31,12 @@ const PASOS: { titulo: string; dice: string; ruta: string; clic: string }[] = [
 export default function Demo() {
   const [listo, setListo] = useState(false);
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Recorrido del demo</h1>
-          <p className="text-sm text-slate-500">El camino del pitch, en orden. Datos ficticios, sin llaves de API.</p>
+    <div className="space-y-12">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="space-y-2">
+          <p className="text-sm text-granito-500">{PASOS.length} pasos</p>
+          <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950">Recorrido del demo</h1>
+          <p className="text-[0.9375rem] text-granito-600">El camino del pitch, en orden. Datos ficticios, sin llaves de API.</p>
         </div>
         <Boton
           icono={<Icono nombre={listo ? "check" : "restart_alt"} />}
@@ -36,18 +49,34 @@ export default function Demo() {
           {listo ? "Demo reiniciado" : "Reiniciar demo"}
         </Boton>
       </div>
-      <ol className="space-y-3">
+      <ol className="divide-y divide-hueso-300 border-y border-hueso-300">
         {PASOS.map((p, i) => (
-          <Tarjeta as="li" key={i}>
-            <TarjetaEncabezado
-              titulo={`${i + 1}. ${p.titulo}`}
-              detalle={p.dice}
-              accion={<Boton href={p.ruta} variante="secundario" tamano="chico" iconoFinal={<Icono nombre="arrow_forward" />}>Abrir {p.ruta}</Boton>}
-            />
-            <p className="mt-2 text-sm text-slate-600">
-              <Icono nombre="touch_app" /> {p.clic}
-            </p>
-          </Tarjeta>
+          <li
+            key={i}
+            id={`paso-${i + 1}`}
+            className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-x-6 gap-y-4 py-7 md:grid-cols-[4.5rem_9rem_minmax(0,1fr)_auto] md:items-center"
+          >
+            <span className="tabular text-[3.25rem] leading-none font-extralight tracking-[-0.05em] text-granito-300 md:text-[3.75rem]">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="relative hidden aspect-[4/3] overflow-hidden rounded-xl bg-hueso-200 md:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={IMAGEN[i]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            </span>
+            <div className="min-w-0 space-y-2">
+              <h2 className="text-[1.5rem] leading-tight font-light tracking-[-0.025em] text-rey-950">{p.titulo}</h2>
+              <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-granito-600">{p.dice}</p>
+              <p className="flex items-start gap-1.5 text-sm text-granito-500">
+                <Icono nombre="touch_app" tamano={18} className="mt-px text-granito-400" />
+                <span>{p.clic}</span>
+              </p>
+            </div>
+            <div className="col-start-2 md:col-start-auto">
+              <Boton href={p.ruta} variante="secundario" iconoFinal={<Icono nombre="arrow_forward" />}>
+                Abrir {p.ruta}
+              </Boton>
+            </div>
+          </li>
         ))}
       </ol>
     </div>
