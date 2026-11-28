@@ -10,6 +10,8 @@ Carpeta de consulta para el equipo (Aldo, Walter, Jorge). Todo tiene fuentes con
 | 02 | [Evidencia: voz, papel y misiones](02-evidencia-voz-papel-y-misiones.md) | Qué respalda la investigación (y qué no) para cada pieza del producto, los riesgos de diseño y las métricas de un piloto. | 29: 6 abiertas (V), 23 por búsqueda (B) |
 | 03 | [Contexto México: legal, curricular y operativo](03-contexto-mexico-legal-y-operativo.md) | Datos de menores, términos de las APIs, regla de celulares, formato NEM (PDA), realidad de Chihuahua y checklist antes de un piloto. No es asesoría legal. | 19 |
 | 04 | [Qué tenemos, qué falta y qué no sabíamos](04-que-tenemos-y-que-falta.md) | Revisión del código contra el reto y el pitch, límites técnicos verificados que pueden tumbar el demo y tareas por dueño. | 5 |
+| — | [China: gobierno](china-gobierno.md) (Aldo) | Planes nacionales, guías del Ministerio de Educación de 2025 (los alumnos de primaria no usan herramientas generativas por su cuenta), "doble reducción", carga docente y datos de menores. | Resúmenes de búsqueda; ver marcas "no verificado" |
+| — | [China: aula](china-aula.md) (Aldo) | Squirrel/Yixue, revisión de tareas por foto, monitoreo de clase (Hangzhou, BrainCo) y contraste con Sinapsis. | Parcialmente verificado |
 
 Hay otra investigación en curso, en otro hilo, sobre planes SEP, mercado laboral de Chihuahua, programas y resultados educativos. Todavía no está en el repo: hoy vive en una carpeta local de Jorge. Cuando termine conviene agregarla aquí como `05-...`.
 
@@ -26,12 +28,12 @@ China no saca la tecnología de la pantalla con aparatos, sino con **papel**. El
 ### 2. Hay que cambiar ya (antes del demo)
 | Qué | Por qué | Dueño | Doc |
 |---|---|---|---|
-| Grabar a 16 kbps (`audioBitsPerSecond: 16000`) y usar clips cortos en vivo | Con el bitrate por defecto de Chrome (unos 128 kbps), unos 20 min de clase rebasan el límite de 20 MB de Gemini, y en Vercel el límite de 4.5 MB se alcanza en unos 4–5 min. | Walter | 04 |
-| Reducir las fotos en el navegador (2,576 px, JPEG 0.8) y mandarlas en lotes | Las fotos de celular pueden rebasar los 10 MB por imagen de Claude y los 4.5 MB de Vercel. | Jorge | 04 |
-| Separar los datos en vivo de los del demo | Hoy se promedian, así que un resultado en vivo puede no mover al alumno de cuadrante en el escenario. | Aldo | 04 |
-| "Sin datos" no es "rezago oculto" | Un alumno sin hojas cae hoy en "atención urgente". | Aldo | 04 |
-| `aprendizajeEsperado` → `pda` (+ contenido, fase) | En la NEM el elemento curricular es el Proceso de Desarrollo de Aprendizaje. Las fracciones de 3° están en "Estudio de los números" (programa sintético Fase 4, pp. 48–49). | Compartido (`lib/tipos.ts`), avisar | 03 |
-| Evidencia de la misión en papel, no foto del niño | Evita procesar imágenes de menores y de su casa. | Aldo (prompt de análisis) | 04 |
+| Grabar a 16 kbps (`audioBitsPerSecond: 16000`) y usar clips cortos en vivo | Con el bitrate por defecto de Chrome (unos 128 kbps), unos 20 min de clase rebasan el límite de 20 MB de Gemini, y en Vercel el límite de 4.5 MB se alcanza en unos 4–5 min. | Aldo (`app/clase/page.tsx`) | 04 |
+| Reducir las fotos en el navegador (2,576 px, JPEG 0.8) y mandarlas en lotes | Las fotos de celular pueden rebasar los 10 MB por imagen de Claude y los 4.5 MB de Vercel. | Aldo (`app/revision/page.tsx`) | 04 |
+| Separar los datos en vivo de los del demo | Hoy se promedian, así que un resultado en vivo puede no mover al alumno de cuadrante en el escenario. | Walter (`lib/almacen.ts`) + Jorge (`lib/demo.ts`) | 04 |
+| "Sin datos" no es "rezago oculto" | Un alumno sin hojas cae hoy en "atención urgente". | Walter (`lib/almacen.ts`) | 04 |
+| `aprendizajeEsperado` → `pda` (+ contenido, fase) | En la NEM el elemento curricular es el Proceso de Desarrollo de Aprendizaje. Las fracciones de 3° están en "Estudio de los números" (programa sintético Fase 4, pp. 48–49). | Compartido (`lib/tipos.ts`) + Walter (prompts y Word) | 03 |
+| Evidencia de la misión en papel, no foto del niño | Evita procesar imágenes de menores y de su casa. | Walter (prompt), Aldo (tono) | 04 |
 
 ### 3. Lo que la evidencia dice del diseño
 - **Nunca dar la respuesta al niño.** Un tutor generativo sin guardas bajó 17 % el resultado en el examen sin ayuda. Con pistas diseñadas por el maestro, el daño casi desaparece [02].

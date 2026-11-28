@@ -1,6 +1,6 @@
 # Qué tenemos, qué falta y qué no sabíamos que nos faltaba
 
-> Revisión del repo al commit `ce642cb` (28-nov-2026) contra el reto "SI for the Real World" y contra el pitch original de Sinapsis. Las recomendaciones que tocan archivos compartidos (`lib/tipos.ts`, `lib/grupo.ts`, `lib/claude.ts`) son propuestas: hay que avisar al equipo antes de cambiarlos (ver `AGENTS.md`).
+> Revisión del repo al commit `ce642cb` (28-nov-2026) contra el reto "SI for the Real World" y contra el pitch original de Sinapsis. Dueños según los roles nuevos de `AGENTS.md` (commit `e4a55a7`): Walter tiene `lib/**` y `app/api/**`, Aldo las páginas (`app/**/page.tsx`), Jorge `docs/**` y los datos ficticios (`lib/grupo.ts`, `lib/demo.ts`). `lib/tipos.ts` es compartido: avisar antes de cambiarlo.
 
 ## Resumen en 5 líneas
 
@@ -36,25 +36,25 @@
    - Al día siguiente, el maestro fotografía esa misma hoja en `/revision`. El papel vuelve a entrar al sistema y el ciclo se cierra: **papel → datos → papel → datos**. Es el mismo patrón de los cuadernillos de error personalizados de China (ver `01-china-tecnologia-fuera-de-la-pantalla.md`).
    - Para la familia, un botón **"Enviar por WhatsApp"** (enlace `https://wa.me/?text=...`) con el texto de la misión. WhatsApp es la red con más presencia activa en México: 91 % de los usuarios de internet [1]. No hay que instalar nada.
 2. **Hoja de práctica personalizada imprimible.** El pitch dice "genera en vivo material y ejercicios a su medida", y hoy el sistema solo genera misiones. Bastaría un segundo botón que produzca de 4 a 6 ejercicios por alumno, dirigidos a su tipo de error (por ejemplo, a Mateo: comparar fracciones con distinto denominador), en un `.docx` o una página imprimible.
-3. **Reducir las fotos en el navegador antes de subirlas.** Ver la sección 4. Es dueño Jorge (`app/revision/**`).
-4. **Bajar el bitrate del audio y limitar la duración en el demo.** Ver la sección 4. Es dueño Walter (`app/clase/**`).
-5. **Modo "en vivo" separado del demo.** Hoy `agregarSesion` y `agregarRevisiones` **suman** los datos nuevos a los del demo, porque `leer()` regresa los datos del demo cuando localStorage está vacío. Si Mateo saca 10/10 en vivo, su promedio queda en 70 % (4/10 del demo más 10/10) y quizá no cambia de cuadrante en el escenario. Opciones: un botón "Empezar grupo en vivo" que arranque vacío, o dar más peso a la evidencia más reciente.
+3. **Reducir las fotos en el navegador antes de subirlas.** Ver la sección 4. Dueño: Aldo (`app/revision/page.tsx`).
+4. **Bajar el bitrate del audio y limitar la duración en el demo.** Ver la sección 4. Dueño: Aldo (`app/clase/page.tsx`).
+5. **Modo "en vivo" separado del demo.** Hoy `agregarSesion` y `agregarRevisiones` **suman** los datos nuevos a los del demo, porque `leer()` regresa los datos del demo cuando localStorage está vacío. Si Mateo saca 8/10 en vivo, su promedio queda en 60 % (4/10 del demo y 8/10), debajo del umbral de 70 %, y no cambia de cuadrante en el escenario. Opciones: un botón "Empezar grupo en vivo" que arranque vacío, o dar más peso a la evidencia más reciente. Dueños: Walter (`lib/almacen.ts`) y Jorge (`lib/demo.ts`).
 
 ### Para el pitch
 
 6. **Mostrar qué tan seguro está el sistema.** Cuántos turnos quedaron como "Alumno sin identificar" y cuántas hojas quedaron como `desconocido`. Hoy esas hojas se guardan pero no aparecen en ningún cuadrante, y la UI muestra el texto "desconocido". El maestro debería poder asignarlas a mano.
 7. **Que el maestro edite antes de firmar.** El principio es "el maestro revisa y firma", pero el diagnóstico y la misión no se pueden editar en la app antes de bajar el Word. Basta con hacer editable el texto de cada tarjeta.
-8. **Terminología NEM.** El esquema `AnalisisSchema.planeacion` usa `aprendizajeEsperado`, término del plan 2017 (Aprendizajes Clave). La Nueva Escuela Mexicana trabaja con **Contenidos** y **Procesos de Desarrollo de Aprendizaje (PDA)**. Un juez que sea maestro lo va a notar. El cambio toca `lib/tipos.ts` (archivo compartido). El detalle está en `03-contexto-mexico-legal-y-operativo.md`.
+8. **Terminología NEM.** El esquema `AnalisisSchema.planeacion` usa `aprendizajeEsperado`, término del plan 2017 (Aprendizajes Clave). La Nueva Escuela Mexicana trabaja con **Contenidos** y **Procesos de Desarrollo de Aprendizaje (PDA)**. Un juez que sea maestro lo va a notar. El cambio toca `lib/tipos.ts` (compartido) y los prompts y el Word de Walter (`app/api/analisis`, `app/api/papeleo`). El detalle está en `03-contexto-mexico-legal-y-operativo.md`.
 
 ### Para un piloto real
 
-9. **Seguimiento en el tiempo.** Hoy no hay forma de saber si la misión funcionó: no se registra si se completó ni se compara la hoja siguiente contra la anterior. Ese es el inicio del pilar 3 ("lo que funciona, con evidencia").
+9. **Seguimiento en el tiempo.** Hoy no hay forma de saber si la misión funcionó: no se registra si se completó ni se compara la hoja siguiente contra la anterior. Ese es el inicio del pilar 3 ("lo que funciona, con evidencia") y de la "estructura de mejora" que ahora le toca a Walter.
 10. **Persistencia y varios dispositivos.** localStorage vive en un solo navegador. Un piloto necesita datos por grupo, respaldo y borrado al cierre del ciclo escolar.
 11. **Consentimiento y aviso de privacidad** para madres, padres o tutores, y revisar el nivel de servicio de cada API (gratuito o de pago), porque cambia cómo se pueden usar los datos. El detalle está en `03-contexto-mexico-legal-y-operativo.md`.
 
 ---
 
-## 3. Huecos en la lógica de cuadrantes (`lib/almacen.ts`)
+## 3. Huecos en la lógica de cuadrantes (`lib/almacen.ts`, dueño: Walter)
 
 | Hueco | Qué pasa hoy | Propuesta |
 |---|---|---|
@@ -81,8 +81,8 @@
 
 **Acciones concretas:**
 
-- **Walter (`app/clase/page.tsx`):** `new MediaRecorder(stream, { audioBitsPerSecond: 16000 })`. A 16 kbps, 50 min son unos 6 MB: cabe en Gemini, pero no en Vercel Hobby. Para el demo en vivo conviene una clase corta (1–3 min) o correr local con `next dev`. Para un piloto, subir el audio por partes o usar la Files API de Gemini.
-- **Jorge (`app/revision/page.tsx`):** reducir cada foto con un `<canvas>` a 2,576 px de lado largo y JPEG 0.8 antes de armar el `FormData`, y mandar las hojas en lotes chicos (por ejemplo, de 3 en 3) para no rebasar los 4.5 MB.
+- **Aldo (`app/clase/page.tsx`):** `new MediaRecorder(stream, { audioBitsPerSecond: 16000 })`. A 16 kbps, 50 min son unos 6 MB: cabe en Gemini, pero no en Vercel Hobby. Para el demo en vivo conviene una clase corta (1–3 min) o correr local con `next dev`. Para un piloto, subir el audio por partes o usar la Files API de Gemini.
+- **Aldo (`app/revision/page.tsx`):** reducir cada foto con un `<canvas>` a 2,576 px de lado largo y JPEG 0.8 antes de armar el `FormData`, y mandar las hojas en lotes chicos (por ejemplo, de 3 en 3) para no rebasar los 4.5 MB.
 
 ---
 
