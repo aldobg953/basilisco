@@ -31,24 +31,50 @@ ese rol en `DATABASE_URL`.
 
 ## Siembra
 
-`npm run db:sembrar` entra con `DATABASE_URL` (el rol de la aplicación, así la siembra prueba que los permisos
-alcanzan) y pasa por el ciclo real: artefacto, ejecución de lectura, lectura, observaciones, cerrar, promover,
-entrega; luego una ejecución de evaluación con el motor (`lib/motor`) que publica una evaluación por alumno,
-y una decisión de siguiente problema por alumno (las de Mateo y Camila ya aceptadas y aplicadas).
+`npm run db:sembrar` entra con `DATABASE_URL` (el rol de la aplicación: si la siembra pasa, los permisos
+alcanzan) y pasa por el ciclo real del esquema. Todo es ficticio y determinista. Lo que deja en **3.º B**:
 
-- **3.º B de primaria**: los 5 alumnos de `lib/grupo.ts`, con consentimiento de trabajo escrito y audio de clase;
-  dos hojas de 10 ejercicios concretos (20 y 27 de noviembre) cuyos aciertos coinciden con `lib/demo.ts`
-  (la siembra lo verifica) y cuyas respuestas equivocadas reproducen los tipos de error de cada alumno;
-  los dos audios de clase de `lib/demo.ts` como turnos, atribuidos solo cuando la maestra dijo el nombre.
+- **Grupo y maestra**: la escuela, el grupo y la Mtra. Laura Domínguez ligada al grupo (la ruta del grupo la
+  devuelve en `docente`); los 5 alumnos de `lib/grupo.ts` con consentimiento de trabajo escrito y de audio de clase.
+- **Cuatro semanas de hojas** (6, 13, 20 y 27 de noviembre), 10 ejercicios concretos cada una (comparar, ordenar,
+  sumar, representar y escribir fracciones). Las del 20 y 27 dan los mismos aciertos que `lib/demo.ts`.
+  Trayectorias: Sofía sube estable (5, 6, 7, 9); Mateo plano con "denominador mayor" desde el inicio (3, 4, 3, 4);
+  Valentina alta (9, 9, 8, 9); Diego sube (2, 2, 3, 5); Camila baja con la inversión de numerador y
+  denominador (5, 4, 2, 3). Hay ejercicios donde el error de cada quien se habría notado y no apareció, así que
+  hay evidencia que contradice, no solo que apoya.
+- **Variedad de evidencia**: ejercicios omitidos e ilegibles; una corrección de la maestra sobre una lectura
+  (ejercicio 9 de la hoja del 13 de Valentina, que el lector leyó mal con confianza baja); una hoja que el lector
+  atribuyó a Camila y la maestra reasignó a Diego (hoja del 6); y en la hoja del 27, por alumno, su causa del
+  error (`causa_propia`, "yo creo que me equivoqué porque…") y cuán seguro estaba (`confianza_previa`).
+- **Audio de clase**: las dos sesiones de `lib/demo.ts` como turnos; un turno tiene alumno solo si la maestra dijo
+  su nombre, si no queda "desconocido".
+- **Una evaluación publicada por semana y por alumno** (cuatro cada uno), con el manifiesto de la evidencia
+  ocurrida hasta esa fecha y `referida_a` igual a la fecha de la hoja: la serie de estimaciones por hipótesis
+  existe. Las tres primeras llevan una formulación automática corta; la del 27 lleva el **análisis escrito a mano**
+  (2 o 3 frases: qué domina, la hipótesis principal "para confirmar", en qué evidencia se apoya). La siembra
+  falla si la hipótesis principal del texto no es la que el motor estimó más alta.
+- **Juicios de la maestra** en los tres estados: confirma "denominador mayor" de Mateo, "no sé" en la inversión
+  de Camila y refuta "compara solo numeradores" de Mateo.
+- **Trabajos personalizados**: por alumno, un siguiente problema diseñado por el motor con sus predicciones y una
+  misión fuera de la pantalla (las de `ANALISIS_DEMO`: unos 15 minutos, materiales de casa, evidencia en papel).
+  Estados: Mateo y Camila aceptadas y aplicadas (salen en `hoy`); Sofía aceptadas, aplicadas y su siguiente
+  problema ya devuelto con su hoja leída (respondió lo que predecía "ya lo entiende": queda un caso completo de
+  predicción contra respuesta, todavía sin evaluar, así que su expediente sale con `alDia: false`); Valentina y
+  Diego propuestas, esperando a la maestra. Además, la planeación de la semana del grupo, propuesta.
 - **Universidad 1A**: solo la lista y el consentimiento de trabajo escrito (sin hojas todavía).
 - **Sin fotos ni audio reales**: cada artefacto tiene una llave de almacén opaca `demo/sin-objeto/<uuid>`,
   `bytes = 0` y el sha256 de la propia llave.
-- **Ids estables**: todos los ids de la siembra se derivan del nombre (`lib/registro/ids.ts`), así que son
-  los mismos en cualquier máquina. Grupo 3.º B: `e0e8bf41-79fb-5fcc-94d9-512aa6a382d7` (también acepta el
-  alias `primaria`); universidad: `dd55634f-6b49-58ce-8315-22f8bbd2e26e` (alias `universidad`).
-  Alumnos: Sofía `c81c9317-db7a-5c8e-8f77-33e6635f6c87`, Mateo `2afad15d-d01a-5214-a5f0-78b61233724f`,
-  Valentina `fb338374-9326-539d-a499-d30303f1a79a`, Diego `3e9ad46c-eff0-5371-b627-885d56a0036f`,
-  Camila `40c8fa99-6600-5651-b5b4-da817858d430`.
+- **Comprobaciones**: la siembra se revierte completa si algo no cuadra (aciertos de las cuatro semanas y los del
+  demo, formulación y evidencia a favor y en contra por alumno, cuatro evaluaciones publicadas, al menos un trabajo
+  personalizado, `hoy` no vacío para Mateo y Camila, los tres juicios, la variedad de evidencia, y que `hoy` y
+  `marca` no lleven claves, hipótesis, probabilidades ni predicciones).
+- **Ids estables**: los ids de organización y personas se derivan del nombre (`lib/registro/ids.ts`), así que son
+  los mismos en cualquier máquina; los códigos impresos de las aplicaciones también. Grupo 3.º B:
+  `e0e8bf41-79fb-5fcc-94d9-512aa6a382d7` (también acepta el alias `primaria`); universidad:
+  `dd55634f-6b49-58ce-8315-22f8bbd2e26e` (alias `universidad`). Alumnos: Sofía `c81c9317-db7a-5c8e-8f77-33e6635f6c87`,
+  Mateo `2afad15d-d01a-5214-a5f0-78b61233724f`, Valentina `fb338374-9326-539d-a499-d30303f1a79a`,
+  Diego `3e9ad46c-eff0-5371-b627-885d56a0036f`, Camila `40c8fa99-6600-5651-b5b4-da817858d430`.
+  Los ids de hojas, lecturas y decisiones los pone la base y cambian en cada siembra.
 - Se siembra una sola vez por base. Para resembrar, borra el volumen (`docker compose -f db/compose.yaml down -v`)
   o usa otra base.
 

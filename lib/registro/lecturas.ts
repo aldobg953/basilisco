@@ -66,7 +66,11 @@ export async function grupo(q: Q, grupoId: string) {
       where i.grupo_id = $1 and i.hasta is null order by p.nombre_pila`,
     [grupoId],
   );
-  return { grupo: g.rows[0], alumnos: a.rows.map(filaAAlumno) };
+  const d = await q.query(
+    `select d.id, d.nombre from grupo_docente gd join docente d on d.id = gd.docente_id where gd.grupo_id = $1 order by d.nombre limit 1`,
+    [grupoId],
+  );
+  return { grupo: g.rows[0], docente: d.rows[0] ?? null, alumnos: a.rows.map(filaAAlumno) };
 }
 
 /** Evidencia vigente (o la de un momento pasado) de un alumno. */

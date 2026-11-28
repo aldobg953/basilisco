@@ -45,7 +45,8 @@ export type ResultadoAlumno = {
 };
 
 /** Lee la evidencia vigente de un alumno en el dominio (hojas del dominio y turnos de clase) y corre el motor. */
-export async function calcular(c: Q, personaId: string, nombrePila: string, dominio: string): Promise<ResultadoAlumno> {
+/** `hasta`: deja fuera a propósito lo que ocurrió después (un manifiesto puede omitir evidencia, nunca citar ajena). */
+export async function calcular(c: Q, personaId: string, nombrePila: string, dominio: string, hasta?: string): Promise<ResultadoAlumno> {
   const r = await c.query(
     `select ev.observacion_id, ev.tipo, ev.estado, ev.contenido, ev.correccion_id, ev.entrega_id, ev.correccion_hablante_id,
             pr.tipo as problema_tipo, pr.version as problema_version, pr.contenido as problema_contenido
@@ -55,8 +56,9 @@ export async function calcular(c: Q, personaId: string, nombrePila: string, domi
        left join instrumento_item ii on ii.id = ev.instrumento_item_id
        left join problema pr on pr.id = ii.problema_id
       where ev.persona_id = $1 and (i.dominio = $2 or x.clase = 'audio_clase')
+        and ($3::timestamptz is null or ev.ocurrio_en <= $3)
       order by ev.ocurrio_en, ev.orden`,
-    [personaId, dominio],
+    [personaId, dominio, hasta ?? null],
   );
   const insumos = r.rows as FilaEvidencia[];
   const obs = insumos.flatMap((f) => {
@@ -104,12 +106,12 @@ export type Formulador = (rs: ResultadoAlumno[]) => Promise<Map<string, string>>
 export async function evaluarYPublicar(
   c: Q,
   personas: { id: string; nombrePila: string }[],
-  o: { dominio?: string; formular?: Formulador; modelo?: string | null; referidaA?: string } = {},
+  o: { dominio?: string; formular?: Formulador; modelo?: string | null; referidaA?: string; hasta?: string } = {},
 ) {
   const dominio = o.dominio ?? DOMINIO_FRACCIONES;
   await asegurarCatalogo(c);
   const resultados: ResultadoAlumno[] = [];
-  for (const p of personas) resultados.push(await calcular(c, p.id, p.nombrePila, dominio));
+  for (const p of personas) resultados.push(await calcular(c, p.id, p.nombrePila, dominio, o.hasta));
   const prosa = o.formular ? await o.formular(resultados) : new Map<string, string>();
 
   const ej = await abrirEjecucion(c, "evaluacion", {

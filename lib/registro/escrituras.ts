@@ -140,7 +140,7 @@ const nuevoCodigo = () => {
 };
 
 /** Entrega al alumno una decisión aceptada. Si ya se aplicó, devuelve la misma aplicación (no imprime dos códigos). */
-export async function aplicar(c: PoolClient, decisionId: string) {
+export async function aplicar(c: PoolClient, decisionId: string, codigoFijo?: string) {
   const d = await c.query(`select clase, persona_id, instrumento_id from decision where id = $1`, [decisionId]);
   if (!d.rowCount) throw new ErrorRegistro("no_encontrado", "No existe esa decisión.");
   const { clase, persona_id, instrumento_id } = d.rows[0];
@@ -150,7 +150,7 @@ export async function aplicar(c: PoolClient, decisionId: string) {
   const ya = await c.query(`select id, codigo from aplicacion where decision_id = $1 limit 1`, [decisionId]);
   if (ya.rowCount) return { aplicacionId: ya.rows[0].id as string, codigo: ya.rows[0].codigo as string };
   const mision = clase === "mision";
-  const codigo = nuevoCodigo();
+  const codigo = codigoFijo ?? nuevoCodigo();
   const r = await c.query(
     `insert into aplicacion(instrumento_id, persona_id, decision_id, proposito, condicion, lugar, modalidad, asignada_en, codigo)
      values ($1, $2, $3, $4, 'sin_si', $5, 'individual', clock_timestamp(), $6) returning id`,

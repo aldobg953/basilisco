@@ -86,3 +86,56 @@ export async function disenarYProponer(c: Q, personaId: string, dominio = DOMINI
   return { decisionId, diseno: d };
 }
 
+
+export type Mision = { titulo: string; instrucciones: string; evidencia: string; minutos: number; materiales: string[]; lugar?: "casa" | "otro" };
+
+/** Una misión fuera de la pantalla para un alumno: decisión de clase misión con su instrumento, propuesta. */
+export async function proponerMision(c: Q, personaId: string, m: Mision, o: { dominio?: string; razon?: unknown } = {}) {
+  const dominio = o.dominio ?? DOMINIO_FRACCIONES;
+  const p = await c.query(`select grupo_id from inscripcion where persona_id = $1 and hasta is null limit 1`, [personaId]);
+  if (!p.rowCount) throw new ErrorRegistro("no_encontrado", "Ese alumno no está inscrito.");
+  const grupoId = p.rows[0].grupo_id;
+  await c.query(
+    `insert into arquetipo(clase, tipo, version) select 'problema', 'mision.actividad', 1
+      where not exists (select 1 from arquetipo where clase = 'problema' and tipo = 'mision.actividad' and version = 1)`,
+  );
+  const ev = await c.query(
+    `select id from evaluacion where persona_id = $1 and dominio = $2 and publicada_desde is not null and publicada_hasta is null`,
+    [personaId, dominio],
+  );
+  const ej = await abrirEjecucion(c, "diseno", { parametros: { fuente: "mision", dominio } });
+  const pr = await c.query(
+    `insert into problema(dominio, tipo, version, contenido, origen, creado_por) values ($1, 'mision.actividad', 1, $2, 'generado', $3) returning id`,
+    [dominio, JSON.stringify({ texto: m.titulo, instrucciones: m.instrucciones, evidencia: m.evidencia, minutos: m.minutos, materiales: m.materiales }), ej],
+  );
+  const ins = await c.query(
+    `insert into instrumento(grupo_id, clase, dominio, titulo, creado_por) values ($1, 'mision', $2, $3, $4) returning id`,
+    [grupoId, dominio, m.titulo, ej],
+  );
+  await c.query(`insert into instrumento_item(instrumento_id, problema_id, orden) values ($1, $2, 1)`, [ins.rows[0].id, pr.rows[0].id]);
+  const dec = await c.query(
+    `insert into decision(ejecucion_id, clase, grupo_id, persona_id, instrumento_id, contenido, razon)
+     values ($1, 'mision', $2, $3, $4, $5, $6) returning id`,
+    [ej, grupoId, personaId, ins.rows[0].id, JSON.stringify(m), JSON.stringify(o.razon ?? {})],
+  );
+  if (ev.rows[0]) await c.query(`insert into decision_evaluacion values ($1, $2)`, [dec.rows[0].id, ev.rows[0].id]);
+  await cerrarEjecucion(c, ej);
+  return { decisionId: dec.rows[0].id as string };
+}
+
+/** Planeación semanal del grupo: decisión de grupo apoyada en las evaluaciones publicadas de sus alumnos. */
+export async function proponerPlaneacion(c: Q, grupoId: string, contenido: unknown, razon: unknown, dominio = DOMINIO_FRACCIONES) {
+  const ej = await abrirEjecucion(c, "diseno", { parametros: { fuente: "planeacion", dominio } });
+  const dec = await c.query(
+    `insert into decision(ejecucion_id, clase, grupo_id, contenido, razon) values ($1, 'planeacion', $2, $3, $4) returning id`,
+    [ej, grupoId, JSON.stringify(contenido), JSON.stringify(razon)],
+  );
+  await c.query(
+    `insert into decision_evaluacion(decision_id, evaluacion_id)
+     select $1, e.id from evaluacion e join inscripcion i on i.persona_id = e.persona_id and i.grupo_id = $2 and i.hasta is null
+      where e.dominio = $3 and e.publicada_desde is not null and e.publicada_hasta is null`,
+    [dec.rows[0].id, grupoId, dominio],
+  );
+  await cerrarEjecucion(c, ej);
+  return { decisionId: dec.rows[0].id as string };
+}

@@ -73,6 +73,7 @@ export type ErrorApi = z.infer<typeof ErrorApi>;
 // ---------------------------------------------------------------- cliente del maestro
 export const RespuestaGrupo = z.object({
   grupo: z.object({ id: Id, nombre: z.string(), grado: z.string(), ciclo: z.string() }),
+  docente: z.object({ id: Id, nombre: z.string() }).nullable().optional(), // la maestra del grupo
   alumnos: z.array(Alumno),
 });
 
