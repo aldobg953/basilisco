@@ -114,8 +114,8 @@ export const ANALISIS_DEMO: Analisis = {
   ],
   planeacion: {
     campoFormativo: "Saberes y pensamiento científico",
-    aprendizajeEsperado:
-      "Contenido: Estudio de los números. PDA (3°): representa con material concreto y modelos gráficos medios, cuartos y octavos para expresar mediciones y repartos de su contexto; compara fracciones con igual numerador o igual denominador con >, < o =.",
+    contenido: "Estudio de los números",
+    pda: "Representa con material concreto y modelos gráficos medios, cuartos y octavos para expresar mediciones y repartos de su contexto; compara fracciones con igual numerador o igual denominador con >, < o =.",
     sesiones: [
       { dia: "Lunes", actividad: "Doblar tiras y hojas en medios, cuartos y octavos; encimar pedazos para comprobar que son iguales.", ajusteGrupo: "Atender la duda del grupo: ¿por qué 1/4 es más chico que 1/2 si el 4 es más grande?" },
       { dia: "Martes", actividad: "Repartos con material concreto (círculos de papel, frijoles) por equipos.", ajusteGrupo: "Diego y Camila trabajan con material; Mateo comprueba con las tiras antes de responder." },
@@ -346,7 +346,8 @@ export const ANALISIS_DEMO_UNI: Analisis = {
   ],
   planeacion: {
     campoFormativo: "Cálculo I · Ingeniería",
-    aprendizajeEsperado: "Derivadas: regla de la cadena y razón de cambio",
+    contenido: "Derivadas: regla de la cadena y razón de cambio",
+    pda: "Aplica la regla de la cadena para calcular la razón de cambio de una cantidad que depende de otra.",
     sesiones: [
       { dia: "Lunes", actividad: "Repaso de límites: evaluación directa y factorización en 0/0.", ajusteGrupo: "Atender la duda: si sale 0/0, ¿el límite ya es cero?" },
       { dia: "Martes", actividad: "Razón de cambio con tablas: pendiente de la secante y de la tangente.", ajusteGrupo: "Emilio y Ximena presentan sus tablas; Paola revisa la regla del cociente con un ejemplo corto." },

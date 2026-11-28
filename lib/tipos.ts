@@ -52,7 +52,8 @@ export const AnalisisSchema = z.object({
   ),
   planeacion: z.object({
     campoFormativo: z.string(),
-    aprendizajeEsperado: z.string(),
+    contenido: z.string().describe("contenido del programa de la NEM, ej. \"Estudio de los números\""),
+    pda: z.string().describe("Proceso de Desarrollo de Aprendizaje (PDA) del grado que se trabaja en la semana"),
     sesiones: z.array(z.object({ dia: z.string(), actividad: z.string(), ajusteGrupo: z.string() })),
   }),
 });
