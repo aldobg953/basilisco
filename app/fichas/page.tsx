@@ -14,15 +14,61 @@ const ETIQUETA: Record<EstadoError, string> = { persistente: "se repite", supera
 const CONFIRMA = "□ ✓ confirmo  □ ✗ no  □ ? no sé";
 const ESCALA = Array.from({ length: 11 }, (_, i) => i);
 const EJERCICIOS = Array.from({ length: 5 }, (_, i) => i + 1);
+const BOLETO = "flex min-h-[12cm] break-inside-avoid flex-col gap-3 border-b-2 border-dashed border-black p-2 text-black";
+const LETRAS = ["A", "B", "C", "D"];
+
+// Tipos de hoja del selector. Contenido de ejemplo sobre el tema actual; la clave de respuestas nunca se imprime.
+type TipoHoja = "semanal" | "boleto" | "rondas";
+const TIPOS: { id: TipoHoja; etiqueta: string }[] = [
+  { id: "semanal", etiqueta: "Ficha semanal" },
+  { id: "boleto", etiqueta: "Boleto de salida" },
+  { id: "rondas", etiqueta: "Dos rondas" },
+];
+const BOLETO_PREGUNTAS = [
+  "Dibuja un círculo y píntale 1/4.",
+  "¿Cuál es más grande, 1/2 o 1/4? Dibuja y explica.",
+  "Parte una tira en 8 partes iguales y pinta 3/8.",
+];
+const RONDAS = {
+  pregunta: "Una pizza se parte en 4 partes iguales y te comes 1. ¿Qué fracción de la pizza te comiste?",
+  opciones: ["1/4", "1/2", "1/3", "4/1"],
+};
 
 // El registro más reciente por fecha (ISO).
 const masReciente = <T extends { fecha: string }>(xs: T[]): T | undefined =>
   [...xs].sort((x, y) => y.fecha.localeCompare(x.fecha))[0];
 
 const Linea = () => <span className="block h-6 flex-1 border-b border-black" />;
+const fechaHoy = () => new Date().toLocaleDateString("es-MX", { dateStyle: "long" });
+
+const Burbujas = () => (
+  <div className="flex gap-3">
+    {LETRAS.map((l) => (
+      <span key={l} className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-black text-base">
+        {l}
+      </span>
+    ))}
+  </div>
+);
+
+// Encabezado común de todas las hojas: escuela · grupo, título y fecha/nota a la derecha.
+function Encabezado({ titulo, derecha }: { titulo: string; derecha: string }) {
+  return (
+    <header className="flex items-baseline justify-between border-b-2 border-black pb-2">
+      <div>
+        <p className="text-xs">
+          {ESCUELA} · Grupo {GRUPO}
+        </p>
+        <h1 className="text-2xl font-bold">{titulo}</h1>
+      </div>
+      <p className="text-right text-xs">{derecha}</p>
+    </header>
+  );
+}
 
 export default function FichasPage() {
   const [listo, setListo] = useState(false);
+  const [tipo, setTipo] = useState<TipoHoja>("semanal");
   const [sesiones, setSesiones] = useState<SesionClase[]>([]);
   const [revisiones, setRevisiones] = useState<RevisionPapel[]>([]);
   const [analisis, setAnalisis] = useState<Analisis | null>(null);
@@ -59,13 +105,33 @@ export default function FichasPage() {
         >
           🖨 Imprimir fichas
         </button>
+        <div className="flex w-full flex-wrap gap-2">
+          {TIPOS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={tipo === t.id}
+              onClick={() => setTipo(t.id)}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${
+                tipo === t.id ? "border-slate-900 bg-slate-900 text-white" : "border-slate-400 text-slate-700 hover:bg-white"
+              }`}
+            >
+              {t.etiqueta}
+            </button>
+          ))}
+        </div>
       </div>
 
       {!listo && <p className="text-sm text-slate-500">Cargando fichas…</p>}
       {listo &&
+        tipo === "semanal" &&
         ALUMNOS.map((a) => (
           <FichaAlumno key={a.id} a={a} sesiones={sesiones} revisiones={revisiones} analisis={analisis} />
         ))}
+      {listo &&
+        tipo === "boleto" &&
+        ALUMNOS.map((a, i) => <BoletoSalida key={a.id} a={a} cortaPagina={i % 2 === 1} />)}
+      {listo && tipo === "rondas" && ALUMNOS.map((a) => <HojaRondas key={a.id} a={a} />)}
     </div>
   );
 }
@@ -82,7 +148,7 @@ function FichaAlumno({
   analisis: Analisis | null;
 }) {
   // Solo se llama después de cargar en el cliente: no hay desfase de hidratación.
-  const hoy = new Date().toLocaleDateString("es-MX", { dateStyle: "long" });
+  const hoy = fechaHoy();
   const propias = revisiones.filter((r) => r.alumnoId === a.id);
   const anterior = masReciente(propias.filter((r) => r.total > 0));
   const ultima = masReciente(propias);
@@ -96,15 +162,7 @@ function FichaAlumno({
   return (
     <>
       <section className={HOJA}>
-        <header className="flex items-baseline justify-between border-b-2 border-black pb-2">
-          <div>
-            <p className="text-xs">
-              {ESCUELA} · Grupo {GRUPO}
-            </p>
-            <h1 className="text-2xl font-bold">Mi entrenamiento · {a.nombre}</h1>
-          </div>
-          <p className="text-right text-xs">Semana del {hoy}</p>
-        </header>
+        <Encabezado titulo={`Mi entrenamiento · ${a.nombre}`} derecha={`Semana del ${hoy}`} />
 
         <div className="flex flex-wrap justify-between gap-2 text-sm">
           <p>
@@ -180,15 +238,7 @@ function FichaAlumno({
       </section>
 
       <section className={HOJA}>
-        <header className="flex items-baseline justify-between border-b-2 border-black pb-2">
-          <div>
-            <p className="text-xs">
-              {ESCUELA} · Grupo {GRUPO}
-            </p>
-            <h1 className="text-2xl font-bold">Notas de la maestra · {a.nombre}</h1>
-          </div>
-          <p className="text-right text-xs">{MAESTRA}</p>
-        </header>
+        <Encabezado titulo={`Notas de la maestra · ${a.nombre}`} derecha={MAESTRA} />
 
         <div className="space-y-2">
           <h2 className="font-semibold">Hipótesis del error (tú decides)</h2>
@@ -234,5 +284,83 @@ function FichaAlumno({
         </div>
       </section>
     </>
+  );
+}
+
+// Boleto de salida con pronóstico: media hoja por alumno; dos boletos por carta.
+function BoletoSalida({ a, cortaPagina }: { a: Alumno; cortaPagina: boolean }) {
+  return (
+    <section className={cortaPagina ? `${BOLETO} break-after-page` : BOLETO}>
+      <Encabezado titulo={a.nombre} derecha={fechaHoy()} />
+      <p className="text-sm font-semibold">Boleto de salida · {TEMA_ACTUAL}</p>
+      <p className="text-sm">¿Crees que te va a salir? □ Sí □ No sé □ No</p>
+      {BOLETO_PREGUNTAS.map((p, i) => (
+        <div key={p} className="space-y-1">
+          <p className="text-sm">
+            {i + 1}) {p}
+          </p>
+          <Linea />
+          <Linea />
+        </div>
+      ))}
+      <div className="mt-auto space-y-2 text-sm">
+        <p>¿Te salió? □ Sí □ A medias □ No</p>
+        <div className="flex items-end gap-2">
+          <span className="whitespace-nowrap">¿Cómo lo resolviste?</span>
+          <Linea />
+        </div>
+      </div>
+      <footer className="border-t border-black pt-1 text-xs">Es para ver cómo vas, no es calificación.</footer>
+    </section>
+  );
+}
+
+// Hoja de dos rondas (Peer Instruction): una carta por alumno. Sin clave de respuestas.
+function HojaRondas({ a }: { a: Alumno }) {
+  return (
+    <section className={HOJA}>
+      <Encabezado titulo={a.nombre} derecha={fechaHoy()} />
+      <p className="text-sm font-semibold">Dos rondas · {TEMA_ACTUAL}</p>
+      <p className="text-base">{RONDAS.pregunta}</p>
+      <div className="flex flex-wrap gap-4 text-sm">
+        {RONDAS.opciones.map((texto, i) => (
+          <span key={LETRAS[i]}>
+            {LETRAS[i]}) {texto}
+          </span>
+        ))}
+      </div>
+
+      <div className="space-y-2">
+        <p className="font-semibold">Ronda 1 — yo solo/a</p>
+        <Burbujas />
+        <p className="text-sm">¿Qué tan seguro estoy? □ Nada □ Un poco □ Mucho</p>
+      </div>
+
+      <p className="font-semibold">Ahora platica con un compañero (2 minutos)</p>
+
+      <div className="space-y-2">
+        <p className="font-semibold">Ronda 2 — después de platicar</p>
+        <Burbujas />
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-sm">Si cambié de respuesta, fue porque…</p>
+        <Linea />
+        <Linea />
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-sm">Si me equivoqué, yo creo que fue porque…</p>
+        <p className="text-xs italic">Escríbelo antes de ver cualquier pista.</p>
+        <div className="flex items-end gap-2">
+          <Linea />
+          <span className="text-sm">□ No sé</span>
+        </div>
+      </div>
+
+      <footer className="mt-auto border-t border-black pt-2 text-xs">
+        Tu maestra lo usa para ver cómo piensas, no es calificación.
+      </footer>
+    </section>
   );
 }
