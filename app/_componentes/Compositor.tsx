@@ -1,9 +1,9 @@
 "use client";
 // Compositor del maestro: una caja de órdenes ("Arma una ficha para…") que devuelve un borrador editable.
 // Contrato en app/_lib/compositor.ts; la ruta es POST /api/componer. Sin conexión ofrece un ejemplo con lo que ya hay en el panel.
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { Boton, Cargando, Icono, SkeletonTexto, Tarjeta } from "@/components/ui";
+import { Boton, Cargando, Icono, SkeletonTexto } from "@/components/ui";
 import { ALUMNOS, ESCUELA, GRUPO, GRUPO_UNI, nombreDe, nombreDeUni } from "@/lib/grupo";
 import type { Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
 import {
@@ -28,6 +28,8 @@ type Props = {
   onUsarMision?: (alumnoId: string, mision: Mision) => void;
 };
 
+type Mensaje = { id: string; rol: "maestra" | "si"; texto: string; borradorId?: string };
+
 const TIPO: Record<Borrador["tipo"], { nombre: string; icono: string }> = {
   ficha: { nombre: "Ficha", icono: "edit_note" },
   mensaje: { nombre: "Mensaje", icono: "send" },
@@ -37,8 +39,6 @@ const TIPO: Record<Borrador["tipo"], { nombre: string; icono: string }> = {
   respuesta: { nombre: "Respuesta", icono: "description" },
 };
 
-const campo =
-  "w-full rounded-md border border-hueso-300 bg-white px-3 py-2 text-chico text-rey-950 outline-none transition-[border-color,box-shadow] focus:border-rey-500 focus:shadow-[0_0_0_3px_var(--color-rey-100)]";
 const sinTildes = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const nuevoId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Date.now().toString(36));
 
@@ -109,6 +109,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
   const grupo = uni ? GRUPO_UNI.alumnos : ALUMNOS;
   const nombre = uni ? nombreDeUni : nombreDe;
   const [texto, setTexto] = useState("");
+  const [ultima, setUltima] = useState("");
   const [estado, setEstado] = useState<"reposo" | "cargando" | "error">("reposo");
   const [lento, setLento] = useState(false);
   const [error, setError] = useState("");
@@ -116,6 +117,10 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
   const [borrador, setBorrador] = useState<Borrador | null>(null);
   const [guardados, setGuardados] = useState<Borrador[]>([]);
   const [aviso, setAviso] = useState("");
+  const [abierto, setAbierto] = useState(false);
+  const [verGuardados, setVerGuardados] = useState(false);
+  const [mensajes, setMensajes] = useState<Mensaje[]>([]);
+  const finRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setGuardados(leerBorradores()), []);
   useEffect(() => {
@@ -123,6 +128,15 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
     const t = setTimeout(() => setLento(true), 12000);
     return () => clearTimeout(t);
   }, [estado]);
+  useEffect(() => {
+    finRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [mensajes, estado]);
+  useEffect(() => {
+    if (!abierto) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [abierto]);
   useEffect(() => {
     if (!aviso) return;
     const t = setTimeout(() => setAviso(""), 2200);
@@ -148,7 +162,10 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
   async function pedir(orden: string) {
     const instruccion = orden.trim();
     if (!instruccion || estado === "cargando") return;
-    setTexto(instruccion);
+    setAbierto(true);
+    setMensajes((m) => [...m, { id: nuevoId(), rol: "maestra", texto: instruccion }]);
+    setTexto("");
+    setUltima(instruccion);
     setEstado("cargando");
     setError("");
     setBorrador(null);
@@ -171,15 +188,17 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
   }
 
   function mostrar(m: BorradorModelo, instruccion: string) {
+    const b = m.bloques.length || m.tipo !== "respuesta" ? { ...m, id: nuevoId(), instruccion, creado: new Date().toISOString() } : null;
     setRespuesta(m.respuesta);
-    setBorrador(m.bloques.length || m.tipo !== "respuesta" ? { ...m, id: nuevoId(), instruccion, creado: new Date().toISOString() } : null);
+    setBorrador(b);
+    setMensajes((x) => [...x, { id: nuevoId(), rol: "si", texto: m.respuesta, borradorId: b?.id }]);
   }
 
   function verEjemplo() {
     if (!analisis?.reportes.length) return setError("Todavía no hay diagnóstico para armar un ejemplo.");
     const base = alumnoId ? { ...analisis, reportes: analisis.reportes.filter((r) => r.alumnoId === alumnoId) } : analisis;
     if (!base.reportes.length) return setError("Todavía no hay diagnóstico para armar un ejemplo.");
-    mostrar(armarEjemplo(texto, base, nombre, grupo.map((x) => x.id)), texto.trim() || "Ejemplo");
+    mostrar(armarEjemplo(ultima, base, nombre, grupo.map((x) => x.id)), ultima || "Ejemplo");
     setEstado("reposo");
     setError("");
   }
@@ -238,168 +257,234 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
 
   // Un mensaje se manda tal cual: sin título ni etiqueta "Mensaje:" delante.
   const textoPlano = (b: Borrador) => (b.tipo === "mensaje" ? b.bloques.map((x) => x.texto).join("\n\n") : textoDeBorrador(b));
-  const info = borrador ? TIPO[borrador.tipo] : null;
   const conEvidencia = borrador?.tipo === "ficha" || borrador?.tipo === "mision";
   const paraQuien = borrador?.alumnoIds.length ? borrador.alumnoIds.map(nombre).join(", ") : "Todo el grupo";
 
-  return (
-    <section aria-label="Pídele algo a Sinapsis" className="space-y-4 print:hidden">
-      <div className="space-y-3">
-        <form
-          onSubmit={enviar}
-          className="flex items-center gap-2 rounded-2xl bg-white py-2 pr-2 pl-5 ring-1 ring-black/[0.08] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] transition-shadow focus-within:ring-black/[0.14] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-16px_rgb(0_0_0/0.18)]"
+  const caja = (
+    <form
+      onSubmit={enviar}
+      className="flex items-center gap-2 rounded-2xl bg-white py-2 pr-2 pl-5 ring-1 ring-black/[0.08] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] transition-shadow focus-within:ring-black/[0.14]"
+    >
+      <input
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        placeholder={mensajes.length ? "Escribe un mensaje…" : "Pídele algo a Sinapsis…"}
+        aria-label="Pídele algo a Sinapsis"
+        className="h-11 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-rey-950 placeholder:text-granito-400 focus:outline-none focus-visible:outline-none focus-visible:shadow-none"
+      />
+      <button
+        type="submit"
+        disabled={!texto.trim() || estado === "cargando"}
+        aria-label="Enviar"
+        className="boton-plastico grid size-10 shrink-0 place-items-center rounded-full disabled:opacity-35"
+      >
+        <Icono nombre="arrow_upward" tamano={20} />
+      </button>
+    </form>
+  );
+  const chips = (
+    <div className="flex flex-wrap gap-1.5">
+      {sugerencias.map((s) => (
+        <button
+          key={s.etiqueta}
+          type="button"
+          disabled={estado === "cargando"}
+          onClick={() => pedir(s.orden)}
+          className="rounded-full bg-hueso-50 px-3 py-1.5 text-[0.8125rem] text-granito-600 transition-colors hover:bg-hueso-200 hover:text-rey-950 disabled:opacity-45"
         >
-          <input
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            placeholder="Pídele algo a Sinapsis…"
-            aria-label="Pídele algo a Sinapsis"
-            className="h-11 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-rey-950 placeholder:text-granito-400 focus:outline-none focus-visible:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={!texto.trim() || estado === "cargando"}
-            aria-label={estado === "cargando" ? "Armando" : "Pedir"}
-            className="boton-plastico grid size-10 shrink-0 place-items-center rounded-full disabled:opacity-35"
-          >
-            <Icono nombre={estado === "cargando" ? "progress_activity" : "arrow_upward"} tamano={20} className={estado === "cargando" ? "animate-spin" : ""} />
-          </button>
-        </form>
-        <div className="flex flex-wrap gap-1.5 pl-1">
-          {sugerencias.map((s) => (
-            <button
-              key={s.etiqueta}
-              type="button"
-              disabled={estado === "cargando"}
-              onClick={() => pedir(s.orden)}
-              className="rounded-full bg-hueso-50 px-3 py-1.5 text-[0.8125rem] text-granito-600 transition-colors hover:bg-hueso-200 hover:text-rey-950 disabled:opacity-45"
-            >
-              {s.etiqueta}
+          {s.etiqueta}
+        </button>
+      ))}
+    </div>
+  );
+
+  return (
+    <section aria-label="Pídele algo a Sinapsis" className="print:hidden">
+      {/* En la página: solo la caja. Al pedir algo, se abre la conversación a la derecha. */}
+      <div className="space-y-3">
+        {caja}
+        <div className="flex items-center justify-between gap-3 pl-1">
+          {chips}
+          {mensajes.length > 0 && !abierto && (
+            <button type="button" onClick={() => setAbierto(true)} className="inline-flex shrink-0 items-center gap-1 text-chico font-medium text-rey-600 hover:underline">
+              <Icono nombre="chat" tamano={16} /> Ver conversación
             </button>
-          ))}
+          )}
         </div>
       </div>
 
-      {estado === "cargando" && (
-        <Cargando texto="Armando el borrador…" className="space-y-3 rounded-tarjeta bg-hueso-50 p-5">
-          <p className="text-chico text-granito-600">
-            Armando el borrador…{lento ? " Un poco más…" : ""}
-          </p>
-          <SkeletonTexto lineas={4} />
-        </Cargando>
-      )}
+      {abierto &&
+        createPortal(
+          <div className="fixed inset-0 z-50 flex justify-end print:hidden">
+            <button type="button" aria-label="Cerrar" onClick={() => setAbierto(false)} className="absolute inset-0 bg-black/10" />
+            <aside
+              role="dialog"
+              aria-label="Conversación con Sinapsis"
+              className="relative flex h-full w-full max-w-[30rem] flex-col bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_24px_64px_-24px_rgb(0_0_0/0.25)]"
+            >
+              <header className="flex h-14 shrink-0 items-center justify-between border-b border-hueso-300 px-5">
+                <p className="flex items-center gap-2 text-[0.9375rem] font-medium text-rey-950">
+                  <span className="grid size-7 place-items-center rounded-full bg-rey-600 text-[0.6875rem] font-bold text-white">SI</span>
+                  Sinapsis
+                </p>
+                <div className="flex items-center gap-1">
+                  {guardados.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setVerGuardados((v) => !v)}
+                      aria-pressed={verGuardados}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] text-granito-600 hover:bg-hueso-50"
+                    >
+                      <Icono nombre="bookmark" tamano={16} /> Guardados {guardados.length}
+                    </button>
+                  )}
+                  <button type="button" onClick={() => setAbierto(false)} className="grid size-8 place-items-center rounded-full text-granito-500 hover:bg-hueso-50">
+                    <Icono nombre="close" tamano={20} etiqueta="Cerrar" />
+                  </button>
+                </div>
+              </header>
 
-      {estado === "error" && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-tarjeta bg-hueso-50 p-4 text-chico text-rey-950">
-          <span className="flex min-w-0 items-start gap-2">
-            <Icono nombre="error" tamano={18} className="mt-px text-ambar-700" />
-            {error}
-          </span>
-          <span className="flex gap-2">
-            <Boton tamano="chico" variante="secundario" onClick={() => pedir(texto)}>
-              Reintentar
-            </Boton>
-            <Boton tamano="chico" variante="fantasma" onClick={verEjemplo}>
-              Ver un ejemplo
-            </Boton>
-          </span>
-        </div>
-      )}
+              {verGuardados && (
+                <ul className="max-h-56 shrink-0 overflow-y-auto border-b border-hueso-300 bg-hueso-50 px-3 py-2">
+                  {guardados.map((g) => (
+                    <li key={g.id} className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBorrador(g);
+                          setMensajes((m) => [...m, { id: nuevoId(), rol: "si", texto: "", borradorId: g.id }]);
+                          setVerGuardados(false);
+                        }}
+                        className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-white"
+                      >
+                        <Icono nombre={TIPO[g.tipo].icono} tamano={16} className="text-granito-400" />
+                        <span className="truncate text-chico text-rey-950">{g.titulo}</span>
+                      </button>
+                      <button type="button" onClick={() => quitar(g.id)} className="grid size-7 place-items-center rounded-full text-granito-400 hover:bg-white">
+                        <Icono nombre="close" tamano={16} etiqueta={`Quitar ${g.titulo}`} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-      {respuesta && estado !== "cargando" && <p className="text-chico text-granito-700">{respuesta}</p>}
+              <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5">
+                {mensajes.length === 0 && (
+                  <div className="pt-10 text-center">
+                    <p className="text-[1.125rem] font-medium text-rey-950">¿Qué necesitas?</p>
+                    <div className="mt-4 flex justify-center">{chips}</div>
+                  </div>
+                )}
+                {mensajes.map((m, k) => {
+                  const esUltimo = k === mensajes.length - 1;
+                  if (m.rol === "maestra")
+                    return (
+                      <div key={m.id} className="flex justify-end">
+                        <p className="max-w-[85%] rounded-2xl rounded-br-md bg-rey-600 px-4 py-2.5 text-[0.9375rem] text-white">{m.texto}</p>
+                      </div>
+                    );
+                  const b = m.borradorId && borrador?.id === m.borradorId ? borrador : null;
+                  const inf = b ? TIPO[b.tipo] : null;
+                  return (
+                    <div key={m.id} className="space-y-2">
+                      {m.texto && <p className="max-w-[92%] text-[0.9375rem] leading-relaxed text-rey-950">{m.texto}</p>}
+                      {b && inf && esUltimo && (
+                        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.08]">
+                          <div className="flex items-center justify-between gap-2 border-b border-hueso-300 px-4 py-2.5">
+                            <span className="inline-flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
+                              <Icono nombre={inf.icono} tamano={16} />
+                              {inf.nombre}, {paraQuien}
+                            </span>
+                            {aviso && <span className="text-[0.8125rem] text-granito-500" role="status">{aviso}</span>}
+                          </div>
+                          <div className="space-y-3 px-4 py-3">
+                            <input
+                              value={b.titulo}
+                              onChange={(e) => cambiar((x) => ({ ...x, titulo: e.target.value }))}
+                              aria-label="Título"
+                              className="w-full bg-transparent text-[1rem] font-medium text-rey-950 focus:outline-none"
+                            />
+                            {b.bloques.map((bl, i) => (
+                              <label key={i} className="block">
+                                <span className="mb-0.5 block text-[0.75rem] text-granito-500">{bl.etiqueta}</span>
+                                <textarea
+                                  className="w-full resize-none rounded-lg bg-hueso-50 px-3 py-2 text-chico leading-relaxed text-rey-950 focus:bg-white focus:ring-1 focus:ring-black/[0.1] focus:outline-none"
+                                  rows={Math.min(8, Math.max(2, Math.ceil(bl.texto.length / 52)))}
+                                  value={bl.texto}
+                                  onChange={(e) =>
+                                    cambiar((x) => ({ ...x, bloques: x.bloques.map((y, j) => (j === i ? { ...y, texto: e.target.value } : y)) }))
+                                  }
+                                />
+                              </label>
+                            ))}
+                          </div>
+                          <div className="flex flex-wrap gap-1.5 border-t border-hueso-300 bg-hueso-50/60 px-3 py-2.5">
+                            <Boton tamano="chico" onClick={guardar} icono={<Icono nombre="check" />}>
+                              Guardar
+                            </Boton>
+                            {b.tipo === "mensaje" && (
+                              <Boton
+                                tamano="chico"
+                                variante="secundario"
+                                href={`https://wa.me/?text=${encodeURIComponent(textoPlano(b))}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                icono={<Icono nombre="send" />}
+                              >
+                                WhatsApp
+                              </Boton>
+                            )}
+                            {b.tipo === "mision" && b.alumnoIds.length === 1 && onUsarMision && (
+                              <Boton tamano="chico" variante="secundario" onClick={usarComoMision} icono={<Icono nombre="flag" />}>
+                                Usar como misión
+                              </Boton>
+                            )}
+                            {b.tipo !== "mensaje" && (
+                              <Boton tamano="chico" variante="secundario" onClick={imprimir} icono={<Icono nombre="print" />}>
+                                Imprimir
+                              </Boton>
+                            )}
+                            <Boton tamano="chico" variante="fantasma" onClick={copiar}>
+                              Copiar
+                            </Boton>
+                          </div>
+                        </div>
+                      )}
+                      {m.borradorId && !esUltimo && (
+                        <p className="inline-flex items-center gap-1.5 rounded-full bg-hueso-50 px-3 py-1 text-[0.8125rem] text-granito-500">
+                          <Icono nombre="description" tamano={15} /> Borrador anterior
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+                {estado === "cargando" && (
+                  <Cargando texto="Armando el borrador…" className="space-y-2">
+                    <p className="text-chico text-granito-500">Escribiendo…{lento ? " un poco más" : ""}</p>
+                    <SkeletonTexto lineas={3} />
+                  </Cargando>
+                )}
+                {estado === "error" && (
+                  <div role="alert" className="space-y-2">
+                    <p className="text-[0.9375rem] text-rey-950">{error}</p>
+                    <div className="flex gap-2">
+                      <Boton tamano="chico" variante="secundario" onClick={() => pedir(ultima)}>
+                        Reintentar
+                      </Boton>
+                      <Boton tamano="chico" variante="fantasma" onClick={verEjemplo}>
+                        Ver un ejemplo
+                      </Boton>
+                    </div>
+                  </div>
+                )}
+                <div ref={finRef} />
+              </div>
 
-      {borrador && info && estado !== "cargando" && (
-        <Tarjeta relleno="amplio" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="inline-flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
-              <Icono nombre={info.icono} tamano={16} className="text-granito-400" />
-              {info.nombre}, {paraQuien}
-            </p>
-            {aviso && <span className="text-[0.8125rem] text-granito-500" role="status">{aviso}</span>}
-          </div>
-          <input
-            value={borrador.titulo}
-            onChange={(e) => cambiar((x) => ({ ...x, titulo: e.target.value }))}
-            aria-label="Título"
-            className={`${campo} text-[1.0625rem] font-medium`}
-          />
-          {borrador.bloques.map((bl, i) => (
-            <label key={i} className="block">
-              <span className="mb-1 block text-[0.8125rem] text-granito-500">{bl.etiqueta}</span>
-              <textarea
-                className={campo}
-                rows={Math.min(10, Math.max(2, Math.ceil(bl.texto.length / 70)))}
-                value={bl.texto}
-                onChange={(e) =>
-                  cambiar((x) => ({ ...x, bloques: x.bloques.map((y, j) => (j === i ? { ...y, texto: e.target.value } : y)) }))
-                }
-              />
-            </label>
-          ))}
-          <div className="flex flex-wrap gap-2 border-t border-hueso-300 pt-4">
-            <Boton onClick={guardar} icono={<Icono nombre="check" />}>
-              Guardar
-            </Boton>
-            {borrador.tipo === "mensaje" && (
-              <Boton
-                variante="secundario"
-                href={`https://wa.me/?text=${encodeURIComponent(textoPlano(borrador))}`}
-                target="_blank"
-                rel="noreferrer"
-                icono={<Icono nombre="send" />}
-              >
-                Enviar por WhatsApp
-              </Boton>
-            )}
-            {borrador.tipo === "mision" && borrador.alumnoIds.length === 1 && onUsarMision && (
-              <Boton variante="secundario" onClick={usarComoMision} icono={<Icono nombre="flag" />}>
-                Usar como misión
-              </Boton>
-            )}
-            {borrador.tipo !== "mensaje" && (
-              <Boton variante="secundario" onClick={imprimir} icono={<Icono nombre="print" />}>
-                Imprimir
-              </Boton>
-            )}
-            <Boton variante="fantasma" onClick={copiar}>
-              Copiar
-            </Boton>
-            <Boton variante="fantasma" onClick={() => { setBorrador(null); setRespuesta(""); }}>
-              Descartar
-            </Boton>
-          </div>
-        </Tarjeta>
-      )}
-
-      {guardados.length > 0 && (
-        <div>
-          <h3 className="mb-2 text-[0.9375rem] font-medium text-rey-950">Borradores guardados</h3>
-          <ul className="rounded-tarjeta bg-hueso-50 px-4">
-            {guardados.slice(0, 6).map((g) => (
-              <li key={g.id} className="flex items-center justify-between gap-3 border-b border-hueso-300 py-2 last:border-b-0">
-                <button
-                  type="button"
-                  onClick={() => { setBorrador(g); setRespuesta(""); setEstado("reposo"); }}
-                  className="flex min-w-0 flex-1 items-center gap-2 text-left hover:underline"
-                >
-                  <Icono nombre={TIPO[g.tipo].icono} tamano={16} className="text-granito-400" />
-                  <span className="truncate text-chico text-rey-950">{g.titulo}</span>
-                  <span className="hidden shrink-0 text-[0.8125rem] text-granito-500 sm:inline">
-                    {new Date(g.creado).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => quitar(g.id)}
-                  className="grid size-8 shrink-0 place-items-center rounded-boton text-granito-500 hover:bg-hueso-200"
-                >
-                  <Icono nombre="close" tamano={18} etiqueta={`Quitar ${g.titulo}`} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+              <div className="shrink-0 border-t border-hueso-300 p-4">{caja}</div>
+            </aside>
+          </div>,
+          document.body,
+        )}
 
       {borrador && createPortal(
         <div className="cmp-impresion p-2 text-black">
