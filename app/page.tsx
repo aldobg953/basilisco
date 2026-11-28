@@ -123,6 +123,9 @@ export default function Panel() {
             <button onClick={reiniciar} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-white">
               Reiniciar demo
             </button>
+            <Link href="/fichas" className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white">
+              🖨 Fichas de entrenamiento
+            </Link>
             <button
               onClick={analizar}
               disabled={cargando}
