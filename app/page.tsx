@@ -235,7 +235,7 @@ function HojasImprimibles({ reportes }: { reportes: Reporte[] }) {
   return (
     <div className="hidden print:block">
       {reportes.map((r) => (
-        <section key={r.alumnoId} className="flex min-h-[25cm] break-after-page flex-col gap-4 p-2 text-black">
+        <section key={r.alumnoId} className="flex min-h-[25cm] break-after-page flex-col gap-4 p-2 text-black last:break-after-auto print:min-h-[31cm] print:gap-3 print:[zoom:0.8]">
           <header className="flex items-baseline justify-between border-b-2 border-black pb-2">
             <div>
               <p className="text-xs">

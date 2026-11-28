@@ -264,7 +264,7 @@ function ExpedienteAlumno() {
 
         <Seccion titulo="Lo que sigue">
           {mision ? (
-            <div className="rounded-[6px] bg-hueso-50 p-4 print:border print:border-hueso-300 print:bg-white">
+            <div className="rounded-[6px] bg-hueso-50 p-4 print:break-inside-avoid print:border print:border-hueso-300 print:bg-white">
               <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
                 <Icono nombre="flag" tamano={16} />
                 Misión, unos {MINUTOS_MISION} minutos
