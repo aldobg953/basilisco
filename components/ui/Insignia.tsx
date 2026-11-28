@@ -33,14 +33,12 @@ export function Insignia({
   tono,
   icono,
   cuadrante,
-  mayusculas,
   className,
   children,
 }: {
   tono?: TonoInsignia;
   icono?: ReactNode;
   cuadrante?: Cuadrante;
-  mayusculas?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -51,7 +49,6 @@ export function Insignia({
       className={cx(
         "inline-flex h-6 items-center gap-1.5 rounded-full text-xs leading-none font-medium whitespace-nowrap",
         i ? "pr-2.5 pl-2" : "px-2.5",
-        mayusculas && "text-[0.6875rem] font-semibold tracking-[0.1em] uppercase",
         tonos[t],
         className,
       )}

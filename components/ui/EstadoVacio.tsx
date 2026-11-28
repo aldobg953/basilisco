@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
-import { Trama } from "./Trama";
 
 /** Viñeta de la cumbre: cresta a tinta, sendero punteado y banderín con la chispa. 120 × 72. */
 function Cumbre() {
@@ -42,11 +41,10 @@ export function EstadoVacio({
     <div
       className={cx(
         "relative isolate flex flex-col items-center overflow-hidden text-center",
-        compacto ? "gap-2 px-6 py-8" : "gap-4 rounded-tarjeta border border-dashed border-hueso-400 bg-hueso-50/60 px-6 py-12",
+        compacto ? "gap-2 px-6 py-8" : "gap-4 rounded-tarjeta bg-hueso-50 px-6 py-12 shadow-lamina",
         className,
       )}
     >
-      {!compacto && <Trama desvanecer="radial" opacidad={0.14} className="-z-10" />}
       {!compacto && ilustracion !== null && (ilustracion ?? <Cumbre />)}
       <div className="max-w-[44ch]">
         <p className={cx("text-rey-950", compacto ? "text-chico font-medium" : "text-xl font-normal tracking-[-0.02em]")}>{titulo}</p>

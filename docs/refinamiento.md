@@ -5,7 +5,7 @@ La marca no cambia (azul rey sobre hueso, chispa lago, Inter 300, trama y sierra
 ## 1. Tipografía
 - **Números tabulares en todo dato.** `text-sm` → `text-sm tabular`. Las columnas no bailan. Ref.: franja de Pedidos de [Shopify](https://mobbin.com/screens/fb87b68d-8192-495b-913b-e103e73aa7bb) · `img/dashboard-page.png`.
 - **KPI grande en peso light, no bold.** `text-2xl font-bold` → `text-[2rem] font-light tracking-[-0.035em] leading-none tabular`. Denominador en gris: `4 <span class="text-xl text-granito-500">/ 5</span>`. Ref.: `img/credit-card-app.jpg`.
-- **Etiquetas de sección.** `text-xs uppercase tracking-wide font-semibold` → `etiqueta text-lago-700` (12 px · 600 · +0.14em). Ref.: etiqueta sobre titular de [Clerk](https://mobbin.com/sites/sections/b436bf62-4f27-4137-9d4b-2f78e6b432a5).
+- **Etiqueta en MAYÚSCULAS: una por sección, nada más.** `etiqueta text-lago-700` va solo arriba del titular de sección. Títulos de tarjeta, estados ("Listo"), ejes y chips van en oración. Ref.: [Clerk](https://mobbin.com/sites/sections/b436bf62-4f27-4137-9d4b-2f78e6b432a5).
 - **Títulos de tarjeta.** `text-lg font-semibold` → `text-[0.9375rem] font-semibold tracking-[-0.015em]`. El 300 grande se reserva para los titulares de sección (`<EncabezadoSeccion>`).
 - **Saltos de línea equilibrados:** ya es global (`h1–h4 { text-wrap: balance }` y `p { text-wrap: pretty }`). Ref.: `frames/balanced-line-breaks.jpg`.
 
@@ -34,8 +34,8 @@ La marca no cambia (azul rey sobre hueso, chispa lago, Inter 300, trama y sierra
 - **Delta en chip** junto al número (`↑ +1`, en lago si es bueno y en granito si no). Nunca rojo: el ámbar es solo para el rezago. Ref.: `img/dashboard-page.png`.
 - **Sparkline de 72×28** con el último punto como chispa. Ref.: [Shopify · Home](https://mobbin.com/screens/f18701c2-d09a-43a9-a3ba-f060475c638e).
 - **Barra con lo pendiente achurado:** `h-2 bg-slate-200` → `<Progreso>`, con lo hecho sólido y lo que falta en diagonal (`achurado`). La variante `rezago` es ámbar. Ref.: `img/credit-card-app.jpg` › Card Limits.
-- **Conteo al entrar:** `<Metrica contar>`, solo en KPIs del **grupo** y una sola vez. Los datos de un alumno no se animan (regla de marca). Ref.: `frames/charts-kpi-animations.jpg`.
-- **Racha en chispas ✦, no en 🔥.** Un día fallido queda en guion punteado, sin rojo ni culpa: `<Racha>`. Ref.: `img/calendar-app.jpg`.
+- **Los números no cuentan al entrar.** Lo pedía `frames/charts-kpi-animations.jpg`, pero el conteo es un tic de plantilla y la marca prohíbe animar números; se quitó. Lo que sí entra es el llenado de la barra.
+- **Racha con palabras:** "2 días seguidos", sin fuego ni chispa. Día hecho lleno de lago, hoy en tinta, día fallido achurado, sin rojo ni culpa y sin palomitas en círculos: `<Racha>`. Ref.: `img/calendar-app.jpg`.
 
 ## 6. Vacíos, carga y toasts
 - **Vacío = qué pasa + siguiente paso + un botón.** `"No hay datos"` → `<EstadoVacio titulo="Todavía no hay clases grabadas" accion={…}>`, con la viñeta de la cumbre y trama tenue. Ref.: [Shopify · Metaobjects](https://mobbin.com/screens/ff7792e0-ec4c-49fe-9209-23dcddc183fa).
@@ -45,22 +45,37 @@ La marca no cambia (azul rey sobre hueso, chispa lago, Inter 300, trama y sierra
 
 ## 7. Controles nuevos
 - **Pestañas en píldora** con indicador que se desliza: `<TabsPill>`. La variante `flotante` es la tab bar oscura para móvil. Ref.: `img/calendar-admin.jpg`, `img/credit-card-app.jpg`.
-- **Botón que se vuelve campo:** `<BotonSubir>` ("Subir foto de la misión" → foto + nota + Enviar, con rebote `ease-rebote`). Ref.: `frames/notify-me-bouncy.jpg`.
-- **Chips sin borde ni punto:** solo relleno (`<Insignia tono="lago">Firmado</Insignia>`). `border border-… px-2 rounded` → `<Insignia>`. Ref.: `img/calendar-admin.jpg`.
+- **Botón que se vuelve campo:** `<BotonSubir>` ("Subir foto de la misión" → foto + nota + Enviar). Crece con `ease-subida`, **sin rebote**. Ref.: `frames/notify-me-bouncy.jpg`.
+- **Chips sin borde, sin punto y en oración:** solo relleno (`<Insignia tono="lago">Firmado</Insignia>`). Ref.: `img/calendar-admin.jpg`.
 
 ## 8. Iconografía
-- SVG de trazo de 1.5 px a 16 px y `currentColor`. `[&_svg]:size-4` ya viene en `<Boton>`.
-- **Quita los emojis de la navegación** (🎙 📄): rompen el grabado. Úsalos solo en el copy de una misión (🍕), nunca como ícono de UI.
+- **Un solo set:** `<Icono nombre="…">` (Material Symbols Rounded, regla #2 de `AGENTS.md`). Cero emojis, también en el copy de las misiones. Los únicos SVG propios son la marca: `Sierra`, `Trama`, `Chispa`, `GlifoCuadrante` y la viñeta de la cumbre.
+- Ícono solo donde explica algo (descargar, cámara, editar). No en cada botón ni dentro de un cuadrito teñido.
 - **Estilo de alumno = ícono propio:** `<GlifoCuadrante cuadrante={q}>` (cumbre con chispa, mitad puntos y mitad renglones, rombo con voz y papel roto, cuadro achurado con mirilla). En chip: `<Insignia cuadrante={q}>`. En Word e impresión sigue el texto ▲ ◐ ◇ ■ (`CUADRANTES[q].glifo`).
 
 ## 9. Microcopy de coach
 - Sobre el alumno, no sobre el sistema. `"Error al procesar"` → `"No pude leer esta hoja. ¿Le tomas otra foto con más luz?"`.
-- En éxitos, hablar de la subida: `"Guardado"` → `"¡Tramo registrado! Un paso más cerca de la cumbre."`.
+- En éxitos, el dato concreto y sin signos de admiración: `"¡Guardado con éxito!"` → `"Tramo registrado. Diego ya va en el 4 de 4."`.
 - En ayuda, decir cuánto falta: `"Cargando…"` → `"Leyendo 5 hojas… suele tardar 20 segundos."`.
 - Cuando la maestra decide: `"Tú decides; Sinapsis solo propone."`.
 
 ## 10. Trama y sierra sin saturar
 - **Una trama por pantalla y siempre desvanecida** (`<Trama desvanecer="radial|esquina|abajo">`, opacidad 0.14–0.3). Nunca detrás de tablas ni números. Ref.: fondo de circuito de [Clerk](https://mobbin.com/sites/sections/f3e8e9dd-4753-4d37-b38f-d4ad653771a6), que se desvanece hacia el centro.
 - **`<Sierra>` solo en tres lugares:** cierre del héroe, bloque de misión (`tono="noche" ruta progreso`) y pie. Las curvas de nivel se dibujan una vez al entrar.
-- **Una sola chispa animada por pantalla** (`chispa="animada"`); las demás, quietas.
-- El grano (`grano`) va en bloques grandes; en tarjetas de datos, nunca.
+- **La chispa no es un ícono de "inteligente".** Una sola por pantalla, en el momento de logro (la cumbre de la misión). Nunca junto a una etiqueta, un número o un botón.
+- El grano viene apagado (`grano` es opcional): solo en el héroe.
+
+## 11. Anti-slop: lo que delata una plantilla generada
+Auditoría contra las listas públicas de "tells": [checklist unslop (20 trucos)](https://www.murphmaxxing.com/vault/20-ui-tricks-fix-ai-slop-website), [catálogo avoid-ai-design](https://github.com/funboy322/avoid-ai-design), [sameness-lint](https://dev.to/polydraft/every-vibe-coded-site-looks-the-same-i-wrote-a-linter-for-the-default-look-2g0p), [SCALR, 20 señales](https://scalr.sg/blog/20-signs-a-website-was-made-by-ai/) y la [guía de estética de Anthropic](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics).
+
+**Ya corregido en las primitivas:** conteo de números, rebote, chispa como sparkle junto a texto, palomitas en círculos teñidos, íconos dentro de cuadritos, MAYÚSCULAS espaciadas por todos lados, monoespaciada decorativa, cadenas "A · B · C", flechas pegadas a los CTA, grano encima de todo y SVG mezclados con otro set de íconos.
+
+**Reglas para las páginas:**
+- Nada de degradados (ni en fondos ni en texto), brillos de color, orbes, `backdrop-blur` ni modo oscuro que nadie pidió.
+- Un botón primario por vista; el resto, secundario o fantasma. Sin "Comenzar" genérico: el verbo de la tarea ("Grabar mi clase").
+- Sin cifras inventadas ni "+10,000 maestros". Cada número dice de dónde sale (`ayuda` en `<Metrica>`).
+- Sin palabras de folleto: transforma, potencia, revoluciona, sin esfuerzo, de otro nivel. Una frase concreta sobre el niño.
+- No todo entra con fade-up y no toda tarjeta se levanta al hover: solo la que se puede abrir.
+- Secciones con ritmo distinto (`space-y-16` entre secciones, `gap-6` entre tarjetas, `gap-2` dentro).
+
+**Riesgo consciente:** Inter y el papel beige aparecen en esas listas (Inter como "la fuente por defecto" y el "crema + acento" como el gusto genérico que llegó después del morado). Se quedan porque son la marca. Lo que nos separa de la plantilla es el grabado: tinta azul rey, puntillismo, la sierra con curvas de nivel y los glifos de Voz × Papel. Si una pantalla no tiene nada de eso, se ve genérica.

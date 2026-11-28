@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
-import { NumeroAnimado } from "./NumeroAnimado";
 
 export type Delta = {
   /** Texto ya formateado: "+2", "12 %", "−1". */
@@ -31,14 +30,14 @@ function Sparkline({ serie, descripcion }: { serie: number[]; descripcion: strin
     <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={descripcion} className="shrink-0 overflow-visible">
       <path d={area} className="fill-rey-600/[0.07]" />
       <path d={linea} fill="none" className="stroke-rey-600" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={ux} cy={uy} r="3" className="fill-lago-400 stroke-rey-600" strokeWidth="1" />
+      <circle cx={ux} cy={uy} r="3" className="fill-rey-600 stroke-hueso-50" strokeWidth="1.5" />
     </svg>
   );
 }
 
 /**
  * KPI estilo Shopify: etiqueta arriba, número grande tabular, delta en chip y sparkline opcional.
- * Los números NO se animan (regla de marca).
+ * Los números NO se animan ni cuentan (regla de marca; el conteo al entrar es un tic de plantilla).
  */
 export function Metrica({
   etiqueta,
@@ -49,7 +48,6 @@ export function Metrica({
   serie,
   ayuda,
   sola,
-  contar,
   className,
 }: {
   etiqueta: ReactNode;
@@ -63,8 +61,6 @@ export function Metrica({
   ayuda?: string;
   /** Fuera de `FranjaMetricas` pon `sola` para que sea su propia lista `<dl>` (HTML válido). */
   sola?: boolean;
-  /** Cuenta de 0 al valor al entrar. Solo KPIs agregados del grupo; nunca datos de un alumno. */
-  contar?: boolean;
   className?: string;
 }) {
   const Envoltura = sola ? "dl" : "div";
@@ -84,7 +80,7 @@ export function Metrica({
       <dd className="flex items-end justify-between gap-3">
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="tabular text-[2rem] leading-none font-light tracking-[-0.035em] text-rey-950">
-            {contar && typeof valor === "number" ? <NumeroAnimado valor={valor} /> : texto}
+            {texto}
             {de !== undefined && <span className="text-xl text-granito-500"> / {de}</span>}
             {unidad && <span className="ml-0.5 text-base font-normal tracking-normal text-granito-600">{unidad}</span>}
           </span>

@@ -73,10 +73,7 @@ export function EdicionEnLinea({
           aria-label={`Editar ${titulo}`}
           className="grid size-8 shrink-0 place-items-center rounded-full text-granito-500 opacity-100 transition-opacity hover:bg-hueso-200 hover:text-rey-950 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 [@media(hover:none)]:opacity-100"
         >
-          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
-            <path d="M10.5 2.5 13.5 5.5 5.5 13.5H2.5V10.5Z" />
-            <path d="m9 4 3 3" />
-          </svg>
+          <Icono nombre="edit" tamano={18} />
         </button>
       </div>
     );

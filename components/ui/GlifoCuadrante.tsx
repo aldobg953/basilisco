@@ -6,7 +6,7 @@ import { cx } from "./cx";
  * Íconos de los cuatro estilos de alumno (Voz × Papel). Conservan la silueta de los glifos de marca
  * ▲ ◐ ◇ ■ (los que van en Word e impresión) y le suman el detalle del grabado:
  *
- *   ▲ Participa y domina      · cumbre con nieve tallada, curva de nivel y la chispa verde.
+ *   ▲ Participa y domina      · cumbre con nieve tallada, curva de nivel y banderín verde: ya llegó.
  *   ◐ Callado pero bien       · mitad voz en puntillismo (poca), mitad papel sólido con renglones.
  *   ◇ Habla pero falla        · rombo con ondas de voz adentro; la mitad de abajo (el papel) punteada.
  *   ■ Rezago oculto           · cuadro de borde grueso con achurado diagonal y una mirilla: "nadie lo notaba".
@@ -47,7 +47,7 @@ export function GlifoCuadrante({
   );
 }
 
-/** ▲ Cumbre: montaña sólida, gorro de nieve en zigzag y una curva de nivel recortados; chispa arriba. */
+/** ▲ Cumbre: montaña sólida, gorro de nieve en zigzag y una curva de nivel recortados; banderín arriba. */
 function Domina({ id }: { id: string }) {
   return (
     <>
@@ -56,11 +56,10 @@ function Domina({ id }: { id: string }) {
         <path d="M6.9 10.1 8.4 11.2 9.7 9.9 11.2 11.2 12.6 10.1" stroke="#000" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M4.6 14.6c2.2-.9 3.6.6 5.5-.1s3.3-.6 5.3.2" stroke="#000" strokeWidth="0.9" strokeLinecap="round" />
       </mask>
-      <path d="M1.5 18 9.6 4.6a.5.5 0 0 1 .86 0L18.5 18Z" fill="currentColor" mask={`url(#d${id})`} />
-      <path
-        className="fill-lago-400"
-        d="M16 .6c.17 1.6.97 2.46 3.4 3.4-2.43.94-3.23 1.8-3.4 3.4-.17-1.6-.97-2.46-3.4-3.4 2.43-.94 3.23-1.8 3.4-3.4Z"
-      />
+      <path d="M1.5 18.5 9.6 5.1a.5.5 0 0 1 .86 0L18.5 18.5Z" fill="currentColor" mask={`url(#d${id})`} />
+      {/* Banderín en la cumbre: llegó. Asta en tinta, tela verde lago. */}
+      <path d="M10 4.6V.9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M10.4 1h4.6l-1.4 1.45L15 3.9h-4.6Z" className="fill-lago-400" />
     </>
   );
 }

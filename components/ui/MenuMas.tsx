@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx";
+import { Icono } from "./Icono";
 
 export type OpcionMenu = {
   etiqueta: string;
@@ -84,11 +85,7 @@ export function MenuMas({
           abierto && "bg-hueso-200 text-rey-950",
         )}
       >
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
-          <circle cx="3" cy="8" r="1.4" />
-          <circle cx="8" cy="8" r="1.4" />
-          <circle cx="13" cy="8" r="1.4" />
-        </svg>
+        <Icono nombre="more_horiz" tamano={20} />
       </button>
       {abierto && (
         <div
@@ -119,7 +116,7 @@ export function MenuMas({
                   "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[0.8125rem] outline-none",
                   "text-rey-950 hover:bg-rey-50 focus-visible:bg-rey-50 focus-visible:outline-none disabled:opacity-45",
                   o.destructiva && "font-medium",
-                  "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-granito-500",
+                  "[&_.icono]:text-[18px] [&_.icono]:text-granito-500",
                 )}
               >
                 {o.icono}

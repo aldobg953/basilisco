@@ -21,7 +21,7 @@ export function Trama({
   paso = 5,
   opacidad = 0.22,
   desvanecer = "radial",
-  grano = true,
+  grano = false,
   className,
 }: {
   /** `tinta` sobre hueso; `hueso` sobre azul noche. */
@@ -30,6 +30,7 @@ export function Trama({
   paso?: number;
   opacidad?: number;
   desvanecer?: keyof typeof mascaras;
+  /** Grano de papel encima. Apagado por defecto: el grano sobre todo es un tic genérico; úsalo solo en el héroe. */
   grano?: boolean;
   className?: string;
 }) {

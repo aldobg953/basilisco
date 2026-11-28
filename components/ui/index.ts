@@ -12,7 +12,6 @@ export { Chispa } from "./Chispa";
 export { CUADRANTES } from "./cuadrantes";
 export { cx } from "./cx";
 export { Progreso } from "./Progreso";
-export { NumeroAnimado } from "./NumeroAnimado";
 export { Racha, type DiaRacha } from "./Racha";
 export { TabsPill, type Pestana } from "./TabsPill";
 export { MenuMas, type OpcionMenu } from "./MenuMas";

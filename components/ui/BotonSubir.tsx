@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { cx } from "./cx";
 
 /**
- * Botón que se transforma en campo con rebote (notify-me-bouncy.mp4).
+ * Botón que se transforma en campo (notify-me-bouncy.mp4, sin el rebote: crece con la curva `subida`).
  * Para "Subir foto de la misión": la píldora crece, aparece el selector de foto y una nota corta.
  * Esc o "Cancelar" la regresa. Al enviar, confirma con voz de coach.
  */
@@ -54,17 +54,15 @@ export function BotonSubir({
     <div className={cx("inline-block", className)} aria-live="polite">
       {estado === "listo" ? (
         <p className="inline-flex h-11 animate-aparecer items-center gap-2 rounded-full bg-lago-50 px-4 text-chico font-medium text-lago-700 ring-1 ring-lago-200 ring-inset">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="m3.5 8.5 3 3 6-7" />
-          </svg>
-          ¡Tramo registrado! Un paso más cerca de la cumbre.
+          <Icono nombre="check" />
+          Tramo registrado. Diego ya va en el 4 de 4.
         </p>
       ) : (
         <form
           onSubmit={enviar}
           onKeyDown={(e) => e.key === "Escape" && abierto && cerrar()}
           className={cx(
-            "flex h-11 items-center overflow-hidden rounded-full transition-[width,background-color,box-shadow] duration-[420ms] ease-rebote",
+            "flex h-11 items-center overflow-hidden rounded-full transition-[width,background-color,box-shadow] duration-[320ms] ease-subida",
             abierto ? "w-[min(26rem,100%)] bg-hueso-50 p-1 shadow-boton-claro ring-1 ring-hueso-300 ring-inset" : "w-auto bg-rey-600 shadow-boton",
           )}
         >
@@ -75,11 +73,7 @@ export function BotonSubir({
               onClick={() => setEstado("abierto")}
               className="inline-flex h-full items-center gap-2 px-5 text-chico font-medium whitespace-nowrap text-hueso-50"
             >
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <rect x="1.75" y="3.75" width="12.5" height="9.5" rx="2" />
-                <circle cx="8" cy="8.5" r="2.25" />
-                <path d="M5.5 3.75 6.5 2h3l1 1.75" />
-              </svg>
+              <Icono nombre="photo_camera" />
               {texto}
             </button>
           ) : (
@@ -118,9 +112,7 @@ export function BotonSubir({
                 {estado === "enviando" ? "Subiendo…" : "Enviar"}
               </button>
               <button type="button" onClick={cerrar} aria-label="Cancelar" className="ml-0.5 grid size-9 shrink-0 place-items-center rounded-full text-granito-600 hover:bg-hueso-200">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-                  <path d="m4 4 8 8M12 4l-8 8" />
-                </svg>
+                <Icono nombre="close" />
               </button>
             </>
           )}

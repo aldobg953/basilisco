@@ -1,5 +1,4 @@
 import { cx } from "./cx";
-import { Chispa } from "./Chispa";
 
 export type DiaRacha = {
   /** "L", "M", "Mi", "J", "V". */
@@ -10,22 +9,22 @@ export type DiaRacha = {
 };
 
 /**
- * Tira de días de la Rutina con racha (calendar-app.jpg › Planned + "10 🔥").
- * En Sinapsis la racha se cuenta en chispas ✦, no en fuego. Un día fallido no se pinta en rojo:
- * se queda en papel con un guion, sin culpa.
+ * Tira de días de la Rutina (calendar-app.jpg › Planned).
+ * Sin palomitas en círculos ni fuego: el día hecho se llena de verde lago, hoy va en tinta,
+ * lo que falta queda en papel y el día que no se hizo se achura (eco del rezago), sin rojo ni culpa.
+ * La racha se dice con palabras: "3 días seguidos".
  */
 export function Racha({ dias, racha, titulo = "Rutina de la semana", className }: { dias: DiaRacha[]; racha: number; titulo?: string; className?: string }) {
   const hechos = dias.filter((d) => d.estado === "hecho").length;
   return (
     <section aria-label={titulo} className={cx("w-full", className)}>
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex items-baseline justify-between gap-4">
         <h4 className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-rey-950">{titulo}</h4>
-        <p className="tabular inline-flex items-center gap-1 text-[0.9375rem] font-semibold text-rey-950" aria-label={`Racha de ${racha} días`}>
-          {racha}
-          <Chispa tamano={14} />
+        <p className="text-[0.8125rem] text-granito-600">
+          <span className="tabular font-semibold text-rey-950">{racha}</span> {racha === 1 ? "día seguido" : "días seguidos"}
         </p>
       </div>
-      <ol className="grid grid-cols-5 gap-2" aria-label={`${hechos} de ${dias.length} días hechos`}>
+      <ol className="grid grid-cols-5 gap-1.5" aria-label={`${hechos} de ${dias.length} días hechos`}>
         {dias.map((d) => {
           const etiqueta = { hecho: "hecho", hoy: "hoy", pendiente: "pendiente", fallo: "sin hacer" }[d.estado];
           return (
@@ -34,31 +33,16 @@ export function Racha({ dias, racha, titulo = "Rutina de la semana", className }
               aria-label={`${d.dia} ${d.fecha}: ${etiqueta}`}
               aria-current={d.estado === "hoy" ? "date" : undefined}
               className={cx(
-                "mx-auto flex w-full max-w-14 flex-col items-center gap-1.5 rounded-full py-2 ring-1 ring-inset",
-                d.estado === "hoy" ? "bg-rey-50 ring-rey-200" : "bg-hueso-50 ring-hueso-300",
+                "relative flex h-16 flex-col items-center justify-between overflow-hidden rounded-[6px] pt-2 pb-2",
+                d.estado === "hecho" && "bg-lago-400 text-rey-950",
+                d.estado === "hoy" && "bg-rey-600 text-hueso-50",
+                d.estado === "pendiente" && "bg-hueso-200 text-granito-600",
+                d.estado === "fallo" && "bg-hueso-100 text-granito-700",
               )}
             >
-              <span className="tabular text-xs text-granito-600">{d.fecha}</span>
-              <span
-                aria-hidden="true"
-                className={cx(
-                  "grid size-8 place-items-center rounded-full text-xs font-semibold",
-                  d.estado === "hecho" && "bg-lago-400 text-rey-950",
-                  d.estado === "hoy" && "bg-rey-600 text-hueso-50 shadow-[0_0_0_3px_var(--color-rey-100)]",
-                  d.estado === "pendiente" && "bg-hueso-200 text-granito-600",
-                  d.estado === "fallo" && "border border-dashed border-granito-400 text-granito-500",
-                )}
-              >
-                {d.estado === "hecho" ? (
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m3.5 8.5 3 3 6-7" />
-                  </svg>
-                ) : d.estado === "fallo" ? (
-                  "–"
-                ) : (
-                  d.dia
-                )}
-              </span>
+              {d.estado === "fallo" && <span aria-hidden="true" className="achurado absolute inset-0 text-hueso-300" />}
+              <span className="relative text-[0.6875rem] font-medium">{d.dia}</span>
+              <span className="tabular relative text-lg leading-none font-light tracking-[-0.02em]">{d.fecha}</span>
             </li>
           );
         })}

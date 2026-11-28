@@ -1,7 +1,7 @@
 import { cx } from "./cx";
 
 /**
- * La chispa ✦ de la marca: estrella de 4 puntas, relleno verde lago.
+ * La chispa de la marca: estrella de 4 puntas, relleno verde lago. No es un ícono de "inteligente": va solo en el momento de logro.
  * Regla: una sola chispa animada por pantalla, sobre el momento importante.
  */
 export function Chispa({
