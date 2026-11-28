@@ -34,7 +34,7 @@ export function VozPorPapel({
   const alumno = (id: string) => grupo.find((a) => a.id === id);
   const filas = [...metricas]
     .filter((m) => !filtro || m.cuadrante === filtro)
-    .sort((a, b) => ORDEN.indexOf(a.cuadrante) - ORDEN.indexOf(b.cuadrante));
+    .sort((a, b) => (a.cuadrante ? ORDEN.indexOf(a.cuadrante) : ORDEN.length) - (b.cuadrante ? ORDEN.indexOf(b.cuadrante) : ORDEN.length));
 
   return (
     <div>
@@ -106,7 +106,7 @@ export function VozPorPapel({
                   <span className="block text-[0.8125rem] text-granito-500">{a?.intereses.join(", ")}</span>
                 </td>
                 <td className="py-3">
-                  <Insignia cuadrante={m.cuadrante}>{CUADRANTES[m.cuadrante].corto}</Insignia>
+                  {m.cuadrante ? <Insignia cuadrante={m.cuadrante}>{CUADRANTES[m.cuadrante].corto}</Insignia> : <span className="text-granito-500">—</span>}
                 </td>
                 <td className="py-3 text-right tabular-nums text-granito-600">{m.intervenciones}</td>
                 <td className="py-3 text-right tabular-nums text-granito-600">

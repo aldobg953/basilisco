@@ -105,7 +105,7 @@ export function alumnosPorCuadrante(sesiones: SesionClase[], revisiones: Revisio
     "rezago-oculto": [],
   };
   for (const m of calcularMetricas(sesiones, revisiones)) {
-    grupos[m.cuadrante].push(refDe(m.alumnoId));
+    if (m.cuadrante) grupos[m.cuadrante].push(refDe(m.alumnoId)); // sin hojas: no entra a ningún cuadrante
   }
   for (const k of Object.keys(grupos) as Cuadrante[]) {
     grupos[k].sort(porNombre);
