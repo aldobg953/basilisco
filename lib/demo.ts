@@ -51,44 +51,77 @@ export const REVISIONES_DEMO: RevisionPapel[] = [
 
 // Diagnóstico y misiones de arranque: el panel, la ficha del alumno y las hojas imprimibles
 // funcionan sin llaves de API. Al generar uno nuevo en el panel, este se reemplaza.
-// Misiones: fuera de la pantalla, ~15 min, materiales de casa, evidencia en papel, sin que el adulto califique.
+// Misiones de oficios de Chihuahua (docs/investigacion/11 §2–§4): 15 min, fuera de la pantalla, materiales de casa,
+// evidencia en papel, el niño solo observa y pregunta (no trabaja ni toca herramientas), sin precios ni sueldos,
+// pregunta de metacognición, una pista y nunca la respuesta, misión alternativa, y el adulto no califica.
 export const ANALISIS_DEMO: Analisis = {
   reportes: [
     {
       alumnoId: "sofia",
-      diagnostico: "Explica bien en voz alta y en papel subió de 7/10 a 9/10. Su único tropiezo fue comparar fracciones con distinto denominador (3/8 y 3/4). Está lista para un reto más.",
-      mision: { titulo: "Huevos de dinosaurio en partes", instrucciones: "Dibuja 4 huevos de dinosaurio del mismo tamaño. Divide uno en medios, otro en cuartos y otro en octavos. Colorea 3 partes de los dos últimos y decide cuál tiene más cascarón pintado.", evidencia: "La hoja con los 4 huevos y una frase: \"tiene más el de… porque…\"" },
+      diagnostico:
+        "En voz pasó de una respuesta parcial (20 nov: \"medio es cuando la parto en dos\") a una correcta (27 nov: \"si la parto en cuatro, cada pedazo es un cuarto\"). En papel subió de 7/10 a 9/10 y ya no sombrea partes desiguales. Hipótesis por confirmar: al comparar fracciones con igual numerador confunde 3/8 con 3/4. Está lista para un reto más.",
+      mision: {
+        titulo: "La cola más larga (como la costurera)",
+        instrucciones:
+          "15 min · Oficio: costurera de la familia o del barrio. Pregúntale: \"Cuando mide tela, ¿cómo ubica medio metro, un cuarto o un octavo de metro?\" Observa, sin tocar tijeras ni máquina, cómo están las marcas de la cinta. Luego haz dos colas de dinosaurio con dos tiras de papel del mismo largo: divide una en 4 partes iguales y pinta 3; divide la otra en 8 partes iguales y pinta 3. Escribe > o < entre 3/4 y 3/8. Antes de comparar, escribe: \"Yo creo que me equivoqué porque…\" (o \"no sé\"); al final: \"¿Cómo lo resolví?\". Pista: mira cuántas partes tiene cada tira; ¿una parte de cuál tira es más larga? Si no hay costurera cerca o nadie puede, dobla las dos tiras en cuartos y en octavos y compara 3 pedazos de cada una.",
+        evidencia: "Las dos tiras pegadas en una hoja, el signo entre 3/4 y 3/8 y su frase \"¿cómo lo resolví?\"",
+      },
     },
     {
       alumnoId: "mateo",
-      diagnostico: "Participa mucho, pero en papel va de 3/10 a 4/10. La hipótesis: cree que un denominador más grande es una fracción más grande (lo dijo en clase y lo repite en la hoja). Conviene confirmarlo con él.",
-      mision: { titulo: "La cancha partida", instrucciones: "Dibuja dos canchas de futbol del mismo tamaño. Parte una en 2 y otra en 4 partes iguales. Pinta una parte de cada una y compáralas: ¿en cuál corre más espacio un jugador?", evidencia: "Las dos canchas dibujadas y su respuesta escrita" },
+      diagnostico:
+        "Participa mucho (3 y 4 intervenciones), pero en papel va de 3/10 a 4/10. En clase dijo \"un cuarto es más grande porque cuatro es más que dos\" y en la hoja repite la idea. Hipótesis por confirmar con él: cree que un denominador mayor es una fracción mayor; además sombrea partes desiguales en las dos hojas. Habla con seguridad, así que conviene pedirle que lo compruebe con material antes de responder.",
+      mision: {
+        titulo: "¿Qué pedazo es más grande? (como en la quesería)",
+        instrucciones:
+          "15 min · Oficio: quesería menonita de Cuauhtémoc o quesería del barrio. Pregúntale a un adulto que compre o venda queso: \"Cuando reparten un queso en pedazos, ¿cómo saben que todos quedan del mismo tamaño?\" Observa de lejos, sin tocar. Luego dibuja dos canchas de futbol iguales (usa una tira de papel para medirlas): en una pinta 1/4 y en la otra 1/8. Escribe > o < entre 1/4 y 1/8 y por qué lo elegiste. Antes, escribe: \"Yo creo que me equivoqué porque…\" (o \"no sé\"); al final: \"¿Cómo lo resolví?\". Pista: si la cancha se corta en 8 partes iguales, ¿cuántas juntas forman la mitad? Revisa que las partes pintadas midan lo mismo. Si no hay quesería cerca, dobla tres tiras de papel iguales en 2, 4 y 8 partes y compara los pedazos.",
+        evidencia: "Las dos canchas dibujadas con el signo entre 1/4 y 1/8 y su razón escrita",
+      },
     },
     {
       alumnoId: "valentina",
-      diagnostico: "Casi no habla en clase, pero en papel sube de 8/10 a 9/10 y no tuvo errores la última vez. Domina medios y cuartos. Darle la palabra puede ayudar al grupo.",
-      mision: { titulo: "Explícale a un astronauta", instrucciones: "Inventa un mensaje para un astronauta que no sabe qué es un cuarto. Usa una hoja doblada para mostrarlo y practica explicarlo en voz alta a alguien de casa.", evidencia: "La hoja doblada con el mensaje escrito en ella" },
+      diagnostico:
+        "No tiene turnos con su nombre en las dos clases, pero en papel sube de 8/10 a 9/10 y el 27 nov no tuvo errores; el error de lectura del 20 nov no se repitió. Domina medios y cuartos por escrito. La hipótesis es que sabe más de lo que dice: darle la palabra con su nombre puede ayudarla a ella y al grupo.",
+      mision: {
+        titulo: "Medidas de precisión (como un técnico aeroespacial)",
+        instrucciones:
+          "15 min · Oficio: técnico aeroespacial de Chihuahua (solo por entrevista; si no hay uno en la familia, cualquier adulto que mida en su trabajo). Pregúntale: \"¿Para qué necesitas medir partes iguales en tu trabajo?\" Luego toma una tira de papel como la \"ala\" de una nave: dóblala en medios, cuartos y octavos y marca cada doblez. Encuentra en tu tira dos fracciones que midan lo mismo y escríbelas. Antes, escribe: \"Yo creo que me equivoqué porque…\" (o \"no sé\"); al final: \"¿Cómo lo resolví?\". Practica explicarle a alguien de casa, en voz alta, cómo lo encontraste. Pista: pon una marca de cuartos junto a una de octavos; ¿caen en el mismo lugar? Si nadie puede platicar contigo, haz solo la parte de la tira.",
+        evidencia: "La tira con las marcas de medios, cuartos y octavos y las dos fracciones que miden lo mismo",
+      },
     },
     {
       alumnoId: "diego",
-      diagnostico: "Habla poco y en papel subió de 3/10 a 5/10. Su error que se repite: no divide la figura en partes iguales. Con material concreto puede avanzar rápido.",
-      mision: { titulo: "Tortillas en partes iguales", instrucciones: "Con ayuda de alguien de casa, dobla una tortilla (o un círculo de papel) en 2 y luego en 4 partes iguales. Revisa que los pedazos queden del mismo tamaño encimándolos.", evidencia: "Dibujo de la tortilla con las líneas de doblez y cuántas partes salieron" },
+      diagnostico:
+        "Habló una vez con su nombre (27 nov: \"medio es la mitad\", correcta). En papel subió de 3/10 a 5/10, pero en las dos hojas no divide la figura en partes iguales. Hipótesis por confirmar: sabe nombrar el medio, pero aún no comprueba que las partes sean del mismo tamaño. Con material concreto puede avanzar rápido.",
+      mision: {
+        titulo: "Partes iguales, como en la tortillería",
+        instrucciones:
+          "15 min · Oficio: tortillería o panadería del barrio, o quien cocine en casa. Pregúntale: \"Cuando parte una tortilla o un pan en mitades, cuartos u octavos, ¿cómo le hace para que todas las partes queden iguales?\" Observa desde un lugar seguro, sin tocar comal, máquina ni cuchillo. Luego dibuja tres círculos con un plato como molde y divídelos en 2, 4 y 8 partes; pinta 1/2, 2/4 y 4/8. Escribe o dicta: \"Estas partes son iguales porque…\". Antes, escribe: \"Yo creo que me equivoqué porque…\" (o \"no sé\"); al final: \"¿Cómo lo resolví?\". Pista: dobla el círculo a la mitad y otra vez; ¿las partes se ven del mismo tamaño? Si no hay tortillería cerca, reparte 8 frijoles en 2, 4 y 8 montones iguales y dibuja el resultado.",
+        evidencia: "Los tres círculos divididos y pintados, con su frase \"estas partes son iguales porque…\"",
+      },
     },
     {
       alumnoId: "camila",
-      diagnostico: "No participó en voz y en papel va de 2/10 a 3/10. Invierte numerador y denominador. Es el caso que más atención necesita esta semana; la hipótesis de error es para confirmarla con ella.",
-      mision: { titulo: "Patas de animales", instrucciones: "Dibuja 4 perritos. Colorea 1. Escribe arriba cuántos coloreaste y abajo cuántos hay en total. Repite con 3 gatos coloreando 2.", evidencia: "La hoja con los dibujos y las dos fracciones escritas" },
+      diagnostico:
+        "No tiene turnos con su nombre en las dos clases y en papel va de 2/10 a 3/10. Hipótesis por confirmar con ella: invierte numerador y denominador (aparece en las dos hojas) y el 27 nov también falló al identificar la fracción mayor. Es quien más atención necesita esta semana; conviene preguntarle primero cómo lee una fracción.",
+      mision: {
+        titulo: "El corral repartido (como en el rancho)",
+        instrucciones:
+          "15 min · Oficio: ganadería, con un adulto de la familia o del barrio que cuide animales (solo platicar; no te acerques a los animales grandes). Pregúntale: \"¿Cómo reparten el corral o el alimento en partes iguales?\" Luego dibuja 4 vacas y colorea 1; escribe arriba cuántas coloreaste y abajo cuántas hay en total. Repite con 8 borregos coloreando 2. Antes, escribe: \"Yo creo que me equivoqué porque…\" (o \"no sé\"); al final: \"¿Cómo lo resolví?\". Pista: el número de abajo cuenta todas; el de arriba, solo las que pintaste. Si nadie puede platicar contigo, haz los dibujos con perritos o gatos de tu casa o de tu calle.",
+        evidencia: "La hoja con los dibujos y las dos fracciones escritas, arriba las coloreadas y abajo el total",
+      },
     },
   ],
   planeacion: {
     campoFormativo: "Saberes y pensamiento científico",
-    aprendizajeEsperado: "Fracciones: medios, cuartos y octavos (contenido NEM)",
+    aprendizajeEsperado:
+      "Contenido: Estudio de los números. PDA (3°): representa con material concreto y modelos gráficos medios, cuartos y octavos para expresar mediciones y repartos de su contexto; compara fracciones con igual numerador o igual denominador con >, < o =.",
     sesiones: [
-      { dia: "Lunes", actividad: "Doblar hojas en medios, cuartos y octavos; comparar pedazos encimándolos.", ajusteGrupo: "Atender la duda: ¿por qué 1/4 es más chico que 1/2?" },
-      { dia: "Martes", actividad: "Repartir tortillas de papel en partes iguales por equipos.", ajusteGrupo: "Diego y Camila trabajan con material concreto." },
-      { dia: "Miércoles", actividad: "Leer y escribir fracciones: arriba lo coloreado, abajo el total.", ajusteGrupo: "Revisar la inversión numerador/denominador." },
-      { dia: "Jueves", actividad: "Comparar fracciones con dibujos del mismo tamaño.", ajusteGrupo: "Mateo explica su razonamiento en voz alta." },
-      { dia: "Viernes", actividad: "Revisión de misiones en papel y hoja corta de práctica.", ajusteGrupo: "Valentina presenta su explicación al grupo." },
+      { dia: "Lunes", actividad: "Doblar tiras y hojas en medios, cuartos y octavos; encimar pedazos para comprobar que son iguales.", ajusteGrupo: "Atender la duda del grupo: ¿por qué 1/4 es más chico que 1/2 si el 4 es más grande?" },
+      { dia: "Martes", actividad: "Repartos con material concreto (círculos de papel, frijoles) por equipos.", ajusteGrupo: "Diego y Camila trabajan con material; Mateo comprueba con las tiras antes de responder." },
+      { dia: "Miércoles", actividad: "Leer y escribir fracciones: arriba las partes que tomo, abajo las partes del entero.", ajusteGrupo: "Revisar con Camila la inversión de numerador y denominador (hipótesis por confirmar)." },
+      { dia: "Jueves", actividad: "Comparar fracciones con igual numerador y con igual denominador usando >, < y =.", ajusteGrupo: "Sofía y Valentina hacen el reto de 3/4 contra 3/8; Valentina explica en voz alta." },
+      { dia: "Viernes", actividad: "Revisión de las misiones de oficios en papel: cada quien lee primero su \"yo creo que me equivoqué porque…\".", ajusteGrupo: "Agrupar por tipo de error, no por calificación." },
     ],
   },
 };
