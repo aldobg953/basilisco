@@ -13,8 +13,8 @@ import type { Alumno, Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
 const PAPEL =
   "mx-auto w-full max-w-[21.59cm] bg-white text-rey-950 shadow-[0_1px_3px_rgb(0_0_0/0.08)] ring-1 ring-black/[0.04] " +
   "print:max-w-none print:shadow-none print:ring-0 [print-color-adjust:exact]";
-const HOJA = `${PAPEL} flex min-h-[27.94cm] break-after-page flex-col gap-[0.25cm] px-[1.5cm] py-[1.2cm] print:min-h-[25.4cm] print:p-0`;
-const BOLETO = `${PAPEL} flex min-h-[13.97cm] break-inside-avoid flex-col gap-5 px-[1.5cm] py-[1.1cm] print:min-h-[12.2cm] print:p-0`;
+const HOJA = `${PAPEL} flex min-h-[27.94cm] break-after-page flex-col gap-[0.25cm] px-[1.5cm] py-[1.2cm] print:min-h-[31.7cm] print:p-0 print:[zoom:0.8] last:break-after-auto`;
+const BOLETO = `${PAPEL} flex min-h-[13.97cm] break-inside-avoid flex-col gap-5 px-[1.5cm] py-[1.1cm] print:min-h-[13.5cm] print:p-0 print:[zoom:0.78]`;
 const IMPRESION = "@page { size: letter; margin: 1.2cm 1.5cm; }";
 
 const ETIQUETA: Record<EstadoError, string> = { persistente: "se repite", superado: "ya se superó", nuevo: "nuevo" };
@@ -491,7 +491,7 @@ function FichaAlumno({
 // Boleto de salida con pronóstico: media hoja por alumno; dos boletos por carta.
 function BoletoSalida({ a, cortaPagina }: { a: Alumno; cortaPagina: boolean }) {
   return (
-    <section className={cx(BOLETO, cortaPagina && "break-after-page", !cortaPagina && "print:border-b print:border-dashed print:border-granito-400 print:pb-6")}>
+    <section className={cx(BOLETO, cortaPagina && "break-after-page last:break-after-auto", !cortaPagina && "print:border-b print:border-dashed print:border-granito-400 print:pb-6")}>
       <Encabezado antetitulo="Boleto de salida" titulo={a.nombre} derecha={fechaHoy()} />
       <p className="text-sm text-granito-600">{TEMA_ACTUAL}</p>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
@@ -688,16 +688,16 @@ function PracticaMedida({ a, revisiones }: { a: Alumno; revisiones: RevisionPape
       </div>
 
       {ejercicios.length ? (
-        <div className="space-y-5">
+        <div className="space-y-5 print:space-y-3">
           <Paso titulo="Practica" />
           {ejercicios.map((e, i) => (
-            <div key={e.enunciado} className="break-inside-avoid space-y-2">
+            <div key={e.enunciado} className="break-inside-avoid space-y-2 print:space-y-1">
               <p className="text-base">
                 <span className="tabular mr-2 font-semibold text-rey-600">{i + 1}</span>
                 {e.enunciado}
               </p>
               <p className="text-sm text-granito-600">Pista: {e.pista}</p>
-              <div className="h-24 rounded-lg border border-granito-300" />
+              <div className="h-24 print:h-10 rounded-lg border border-granito-300" />
               <p className="flex flex-wrap items-center gap-x-5 text-sm">
                 <span>¿Qué tan seguro estoy?</span>
                 <Casillas opciones={SEGURIDAD} />
