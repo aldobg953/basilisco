@@ -4,7 +4,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-const MODELO = process.env.CLAUDE_MODEL ?? "claude-opus-5-5";
+export const MODELO_CLAUDE = process.env.CLAUDE_MODEL ?? "claude-opus-5-5";
 
 type Contenido = Anthropic.Beta.BetaContentBlockParam[] | string;
 
@@ -15,7 +15,7 @@ export async function claudeJSON<S extends z.ZodType>(
   system?: string,
 ): Promise<z.infer<S>> {
   const res = await client.beta.messages.parse({
-    model: MODELO,
+    model: MODELO_CLAUDE,
     max_tokens: 16000,
     system,
     // Si un filtro de seguridad rechaza la petición, el servidor reintenta con otro modelo.
