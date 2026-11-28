@@ -2,10 +2,11 @@
 // Espejo privado del grupo para el maestro: resumen, distribución por cuadrante, errores y cada alumno frente al promedio.
 // Todo se ordena alfabéticamente y los números se leen contra el promedio del grupo, nunca contra otros alumnos.
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { alCambiar, CUADRANTES, getRevisiones, getSesiones } from "@/lib/almacen";
-import { ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
-import { pct } from "@/app/_lib/progreso";
+import { ALUMNOS, ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
+import { erroresQueSeVan, pct, type EstadoError } from "@/app/_lib/progreso";
 import type { Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
 import Grafica from "@/app/_lib/Grafica";
 import {
@@ -35,7 +36,8 @@ const ptsFirmados = (n: number) => {
   return `${r > 0 ? "+" : r < 0 ? MENOS : ""}${Math.abs(r)} pts`;
 };
 
-export default function GrupoPage() {
+function Contenido() {
+  const cte = useSearchParams().get("vista") === "cte";
   const [sesiones, setSesiones] = useState<SesionClase[]>([]);
   const [revisiones, setRevisiones] = useState<RevisionPapel[]>([]);
 
@@ -54,6 +56,15 @@ export default function GrupoPage() {
   const porCuadrante = alumnosPorCuadrante(sesiones, revisiones);
   const errores = erroresAgrupados(revisiones);
   const turnosConNombre = resumen.turnosTotal - resumen.turnosSinIdentificar;
+  const dudas = sesiones.flatMap((s) => s.dudasGrupo);
+  const persisten = new Map<string, Record<EstadoError, number>>();
+  for (const a of ALUMNOS) {
+    for (const e of erroresQueSeVan(a.id, revisiones) ?? []) {
+      const c = persisten.get(e.tipo) ?? { persistente: 0, superado: 0, nuevo: 0 };
+      c[e.estado]++;
+      persisten.set(e.tipo, c);
+    }
+  }
 
   return (
     <div className="space-y-8">
@@ -62,13 +73,24 @@ export default function GrupoPage() {
           ← Panel
         </Link>
         <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-400">{ESCUELA}</p>
-        <h1 className="text-3xl font-bold">Estadísticas del grupo</h1>
+        <h1 className="text-3xl font-bold">
+          {cte ? `Vista para Dirección / CTE · Grupo ${GRUPO}` : "Estadísticas del grupo"}
+        </h1>
         <p className="text-sm text-slate-500">
-          {GRUPO} · {MAESTRA} · {TEMA_ACTUAL}
+          {cte ? TEMA_ACTUAL : `${GRUPO} · ${MAESTRA} · ${TEMA_ACTUAL}`}
         </p>
         <p className="text-sm text-slate-500">
           {resumen.clases} clases · {resumen.hojas} hojas revisadas
         </p>
+        {cte ? (
+          <p className="mt-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-600">
+            Datos agregados del grupo, sin nombres de alumnos. Para conversar en el CTE, no para evaluar al docente.
+          </p>
+        ) : (
+          <Link href="/grupo?vista=cte" className="mt-2 inline-block text-sm text-slate-500 hover:underline">
+            Ver como Dirección / CTE →
+          </Link>
+        )}
       </section>
 
       <section className="grid gap-4 md:grid-cols-3">
@@ -113,7 +135,9 @@ export default function GrupoPage() {
 
       <section>
         <h2 className="mb-1 text-lg font-semibold">¿Dónde está cada quien?</h2>
-        <p className="mb-4 text-sm text-slate-500">Distribución por cuadrante. Los nombres van en orden alfabético.</p>
+        <p className="mb-4 text-sm text-slate-500">
+          {cte ? "Distribución por cuadrante." : "Distribución por cuadrante. Los nombres van en orden alfabético."}
+        </p>
         <div className="grid gap-4 md:grid-cols-2">
           {ORDEN.map((c) => {
             const info = CUADRANTES[c];
@@ -131,7 +155,13 @@ export default function GrupoPage() {
                   <p className="text-3xl font-bold">{alumnos.length}</p>
                 </div>
                 <div className="mt-3 text-sm">
-                  {alumnos.length === 0 ? <p className="text-slate-400">Nadie por ahora</p> : <NombresLista alumnos={alumnos} />}
+                  {alumnos.length === 0 ? (
+                    <p className="text-slate-400">Nadie por ahora</p>
+                  ) : cte ? (
+                    <p>{alumnos.length} alumnos</p>
+                  ) : (
+                    <NombresLista alumnos={alumnos} />
+                  )}
                 </div>
               </div>
             );
@@ -156,10 +186,12 @@ export default function GrupoPage() {
                 <p className="mt-1 text-sm text-slate-600">
                   {e.veces} veces · afecta a {e.alumnos.length} alumnos
                 </p>
+                {!cte && (<>
                 <p className="mt-3 text-xs text-slate-500">Agrupa a estos alumnos para revisar este error:</p>
                 <div className="mt-1 text-sm">
                   <NombresLista alumnos={e.alumnos} />
                 </div>
+                </>)}
               </div>
             ))}
           </div>
@@ -169,6 +201,47 @@ export default function GrupoPage() {
         </p>
       </section>
 
+      {cte && (
+        <>
+          <section>
+            <h2 className="mb-3 text-lg font-semibold">Dudas del grupo</h2>
+            {dudas.length === 0 ? (
+              <p className={`${TARJETA} text-sm text-slate-500`}>Sin dudas registradas todavía.</p>
+            ) : (
+              <ul className={`${TARJETA} space-y-2 text-sm`}>
+                {dudas.map((d, i) => (
+                  <li key={i}>
+                    <span className="font-medium">{d.tema}:</span> {d.texto}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section>
+            <h2 className="mb-1 text-lg font-semibold">Errores que persisten</h2>
+            <p className="mb-3 text-sm text-slate-500">Cuántos alumnos tienen cada error, en las últimas hojas.</p>
+            {persisten.size === 0 ? (
+              <p className={`${TARJETA} text-sm text-slate-500`}>Aún no hay suficientes hojas para comparar.</p>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {[...persisten]
+                  .sort(([a], [b]) => a.localeCompare(b, "es"))
+                  .map(([tipo, c]) => (
+                    <div key={tipo} className={TARJETA}>
+                      <h3 className="font-semibold">{tipo}</h3>
+                      <p className="mt-1 text-sm text-slate-600">
+                        {c.persistente} persistentes · {c.superado} superados · {c.nuevo} nuevos
+                      </p>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </section>
+        </>
+      )}
+
+      {!cte && (
       <section>
         <h2 className="mb-3 text-lg font-semibold">Cada alumno frente al grupo</h2>
         <div className={`${TARJETA} overflow-x-auto p-0`}>
@@ -215,6 +288,7 @@ export default function GrupoPage() {
           </table>
         </div>
       </section>
+      )}
 
       <p className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-500">
         Espejo privado para el maestro. Datos ficticios. Sin rankings.
@@ -235,5 +309,13 @@ function NombresLista({ alumnos }: { alumnos: AlumnoRef[] }) {
         </span>
       ))}
     </p>
+  );
+}
+
+export default function GrupoPage() {
+  return (
+    <Suspense>
+      <Contenido />
+    </Suspense>
   );
 }
