@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo } from "@/lib/almacen";
 import { CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
-import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
-import { CuadranteCard, evidenciaEnPapel, MINUTOS_MISION, ParaManana, MisionCard, type Reporte } from "./_componentes/panel";
+import type { Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
+import { VozPorPapel } from "./_componentes/VozPorPapel";
+import { evidenciaEnPapel, MINUTOS_MISION, ParaManana, MisionCard, type Reporte } from "./_componentes/panel";
 import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
 
-const ORDEN: Cuadrante[] = ["callado-bien", "domina", "rezago-oculto", "parece-que-entiende"];
 
 export default function Panel() {
   const [sesiones, setSesiones] = useState<SesionClase[]>([]);
@@ -136,11 +136,7 @@ export default function Panel() {
             Cruce de lo que cada alumno dijo en clase con lo que hizo en papel
             {ventana.desde ? ` desde el ${ventana.desde} (última semana)` : ""}. Es un espejo privado para ti, no un ranking.
           </p>
-          <div className="grid gap-4 md:grid-cols-2">
-            {ORDEN.map((c) => (
-              <CuadranteCard key={c} c={c} alumnos={conDatos.filter((m) => m.cuadrante === c)} />
-            ))}
-          </div>
+          <VozPorPapel metricas={conDatos} />
           {sinDatos.length > 0 && (
             <p className="mt-3 rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-500">
               <b>Sin hojas todavía:</b> {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}. Fotografía su trabajo en{" "}
