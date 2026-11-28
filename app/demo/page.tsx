@@ -13,7 +13,7 @@ const PASOS: { titulo: string; dice: string; ruta: string; clic: string }[] = [
   { titulo: "Fichas en papel", dice: "El ciclo vuelve al papel: hojas para el alumno, y el alumno escribe primero por qué cree que se equivocó.", ruta: "/fichas", clic: "Recorre los 5 tipos de hoja." },
   { titulo: "Ficha de Mateo", dice: "Cada alumno contra sí mismo: su marca, los errores que se van y su plan.", ruta: "/alumno/mateo", clic: "Baja hasta el plan → \"Expediente para firmar\"." },
   { titulo: "Grupo y Dirección", dice: "El grupo sin rankings; para el CTE, datos agregados sin nombres.", ruta: "/grupo", clic: "\"Ver como Dirección / CTE\"." },
-  { titulo: "Universidad", dice: "El mismo gimnasio en Cálculo I, con alerta temprana para tutoría y la ruta de complemento.", ruta: "/universidad", clic: "Tutoría → un alumno → semáforo (si ya está)." },
+  { titulo: "Universidad", dice: "El mismo gimnasio en Cálculo I, con alerta temprana para tutoría y la ruta de complemento.", ruta: "/universidad", clic: "Tutoría → un alumno → semáforo en /universidad/semaforo." },
 ];
 
 export default function Demo() {
