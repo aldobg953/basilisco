@@ -21,6 +21,9 @@ NEVER use emojis in UI, button text, titles or copy. Always use `<Icono nombre="
 - **ElevenLabs-like surfaces.** White background, gray `#f7f7f8` surfaces, 1 px lines `#e6e6e9`; color lives in images (tiles), not in pastel boxes with colored borders. Sinapsis blue `#2340c8` is the only strong accent. No purple. Reuse `@/components/ui` (see `/estilo`).
 - CSS Modules don't work in this repo (turbopack rule in `next.config.ts`): use a plain CSS file with a unique class prefix.
 
+## Rule #5 — one page header
+Every page starts with `<EncabezadoPagina contexto titulo acciones />` from `@/components/ui`. No custom `<h1>` blocks, no per-page "← volver" links (the top bar `app/_componentes/BarraSuperior.tsx` shows breadcrumbs). Page actions go in `acciones`, on the right.
+
 ## Rule #4 — UI copy is for humans, not a spec
 The screen shows what to do; it does not explain the product's principles. NEVER put in the UI:
 - Disclaimers or design rationale: "Espejo privado para el maestro", "Sin rankings", "no contra otros alumnos", "Solo para el maestro", "el modelo no califica", "Guía para conversar, no un ranking". These are pitch/docs material.
