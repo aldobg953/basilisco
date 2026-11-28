@@ -29,6 +29,67 @@ export async function claudeJSON<S extends z.ZodType>(
   return res.parsed_output as z.infer<S>;
 }
 
+/** ¿Hay llave configurada? Para responder con un mensaje claro en vez de fallar a media petición. */
+export const hayLlaveClaude = () => Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+
+/**
+ * Conversación en streaming: devuelve un ReadableStream de texto plano (UTF-8) con lo que va escribiendo Claude.
+ * Si el modelo se niega o se corta, cierra con un aviso corto en español en lugar de romper el stream.
+ */
+export function claudeTextoStream(
+  system: string,
+  messages: Anthropic.Beta.BetaMessageParam[],
+  { senal, effort = "medium" }: { senal?: AbortSignal; effort?: "low" | "medium" | "high" } = {},
+): ReadableStream<Uint8Array> {
+  const codificador = new TextEncoder();
+  // Si el navegador cierra la conexión (o el alumno pulsa "Detener"), también se corta la petición a Claude.
+  const corte = new AbortController();
+  senal?.addEventListener("abort", () => corte.abort());
+  return new ReadableStream({
+    cancel() {
+      corte.abort();
+    },
+    async start(controller) {
+      const stream = client.beta.messages.stream(
+        {
+          model: MODELO,
+          max_tokens: 64000,
+          system,
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          output_config: { effort },
+          messages,
+        },
+        { signal: corte.signal },
+      );
+      try {
+        for await (const evento of stream) {
+          if (evento.type === "content_block_delta" && evento.delta.type === "text_delta") {
+            controller.enqueue(codificador.encode(evento.delta.text));
+          }
+        }
+        const final = await stream.finalMessage();
+        if (final.stop_reason === "refusal") {
+          controller.enqueue(codificador.encode("\n\nEso no lo puedo contestar. Pregúntame otra cosa de la materia y le seguimos."));
+        } else if (final.stop_reason === "max_tokens") {
+          controller.enqueue(codificador.encode("\n\n(Se me acabó el espacio. Pídeme que siga.)"));
+        }
+      } catch (e) {
+        if (!corte.signal.aborted) {
+          console.error(e);
+          controller.enqueue(codificador.encode("\n\nSe me cortó la idea. ¿Me lo repites?"));
+        }
+      } finally {
+        try {
+          controller.close();
+        } catch {
+          // ya cerrado por el cliente
+        }
+      }
+    },
+  });
+}
+
 /** Convierte un File (de un FormData) en bloque de imagen para Claude. */
 export async function imagenDeArchivo(f: File): Promise<Anthropic.Beta.BetaImageBlockParam> {
   const data = Buffer.from(await f.arrayBuffer()).toString("base64");
