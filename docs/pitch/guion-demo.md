@@ -95,7 +95,7 @@ Aviso: el bloque entero dura 70 s. No tiene margen para esperas; si algo tarda, 
 
 | Tiempo | Quién | Dice | Se ve / objeto |
 |---|---|---|---|
-| 1:45–1:52 | Aldo | "Esta es la misión de Mateo. Sale de su diagnóstico y de lo que le gusta: fútbol y videojuegos." | Tarjeta impresa (texto copiado del diagnóstico de ejemplo). Señalar "🎯 [título de la misión]" y el recuadro "Evidencia: en papel". |
+| 1:45–1:52 | Aldo | "Esta es la misión de Mateo. Sale de su diagnóstico y de lo que le gusta: fútbol y videojuegos." | Tarjeta impresa (texto copiado del diagnóstico de ejemplo). Señalar "[título de la misión]" y el recuadro "Evidencia: en papel". |
 | 1:52–2:00 | Aldo | "La hace en casa o en el patio, con lo que tiene. Es corta, con el tiempo que dice la tarjeta. Nadie le pide a mamá o papá que califique." | Señalar el tiempo sugerido en la tarjeta (copiado del panel). |
 | 2:00–2:10 | Jorge | "La evidencia es una hoja de papel. Esa hoja regresa al salón y vuelve a entrar por `/revision`. Papel, datos, papel." | Mostrar el recuadro de evidencia en la tarjeta. |
 
@@ -132,34 +132,49 @@ Aviso para Jorge: en la app existen un prototipo de universidad (panel, tutoría
 
 ---
 
-## Parte 2 · Guion del video demo (60–90 s)
+## Parte 2 · Guion del video demo (60 s)
 
-Voz en off: un solo narrador, Aldo. Sin pedir interacción. Todo se graba en un solo flujo con datos de ejemplo (sin micrófono ni cámara). Los rótulos van en español. La frase de llave no va en el video: está en la Parte 1.
+Video de 1 minuto para YouTube, sin equipo presente. Una sola voz en off (Aldo). Los rótulos van en español. Las llaves de modelo ya están cargadas y la app corre en vivo, pero el video usa los **botones de ejemplo** (`/clase`, `/revision`) y el diagnóstico de ejemplo del panel. Solo el bloque opcional en vivo llama a Claude (una hoja). El diagnóstico completo (`/api/analisis`, 37–45 s) no se graba. El video no usa micrófono ni cámara. Alumnos ficticios. Los tiempos suman **60 s**.
 
-| Seg. | Voz en off (Aldo) | Se graba en pantalla / celular | Rótulo en pantalla |
+Latencias vistas en pruebas: revisión de una hoja ~7 s, clase ~10 s, diagnóstico completo ~37–45 s.
+
+| Segundos | Pantalla / ruta | Acción en pantalla | Línea de voz (Aldo) |
 |---|---|---|---|
-| 0–6 | "Esta hoja es de Mateo. Es ficticia." | Mano sostiene una hoja de cuadros escrita a mano, sin cara ni nombre real. | "Datos 100 % ficticios" |
-| 6–14 | "En 2018, en Chihuahua, casi 2 de cada 3 niños de sexto de primaria quedaron en el nivel insuficiente en matemáticas." | Tarjeta con la cifra, en pantalla completa. | "PLANEA 6.º · 2018 · Chihuahua: 63.7 %" · "Fuente: PLANEA 2018" |
-| 14–22 | "Sinapsis es un gimnasio para la mente. Entra lo que pasa en clase, en voz y en papel." | Barra superior del panel: "Sinapsis · Un gimnasio para la mente". | "Un gimnasio para la mente" |
-| 22–34 | "La maestra da clase. Hoy usamos la clase de ejemplo, y el audio no se graba." | `/clase`: "Usar una clase de ejemplo" → tarjetas "Resumen", "Participaciones". | "Datos de ejemplo · sin micrófono" |
-| 34–44 | "Un turno se atribuye solo si la maestra dijo el nombre." | Tarjeta "Participaciones" con la frase textual. | "Sin nombre dicho: Alumno sin identificar" |
-| 44–54 | "Luego, las hojas de papel. Sus aciertos y errores quedan como tarjetas." | `/revision`: "Usar hojas de ejemplo", "Revisar N hoja(s)", tarjetas "aciertos/total". | "Papel → datos" |
-| 54–62 | "El panel cambia de cuadrante. El error es una hipótesis: la maestra la confirma." | Panel `/`: Mateo y Valentina en "Participa y domina". | "Hipótesis para confirmar" |
-| 62–72 | "Cada alumno sale con una misión fuera de la pantalla, con lo que le gusta." | Tarjeta impresa de Mateo, con el recuadro "Evidencia: en papel". | "Misión fuera de la pantalla · evidencia en papel" |
-| 72–82 | "El papeleo llega en Word, con un borrador para que la maestra lo revise y firme." | Word: título, línea "Revisar y firmar", sección "3. Firma". | "Borrador para firmar" |
-| 82–88 | "Sin cámaras, sin biometría y sin rankings. Nunca le damos la respuesta al niño." | Panel `/` con la barra superior visible. | "Sin cámaras · sin biometría · sin rankings" |
-| 88–90 | (sin voz) | Pantalla final. | "Sinapsis · Un gimnasio para la mente" |
+| 0:00–0:03 | Utilería (sin pantalla) | Mano sostiene una hoja de cuadros escrita a mano, con "Mateo" arriba. | "Esta hoja es de Mateo, alumno ficticio." |
+| 0:03–0:11 | Tarjeta de rótulo (sin app) | Pantalla completa: "PLANEA 6.º · 2018 · Chihuahua: 63.7 %" y "Fuente: PLANEA 2018". | "En 2018, casi 2 de cada 3 niños de sexto, en Chihuahua, quedaron en nivel insuficiente en matemáticas." |
+| 0:11–0:20 | `/clase` (barra lateral "Clase") | [ejemplo] Clic en "Usar una clase de ejemplo (sin micrófono)". Aparecen "Resumen", "Participaciones" y "Dudas del grupo". Señalar un turno con nombre y su frase. | "Clase de ejemplo. Un turno cuenta solo si la maestra dijo el nombre." |
+| 0:20–0:27 | `/revision` (barra lateral "Revisión") | [ejemplo] Clic en "Usar hojas de ejemplo (sin cámara)". Señalar "Hipótesis de error (confírmala)". Clic en "Confirmar y guardar en el panel" (cambia a "Guardado en el panel"). | "Hojas de ejemplo. El error es una hipótesis que la maestra confirma." |
+| 0:27–0:33 | `/` (panel), sección "Voz × Papel" | Cuatro mosaicos con cifra: "Rezago oculto", "Habla pero falla en papel", "Callado pero bien en papel", "Participa y domina". | "El panel cruza voz y papel, en cuatro cuadrantes." |
+| 0:33–0:38 | `/` (panel), sección "Misiones fuera de la pantalla" | Carrusel de misiones (nombre y título de la misión). Se ve el aviso "Diagnóstico de ejemplo". | "Misiones fuera de la pantalla, de unos 15 minutos." |
+| 0:38–0:43 | `/` (panel) y Word | Clic en "Planeación + reporte para firmar (Word)". Cambiar al .docx ya descargado: título "Planeación didáctica y reporte de seguimiento" y sección "3. Firma". | "El papeleo, en Word, listo para que la maestra firme." |
+| 0:43–0:46 | `/fichas` (barra lateral "Fichas") | Título "Fichas de entrenamiento" y botón "Imprimir fichas". Sin clic. | "Y fichas en papel para el alumno." |
+| 0:46–0:50 | `/universidad` (barra lateral "Universidad") | Botones "Alerta temprana (tutoría) →" y "Semáforo de carreras →". Datos fijos de ejemplo. Sin clic. | "En universidad, el mismo gimnasio, con datos de ejemplo." |
+| 0:50–0:54 | `/rutina` (barra lateral "Rutina"), **visión** | Título "Tu rutina de hoy", chip "Visión universitaria" y "datos de ejemplo". | "Visión: la rutina del alumno, con datos de ejemplo." |
+| 0:54–1:00 | Barra lateral (cualquier pantalla) | Logo «SInapsis» y pie de la barra lateral: "El audio no se guarda. Sin biometría ni rankings. La maestra revisa y firma." | "Sinapsis: un gimnasio para la mente. La maestra revisa y firma." |
 
-Duración total: 90 s como máximo. Si el narrador habla rápido, cortar el bloque de 62–72 s.
+Control: 3 + 8 + 9 + 7 + 6 + 5 + 5 + 3 + 4 + 4 + 6 = **60 s**. El `/demo` (recorrido) no entra: es solo el índice del recorrido.
 
-### 5 consejos de grabación
+**Bloque en vivo (opcional, reemplaza 0:20–0:27; no se suma).** Llama a Claude con una sola hoja (~7 s). No se confirma ni se guarda, para que el panel del bloque siguiente no cambie.
+1. En `/revision`, clic en "Tomar o elegir fotos" y elegir la foto de una hoja ficticia (sin rostros ni nombres reales, con el nombre de un alumno del grupo legible).
+2. Clic en "Revisar 1 hoja(s)". Aparece "Leyendo hojas 1–1 de 1…". Cortar la espera en la edición.
+3. Línea de voz: "Ahora el papel: una hoja ficticia, leída por el modelo." Señalar "Hipótesis de error (confírmala)".
+4. Si la tarjeta dice "No se leyó el nombre: ¿de quién es?", elegir el alumno en el selector. **Por verificar en el ensayo:** qué nombre lee el modelo en la foto.
 
-1. **Resolución:** grabar en horizontal, 1920×1080 o más. Captura de pantalla del celular con zoom para que se lean los textos.
-2. **Audio limpio:** narración en un solo tomo, en cuarto sin eco y con micrófono de solapa o cercano. Sin música que tape la voz.
-3. **Papel real:** la hoja en la mano es utilería, escrita a mano, con nombre ficticio. El flujo usa las hojas de ejemplo. Sin rostros ni fotos de niños reales (regla 4 de `AGENTS.md`). La clase la dan adultos del equipo.
-4. **Subir sin listar:** enlace no listado, no público. Poner el enlace en el campo "Video Demo" y confirmar que la plataforma lo guarda.
-5. **Probar el enlace:** abrirlo en ventana privada y desde el celular, sin sesión. Revisar que dure 90 s o menos, que se oiga la voz y que se vea el texto. Guardar una copia de respaldo.
+**Si el video pasa de 60 s, quitar en este orden:** (1) bloque 0:43–0:46 (`/fichas`); (2) la regla del nombre en 0:11–0:20 (dejar el clic y "Clase de ejemplo"); (3) bloque 0:33–0:38 (misiones). No quitar el Word, la tarjeta PLANEA ni `/revision`.
 
+**Antes de grabar**
+1. Una laptop y un solo navegador, 1920×1080, zoom del navegador al 125 %, notificaciones apagadas. Las llaves ya están cargadas; si `/revision` falla en el ensayo, usar el bloque de ejemplo.
+2. En `/`, pulsar "Reiniciar demo" (cabecera). Confirmar que en "Misiones fuera de la pantalla" aparece el aviso "Diagnóstico de ejemplo". No pulsar "Generar diagnóstico y misiones" (pide tiempo de 37–45 s).
+3. Pulsar "Planeación + reporte para firmar (Word)" una vez y dejar el .docx descargado abierto en otra ventana (respaldo).
+4. Abrir una vez `/clase`, `/revision`, `/`, `/fichas`, `/universidad` y `/rutina` para que carguen antes de grabar.
+5. Ensayar con cronómetro. Cada bloque dura 3 a 9 s; revisar que el texto se lea en el video final.
+
+**Consejos de grabación**
+1. Horizontal, 1920×1080 o más. Textos legibles (zoom).
+2. Audio limpio: narración en un solo tomo, en cuarto sin eco, micrófono cercano. Sin música que tape la voz.
+3. Papel real: la hoja en la mano es utilería, escrita a mano, con nombre ficticio. Sin rostros ni fotos de niños reales (regla 4 de `AGENTS.md`).
+4. Subir como enlace no listado y poner el enlace en el campo "Video Demo". Confirmar que la plataforma lo guarda.
+5. Probar el enlace en ventana privada y en el celular. Revisar que dure 60 s o menos, que se oiga la voz y que se lea el texto. Guardar una copia de respaldo.
 ---
 
 ## Parte 3 · Guion extra de 5:00
@@ -172,7 +187,7 @@ Cifras usadas: solo la de PLANEA 2018 (V) en el problema, y las de la sección 4
 | 0:10–0:20 | Aldo | "En 2018, en Chihuahua, 63.7 % de los alumnos de sexto de primaria estaba en nivel insuficiente en matemáticas. Casi 2 de cada 3." | Diapositiva con **63.7 %** y "PLANEA 6.º 2018, matemáticas, nivel I (insuficiente), Chihuahua". Pie: "Es el dato más reciente de primaria por estado." |
 | 0:20–0:30 | Aldo | "Sinapsis es un gimnasio para la mente. Entra lo que pasa en el aula: voz y papel. Salen diagnóstico, misiones y el papeleo de la maestra, listo para firmar." | Barra superior: "Sinapsis · Un gimnasio para la mente". |
 | 0:30–0:35 | Aldo | "Este es el panel de la maestra. Mtra. Laura Domínguez, tercero B. El tema: fracciones." | Panel `/`: "Mtra. Laura Domínguez · Grupo 3° B"; "Fracciones: medios, cuartos y octavos"; sección "Voz × Papel" en estado inicial. |
-| 0:35–0:40 | Aldo | "Usamos la clase de ejemplo. No hay micrófono." | Clic en "🎙 Clase" → "Usar una clase de ejemplo (sin micrófono)". |
+| 0:35–0:40 | Aldo | "Usamos la clase de ejemplo. No hay micrófono." | Clic en "Clase" → "Usar una clase de ejemplo (sin micrófono)". |
 | 0:40–1:40 | Aldo | "Esto es lo que sale de una clase: un resumen, participaciones con su frase textual y dudas del grupo. Un turno cuenta solo si la maestra dijo el nombre." | Recorrer las tarjetas "Resumen", "Participaciones" (nombre · calidad · "frase textual") y "Dudas del grupo" de la clase de ejemplo. Sin actores de voz. |
 | 1:40–1:45 | Aldo | "Ahora el papel: hojas de ejemplo, sin cámara." | "Usar hojas de ejemplo (sin cámara)" en `/revision`. |
 | 1:45–2:00 | Aldo | "Revisamos las hojas. Lo que sale es una hipótesis: la maestra la confirma, o dice 'no sé'." | Botón "Revisar N hoja(s)". Tarjetas con "aciertos/total" y "Tipo: descripción". [Confirmar en el ensayo las cifras de las hojas de ejemplo.] |
