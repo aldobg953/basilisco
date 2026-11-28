@@ -17,6 +17,9 @@ Regla del equipo: el menor código posible y reutilizar lo que ya existe. Las re
 2. **`max_tokens: 16000`** en `lib/claude.ts`: con 30 o 40 alumnos el análisis llega a 12,500–15,500 tokens y se puede cortar (`investigacion/10` §4). Súbelo.
 3. **Llave de Gemini**: sin `GEMINI_API_KEY`, `/api/clase` falla con "Could not load the default credentials". El front ya muestra un mensaje claro y tiene la "clase de ejemplo" como plan B. Para grabar en vivo hace falta la llave en `.env.local`.
 
+3b. **Llaves en Vercel (URL de demo: https://sinapsis-green.vercel.app, proyecto `sinapsis` en la cuenta de Jorge)**: hoy no tiene `ANTHROPIC_API_KEY` ni `GEMINI_API_KEY`. Las pantallas y el Word funcionan con los datos demo, pero `/api/revision`, `/api/clase` y `/api/analisis` fallan. Pásale las llaves a Jorge para que las cargue (`vercel env add … production`) y se redespliega.
+3c. **`grupoId` en las rutas**: el cliente de universidad (`app/universidad/**`, `GRUPO_UNI` en `lib/grupo.ts`) solo corre con datos demo. Para capturar en vivo, `/api/clase`, `/api/revision` y `/api/analisis` tienen que recibir `grupoId` y armar el prompt con ese grupo, en lugar de los `ALUMNOS`, `TEMA_ACTUAL` y `GRUPO` fijos de primaria.
+
 ## Si da tiempo
 
 4. **Vocabulario de la NEM**: cambiar `aprendizajeEsperado` por `contenido` + `pda` en `lib/tipos.ts` (archivo compartido: avisa antes). Toca también `app/api/papeleo/route.ts:26` y `app/page.tsx`, donde el panel muestra la planeación. Los PDA reales están en `datos/curriculo_sep_estructura.json`.
