@@ -10,6 +10,7 @@ Carpeta de consulta para el equipo (Aldo, Walter, Jorge). Todo tiene fuentes con
 | 02 | [Evidencia: voz, papel y misiones](02-evidencia-voz-papel-y-misiones.md) | Qué respalda la investigación (y qué no) para cada pieza del producto, los riesgos de diseño y las métricas de un piloto. | 29: 6 abiertas (V), 23 por búsqueda (B) |
 | 03 | [Contexto México: legal, curricular y operativo](03-contexto-mexico-legal-y-operativo.md) | Datos de menores, términos de las APIs, regla de celulares, formato NEM (PDA), realidad de Chihuahua y checklist antes de un piloto. No es asesoría legal. | 19 |
 | 04 | [Qué tenemos, qué falta y qué no sabíamos](04-que-tenemos-y-que-falta.md) | Revisión del código contra el reto y el pitch, límites técnicos verificados que pueden tumbar el demo y tareas por dueño. | 5 |
+| 05 | [China: el ciclo completo en primaria y universidad](05-china-ciclo-completo-primaria-y-universidad.md) | Lo operativo del cuadernillo de errores (ritmo, formato, quién lo hace), límites del 双减, expediente de avance sin ranking, Rain Classroom, datos de empleo de egresados y metacognición (错因分析). Cada mecanismo dice qué es replicable en Chihuahua y qué depende del Estado chino. | 32: 19 (V), 13 (B) |
 | — | [China: gobierno](china-gobierno.md) (Aldo) | Planes nacionales, guías del Ministerio de Educación de 2025 (los alumnos de primaria no usan herramientas generativas por su cuenta), "doble reducción", carga docente y datos de menores. | Resúmenes de búsqueda; ver marcas "no verificado" |
 | — | [China: aula](china-aula.md) (Aldo) | Squirrel/Yixue, revisión de tareas por foto, monitoreo de clase (Hangzhou, BrainCo) y contraste con Sinapsis. | Parcialmente verificado |
 
@@ -34,6 +35,13 @@ China no saca la tecnología de la pantalla con aparatos, sino con **papel**. El
 | "Sin datos" no es "rezago oculto" | Un alumno sin hojas cae hoy en "atención urgente". | Walter (`lib/almacen.ts`) | 04 |
 | `aprendizajeEsperado` → `pda` (+ contenido, fase) | En la NEM el elemento curricular es el Proceso de Desarrollo de Aprendizaje. Las fracciones de 3° están en "Estudio de los números" (programa sintético Fase 4, pp. 48–49). | Compartido (`lib/tipos.ts`) + Walter (prompts y Word) | 03 |
 | Evidencia de la misión en papel, no foto del niño | Evita procesar imágenes de menores y de su casa. | Walter (prompt), Aldo (tono) | 04 |
+
+### 2b. Si el diseño se basa en China (primaria y universidad) [05]
+- **El cuadernillo de errores documentado es de preparatoria, no de primaria.** Se entrega semanal o quincenalmente, de 4 horas a un día después del examen. Cada hoja trae el error, la causa del error, la corrección y 3 ejercicios parecidos. En primaria no hay un caso verificado: hay que adaptarlo, no copiarlo.
+- **Respetar los límites del 双减 es buen diseño:** sin tarea escrita en 1.º–2.º, máximo 60 min promedio en 3.º–6.º, sin pedir a los padres que califiquen y con tarea por niveles. En Zhejiang, además, está prohibido publicar notas o rankings de primaria.
+- **El avance se mide contra el propio alumno**, por semestre y sin ranking (expediente de crecimiento con confirmación del alumno y la familia).
+- **Metacognición:** el valor está en que **el alumno escriba la causa de su error** antes de ver la del modelo. Los sistemas chinos automatizan justo esa parte, y la evidencia es positiva pero modesta (d ≈ 0.5–0.6 en un estudio con 120 universitarios; g ≈ 0.14 en un metaanálisis de ejemplos con error).
+- **Universidad:** lo transferible es el botón anónimo de "no entendí" y las preguntas por bloque con resumen para el profesor (Rain Classroom), y los datos de empleo de egresados como retroalimentación anual obligatoria de las carreras.
 
 ### 3. Lo que la evidencia dice del diseño
 - **Nunca dar la respuesta al niño.** Un tutor generativo sin guardas bajó 17 % el resultado en el examen sin ayuda. Con pistas diseñadas por el maestro, el daño casi desaparece [02].
