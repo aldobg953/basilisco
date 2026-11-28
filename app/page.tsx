@@ -2,34 +2,14 @@
 // Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones, reiniciarDemo, type Metricas } from "@/lib/almacen";
-import { ALUMNOS, CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
+import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo } from "@/lib/almacen";
+import { CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
+import { CuadranteCard, evidenciaEnPapel, MINUTOS_MISION, ParaManana, MisionCard, type Reporte } from "./_componentes/panel";
 import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
 
-const COLORES: Record<string, string> = {
-  emerald: "border-emerald-300 bg-emerald-50",
-  sky: "border-sky-300 bg-sky-50",
-  amber: "border-amber-300 bg-amber-50",
-  rose: "border-rose-300 bg-rose-50",
-};
 const ORDEN: Cuadrante[] = ["callado-bien", "domina", "rezago-oculto", "parece-que-entiende"];
-// Tope de la misión: muy por debajo del límite del 双减 (promedio de 60 min al día en 3.º–6.º; docs/investigacion/05 §1.4).
-const MINUTOS_MISION = 15;
-
-type Reporte = Analisis["reportes"][number];
-
-// El cuadrante usa solo la última semana; el historial completo va en el diagnóstico y en la ficha (app/_lib/progreso.ts).
-
-// La evidencia de una misión va en papel, nunca en foto del niño (AGENTS.md, invariantes de pedagogía).
-const evidenciaEnPapel = (texto: string) =>
-  /foto|fotograf|video|selfie/i.test(texto) ? "Dibuja o escribe en el recuadro de esta hoja lo que hiciste." : texto;
-
-const textoWhatsApp = (r: Reporte) =>
-  `Hola. Esta es la misión de ${nombreDe(r.alumnoId)} (${GRUPO}) para esta semana: "${r.mision.titulo}". ` +
-  `${r.mision.instrucciones} Toma unos ${MINUTOS_MISION} minutos. ${nombreDe(r.alumnoId)} lleva su evidencia en papel ` +
-  `a clase; no hace falta que ustedes la califiquen. Gracias. ${MAESTRA}`;
 
 export default function Panel() {
   const [sesiones, setSesiones] = useState<SesionClase[]>([]);
@@ -231,151 +211,6 @@ export default function Panel() {
 
       {analisis && <HojasImprimibles reportes={analisis.reportes} />}
     </>
-  );
-}
-
-function CuadranteCard({ c, alumnos }: { c: Cuadrante; alumnos: Metricas[] }) {
-  const info = CUADRANTES[c];
-  return (
-    <div className={`rounded-xl border-2 p-4 ${COLORES[info.color]}`}>
-      <div className="flex items-baseline justify-between">
-        <h3 className="font-semibold">{info.titulo}</h3>
-        <span className="text-xs text-slate-500">{info.accion}</span>
-      </div>
-      <ul className="mt-3 space-y-1">
-        {alumnos.length === 0 && <li className="text-sm text-slate-400">—</li>}
-        {alumnos.map((m) => (
-          <li key={m.alumnoId} className="flex justify-between text-sm">
-            <span className="font-medium">
-              <Link href={`/alumno/${m.alumnoId}`} className="hover:underline">
-                {nombreDe(m.alumnoId)}
-              </Link>{" "}
-              <span className="text-xs font-normal text-slate-500">
-                ({ALUMNOS.find((a) => a.id === m.alumnoId)?.intereses.join(", ")})
-              </span>
-            </span>
-            <span className="text-slate-600">
-              🎙 {m.intervenciones} · 📄 {m.desempenoPapel === null ? "sin hojas" : `${Math.round(m.desempenoPapel * 100)}%`}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// "Qué explicar mañana y a quién mirar": la hoja del maestro del ciclo chino (docs/investigacion/05 §1.3).
-function ParaManana({ dudas, metricas }: { dudas: SesionClase["dudasGrupo"]; metricas: Metricas[] }) {
-  const mirar = metricas.filter((m) => m.cuadrante === "rezago-oculto" || m.cuadrante === "parece-que-entiende");
-  const retar = metricas.filter((m) => m.cuadrante === "domina");
-  const animar = metricas.filter((m) => m.cuadrante === "callado-bien");
-  if (!dudas.length && !mirar.length && !retar.length && !animar.length) return null;
-  const nombres = (ms: Metricas[]) => ms.map((m) => nombreDe(m.alumnoId)).join(", ");
-  return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4">
-      <h2 className="text-lg font-semibold">Para mañana</h2>
-      <div className="mt-3 grid gap-4 text-sm md:grid-cols-3">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Explicar al grupo</p>
-          {dudas.length ? (
-            <ul className="mt-1 list-disc space-y-1 pl-5">
-              {dudas.map((d, i) => (
-                <li key={i}>
-                  <span className="font-medium">{d.tema}:</span> {d.texto}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-1 text-slate-400">Sin dudas registradas.</p>
-          )}
-        </div>
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">A quién mirar</p>
-          <p className="mt-1">{mirar.length ? nombres(mirar) : "—"}</p>
-          <p className="mt-1 text-xs text-slate-500">Pídeles que expliquen cómo lo resolvieron, en voz alta o en papel.</p>
-        </div>
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Retar y animar</p>
-          <p className="mt-1">
-            {retar.length > 0 && (
-              <>
-                <b>Un nivel más:</b> {nombres(retar)}.{" "}
-              </>
-            )}
-            {animar.length > 0 && (
-              <>
-                <b>Darle la palabra:</b> {nombres(animar)}.
-              </>
-            )}
-            {!retar.length && !animar.length && "—"}
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MisionCard({ r, editar }: { r: Reporte; editar: (f: (r: Reporte) => Reporte) => void }) {
-  const [editando, setEditando] = useState(false);
-  const campo = "w-full rounded border border-slate-300 bg-white p-2 text-sm";
-  return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold">
-          <Link href={`/alumno/${r.alumnoId}`} className="hover:underline">
-            {nombreDe(r.alumnoId)}
-          </Link>
-        </h3>
-        <div className="flex gap-3 text-xs">
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(textoWhatsApp(r))}`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-emerald-700 hover:underline"
-          >
-            Enviar a la familia (WhatsApp)
-          </a>
-          <button onClick={() => setEditando((e) => !e)} className="text-violet-700 hover:underline">
-            {editando ? "Listo" : "Editar"}
-          </button>
-        </div>
-      </div>
-      {editando ? (
-        <div className="mt-2 space-y-2">
-          <textarea
-            className={campo}
-            rows={3}
-            value={r.diagnostico}
-            onChange={(e) => editar((x) => ({ ...x, diagnostico: e.target.value }))}
-          />
-          <input
-            className={campo}
-            value={r.mision.titulo}
-            onChange={(e) => editar((x) => ({ ...x, mision: { ...x.mision, titulo: e.target.value } }))}
-          />
-          <textarea
-            className={campo}
-            rows={4}
-            value={r.mision.instrucciones}
-            onChange={(e) => editar((x) => ({ ...x, mision: { ...x.mision, instrucciones: e.target.value } }))}
-          />
-          <input
-            className={campo}
-            value={r.mision.evidencia}
-            onChange={(e) => editar((x) => ({ ...x, mision: { ...x.mision, evidencia: e.target.value } }))}
-          />
-        </div>
-      ) : (
-        <>
-          <p className="mt-1 text-sm text-slate-600">{r.diagnostico}</p>
-          <div className="mt-3 rounded-lg bg-violet-50 p-3 text-sm">
-            <p className="font-semibold text-violet-800">🎯 {r.mision.titulo}</p>
-            <p className="mt-1">{r.mision.instrucciones}</p>
-            <p className="mt-1 text-xs text-slate-500">Evidencia en papel: {evidenciaEnPapel(r.mision.evidencia)}</p>
-          </div>
-        </>
-      )}
-    </article>
   );
 }
 
