@@ -6,15 +6,16 @@ import { Suspense, useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones } from "@/lib/almacen";
 import { ALUMNOS, GRUPO, nombreDe } from "@/lib/grupo";
 import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
-import { erroresDe, frasesDe, pct } from "@/app/_lib/progreso";
+import { erroresDe, frasesDe, lineaDeTiempo, pct, puntosPapel, recientes } from "@/app/_lib/progreso";
 import { alCambiarVista, getAnalisis, getCausasAlumno, getConfirmaciones, type Confirmacion } from "@/app/_lib/vista";
-import GraficaProgreso from "../_componentes/GraficaProgreso";
+import Grafica from "@/app/_lib/Grafica";
 import BarraAlumnos from "../_componentes/BarraAlumnos";
 import HipotesisError from "../_componentes/HipotesisError";
 import MetacognicionAlumno from "../_componentes/MetacognicionAlumno";
 import PlanTrabajo from "../_componentes/PlanTrabajo";
 import TarjetaEstadistica from "../_componentes/TarjetaEstadistica";
-import { fortalezasDe, resumenAlumno, serieProgreso } from "../_componentes/ficha";
+import TarjetaMetricas from "../_componentes/TarjetaMetricas";
+import { fortalezasDe, resumenAlumno } from "../_componentes/ficha";
 
 const COLORES: Record<string, string> = {
   emerald: "border-emerald-300 bg-emerald-50",
@@ -86,12 +87,13 @@ function Ficha() {
   }
 
   const { sesiones, revisiones, analisis, confirmaciones, causas } = datos;
-  const metrica = calcularMetricas(sesiones, revisiones).find((m) => m.alumnoId === alumno.id);
+  const ventana = recientes(sesiones, revisiones);
+  const metrica = calcularMetricas(ventana.sesiones, ventana.revisiones).find((m) => m.alumnoId === alumno.id);
   const cuadrante: Cuadrante = metrica?.cuadrante ?? "callado-bien";
   const sinHojas = metrica?.desempenoPapel === null;
   const info = CUADRANTES[cuadrante];
   const resumen = resumenAlumno(alumno.id, sesiones, revisiones);
-  const serie = serieProgreso(alumno.id, sesiones, revisiones);
+  const serie = [{ nombre: alumno.nombre, puntos: puntosPapel(lineaDeTiempo(alumno.id, sesiones, revisiones)) }];
   const fortalezas = fortalezasDe(alumno.id, sesiones, revisiones);
   const errores = erroresDe(alumno.id, revisiones);
   const frases = frasesDe(alumno.id, sesiones);
@@ -136,29 +138,34 @@ function Ficha() {
                 titulo="Intervenciones en clase"
                 valor={String(resumen.intervenciones)}
                 cambioPts={null}
-                grupo={`Promedio del grupo: ${Math.round(resumen.intervencionesGrupo)} por alumno`}
+                grupo={`Solo para el maestro · promedio del grupo: ${Math.round(resumen.intervencionesGrupo)} por alumno`}
               />
               <TarjetaEstadistica
                 titulo="Calidad oral"
                 valor={pct(resumen.calidadOral?.actual ?? null)}
                 cambioPts={resumen.calidadOral ? cambioPts(resumen.calidadOral.cambio) : null}
                 detalleCambio={resumen.calidadOral ? `desde ${pct(resumen.calidadOral.inicio)}` : undefined}
-                grupo={`Promedio del grupo: ${pct(resumen.calidadOralGrupo)}`}
+                grupo={`Solo para el maestro · promedio del grupo: ${pct(resumen.calidadOralGrupo)}`}
               />
               <TarjetaEstadistica
                 titulo="Desempeño en papel"
                 valor={pct(resumen.papel?.actual ?? null)}
                 cambioPts={resumen.papel ? cambioPts(resumen.papel.cambio) : null}
                 detalleCambio={resumen.papel ? `desde ${pct(resumen.papel.inicio)}` : undefined}
-                grupo={`Promedio del grupo: ${pct(resumen.papelGrupo)}`}
+                grupo={`Solo para el maestro · promedio del grupo: ${pct(resumen.papelGrupo)}`}
               />
             </div>
           </section>
 
           <section className="rounded-xl border border-slate-200 bg-white p-4">
             <h2 className="text-lg font-semibold">Progreso en papel</h2>
-            <p className="mb-3 text-sm text-slate-500">Línea: este alumno. Punteada: promedio del grupo.</p>
-            <GraficaProgreso serie={serie} nombre={alumno.nombre} />
+            <p className="mb-3 text-sm text-slate-500">Avance de este alumno contra su propio punto de partida.</p>
+            <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={serie} />
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold">Mi marca y señales de progreso</h2>
+            <TarjetaMetricas alumnoId={alumno.id} sesiones={sesiones} revisiones={revisiones} />
           </section>
 
           <section className="rounded-xl border border-slate-200 bg-white p-4">

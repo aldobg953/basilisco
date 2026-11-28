@@ -1,21 +1,15 @@
 "use client";
 // Expediente de progreso del alumno: una hoja carta, imprimible. Lee el almacén y los helpers de front; no escribe nada.
-// Progreso contra su propio punto de partida. Sin ranking: el grupo aparece como un promedio de una línea.
+// Progreso contra su propio punto de partida. Sin ranking ni promedio del grupo.
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { alCambiar, getRevisiones, getSesiones } from "@/lib/almacen";
 import { ALUMNOS, CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
-import {
-  avancePapel,
-  erroresDe,
-  frasesDe,
-  lineaDeTiempo,
-  pct,
-  promedioGrupo,
-  type PuntoProgreso,
-} from "@/app/_lib/progreso";
+import { avancePapel, erroresDe, frasesDe, lineaDeTiempo, pct, puntosPapel } from "@/app/_lib/progreso";
+import Grafica from "@/app/_lib/Grafica";
+import TarjetaMetricas from "@/app/alumno/_componentes/TarjetaMetricas";
 import {
   alCambiarVista,
   type Confirmacion,
@@ -34,7 +28,6 @@ const ETIQUETA_CONFIRMACION: Record<Confirmacion | "sin-revisar", string> = {
 
 const dia = (iso: string) => iso.slice(0, 10);
 const fechaLarga = (f: string) => new Date(`${f}T12:00:00`).toLocaleDateString("es-MX", { day: "numeric", month: "long" });
-const fechaCorta = (f: string) => new Date(`${f}T12:00:00`).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
 
 // Igual que en el panel: la evidencia de una misión va en papel, nunca en foto del niño.
 const evidenciaEnPapel = (texto: string) =>
@@ -92,68 +85,6 @@ function hechosDe(id: string, sesiones: SesionClase[], revisiones: RevisionPapel
   return hechos.slice(0, 5);
 }
 
-function GraficaAvance({ linea, diasClase }: { linea: PuntoProgreso[]; diasClase: Set<string> }) {
-  const W = 560;
-  const H = 170;
-  const pad = 40;
-  const n = linea.length;
-  const x = (i: number) => (n <= 1 ? W / 2 : pad + (i * (W - 2 * pad)) / (n - 1));
-  const yPapel = (v: number) => 12 + (1 - v) * 56; // panel de arriba: 12..68
-  const maxInterv = Math.max(1, ...linea.map((p) => p.intervenciones));
-  const yBarra = (v: number) => 150 - (v / maxInterv) * 50; // panel de abajo: base en 150
-  const puntos = linea.map((p, i) => (p.papel === null ? null : { x: x(i), y: yPapel(p.papel), v: p.papel }));
-  const conPapel = puntos.filter((p): p is { x: number; y: number; v: number } => p !== null);
-
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Avance en papel y participación en clase por fecha">
-      <text x={0} y={10} className="fill-slate-600 text-[11px]">Papel (aciertos)</text>
-      <line x1={pad} x2={W - pad} y1={yPapel(1)} y2={yPapel(1)} stroke="#e2e8f0" strokeDasharray="3 3" />
-      <line x1={pad} x2={W - pad} y1={yPapel(0)} y2={yPapel(0)} stroke="#cbd5e1" />
-      {conPapel.length > 1 && (
-        <polyline
-          points={conPapel.map((p) => `${p.x},${p.y}`).join(" ")}
-          fill="none"
-          stroke="#7c3aed"
-          strokeWidth={2.5}
-        />
-      )}
-      {conPapel.map((p) => (
-        <g key={`p-${p.x}`}>
-          <circle cx={p.x} cy={p.y} r={4} fill="#7c3aed" />
-          <text x={p.x} y={p.y - 8} textAnchor="middle" className="fill-slate-800 text-[11px] font-semibold">
-            {pct(p.v)}
-          </text>
-        </g>
-      ))}
-
-      <text x={0} y={92} className="fill-slate-600 text-[11px]">Participación (intervenciones)</text>
-      <line x1={pad} x2={W - pad} y1={150} y2={150} stroke="#cbd5e1" />
-      {linea.map((p, i) =>
-        diasClase.has(p.fecha) ? (
-          <g key={`b-${p.fecha}`}>
-            <rect
-              x={x(i) - 14}
-              y={yBarra(p.intervenciones)}
-              width={28}
-              height={150 - yBarra(p.intervenciones)}
-              rx={3}
-              fill="#38bdf8"
-            />
-            <text x={x(i)} y={yBarra(p.intervenciones) - 4} textAnchor="middle" className="fill-slate-800 text-[11px]">
-              {p.intervenciones}
-            </text>
-          </g>
-        ) : null,
-      )}
-      {linea.map((p, i) => (
-        <text key={`f-${p.fecha}`} x={x(i)} y={166} textAnchor="middle" className="fill-slate-500 text-[11px]">
-          {fechaCorta(p.fecha)}
-        </text>
-      ))}
-    </svg>
-  );
-}
-
 // useParams en un client component necesita Suspense para que el build de Next 16 no bloquee el prerender.
 export default function Expediente() {
   return (
@@ -207,11 +138,6 @@ function ExpedienteAlumno() {
 
   const linea = lineaDeTiempo(alumno.id, sesiones, revisiones);
   const avance = avancePapel(linea);
-  const diasClase = new Set(sesiones.map((s) => dia(s.fecha)));
-  const grupoPapel = promedioGrupo(sesiones, revisiones)
-    .map((p) => p.papel)
-    .filter((v): v is number => v !== null)
-    .at(-1);
   const periodo =
     linea.length === 0
       ? "Sin datos todavía"
@@ -264,7 +190,8 @@ function ExpedienteAlumno() {
             <p className="text-slate-500">Todavía no hay hojas ni clases con fecha para este alumno.</p>
           ) : (
             <>
-              <GraficaAvance linea={linea} diasClase={diasClase} />
+              <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={[{ nombre: alumno.nombre, puntos: puntosPapel(linea) }]} />
+              <TarjetaMetricas alumnoId={alumno.id} sesiones={sesiones} revisiones={revisiones} />
               {avance ? (
                 <p>
                   Papel: <b>{pct(avance.inicio)}</b> al inicio → <b>{pct(avance.actual)}</b> ahora
@@ -282,7 +209,6 @@ function ExpedienteAlumno() {
               )}
             </>
           )}
-          <p className="text-xs text-slate-600">Promedio del grupo: {pct(grupoPapel ?? null)}</p>
         </section>
 
         <section className="space-y-2">

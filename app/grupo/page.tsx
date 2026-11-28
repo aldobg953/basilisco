@@ -7,7 +7,7 @@ import { alCambiar, CUADRANTES, getRevisiones, getSesiones } from "@/lib/almacen
 import { ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
 import { pct } from "@/app/_lib/progreso";
 import type { Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
-import { GraficaPromedio } from "./_componentes/GraficaPromedio";
+import Grafica from "@/app/_lib/Grafica";
 import {
   alumnosPorCuadrante,
   erroresAgrupados,
@@ -107,7 +107,7 @@ export default function GrupoPage() {
       <section className={TARJETA}>
         <h2 className="text-lg font-semibold">Promedio del grupo en papel</h2>
         <div className="mt-3">
-          <GraficaPromedio puntos={serie} />
+          <Grafica titulo="Promedio del grupo en papel" series={[{ nombre: "Promedio del grupo", puntos: serie }]} />
         </div>
       </section>
 

@@ -1,27 +1,11 @@
-// Derivaciones de la ficha del alumno. Solo leen datos (lib/almacen y app/_lib/progreso); no cambian nada.
-// Comparación SOLO contra el promedio del grupo: nunca posición, ranking ni puntajes de otros alumnos.
+// Derivaciones de la ficha del alumno que no existen en app/_lib/progreso. Solo leen datos; no cambian nada.
+// Comparación SOLO contra el promedio del grupo (solo para el maestro): nunca posición ni ranking.
 import { avancePapel, frasesDe, lineaDeTiempo, promedioGrupo } from "@/app/_lib/progreso";
 import type { RevisionPapel, SesionClase } from "@/lib/tipos";
-import type { PuntoSerie } from "./GraficaProgreso";
-
-const aPorcentaje = (v: number | null) => (v === null ? null : Math.round(v * 100));
 
 function promedio(vals: (number | null)[]): number | null {
   const xs = vals.filter((v): v is number => v !== null);
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
-}
-
-/** Serie 0–100 por fecha: papel del alumno (línea) y promedio del grupo (punteada). */
-export function serieProgreso(alumnoId: string, sesiones: SesionClase[], revisiones: RevisionPapel[]): PuntoSerie[] {
-  const mapa = new Map<string, PuntoSerie>();
-  for (const p of lineaDeTiempo(alumnoId, sesiones, revisiones)) {
-    mapa.set(p.fecha, { fecha: p.fecha, alumno: aPorcentaje(p.papel), grupo: null });
-  }
-  for (const g of promedioGrupo(sesiones, revisiones)) {
-    const previo = mapa.get(g.fecha) ?? { fecha: g.fecha, alumno: null, grupo: null };
-    mapa.set(g.fecha, { ...previo, grupo: aPorcentaje(g.papel) });
-  }
-  return [...mapa.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
 
 export type AvanceValor = { inicio: number; actual: number; cambio: number };

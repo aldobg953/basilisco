@@ -51,6 +51,11 @@ export function avancePapel(linea: PuntoProgreso[]) {
   return { inicio: vals[0], actual: vals[vals.length - 1], cambio: vals[vals.length - 1] - vals[0], hojas: vals.length };
 }
 
+/** Puntos de papel (0..1) por fecha, solo días con hoja: entrada de la gráfica de avance. */
+export function puntosPapel(linea: PuntoProgreso[]) {
+  return linea.flatMap((p) => (p.papel === null ? [] : [{ fecha: p.fecha, valor: p.papel }]));
+}
+
 /** Tipos de error del alumno con cuántas veces aparecen (hipótesis del modelo, no veredicto). */
 export function erroresDe(alumnoId: string, revisiones: RevisionPapel[]) {
   const cuenta = new Map<string, { tipo: string; veces: number; descripciones: string[]; ultima: string }>();
