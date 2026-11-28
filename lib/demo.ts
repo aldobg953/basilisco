@@ -302,9 +302,9 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       alumnoId: "jesus",
       diagnostico: "Participa en clase, pero en papel va de 4/10 a 6/10. La hipótesis a confirmar: en la regla de la cadena deriva solo la función de afuera, y en la definición de derivada sustituye h = 0 antes de simplificar. El avance en el último examen es real.",
       mision: {
-        titulo: "La pendiente de la escalera",
-        instrucciones: "Elige una escalera de al menos 5 escalones (la de tu edificio, la de una cochera o una rampa de carga). Con una cinta métrica mide la huella (lo que avanza cada escalón) y el peralte (lo que sube) de cada uno. Calcula la pendiente de cada escalón como peralte entre huella. Pista: ¿la pendiente cambia de un escalón al siguiente o se mantiene?",
-        evidencia: "Tabla con huella, peralte y pendiente de cada escalón, y una frase: \"la pendiente es… porque…\"",
+        titulo: "El rebote de la pelota",
+        instrucciones: "Suelta una pelota de tenis desde 1 metro de altura sobre una superficie dura. Con una regla pegada a la pared o una cinta métrica, mide la altura máxima de cada uno de sus primeros 4 rebotes y anótalas en una tabla con el número de rebote. Pista: ¿cuánto cambia la altura de un rebote al siguiente? ¿Ese cambio es igual en todos?",
+        evidencia: "Tabla de los 4 rebotes con la variación entre uno y otro, la gráfica (número de rebote contra altura) y una frase: \"cada rebote pierde… porque…\"",
       },
     },
     {
@@ -338,9 +338,9 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       alumnoId: "luis",
       diagnostico: "Participa poco en clase y en papel va de 3/10 a 4/10. El error que persiste es el álgebra al simplificar (pierde términos al desarrollar), y en su último examen aparece el signo de la regla del cociente. Conviene confirmarlo con él en un ejercicio corto.",
       mision: {
-        titulo: "El rebote de la pelota",
-        instrucciones: "Suelta una pelota de tenis desde 1 metro de altura sobre una superficie dura. Con una regla pegada a la pared o una cinta métrica, mide la altura máxima de cada uno de sus primeros 4 rebotes y anótalas en una tabla con el número de rebote. Pista: ¿cuánto cambia la altura de un rebote al siguiente? ¿Ese cambio es igual en todos?",
-        evidencia: "Tabla de los 4 rebotes con la variación entre uno y otro, la gráfica (número de rebote contra altura) y una frase: \"cada rebote pierde… porque…\"",
+        titulo: "Las vueltas del ventilador",
+        instrucciones: "Con el ventilador de mesa apagado, pega una tira de cinta de color en una de sus aspas. Enciéndelo en la velocidad baja y cuenta cuántas vueltas da la cinta en 10 segundos, mirándola desde un costado y sin tocar las aspas. Repite en la velocidad media y en la alta. Divide las vueltas entre 10 para obtener las vueltas por segundo en cada velocidad. Pista: ¿la rapidez de giro sube igual al pasar de baja a media que de media a alta?",
+        evidencia: "Tabla con las 3 velocidades, las vueltas en 10 segundos y las vueltas por segundo, la gráfica (velocidad contra vueltas por segundo) y una frase: \"al subir de velocidad, el giro cambia más cuando…\"",
       },
     },
   ],
