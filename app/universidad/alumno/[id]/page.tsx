@@ -1,0 +1,274 @@
+"use client";
+// Ficha del alumno universitario para el tutor: espejo privado. Datos ficticios. El tutor revisa y decide; el modelo no califica.
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { CUADRANTES } from "@/lib/almacen";
+import { ANALISIS_DEMO_UNI, REVISIONES_DEMO_UNI, SESIONES_DEMO_UNI } from "@/lib/demo";
+import { GRUPO_UNI } from "@/lib/grupo";
+import type { Cuadrante, SesionClase } from "@/lib/tipos";
+import { avancePapel, erroresDe, frasesDe, lineaDeTiempo, pct, puntosPapel, recientes } from "@/app/_lib/progreso";
+import { alCambiarVista, getCausasAlumno, getConfirmaciones, type Confirmacion } from "@/app/_lib/vista";
+import Grafica from "@/app/_lib/Grafica";
+import HipotesisError from "@/app/alumno/_componentes/HipotesisError";
+import MetacognicionAlumno from "@/app/alumno/_componentes/MetacognicionAlumno";
+import PlanTrabajo from "@/app/alumno/_componentes/PlanTrabajo";
+import TarjetaEstadistica from "@/app/alumno/_componentes/TarjetaEstadistica";
+import TarjetaMetricas from "@/app/alumno/_componentes/TarjetaMetricas";
+import { fortalezasDe } from "@/app/alumno/_componentes/ficha";
+import { alumnoUni, calcularMetricasUni } from "../../_lib/datos";
+import RutaComplemento from "../../_componentes/RutaComplemento";
+
+const COLORES: Record<string, string> = {
+  emerald: "border-emerald-300 bg-emerald-50",
+  sky: "border-sky-300 bg-sky-50",
+  amber: "border-amber-300 bg-amber-50",
+  rose: "border-rose-300 bg-rose-50",
+};
+
+const CALIDAD_TEXTO: Record<SesionClase["participaciones"][number]["calidad"], string> = {
+  correcta: "bien dicha",
+  parcial: "a medias",
+  incorrecta: "con error",
+};
+
+type Vista = { confirmaciones: Record<string, Confirmacion>; causas: Record<string, string> };
+
+const unicos = (xs: string[]) => [...new Set(xs.map((x) => x.trim()).filter(Boolean))];
+
+const promedio = (xs: (number | null)[]) => {
+  const vs = xs.filter((v): v is number => v !== null);
+  return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
+};
+
+// Promedio del grupo universitario por día: mismo criterio que promedioGrupo (app/_lib/progreso.ts), sin usar ALUMNOS de primaria.
+const LINEAS_GRUPO = GRUPO_UNI.alumnos.map((a) => lineaDeTiempo(a.id, SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI));
+const GRUPO_POR_DIA = (LINEAS_GRUPO[0] ?? []).map((p, i) => ({
+  intervenciones: LINEAS_GRUPO.reduce((n, l) => n + l[i].intervenciones, 0) / GRUPO_UNI.alumnos.length,
+  calidadOral: promedio(LINEAS_GRUPO.map((l) => l[i].calidadOral)),
+  papel: promedio(LINEAS_GRUPO.map((l) => l[i].papel)),
+}));
+const GRUPO = {
+  intervenciones: GRUPO_POR_DIA.reduce((n, p) => n + p.intervenciones, 0),
+  calidadOral: promedio(GRUPO_POR_DIA.map((p) => p.calidadOral)),
+  papel: promedio(GRUPO_POR_DIA.map((p) => p.papel)),
+};
+
+// Participación y desempeño del alumno, cada uno con su punto de partida (mismo criterio que resumenAlumno, sin ALUMNOS).
+function resumenUni(alumnoId: string) {
+  const linea = lineaDeTiempo(alumnoId, SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI);
+  const orales = linea.map((p) => p.calidadOral).filter((v): v is number => v !== null);
+  const oral = orales.length
+    ? { inicio: orales[0], actual: orales[orales.length - 1], cambio: orales[orales.length - 1] - orales[0] }
+    : null;
+  return {
+    intervenciones: linea.reduce((n, p) => n + p.intervenciones, 0),
+    calidadOral: oral,
+    papel: avancePapel(linea),
+  };
+}
+
+export default function FichaAlumnoUniversidad() {
+  return (
+    <Suspense fallback={<p className="text-sm text-slate-500">Cargando ficha…</p>}>
+      <Ficha />
+    </Suspense>
+  );
+}
+
+function Ficha() {
+  const { id } = useParams<{ id: string }>();
+  const [vista, setVista] = useState<Vista | null>(null);
+
+  useEffect(() => {
+    const cargar = () => setVista({ confirmaciones: getConfirmaciones(), causas: getCausasAlumno() });
+    cargar();
+    return alCambiarVista(cargar);
+  }, []);
+
+  const alumno = alumnoUni(id);
+
+  if (!vista) return <p className="text-sm text-slate-500">Cargando ficha…</p>;
+
+  if (!alumno) {
+    return (
+      <section className="rounded-xl border border-slate-200 bg-white p-6">
+        <h1 className="text-2xl font-bold">No encontramos a este alumno</h1>
+        <p className="mt-2 text-sm text-slate-500">Revisa el enlace o vuelve al panel del grupo {GRUPO_UNI.grupo}.</p>
+        <Link href="/universidad" className="mt-4 inline-block text-sm font-semibold text-violet-700 hover:underline">
+          ← Panel
+        </Link>
+      </section>
+    );
+  }
+
+  const { confirmaciones, causas } = vista;
+  const ventana = recientes(SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI);
+  const metrica = calcularMetricasUni(ventana.sesiones, ventana.revisiones).find((m) => m.alumnoId === alumno.id);
+  const cuadrante: Cuadrante = metrica?.cuadrante ?? "callado-bien";
+  const sinHojas = metrica?.desempenoPapel === null;
+  const info = CUADRANTES[cuadrante];
+  const resumen = resumenUni(alumno.id);
+  const serie = [
+    {
+      nombre: alumno.nombre,
+      puntos: puntosPapel(lineaDeTiempo(alumno.id, SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI)),
+    },
+  ];
+  const fortalezas = fortalezasDe(alumno.id, SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI);
+  const errores = erroresDe(alumno.id, REVISIONES_DEMO_UNI);
+  const frases = frasesDe(alumno.id, SESIONES_DEMO_UNI);
+  const reporte = ANALISIS_DEMO_UNI.reportes.find((r) => r.alumnoId === alumno.id);
+  const cambioPts = (d: number) => Math.round(d * 100);
+
+  return (
+    <div className="space-y-6">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <Link href="/universidad" className="text-sm text-slate-500 hover:underline">
+            ← Panel
+          </Link>
+          <h1 className="mt-1 text-3xl font-bold">{alumno.nombre}</h1>
+          <p className="text-sm text-slate-500">
+            Le gusta: {alumno.intereses.join(", ")} · {alumno.carrera} · Grupo {GRUPO_UNI.grupo}
+          </p>
+          <Link href="/universidad/tutoria" className="text-sm text-slate-500 hover:underline">
+            Tutoría →
+          </Link>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <div className={`rounded-xl border-2 px-4 py-2 ${COLORES[info.color]}`}>
+            <p className="text-sm font-semibold">{info.titulo}</p>
+            <p className="text-xs text-slate-600">Acción sugerida: {info.accion}</p>
+            {sinHojas && <p className="text-xs text-slate-500">Provisional: aún no hay hojas de {alumno.nombre}.</p>}
+          </div>
+        </div>
+      </header>
+
+      <div className="space-y-8">
+        <section>
+          <h2 className="mb-3 text-lg font-semibold">Participación y papel</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <TarjetaEstadistica
+              titulo="Intervenciones en clase"
+              valor={String(resumen.intervenciones)}
+              cambioPts={null}
+              grupo={`Solo para el tutor · promedio del grupo: ${Math.round(GRUPO.intervenciones)} por alumno`}
+            />
+            <TarjetaEstadistica
+              titulo="Calidad oral"
+              valor={pct(resumen.calidadOral?.actual ?? null)}
+              cambioPts={resumen.calidadOral ? cambioPts(resumen.calidadOral.cambio) : null}
+              detalleCambio={resumen.calidadOral ? `desde ${pct(resumen.calidadOral.inicio)}` : undefined}
+              grupo={`Solo para el tutor · promedio del grupo: ${pct(GRUPO.calidadOral)}`}
+            />
+            <TarjetaEstadistica
+              titulo="Desempeño en papel"
+              valor={pct(resumen.papel?.actual ?? null)}
+              cambioPts={resumen.papel ? cambioPts(resumen.papel.cambio) : null}
+              detalleCambio={resumen.papel ? `desde ${pct(resumen.papel.inicio)}` : undefined}
+              grupo={`Solo para el tutor · promedio del grupo: ${pct(GRUPO.papel)}`}
+            />
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-semibold">Progreso en papel</h2>
+          <p className="mb-3 text-sm text-slate-500">Avance de este alumno contra su propio punto de partida.</p>
+          <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={serie} />
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold">Mi marca y señales de progreso</h2>
+          <TarjetaMetricas alumnoId={alumno.id} sesiones={SESIONES_DEMO_UNI} revisiones={REVISIONES_DEMO_UNI} />
+        </section>
+
+        <section className="rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-semibold">Lo que domina</h2>
+          {fortalezas.hojasBien.length === 0 && fortalezas.frasesBien.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-400">Todavía no hay fortalezas registradas.</p>
+          ) : (
+            <div className="mt-2 grid gap-4 text-sm md:grid-cols-2">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  Hojas con 70% o más: {fortalezas.hojasBien.length} de {fortalezas.hojas}
+                </p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {fortalezas.hojasBien.map((h, i) => (
+                    <li key={i}>
+                      {h.tema}: {h.aciertos} de {h.total} ({h.fecha})
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Frases bien dichas</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {fortalezas.frasesBien.length === 0 && <li className="text-slate-400">—</li>}
+                  {fortalezas.frasesBien.slice(0, 3).map((f, i) => (
+                    <li key={i}>“{f.evidencia}”</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
+          <div>
+            <h2 className="text-lg font-semibold">Cosas a trabajar</h2>
+            <p className="text-sm text-slate-500">
+              Son hipótesis del modelo, no veredictos. Antes de confirmarlas, escucha lo que el alumno piensa.
+            </p>
+          </div>
+          <MetacognicionAlumno key={alumno.id} alumnoId={alumno.id} nombre={alumno.nombre} inicial={causas[alumno.id] ?? ""} />
+          {errores.length === 0 ? (
+            <p className="text-sm text-slate-400">Sin errores registrados en papel.</p>
+          ) : (
+            <div className="space-y-3">
+              {errores.map((e) => (
+                <HipotesisError
+                  key={e.tipo}
+                  alumnoId={alumno.id}
+                  tipo={e.tipo}
+                  veces={e.veces}
+                  ejemplos={unicos(e.descripciones).slice(0, 3)}
+                  valor={confirmaciones[`${alumno.id}:${e.tipo}`]}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-semibold">Lo que dijo en clase</h2>
+          {frases.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-400">No hay participaciones registradas.</p>
+          ) : (
+            <ul className="mt-2 space-y-2 text-sm">
+              {frases.map((f, i) => (
+                <li key={i} className="flex flex-wrap items-baseline gap-2 border-t border-slate-100 pt-2">
+                  <span className="text-xs text-slate-400">{f.fecha}</span>
+                  <span className="text-xs font-medium text-slate-500">· {CALIDAD_TEXTO[f.calidad]}</span>
+                  <span className="w-full text-slate-700">“{f.evidencia}”</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="rounded-xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-semibold">Plan de trabajo</h2>
+          <p className="mb-3 text-sm text-slate-500">Pistas, no respuestas: el alumno llega a la solución con sus manos.</p>
+          <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} />
+        </section>
+
+        <RutaComplemento carrera={alumno.carrera} />
+      </div>
+
+      <p className="border-t border-slate-200 pt-4 text-xs text-slate-500">
+        Espejo privado para el tutor. Grupo y datos ficticios. El tutor revisa y decide; el modelo no califica.
+      </p>
+    </div>
+  );
+}
