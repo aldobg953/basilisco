@@ -1,0 +1,494 @@
+{
+  "meta": {
+    "titulo": "Taxonomía unificada de habilidades 'superhumanas' (competencias, habilidades cognitivas y habilidades del futuro) — propuesta de diseño verificada contra marcos",
+    "fecha": "2026-11-28",
+    "version": "2.0 (reemplaza el borrador de 12 habilidades; ya sin marcas [NO VERIFICADO] globales)",
+    "lema": "Superhumanos, no superestudiantes: se busca ampliar capacidades humanas (cognitivas, socioemocionales, de agencia y de colaboración con SI), no maximizar calificaciones.",
+    "niveles": ["primaria", "secundaria", "bachillerato", "universidad"],
+    "convenciones_de_estado": {
+      "VERIFICADO": "La definición o cifra se leyó en el documento primario (PDF, página oficial o metadatos oficiales Crossref/ERIC) en esta investigación.",
+      "SECUNDARIO": "Proviene de un resumen o fuente de terceros; no se abrió el original.",
+      "NO VERIFICADO": "No se pudo confirmar; se explica en 'notas'.",
+      "PROPUESTA_DE_DISENO": "Indicador por nivel, actividad o forma de diagnóstico propuesta por el equipo: está informada por los marcos citados pero NO es un descriptor oficial de ellos. Debe validarse con docentes y pilotos."
+    },
+    "advertencia_general": "Los campos 'definicion' y 'marco_origen' se apoyan en fuentes con estado indicado. Los campos 'indicadores_por_nivel' y 'actividad_ejemplo' son propuestas de diseño (PROPUESTA_DE_DISENO) y no deben presentarse como descriptores de OCDE, UNESCO, CASEL, etc.",
+    "principios_de_diagnostico": [
+      "Diagnosticar con tareas de desempeño y trazas de interacción, no solo con autorreporte.",
+      "Separar el desempeño con SI del desempeño sin SI: en un RCT con ~1,000 alumnos de bachillerato, el acceso a GPT Base subió 48% el desempeño en la práctica y bajó 17% en el examen sin SI; con GPT Tutor (pistas, sin dar respuestas) el daño no apareció (Bastani et al., 2025, PNAS 122, https://hamsabastani.github.io/education_llm.pdf; VERIFICADO en el PDF del autor).",
+      "Los resultados orientan, no etiquetan: el alumno ve su perfil, lo discute y propone sus metas (agencia estudiantil, OCDE 2019).",
+      "Los instrumentos para funciones ejecutivas y socioemocionales sirven para cribado pedagógico, no para diagnóstico clínico.",
+      "Usar la información de mercado laboral para ampliar opciones del alumno, nunca para restringirlas."
+    ],
+    "datos_de_contexto_verificados": {
+      "mexico_pisa_2022": "Matemáticas 395, lectura 415, ciencias 410 (confirmado por cruce con PISA 2025 Vol. I: 388, 408 y 414 con diferencias −7, −7 y +4). 66% de alumnos mexicanos bajo el nivel 2 en matemáticas, 47% en lectura, 51% en ciencias (cálculo sobre country note OCDE). Fuente: A1.",
+      "mexico_pisa_2022_pensamiento_creativo": "29/60 frente a 33 de la OCDE; alto desempeño 14% vs 27%; 59% cree que su creatividad no puede cambiar mucho (OCDE 54%). Fuente: OCDE (2024), PISA 2022 Results Vol. III, factsheet México.",
+      "mexico_pisa_2025_resolucion_computacional": "453 puntos vs 500 de la OCDE (PISA 2025 Results Vol. I, 2026, Learning in the Digital World).",
+      "wef_2025": "39% de las habilidades centrales cambiarán a 2030 (México: 40%); 170M de empleos creados y 92M desplazados (78M netos); 85% de empleadores planea capacitar; 63% ve la brecha de habilidades como principal barrera (WEF Future of Jobs 2025, pp. 5-6, 34, 170)."
+    },
+    "fuentes_marco": {
+      "OCDE_Compass_2030_competencias_transformadoras": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Transformative_Competencies_for_2030_concept_note.pdf",
+      "OCDE_Compass_2030_fundamentos": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Core_Foundations_for_2030_concept_note.pdf",
+      "OCDE_Compass_2030_agencia": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Student_Agency_for_2030_concept_note.pdf",
+      "OCDE_Compass_2030_ciclo_AAR": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/05/oecd-future-of-education-and-skills-2030-anticipation-action-reflection-cycle-for-2030_8b098156/39105d40-en.pdf",
+      "PISA_2022_Vol_III_pensamiento_creativo": "https://doi.org/10.1787/765ee8c2-en",
+      "PISA_2025_marco": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/05/pisa-2025-assessment-and-analytical-framework_3abce6d6/86c36975-en.pdf",
+      "PISA_2025_Vol_I": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i_5265bfb1/73451bc5-en.pdf",
+      "OCDE_SSES": "https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/survey-on-social-and-emotional-skills/Technical%20Report%20SSES.pdf",
+      "WEF_Future_of_Jobs_2025": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf",
+      "UNESCO_AI_CF_estudiantes_2024": "https://doi.org/10.54675/JKJB9835",
+      "UNESCO_AI_CF_docentes_2024": "https://doi.org/10.54675/ZJTE2084",
+      "OCDE_UE_AILit_2026": "https://doi.org/10.1787/65cd27d4-en",
+      "CASEL": "https://casel.org/fundamentals-of-sel/what-is-the-casel-framework/",
+      "Harvard_CDC_WP11": "https://developingchild.harvard.edu/wp-content/uploads/2024/10/How-Early-Experiences-Shape-the-Development-of-Executive-Function.pdf",
+      "EEF_metacognicion": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation",
+      "DigComp_2_2": "https://publications.jrc.ec.europa.eu/repository/handle/JRC128415",
+      "DigComp_3_0": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144121",
+      "ESCO": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v121",
+      "ONET": "https://www.onetcenter.org/database.html",
+      "SINCO_2019": "https://www.snieg.mx/DocumentacionPortal/Normatividad/vigente/sinco_2019.pdf"
+    },
+    "mapeo_a_ocupaciones": "Para llevar la brecha de habilidades a ocupaciones: O*NET 31.0 (CC BY 4.0; Content Model de 6 áreas; VERIFICADO), ESCO v1.2.1 (28 idiomas; API y descarga CSV/JSON-LD; VERIFICADO; licencia NO VERIFICADA) y, para México, SINCO 2019 de INEGI (9 divisiones, 52 grupos principales, 163 subgrupos, 490 grupos unitarios; VERIFICADO). No se encontró tabla oficial SINCO–CIUO-08 (NO VERIFICADO); IMCO usa 1,538 pares carrera-ocupación SINCO 2019 construidos manualmente (VERIFICADO en la metodología de IMCO Compara Carreras 2026)."
+  },
+  "habilidades": [
+    {
+      "id": "H01",
+      "habilidad": "Lectoescritura y comprensión de textos",
+      "dominio": "fundamentos cognitivos",
+      "definicion": "Comprender, evaluar y producir textos (incluidos digitales) para aprender, argumentar y participar. La OCDE los trata como fundamentos sobre los que se construyen la alfabetización digital y de datos (Core Foundations 2030).",
+      "marco_origen": [
+        {"marco": "OCDE Learning Compass 2030 – Core Foundations", "referencia": "literacy y numeracy como fundamentos cognitivos; sobre ellos se construyen digital literacy y data literacy (OCDE, 2019)", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Core_Foundations_for_2030_concept_note.pdf", "estado": "VERIFICADO"},
+        {"marco": "PISA 2022/2025 – lectura", "referencia": "México 415 (2022) y 408 (2025); 47% bajo nivel 2 en 2022", "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i_5265bfb1/73451bc5-en.pdf", "estado": "VERIFICADO (puntajes por cruce con Vol. I 2025; % bajo nivel 2 calculado del country note 2022)"}
+      ],
+      "evidencia_de_efecto": "Agrupar y enseñar por nivel real y no por grado (TaRL): 0.08 a 0.71 SD en 6 RCTs (J-PAL); 0.42 SD con plena adopción en análisis agrupado de 8 brazos (~75,000 alumnos). Ver datos/evidencia_intervenciones.csv.",
+      "nota_de_cautela": "El WEF 2025 (p. 37) ubica 'Reading, writing and mathematics' con −4 de cambio neto de importancia esperada. Es una medida relativa entre empleadores, no indica que los fundamentos sean prescindibles: PISA muestra que son el cuello de botella en México.",
+      "como_diagnosticarla": {
+        "instrumento": "Prueba adaptativa corta por nivel real (no por grado), al estilo TaRL; ítems de comprensión literal, inferencial y evaluativa; fluidez lectora cronometrada en primaria baja.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO (el enfoque TaRL y los resultados de PISA están VERIFICADOS/SECUNDARIO; no se verificó un instrumento comercial específico)."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Lee un párrafo con fluidez y responde preguntas literales e inferenciales; escribe un texto breve de 5 a 8 oraciones con idea central.",
+        "secundaria": "Resume textos expositivos, distingue hecho de opinión y argumenta por escrito con una evidencia.",
+        "bachillerato": "Analiza textos argumentativos, detecta falacias y contrasta dos fuentes sobre un mismo tema.",
+        "universidad": "Lee literatura técnica de su campo, sintetiza evidencia de varias fuentes y escribe con estructura profesional."
+      },
+      "actividad_ejemplo": "El tutor presenta un texto con nivel de lectura ajustado, pide al alumno que explique con sus palabras, cuando falla ofrece una pista gradual (no la respuesta) y registra en qué subhabilidad ocurre el error."
+    },
+    {
+      "id": "H02",
+      "habilidad": "Razonamiento matemático y numeración (numeracy)",
+      "dominio": "fundamentos cognitivos",
+      "definicion": "Usar números, proporciones, datos y modelos para resolver problemas cotidianos y profesionales; fundamento cognitivo (numeracy) del Learning Compass 2030.",
+      "marco_origen": [
+        {"marco": "OCDE Learning Compass 2030 – Core Foundations", "referencia": "numeracy como fundamento cognitivo", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Core_Foundations_for_2030_concept_note.pdf", "estado": "VERIFICADO"},
+        {"marco": "PISA 2022/2025 – matemáticas", "referencia": "México 395 (2022) y 388 (2025); 66% bajo nivel 2 en 2022 (OCDE 31%)", "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i_5265bfb1/73451bc5-en.pdf", "estado": "VERIFICADO (por cruce con Vol. I 2025 y country note 2022)"}
+      ],
+      "evidencia_de_efecto": "Retroalimentación paso a paso: ITS step-based d = 0.76 vs 0.31 answer-based (VanLehn 2011, SECUNDARIO en ERIC EJ946764); ASSISTments g = 0.18 y 0.29 en alumnos con bajo nivel previo (Roschelle et al. 2016, AERA Open); plataforma adaptativa PAM de Uruguay +0.2 SD en matemática (CINVE, Perera y Aboal 2019, VERIFICADO en la página institucional).",
+      "como_diagnosticarla": {
+        "instrumento": "Prueba adaptativa por subhabilidad (conteo, fracciones, proporcionalidad, álgebra, estadística) con modelo de trazado de conocimiento y análisis del error por paso.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Domina las cuatro operaciones, valor posicional y fracciones básicas; resuelve problemas de 2 pasos.",
+        "secundaria": "Resuelve ecuaciones lineales y proporcionalidad; lee e interpreta gráficas.",
+        "bachillerato": "Modela situaciones con funciones y estadística; estima y juzga si un resultado es razonable.",
+        "universidad": "Usa modelos cuantitativos y probabilidad para tomar decisiones en su campo."
+      },
+      "actividad_ejemplo": "Problema de varios pasos en el que el tutor valida cada paso contra una solución de referencia, da pistas graduadas y, tras 3 intentos fallidos, ofrece un ejemplo resuelto análogo (no el mismo problema)."
+    },
+    {
+      "id": "H03",
+      "habilidad": "Metacognición y autorregulación del aprendizaje",
+      "dominio": "autorregulación cognitiva",
+      "definicion": "Planear, monitorear y evaluar el propio aprendizaje y elegir estrategias eficaces (práctica de recuperación, espaciado, intercalado) en lugar de releer o subrayar. PISA 2025 evalúa el aprendizaje autorregulado como parte de 'aprender en el mundo digital': proceso iterativo y autorregulado de construcción de conocimiento con herramientas computacionales.",
+      "marco_origen": [
+        {"marco": "EEF Teaching & Learning Toolkit – Metacognición y autorregulación", "referencia": "+8 meses de progreso adicional; 355 estudios identificados (snapshot 2025 vía Wayback)", "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation", "estado": "VERIFICADO (Wayback); la cifra previa '+7' NO está confirmada"},
+        {"marco": "PISA 2025 – Learning in the Digital World", "referencia": "Definición oficial y componente de aprendizaje autorregulado (marco 2025)", "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/05/pisa-2025-assessment-and-analytical-framework_3abce6d6/86c36975-en.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030 – ciclo AAR", "referencia": "Anticipación-Acción-Reflexión: proceso iterativo por el que los estudiantes mejoran continuamente su pensamiento y actúan de forma intencional y responsable", "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/05/oecd-future-of-education-and-skills-2030-anticipation-action-reflection-cycle-for-2030_8b098156/39105d40-en.pdf", "estado": "VERIFICADO"},
+        {"marco": "Dunlosky et al. (2013), Psychological Science in the Public Interest 14(1):4-58", "referencia": "Práctica de recuperación y práctica distribuida = utilidad alta; subrayar, releer, resumir = utilidad baja", "url": "https://journals.sagepub.com/doi/abs/10.1177/1529100612453266", "estado": "SECUNDARIO"}
+      ],
+      "evidencia_de_efecto": "EEF: +8 meses (VERIFICADO vía Wayback). El propio EEF advierte que el impacto es difícil de lograr en la práctica y que funciona mejor ligado a tareas exigentes del currículo (SECUNDARIO).",
+      "como_diagnosticarla": {
+        "instrumento": "Calibración ítem por ítem: el alumno declara su confianza (0-100%) antes de ver si acertó; se compara confianza con acierto real. Registro de qué estrategia de estudio usa (autoevaluarse vs releer). Para universidad: Metacognitive Awareness Inventory (MAI; Schraw y Dennison 1994, 52 ítems, diseñado para adultos; VERIFICADO en ERIC EJ498462). Opcional: MSLQ (Pintrich et al. 1991; 81 ítems, 15 subescalas; SECUNDARIO).",
+        "estado_instrumento": "MAI VERIFICADO (adultos, no para básica); calibración = PROPUESTA_DE_DISENO. No se encontró un instrumento de calibración en matemáticas con cifra publicada (Stankov y Lee 2008 usa TOEFL, no matemáticas)."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Dice si entendió o no y pide ayuda específica ('no entiendo la parte de…').",
+        "secundaria": "Predice su calificación con error pequeño y usa autoevaluación en vez de releer.",
+        "bachillerato": "Planea sesiones espaciadas y ajusta estrategias según sus resultados.",
+        "universidad": "Diseña su propio plan de aprendizaje de un tema nuevo y lo evalúa con indicadores propios."
+      },
+      "actividad_ejemplo": "Antes de cada bloque de 5 preguntas el alumno anticipa su acierto (anticipación), responde (acción) y el tutor muestra la brecha entre lo anticipado y lo logrado y pide una nota de reflexión (reflexión), cerrando el ciclo AAR."
+    },
+    {
+      "id": "H04",
+      "habilidad": "Funciones ejecutivas",
+      "dominio": "autorregulación cognitiva",
+      "definicion": "Memoria de trabajo ('capacidad de mantener y manipular información en la mente durante períodos breves'), control inhibitorio ('dominar y filtrar pensamientos e impulsos para resistir tentaciones y distracciones y detenerse a pensar antes de actuar') y flexibilidad cognitiva ('capacidad de cambiar de marcha con agilidad ante nuevas demandas, prioridades o perspectivas'). Definiciones traducidas del Working Paper 11 de Harvard.",
+      "marco_origen": [
+        {"marco": "Center on the Developing Child, Harvard – Working Paper 11 (2011)", "referencia": "Building the Brain's 'Air Traffic Control' System: How Early Experiences Shape the Development of Executive Function", "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/10/How-Early-Experiences-Shape-the-Development-of-Executive-Function.pdf", "estado": "VERIFICADO"},
+        {"marco": "Diamond y Lee (2011), Science 333:959-964, DOI 10.1126/science.1204529", "referencia": "Las intervenciones exitosas comparten práctica repetida con dificultad creciente; ganan más los niños con funciones ejecutivas más débiles", "url": "https://www.science.org/doi/10.1126/science.1204529", "estado": "SECUNDARIO (DOI confirmado; texto no abierto)"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Primaria baja: Head-Toes-Knees-Shoulders (HTKS; Ponitz et al. 2009, Developmental Psychology 45(3):605-619, DOI 10.1037/a0015365; edades ~3.5 a 8 años, SECUNDARIO). Dimensional Change Card Sort (Zelazo 2006, Nature Protocols 1:297-301; DOI 10.1038/nprot.2006.46). Desde primaria alta: indicadores de plataforma (impulsividad = responder muy rápido y errar; persistencia en problemas de varios pasos; cambio de regla en ejercicios intercalados). Para uso docente, no clínico.",
+        "estado_instrumento": "Referencias de HTKS y DCCS VERIFICADAS por metadatos; edades de aplicación SECUNDARIO/NO VERIFICADO; edades de NIH Toolbox (Flanker/DCCS) NO VERIFICADAS (404). La cita 'Ponitz 2008, ECRQ 24:141-158' que circuló NO existe: usar la de 2009."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Completa tareas de varios pasos con apoyo; espera su turno; cambia de regla en un juego sencillo.",
+        "secundaria": "Gestiona tareas con plazos y cambia de estrategia cuando una falla.",
+        "bachillerato": "Organiza un proyecto de varias semanas con hitos y revisa su avance.",
+        "universidad": "Gestiona varios proyectos y prioridades simultáneos sin perder calidad."
+      },
+      "actividad_ejemplo": "Ejercicio intercalado en el que cada 4 preguntas cambia la regla (p. ej. 'suma' y luego 'ordena'), con registro de errores por perseverar en la regla anterior."
+    },
+    {
+      "id": "H05",
+      "habilidad": "Pensamiento crítico y evaluación de información (incluida la generada por SI)",
+      "dominio": "cognitiva superior",
+      "definicion": "Evaluar evidencia, fuentes y argumentos —incluidas las salidas de sistemas de SI— antes de aceptarlas, revisarlas o rechazarlas.",
+      "marco_origen": [
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Pensamiento analítico: habilidad central #1, citada por 69% de empleadores (p. 35); +55 de cambio neto de importancia a 2030 (p. 37)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE/UE – SI Literacy Framework (2026), dominio 'Engage with SI'", "referencia": "Competencia 3: 'Evaluate whether SI outputs should be accepted, revised or rejected'", "url": "https://doi.org/10.1787/65cd27d4-en", "estado": "VERIFICADO"},
+        {"marco": "Abrami et al. (2015), Review of Educational Research 85(2):275-314", "referencia": "Enseñar a pensar críticamente: g+ = 0.30 (341 tamaños de efecto)", "url": "https://eric.ed.gov/?id=EJ1061695", "estado": "SECUNDARIO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Tareas con errores plantados (en un texto o en una respuesta de SI) que el alumno debe localizar y justificar; comparación de dos fuentes con intereses distintos. Para universidad/adultos: Cornell Critical Thinking Test Nivel Z (52 ítems; SECUNDARIO). Rango de edades del Nivel X y de Watson-Glaser: fuentes en conflicto (NO VERIFICADO).",
+        "estado_instrumento": "Tareas con errores plantados = PROPUESTA_DE_DISENO; Cornell/Watson-Glaser: SECUNDARIO/NO VERIFICADO."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Distingue lo que un texto dice de lo que él opina y pregunta '¿cómo lo sabes?'.",
+        "secundaria": "Identifica la intención de una fuente y detecta un dato sin sustento.",
+        "bachillerato": "Detecta falacias, compara fuentes y verifica una afirmación de una SI con una fuente externa.",
+        "universidad": "Evalúa la calidad metodológica de un estudio y justifica por qué acepta o rechaza una salida de SI."
+      },
+      "actividad_ejemplo": "El tutor entrega una explicación con un error sutil (marcado internamente) y pide al alumno: 'encuentra el error y verifica con otra fuente'; mide la proporción de errores detectados por nivel."
+    },
+    {
+      "id": "H06",
+      "habilidad": "Pensamiento creativo",
+      "dominio": "cognitiva superior",
+      "definicion": "Según PISA: 'la capacidad de generar, evaluar y mejorar ideas para producir soluciones originales y eficaces, avanzar el conocimiento y crear expresiones de imaginación de impacto'.",
+      "marco_origen": [
+        {"marco": "PISA 2022 Resultados Vol. III – Creative Minds, Creative Schools (OCDE, 2024)", "referencia": "Cuatro dominios: expresión escrita, expresión visual, resolución creativa de problemas sociales y científicos; México 29/60 (OCDE 33); alto desempeño 14% vs 27%", "url": "https://doi.org/10.1787/765ee8c2-en", "estado": "VERIFICADO (factsheet México)"},
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Pensamiento creativo: habilidad central #4 (57% de empleadores, p. 35) y #4 en crecimiento (+66 neto, p. 37)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030", "referencia": "Competencia transformadora 'Creating new value': capacidad de innovar y actuar de forma emprendedora tomando acciones informadas y responsables", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Transformative_Competencies_for_2030_concept_note.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Tareas abiertas al estilo PISA (generar ideas diversas, generar ideas creativas, evaluar y mejorar ideas) en los cuatro dominios, evaluadas con rúbrica de diversidad, originalidad y viabilidad. En México 'generar ideas diversas' es el proceso más débil (factsheet).",
+        "estado_instrumento": "Procesos y dominios VERIFICADOS (PISA); las rúbricas son PROPUESTA_DE_DISENO."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Propone varias soluciones distintas a un problema y mejora una a partir de comentarios.",
+        "secundaria": "Genera ideas diversas, elige una con criterios y la mejora en un segundo intento.",
+        "bachillerato": "Prototipa una solución a un problema social o científico y la evalúa con usuarios reales.",
+        "universidad": "Combina conocimientos de dos disciplinas para proponer una solución original y defender su viabilidad."
+      },
+      "actividad_ejemplo": "Reto de 'problema social del barrio': el alumno propone 5 ideas, la SI actúa solo como abogado del diablo (no genera la solución), y el alumno elige, mejora y justifica."
+    },
+    {
+      "id": "H07",
+      "habilidad": "Pensamiento computacional y resolución computacional de problemas",
+      "dominio": "digital y analítica",
+      "definicion": "Resolver problemas descomponiéndolos, abstrayendo patrones y diseñando procedimientos ejecutables (Wing, 2006). PISA 2025 la mide como 'proceso iterativo y autorregulado de construcción de conocimiento y resolución de problemas usando herramientas y prácticas computacionales'.",
+      "marco_origen": [
+        {"marco": "PISA 2025 – Learning in the Digital World", "referencia": "Definición oficial; el estudiante construye artefactos ejecutables (bloques, algoritmos, modelos); México 453 vs OCDE 500 (Vol. I, 2026)", "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i_5265bfb1/73451bc5-en.pdf", "estado": "VERIFICADO"},
+        {"marco": "Scherer, Siddiq y Sánchez Viveros (2019), Journal of Educational Psychology 111(5):764-792", "referencia": "Meta-análisis: transferencia de aprender a programar g = 0.49 (105 estudios, 539 tamaños de efecto)", "url": "https://gwern.net/doc/psychology/2019-scherer.pdf", "estado": "SECUNDARIO (publicado en JEP, no en Psychological Bulletin)"},
+        {"marco": "Wing (2006), Communications of the ACM", "referencia": "Definición y constructos: abstracción, automatización, algoritmos", "url": "https://dl.acm.org/doi/10.1145/1118178.1118215", "estado": "SECUNDARIO (artículo no abierto)"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Bebras Challenge (gratuito, 45 minutos, seis categorías: Kits 6-8, Castors 8-10, Benjamins 10-12, Cadets 12-14, Juniors 14-16, Seniors 16-18; edición 2026: 9-20 nov, ya cerrada). Computational Thinking Test (Román-González et al. 2017, Computers in Human Behavior 72:678-691; 1,251 estudiantes españoles de 5º a 10º grado, α = .79; SECUNDARIO).",
+        "estado_instrumento": "Bebras VERIFICADO en el sitio oficial; CTt SECUNDARIO; disponibilidad del CTt en México NO VERIFICADA."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Ordena pasos de un procedimiento y detecta el paso que falla en un algoritmo con bloques.",
+        "secundaria": "Descompone un problema en partes, usa condicionales y bucles y depura un programa corto.",
+        "bachillerato": "Modela un problema con datos, escribe un programa que lo resuelve y prueba casos límite.",
+        "universidad": "Diseña y documenta soluciones algorítmicas con criterios de eficiencia y decide cuándo conviene o no automatizar."
+      },
+      "actividad_ejemplo": "Reto Bebras-like en el que el alumno completa un algoritmo con un error; el tutor responde solo con pistas ('¿qué valor tiene la variable en el paso 3?')."
+    },
+    {
+      "id": "H08",
+      "habilidad": "Alfabetización en SI (usar, gestionar, crear y dar forma a la SI)",
+      "dominio": "digital y ética",
+      "definicion": "Entender cómo funciona la SI, usarla con criterio humano y ético, decidir cuándo no usarla y participar en su diseño. El marco OCDE/UE (2026) la organiza en 4 dominios (Engage with SI, Create with SI, Manage SI, Shape SI) y 19 competencias; UNESCO (2024) en 4 dimensiones × 3 niveles = 12 competencias para estudiantes.",
+      "marco_origen": [
+        {"marco": "UNESCO – SI competency framework for students (2024; ISBN 978-92-3-100709-5)", "referencia": "Dimensiones: mentalidad centrada en el ser humano; ética de la SI; técnicas y aplicaciones de SI; diseño de sistemas de SI. Niveles: Understand, Apply, Create", "url": "https://doi.org/10.54675/JKJB9835", "estado": "VERIFICADO (copia íntegra del PDF; unesdoc devolvió 403)"},
+        {"marco": "OCDE/Comisión Europea – Empowering Learners for the Age of SI: An SI Literacy Framework for Primary and Secondary Education (2026)", "referencia": "4 dominios y 19 competencias (Engage 1-7, Create 1-4, Manage 1-4, Shape 1-4); aprobado por la PISA Governing Board el 8-abr-2026", "url": "https://doi.org/10.1787/65cd27d4-en", "estado": "VERIFICADO"},
+        {"marco": "UNESCO – Guía para la SI generativa en educación e investigación (2023)", "referencia": "Edad mínima recomendada de 13 años para uso independiente de SI generativa", "url": "https://unesco.org.uk/site/assets/files/10375/guidance_for_generative_ai_in_education_and_research.pdf", "estado": "VERIFICADO (copia íntegra)"},
+        {"marco": "Bastani et al. (2025), PNAS 122", "referencia": "GPT Base: +48% en práctica y −17% en examen sin SI; GPT Tutor sin daño", "url": "https://hamsabastani.github.io/education_llm.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Par de tareas equivalentes: una con SI y otra sin SI (la brecha entre ambas indica dependencia). Tareas de 'Manage SI': decidir si usar SI y justificar. Autoevaluación con los 12 bloques de UNESCO (Understand/Apply/Create) para docentes y alumnos.",
+        "estado_instrumento": "Bloques de competencia VERIFICADOS; el par con/sin SI y las tareas son PROPUESTA_DE_DISENO (justificadas por Bastani 2025)."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Reconoce que una SI puede equivocarse y pide ayuda a un adulto para comprobarlo (uso siempre acompañado; < 13 años).",
+        "secundaria": "Compara una respuesta de SI con un libro o un adulto y explica una limitación o sesgo de la SI.",
+        "bachillerato": "Decide cuándo usar SI según la tarea, monitorea su uso y evalúa una salida con criterios definidos.",
+        "universidad": "Diseña o ajusta un sistema simple de SI con atención a datos, sesgos y bienestar humano; documenta su uso ético."
+      },
+      "actividad_ejemplo": "Misión de 'doble versión': resolver un problema primero sin SI y luego con SI; el alumno documenta qué aportó la SI, qué corrigió y qué no habría podido hacer sin entender el tema."
+    },
+    {
+      "id": "H09",
+      "habilidad": "Alfabetización digital y de datos",
+      "dominio": "digital",
+      "definicion": "Buscar, evaluar, crear y gestionar contenido y datos digitales de forma segura y responsable. DigComp 2.2 organiza la competencia digital en 5 áreas y 21 competencias con 8 niveles de dominio; DigComp 3.0 (2025) mantiene 5 áreas y 21 competencias con 4 niveles y 362 enunciados.",
+      "marco_origen": [
+        {"marco": "DigComp 2.2 (JRC, 2022; EUR 31006 EN; doi 10.2760/115376)", "referencia": "5 áreas, 21 competencias, 8 niveles; más de 250 ejemplos nuevos con etiquetas de SI y datos", "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC128415", "estado": "VERIFICADO (PDF vía Wayback)"},
+        {"marco": "DigComp 3.0 (JRC, 2025; EUR 40491 EN; doi 10.2760/0001149)", "referencia": "5 áreas, 21 competencias, 4 niveles, 362 enunciados; prioridades: SI, ciberseguridad, desinformación, bienestar digital, derechos", "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144121", "estado": "VERIFICADO (PDF vía Wayback); fecha exacta 27-nov-2025: SECUNDARIO"},
+        {"marco": "OCDE Learning Compass 2030", "referencia": "Digital literacy y data literacy como fundamentos cognitivos", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Core_Foundations_for_2030_concept_note.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Autoevaluación con descriptores de DigComp (2.2 u 3.0) más tareas de desempeño (verificar la fiabilidad de un sitio, proteger una cuenta, interpretar una gráfica de datos).",
+        "estado_instrumento": "Marco VERIFICADO; tareas = PROPUESTA_DE_DISENO."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Usa un navegador y una plataforma educativa con ayuda y no comparte datos personales.",
+        "secundaria": "Busca información, distingue anuncios de contenido y protege sus contraseñas.",
+        "bachillerato": "Cita y contrasta fuentes digitales, interpreta gráficas de datos y detecta desinformación.",
+        "universidad": "Gestiona y analiza conjuntos de datos y cuida su identidad y huella digital profesional."
+      },
+      "actividad_ejemplo": "Reto de verificación: 3 noticias (una falsa) y un conjunto de datos de INEGI; el alumno decide cuál creer y por qué."
+    },
+    {
+      "id": "H10",
+      "habilidad": "Autoconciencia y autogestión emocional",
+      "dominio": "socioemocional",
+      "definicion": "Autoconciencia (CASEL): 'las capacidades de entender las propias emociones, pensamientos y valores y cómo influyen en la conducta en distintos contextos'. Autogestión: 'las capacidades de manejar emociones, pensamientos y conductas de manera efectiva en diferentes situaciones y de lograr metas y aspiraciones'.",
+      "marco_origen": [
+        {"marco": "CASEL – Marco de 5 competencias", "referencia": "Self-awareness y Self-management (definiciones textuales en casel.org)", "url": "https://casel.org/fundamentals-of-sel/what-is-the-casel-framework/", "estado": "VERIFICADO (la página no indica versión; 'actualización 2020' y 'revisión 2025' NO VERIFICADAS)"},
+        {"marco": "OCDE – Survey on Social and Emotional Skills (SSES)", "referencia": "Dominios 'task performance' (autocontrol, responsabilidad, persistencia) y 'emotional regulation' (resistencia al estrés, optimismo, control emocional); cohortes de 10 y 15 años", "url": "https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/survey-on-social-and-emotional-skills/Technical%20Report%20SSES.pdf", "estado": "VERIFICADO (reporte técnico 2021; participación de México NO VERIFICADA)"},
+        {"marco": "Durlak et al. (2011), Child Development 82(1):405-432", "referencia": "213 programas escolares universales de SEL, 270,034 estudiantes: ganancia de 11 puntos percentiles en logro académico", "url": "https://doi.org/10.1111/j.1467-8624.2010.01564.x", "estado": "VERIFICADO (abstract vía Crossref); d = 0.57 en habilidades NO VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Escalas basadas en fortalezas completadas por el docente (p. ej. DESSA, 72 ítems; DESSA-Mini, 8 ítems; SECUNDARIO) y autorreporte tipo SSES por cohorte de edad; en la plataforma, indicadores de persistencia ante el error y de recuperación tras un fallo. No es diagnóstico clínico.",
+        "estado_instrumento": "DESSA SECUNDARIO (edades y costo NO VERIFICADOS); indicadores de plataforma = PROPUESTA_DE_DISENO."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Nombra lo que siente y usa una estrategia sencilla (respirar, pedir ayuda) cuando se frustra.",
+        "secundaria": "Identifica qué lo desmotiva, se fija una meta semanal y la revisa.",
+        "bachillerato": "Reconoce cómo sus emociones afectan su estudio y mantiene rutinas bajo presión de exámenes.",
+        "universidad": "Gestiona estrés, plazos y retroalimentación crítica sin abandonar sus metas."
+      },
+      "actividad_ejemplo": "Tras un error, el tutor pregunta '¿qué sentiste?' y '¿qué harías distinto?' y propone una micro-meta; el docente ve patrones del grupo, no etiquetas individuales."
+    },
+    {
+      "id": "H11",
+      "habilidad": "Conciencia social, empatía y relaciones",
+      "dominio": "socioemocional",
+      "definicion": "Conciencia social (CASEL): 'entender las perspectivas de otros y empatizar con ellos, incluidos los de distintos contextos, culturas y orígenes'. Habilidades de relación: 'establecer y mantener relaciones sanas y de apoyo y desenvolverse eficazmente con personas y grupos diversos'.",
+      "marco_origen": [
+        {"marco": "CASEL – Marco de 5 competencias", "referencia": "Social awareness y Relationship skills (definiciones textuales)", "url": "https://casel.org/fundamentals-of-sel/what-is-the-casel-framework/", "estado": "VERIFICADO"},
+        {"marco": "OCDE – SSES", "referencia": "Dominios 'collaboration' (empatía, confianza, cooperación) y 'engaging with others' (sociabilidad, asertividad, energía)", "url": "https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/survey-on-social-and-emotional-skills/Technical%20Report%20SSES.pdf", "estado": "VERIFICADO"},
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Empatía y escucha activa: habilidad central #7 (50% de empleadores, p. 35)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Dilemas con perspectivas múltiples (el alumno explica el punto de vista de cada actor), observación docente con rúbrica y, en SSES, la escala de colaboración por cohorte.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO apoyada en descriptores VERIFICADOS de CASEL y SSES."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Reconoce cómo se siente un compañero y ofrece ayuda.",
+        "secundaria": "Explica el punto de vista de alguien que piensa distinto y resuelve un conflicto con diálogo.",
+        "bachillerato": "Mantiene relaciones de equipo productivas con personas diversas y da retroalimentación respetuosa.",
+        "universidad": "Trabaja en equipos multiculturales y multidisciplinarios y media en desacuerdos."
+      },
+      "actividad_ejemplo": "Dilema de 'la nueva planta de la ciudad': el alumno escribe la postura de la empresa, de los vecinos y de los trabajadores antes de dar la suya."
+    },
+    {
+      "id": "H12",
+      "habilidad": "Colaboración y comunicación",
+      "dominio": "social",
+      "definicion": "Trabajar con otros hacia un fin común y comunicar ideas con claridad (oral, escrita y visual). El Learning Compass 2030 la sitúa en la 'co-agencia': relaciones de apoyo mutuo entre estudiantes, docentes, familias y comunidad.",
+      "marco_origen": [
+        {"marco": "OCDE Learning Compass 2030 – Student Agency", "referencia": "Co-agencia: 'un entorno de aprendizaje efectivo se construye sobre la co-agencia' (estudiantes, docentes, familias y comunidad)", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Student_Agency_for_2030_concept_note.pdf", "estado": "VERIFICADO (texto parcial)"},
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Liderazgo e influencia social (61%, #3) y empatía/escucha activa (50%, #7) entre las habilidades centrales", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "CASEL – Habilidades de relación", "referencia": "Comunicación efectiva y trabajo en equipo dentro de Relationship skills", "url": "https://casel.org/fundamentals-of-sel/what-is-the-casel-framework/", "estado": "VERIFICADO (definición general)"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Rúbrica de tarea grupal con registro de contribuciones (quién propone, quién escucha, quién integra) y presentación oral breve calificada con criterios compartidos.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Comparte materiales, espera su turno y explica su idea en dos o tres oraciones.",
+        "secundaria": "Asume un rol en equipo, cumple su parte y presenta resultados con apoyo visual.",
+        "bachillerato": "Coordina un proyecto grupal y negocia acuerdos con evidencia.",
+        "universidad": "Lidera o integra equipos y comunica resultados técnicos a públicos no expertos."
+      },
+      "actividad_ejemplo": "Proyecto en tríos con roles rotativos; el sistema muestra al docente la distribución de contribuciones y sugiere reajustes (retroalimentación para mejorar, no para castigar)."
+    },
+    {
+      "id": "H13",
+      "habilidad": "Toma de decisiones responsable y ética",
+      "dominio": "valores y juicio",
+      "definicion": "Toma de decisiones responsable (CASEL): 'las capacidades de tomar decisiones constructivas y bondadosas sobre la conducta personal y las interacciones sociales en distintas situaciones'. Asumir responsabilidad (OCDE): reflexionar y evaluar las propias acciones a la luz de la experiencia, las metas personales y sociales y lo que está bien o mal.",
+      "marco_origen": [
+        {"marco": "CASEL – Responsible decision-making", "referencia": "Definición textual", "url": "https://casel.org/fundamentals-of-sel/what-is-the-casel-framework/", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030 – Taking responsibility", "referencia": "Definición textual de la competencia transformadora (p. 7)", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Transformative_Competencies_for_2030_concept_note.pdf", "estado": "VERIFICADO"},
+        {"marco": "UNESCO SI CF estudiantes – Ética de la SI", "referencia": "Ética incorporada, uso seguro y responsable, ética por diseño", "url": "https://doi.org/10.54675/JKJB9835", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Dilemas con consecuencias (incluidos dilemas de uso de SI y de integridad académica) en los que el alumno elige, justifica y luego reflexiona sobre el resultado.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Distingue entre acciones que ayudan y que dañan a otros y explica por qué.",
+        "secundaria": "Considera consecuencias para sí mismo y para otros antes de decidir.",
+        "bachillerato": "Justifica una decisión con principios éticos y reconoce los costos de cada opción.",
+        "universidad": "Aplica criterios éticos y normativos a decisiones profesionales y documenta su razonamiento."
+      },
+      "actividad_ejemplo": "Dilema 'copiar o entender': un compañero ofrece su tarea hecha con SI; el alumno decide y, después, reflexiona sobre qué aprendería en cada caso."
+    },
+    {
+      "id": "H14",
+      "habilidad": "Resiliencia, flexibilidad y agilidad",
+      "dominio": "disposicional",
+      "definicion": "Adaptarse a cambios, persistir ante el fracaso y ajustar estrategias. Incluye la flexibilidad cognitiva de las funciones ejecutivas y la regulación emocional de SSES.",
+      "marco_origen": [
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Resiliencia, flexibilidad y agilidad: habilidad central #2 (67% de empleadores, p. 35) y #5 en crecimiento (+66 neto, p. 37); en México aparece entre las habilidades en ascenso con 73% (p. 76)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "Harvard CDC WP11", "referencia": "Flexibilidad cognitiva", "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/10/How-Early-Experiences-Shape-the-Development-of-Executive-Function.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE – SSES", "referencia": "Dominio 'emotional regulation' (resistencia al estrés, optimismo, control emocional)", "url": "https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/survey-on-social-and-emotional-skills/Technical%20Report%20SSES.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Medir recuperación tras fallos en la plataforma (¿reintenta?, ¿cambia de estrategia?, ¿pide pistas útiles?) y retos con cambio de reglas a mitad de tarea; escala SSES por cohorte para autorreporte.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Vuelve a intentar después de equivocarse y pide otra pista.",
+        "secundaria": "Cambia de estrategia cuando la primera falla y no abandona al primer error.",
+        "bachillerato": "Se adapta a un cambio de reglas o de plan sin perder el rumbo de su meta.",
+        "universidad": "Reorienta su proyecto ante un revés (p. ej. cambio de carrera o de tema) con un plan alternativo."
+      },
+      "actividad_ejemplo": "Reto con una restricción que cambia a medio camino ('ya no puedes usar el método A'); se registra cómo reacciona y qué estrategia nueva ensaya."
+    },
+    {
+      "id": "H15",
+      "habilidad": "Curiosidad y aprendizaje continuo",
+      "dominio": "disposicional",
+      "definicion": "Disposición a hacer preguntas, explorar y seguir aprendiendo a lo largo de la vida a medida que cambian las habilidades demandadas.",
+      "marco_origen": [
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Curiosidad y aprendizaje continuo: habilidad central #8 (50%, p. 35) y #6 en crecimiento (+61 neto, p. 37); 39% de las habilidades centrales cambiarán a 2030 (México 40%); 85% de empleadores planea capacitar", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE – SSES", "referencia": "Dominio 'open-mindedness' (tolerancia, curiosidad, creatividad)", "url": "https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/survey-on-social-and-emotional-skills/Technical%20Report%20SSES.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030 – ciclo AAR", "referencia": "Aprendizaje iterativo y reflexivo como motor del aprendizaje continuo", "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/05/oecd-future-of-education-and-skills-2030-anticipation-action-reflection-cycle-for-2030_8b098156/39105d40-en.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Registro de preguntas propias del alumno, de temas que explora fuera de la tarea y de proyectos que inicia por iniciativa; escala SSES (apertura) por cohorte.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Hace preguntas de '¿por qué?' y quiere saber más sobre un tema.",
+        "secundaria": "Investiga un tema por interés propio y comparte lo aprendido.",
+        "bachillerato": "Elige y sostiene un proyecto de aprendizaje autónomo por varias semanas.",
+        "universidad": "Aprende habilidades nuevas fuera del plan de estudios y mantiene un portafolio actualizado."
+      },
+      "actividad_ejemplo": "'Hora de preguntas': el alumno formula 3 preguntas sobre un tema; el tutor ayuda a elegir la más fértil y a diseñar cómo responderla."
+    },
+    {
+      "id": "H16",
+      "habilidad": "Liderazgo e influencia social",
+      "dominio": "social",
+      "definicion": "Movilizar a otros hacia metas compartidas con integridad, escucha y persuasión basada en evidencia.",
+      "marco_origen": [
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Liderazgo e influencia social: habilidad central #3 (61% de empleadores, p. 35) y #7 en crecimiento (+58 neto, p. 37)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030 – Student Agency", "referencia": "Agencia: 'capacidad de fijar una meta, reflexionar y actuar de forma responsable para generar cambio'", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Student_Agency_for_2030_concept_note.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Rúbrica de liderazgo en proyecto (propone visión, distribuye tareas, reconoce aportes, maneja conflictos) con coevaluación entre pares.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Propone un juego o una idea y logra que otros participen.",
+        "secundaria": "Organiza una actividad escolar sencilla y reparte tareas.",
+        "bachillerato": "Lidera un proyecto comunitario con metas, plazos y evidencia de resultados.",
+        "universidad": "Dirige un equipo o iniciativa y rinde cuentas de resultados."
+      },
+      "actividad_ejemplo": "Proyecto comunitario de 6 semanas con metas propias; el alumno presenta resultados a la comunidad escolar."
+    },
+    {
+      "id": "H17",
+      "habilidad": "Autoconocimiento y gestión de carrera (orientación vocacional informada)",
+      "dominio": "orientación (pilar 2)",
+      "definicion": "Conocer los propios intereses, fortalezas y valores, contrastar sus creencias sobre ingresos y empleo con datos reales y explorar rutas educativas y laborales con apoyo; el sistema orienta y no impone.",
+      "marco_origen": [
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Motivación y autoconocimiento: habilidad central #5 (52%, p. 35)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "Hastings, Neilson y Zimmerman (2015), NBER WP 21300", "referencia": "RCT en Chile: divulgar ingresos y costos redujo 4.6% la demanda por programas de bajo retorno entre alumnos de bajo nivel socioeconómico; los alumnos sobreestimaban ingresos en más de 100% en programas de bajo ingreso", "url": "https://www.nber.org/papers/w21300", "estado": "VERIFICADO (PDF); no se confirma que el estudio usara mifuturo.cl"},
+        {"marco": "IMCO Compara Carreras 2026", "referencia": "65 licenciaturas y 14 TSU; ENOE (2T2025 a 1T2026); coeficiente de variación ≤ 15%; sin desglose por entidad", "url": "https://comparacarreras.imco.org.mx", "estado": "VERIFICADO (metodología)"},
+        {"marco": "Evans y Méndez Acosta (2024), CGD WP 699", "referencia": "Meta-análisis de 13 estudios: información sobre retornos mejora la precisión de creencias (ES 0.08), la participación escolar (0.02) y el aprendizaje (0.05)", "url": "https://www.cgdev.org/publication/changing-perceptions-educational-returns-low-and-middle-income-countries-meta-analysis", "estado": "VERIFICADO (PDF descargado en sesión previa)"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Encuesta de creencias (¿cuánto crees que gana un egresado de X? ¿qué probabilidad de empleo formal?) contra datos reales de IMCO/ENOE; inventario de intereses y valores; registro de exploración (visitas, entrevistas, prácticas).",
+        "estado_instrumento": "Diseño del contraste creencias-datos respaldado por Hastings et al. y Avitabile y de Hoyos (2018, México, +0.23 SD); inventario de intereses = PROPUESTA_DE_DISENO."
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Nombra qué le gusta hacer y para qué sirven distintos oficios y profesiones.",
+        "secundaria": "Relaciona sus intereses con 3 áreas de estudio y conoce las modalidades de bachillerato.",
+        "bachillerato": "Compara 3 carreras con datos de ingreso, informalidad y empleo y contrasta sus creencias con los datos.",
+        "universidad": "Define una ruta de 3 a 5 años con alternativas, prácticas y habilidades a desarrollar."
+      },
+      "actividad_ejemplo": "El alumno adivina el salario de 3 carreras, ve el dato real (con rango P25-mediana-P75) y reflexiona qué cambia en su decisión; el sistema ofrece, no impone, rutas alternativas."
+    },
+    {
+      "id": "H18",
+      "habilidad": "Agencia y creación de valor",
+      "dominio": "agencia",
+      "definicion": "Fijar metas propias, reflexionar y actuar de forma responsable para generar cambio (agencia) e innovar y actuar de forma emprendedora creando nuevo valor (competencia transformadora 'creating new value').",
+      "marco_origen": [
+        {"marco": "OCDE Learning Compass 2030 – Student Agency", "referencia": "'Student agency is thus defined as the capacity to set a goal, reflect and act responsibly to effect change'", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Student_Agency_for_2030_concept_note.pdf", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030 – Competencias transformadoras", "referencia": "Creating new value: capacidad de innovar y actuar de forma emprendedora tomando acciones informadas y responsables", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Transformative_Competencies_for_2030_concept_note.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Portafolio de metas propias con evidencia de acciones y reflexiones; porcentaje de decisiones de la ruta de aprendizaje elegidas por el alumno; proyecto con un 'cliente' real.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Elige entre opciones de actividad y dice por qué.",
+        "secundaria": "Fija una meta mensual, actúa y reflexiona sobre qué funcionó.",
+        "bachillerato": "Diseña un proyecto que resuelve un problema de su comunidad y mide su efecto.",
+        "universidad": "Lanza una iniciativa (proyecto, servicio o investigación) con usuarios reales y evidencia de valor creado."
+      },
+      "actividad_ejemplo": "Proyecto de impacto local: el alumno identifica un problema del barrio, propone una solución, la prueba con 5 personas y presenta evidencia."
+    },
+    {
+      "id": "H19",
+      "habilidad": "Pensamiento sistémico: reconciliar tensiones y dilemas",
+      "dominio": "cognitiva superior / valores",
+      "definicion": "Tomar en cuenta las interconexiones entre ideas, lógicas y posiciones aparentemente contradictorias o incompatibles (OCDE: 'reconciling tensions and dilemmas'), comprender causas múltiples y efectos a distintas escalas.",
+      "marco_origen": [
+        {"marco": "OCDE Learning Compass 2030 – Reconciling tensions and dilemmas", "referencia": "'means taking into account the many interconnections and inter-relations between seemingly contradictory or incompatible ideas, logics and positions' (pp. 5-6)", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Transformative_Competencies_for_2030_concept_note.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Mapas causales (el alumno dibuja causas, efectos y bucles de un problema) y dilemas con intereses legítimos en conflicto; se evalúa cuántas conexiones y trade-offs identifica.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Reconoce que una acción tiene consecuencias para varias personas.",
+        "secundaria": "Identifica causas y consecuencias múltiples de un problema local.",
+        "bachillerato": "Representa un sistema con retroalimentación y discute trade-offs (p. ej. agua vs industria).",
+        "universidad": "Modela un sistema complejo de su campo y propone intervenciones considerando efectos no deseados."
+      },
+      "actividad_ejemplo": "Caso 'agua y agricultura en Chihuahua': el alumno mapea actores y consecuencias y propone una política con un costo y un beneficio explícitos."
+    },
+    {
+      "id": "H20",
+      "habilidad": "Ciudadanía, sostenibilidad y responsabilidad con el entorno",
+      "dominio": "valores y ciudadanía",
+      "definicion": "Participar en la comunidad con conocimiento y responsabilidad, cuidar el entorno y reconocer los efectos de la tecnología sobre las personas y la sociedad.",
+      "marco_origen": [
+        {"marco": "WEF Future of Jobs 2025", "referencia": "Cuidado del medio ambiente (environmental stewardship): #10 en crecimiento (+53 neto, p. 37); en México figura entre las habilidades en ascenso con 69% (p. 76)", "url": "https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf", "estado": "VERIFICADO"},
+        {"marco": "UNESCO SI CF estudiantes – Mentalidad centrada en el ser humano", "referencia": "Agencia humana, responsabilidad humana y ciudadanía en la era de la SI", "url": "https://doi.org/10.54675/JKJB9835", "estado": "VERIFICADO"},
+        {"marco": "OCDE Learning Compass 2030 – Core Foundations", "referencia": "Competencia global y alfabetización mediática como competencias específicas de contexto", "url": "https://www.oecd.org/content/dam/oecd/en/about/projects/edu/education-2040/concept-notes/Core_Foundations_for_2030_concept_note.pdf", "estado": "VERIFICADO"}
+      ],
+      "como_diagnosticarla": {
+        "instrumento": "Proyecto de servicio comunitario o ambiental con rúbrica de conocimiento del problema, acción y reflexión; casos sobre impactos sociales de la tecnología.",
+        "estado_instrumento": "PROPUESTA_DE_DISENO"
+      },
+      "indicadores_por_nivel": {
+        "primaria": "Cuida su entorno inmediato (aula, patio) y explica una regla de convivencia.",
+        "secundaria": "Participa en una acción comunitaria y describe un problema ambiental local.",
+        "bachillerato": "Analiza una política pública local con datos y propone una acción ciudadana.",
+        "universidad": "Integra criterios de sostenibilidad y responsabilidad social en su proyecto profesional."
+      },
+      "actividad_ejemplo": "Proyecto de servicio en el que el alumno mide un indicador local (p. ej. residuos de la escuela), propone una acción y reporta su efecto."
+    }
+  ]
+}
