@@ -6,7 +6,18 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, getRevisiones, getSesiones } from "@/lib/almacen";
 import { ALUMNOS, ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
-import { erroresQueSeVan, type EstadoError } from "@/app/_lib/progreso";
+import type { EstadoError } from "@/app/_lib/progreso";
+import {
+  CALENTAMIENTO,
+  ejerciciosALaMedida,
+  FAMILIA_NO,
+  FAMILIA_SI,
+  filasDeErrores,
+  introCarta,
+  masReciente,
+  MINUTOS_MISION,
+  tiposAPracticar,
+} from "@/app/_lib/practica";
 import { alCambiarVista, getAnalisis } from "@/app/_lib/vista";
 import type { Alumno, Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
 
@@ -27,7 +38,6 @@ const TIPOS: { id: TipoHoja; etiqueta: string }[] = [
   { id: "practica", etiqueta: "Práctica a la medida" },
   { id: "familia", etiqueta: "Hoja para la familia" },
 ];
-const MINUTOS_MISION = 15; // Convención de AGENTS.md: misión de unos 15 minutos.
 const BOLETO_PREGUNTAS = [
   "Dibuja un círculo y píntale 1/4.",
   "¿Cuál es más grande, 1/2 o 1/4? Dibuja y explica.",
@@ -38,39 +48,7 @@ const RONDAS = {
   opciones: ["1/4", "1/2", "1/3", "4/1"],
 };
 
-// Banco de práctica por tipo de error (offline). Ejercicios parecidos al error, nunca su respuesta; solo pistas, nunca soluciones.
-const BANCO: Record<string, { enunciado: string; pista: string }[]> = {
-  Comparación: [
-    { enunciado: "¿Qué es más grande, 1/3 o 1/6? Dibuja las dos.", pista: "Mira el tamaño de cada pedazo, no el número." },
-    { enunciado: "¿Qué es más grande, 1/5 o 1/2? Dibuja un rectángulo para cada una.", pista: "Pon los dos dibujos del mismo tamaño y mira cuánto mide cada pedazo." },
-    { enunciado: "Escribe > o < entre 2/8 y 2/4. Dibuja las dos del mismo tamaño para comprobarlo.", pista: "Dibuja el entero igual en las dos y cuenta cuántos pedazos iguales pintaste." },
-  ],
-  Representación: [
-    { enunciado: "Dibuja un rectángulo, divídelo en 4 partes iguales y pinta 3.", pista: "Antes de pintar, revisa que las 4 partes sean del mismo tamaño." },
-    { enunciado: "Dibuja un círculo, divídelo en 8 partes iguales y pinta 5.", pista: "Si lo doblas a la mitad varias veces, las partes quedan más parejas." },
-    { enunciado: "Dibuja una tira, divídela en 6 partes iguales y pinta 2 de ellas.", pista: "Primero marca las partes iguales y cuéntalas antes de pintar." },
-  ],
-  Lectura: [
-    { enunciado: "Lee en voz alta 5/8 y escríbelo con palabras.", pista: "El número de abajo dice en cuántas partes iguales se partió el entero." },
-    { enunciado: "Escribe con números: tres cuartos.", pista: "Cuartos quiere decir partes iguales de un entero. ¿Cuántas partes?" },
-    { enunciado: "Una pizza se partió en 6 partes iguales y te comiste 2. Escribe con números la fracción que te comiste.", pista: "Arriba va lo que tomaste; abajo, en cuántas partes iguales se partió la pizza." },
-  ],
-};
-
-// Calentamiento: algo que ya domina, para empezar sin presión.
-const CALENTAMIENTO = { enunciado: "Dibuja un círculo y píntale la mitad.", pista: "Una mitad son 2 partes iguales." };
-
-// El registro más reciente por fecha (ISO).
-const masReciente = <T extends { fecha: string }>(xs: T[]): T | undefined =>
-  [...xs].sort((x, y) => y.fecha.localeCompare(x.fecha))[0];
-
-// Errores de la semana de un alumno: M2 (erroresQueSeVan) o, sin historial, los tipos de su última hoja como "nuevo".
-function filasDeErrores(alumnoId: string, revisiones: RevisionPapel[]): { tipo: string; estado: EstadoError }[] {
-  const lista = erroresQueSeVan(alumnoId, revisiones);
-  if (lista?.length) return lista;
-  const ultima = masReciente(revisiones.filter((r) => r.alumnoId === alumnoId));
-  return [...new Set(ultima?.errores.map((e) => e.tipo) ?? [])].map((tipo) => ({ tipo, estado: "nuevo" as const }));
-}
+// Banco de práctica, calentamiento y errores de la semana: app/_lib/practica.ts (compartido con /composer/primaria).
 
 const Linea = () => <span className="block h-6 flex-1 border-b border-black" />;
 const fechaHoy = () => new Date().toLocaleDateString("es-MX", { dateStyle: "long" });
@@ -423,7 +401,7 @@ function HojaFamilia({ a, reporte }: { a: Alumno; reporte: Analisis["reportes"][
 
       <div className="space-y-3">
         <p>Estimada familia:</p>
-        <p>{`Esta semana ${a.nombre} trae una misión para hacer fuera de la pantalla, con lo que le gusta (${a.intereses.join(" y ")}). Es una actividad para hacer en casa, en la calle o en el patio.`}</p>
+        <p>{introCarta(a)}</p>
       </div>
 
       <div className="space-y-2">
@@ -443,23 +421,9 @@ function HojaFamilia({ a, reporte }: { a: Alumno; reporte: Analisis["reportes"][
         </p>
       </div>
 
-      <ListaFamilia
-        titulo="Lo que sí pueden hacer"
-        items={[
-          "Preguntarle “¿cómo lo resolviste?” y escuchar su respuesta.",
-          "Si la misión es de un oficio, ser la persona adulta a la que el niño o la niña entrevista.",
-          "Dejar que se equivoque y lo intente otra vez.",
-        ]}
-      />
+      <ListaFamilia titulo="Lo que sí pueden hacer" items={FAMILIA_SI} />
 
-      <ListaFamilia
-        titulo="Lo que no hace falta (ni conviene) hacer"
-        items={[
-          "No calificarla.",
-          "No darle la respuesta. Si se atora, una pista o un ejemplo parecido.",
-          "No tomarle fotos al niño o a la niña. La evidencia es en papel.",
-        ]}
-      />
+      <ListaFamilia titulo="Lo que no hace falta (ni conviene) hacer" items={FAMILIA_NO} />
 
       <div className="space-y-2">
         <p>{a.nombre} trae la hoja a clase.</p>
@@ -477,16 +441,7 @@ function HojaFamilia({ a, reporte }: { a: Alumno; reporte: Analisis["reportes"][
 // Práctica a la medida: una carta por alumno con ejercicios de sus errores que se repiten o son nuevos.
 // Máximo 6 ejercicios, repartidos en round-robin entre sus tipos (3 por tipo en el banco).
 function PracticaMedida({ a, revisiones }: { a: Alumno; revisiones: RevisionPapel[] }) {
-  const tipos = filasDeErrores(a.id, revisiones)
-    .filter((f) => (f.estado === "persistente" || f.estado === "nuevo") && BANCO[f.tipo])
-    .map((f) => f.tipo);
-  const ejercicios: { enunciado: string; pista: string }[] = [];
-  for (let i = 0; i < 3 && ejercicios.length < 6; i++) {
-    for (const t of tipos) {
-      const e = BANCO[t][i];
-      if (e && ejercicios.length < 6) ejercicios.push(e);
-    }
-  }
+  const ejercicios = ejerciciosALaMedida(tiposAPracticar(a.id, revisiones), 6);
 
   return (
     <section className={HOJA}>
