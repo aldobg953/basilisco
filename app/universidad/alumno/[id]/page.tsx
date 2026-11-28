@@ -17,6 +17,7 @@ import PlanTrabajo from "@/app/alumno/_componentes/PlanTrabajo";
 import TarjetaEstadistica from "@/app/alumno/_componentes/TarjetaEstadistica";
 import TarjetaMetricas from "@/app/alumno/_componentes/TarjetaMetricas";
 import { fortalezasDe } from "@/app/alumno/_componentes/ficha";
+import { Compositor } from "@/app/_componentes/Compositor";
 import { alumnoUni, calcularMetricasUni } from "../../_lib/datos";
 import RutaComplemento from "../../_componentes/RutaComplemento";
 import { Boton, EstadoVacio, FranjaMetricas, Icono, Insignia, Tarjeta } from "@/components/ui";
@@ -153,6 +154,14 @@ function Ficha() {
           </div>
         </div>
       </header>
+
+      <Compositor
+        grupoId="universidad"
+        alumnoId={alumno.id}
+        sesiones={SESIONES_DEMO_UNI}
+        revisiones={REVISIONES_DEMO_UNI}
+        analisis={ANALISIS_DEMO_UNI}
+      />
 
       <section className="space-y-4">
         <h2 className="text-[1.625rem] font-light tracking-[-0.025em] text-rey-950">Participación y papel</h2>

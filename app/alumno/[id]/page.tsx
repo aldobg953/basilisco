@@ -7,7 +7,8 @@ import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones } f
 import { ALUMNOS, GRUPO, nombreDe } from "@/lib/grupo";
 import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
 import { erroresDe, frasesDe, lineaDeTiempo, pct, puntosPapel, recientes } from "@/app/_lib/progreso";
-import { alCambiarVista, getAnalisis, getCausasAlumno, getConfirmaciones, type Confirmacion } from "@/app/_lib/vista";
+import { alCambiarVista, getAnalisis, getCausasAlumno, getConfirmaciones, guardarAnalisis, type Confirmacion } from "@/app/_lib/vista";
+import { Compositor } from "@/app/_componentes/Compositor";
 import Grafica from "@/app/_lib/Grafica";
 import { Boton, Icono, Insignia, Tarjeta } from "@/components/ui";
 import BarraAlumnos from "../_componentes/BarraAlumnos";
@@ -142,6 +143,17 @@ function Ficha() {
           </div>
         </div>
       </header>
+
+      <Compositor
+        grupoId="primaria"
+        alumnoId={alumno.id}
+        sesiones={sesiones}
+        revisiones={revisiones}
+        analisis={analisis}
+        onUsarMision={(id, mision) =>
+          guardarAnalisis({ ...analisis, reportes: analisis.reportes.map((r) => (r.alumnoId === id ? { ...r, mision } : r)) })
+        }
+      />
 
       <div className="flex flex-col gap-8 md:flex-row">
         <BarraAlumnos actualId={alumno.id} />

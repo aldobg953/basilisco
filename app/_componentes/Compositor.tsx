@@ -22,6 +22,8 @@ type Props = {
   sesiones: SesionClase[];
   revisiones: RevisionPapel[];
   analisis: Analisis | null;
+  /** Si viene, el compositor se limita a ese alumno: sugerencias propias y la petición lo nombra. */
+  alumnoId?: string;
   /** Reemplaza la misión del alumno con el mismo mecanismo `editar` de la página. */
   onUsarMision?: (alumnoId: string, mision: Mision) => void;
 };
@@ -102,7 +104,7 @@ function armarEjemplo(
   };
 }
 
-export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMision }: Props) {
+export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, onUsarMision }: Props) {
   const uni = grupoId === "universidad";
   const grupo = uni ? GRUPO_UNI.alumnos : ALUMNOS;
   const nombre = uni ? nombreDeUni : nombreDe;
@@ -128,12 +130,20 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMisi
   }, [aviso]);
 
   const [a, b] = [grupo[0]?.nombre ?? "un alumno", grupo[1]?.nombre ?? grupo[0]?.nombre ?? "un alumno"];
-  const sugerencias = [
-    { etiqueta: "Ficha", orden: `Arma una ficha de 5 ejercicios para ${a}` },
-    { etiqueta: "Mensaje a la familia", orden: `Escríbele a la familia de ${b}` },
-    { etiqueta: "Planear la semana", orden: "Planea la semana" },
-    { etiqueta: "Para mañana", orden: "¿Qué hago mañana con las dudas de hoy?" },
-  ];
+  const n = alumnoId ? nombre(alumnoId) : "";
+  const sugerencias = alumnoId
+    ? [
+        { etiqueta: "Una práctica", orden: `Arma una ficha de práctica de 5 ejercicios para ${n}` },
+        { etiqueta: "Escribir a su familia", orden: `Escríbele a la familia de ${n}` },
+        { etiqueta: "Cambiar su misión", orden: `Cambia la misión de ${n} por otra distinta, con sus intereses` },
+        { etiqueta: "Para mañana", orden: `¿Qué hago mañana con ${n}?` },
+      ]
+    : [
+        { etiqueta: "Ficha", orden: `Arma una ficha de 5 ejercicios para ${a}` },
+        { etiqueta: "Mensaje a la familia", orden: `Escríbele a la familia de ${b}` },
+        { etiqueta: "Planear la semana", orden: "Planea la semana" },
+        { etiqueta: "Para mañana", orden: "¿Qué hago mañana con las dudas de hoy?" },
+      ];
 
   async function pedir(orden: string) {
     const instruccion = orden.trim();
@@ -147,7 +157,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMisi
       const r = await fetch("/api/componer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ instruccion, grupoId, contexto: { sesiones, revisiones, analisis } }),
+        body: JSON.stringify({ instruccion: alumnoId ? `Sobre ${n} (id: ${alumnoId}): ${instruccion}` : instruccion, grupoId, contexto: { sesiones, revisiones, analisis } }),
         signal: AbortSignal.timeout(115_000),
       });
       const json = await r.json().catch(() => null);
@@ -167,7 +177,9 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMisi
 
   function verEjemplo() {
     if (!analisis?.reportes.length) return setError("Todavía no hay diagnóstico para armar un ejemplo.");
-    mostrar(armarEjemplo(texto, analisis, nombre, grupo.map((x) => x.id)), texto.trim() || "Ejemplo");
+    const base = alumnoId ? { ...analisis, reportes: analisis.reportes.filter((r) => r.alumnoId === alumnoId) } : analisis;
+    if (!base.reportes.length) return setError("Todavía no hay diagnóstico para armar un ejemplo.");
+    mostrar(armarEjemplo(texto, base, nombre, grupo.map((x) => x.id)), texto.trim() || "Ejemplo");
     setEstado("reposo");
     setError("");
   }
@@ -214,7 +226,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, onUsarMisi
   function usarComoMision() {
     if (!borrador || !onUsarMision || borrador.alumnoIds.length !== 1) return;
     const evidencia = borrador.bloques.find((x) => /evidencia/i.test(x.etiqueta));
-    const resto = borrador.bloques.filter((x) => x !== evidencia).map((x) => x.texto);
+    const resto = borrador.bloques.filter((x) => x !== evidencia && !/maestr|profesor|docente/i.test(x.etiqueta)).map((x) => x.texto);
     const actual = analisis?.reportes.find((r) => r.alumnoId === borrador.alumnoIds[0])?.mision.evidencia ?? "";
     onUsarMision(borrador.alumnoIds[0], {
       titulo: borrador.titulo,
