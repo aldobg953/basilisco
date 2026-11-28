@@ -75,7 +75,7 @@ export function Hoy({
         {duda ? (
           <>
             <p className="mt-4 text-[1.25rem] leading-snug font-medium tracking-[-0.015em] text-rey-950">“{duda.texto}”</p>
-            <p className="mt-2 text-chico text-granito-500">La duda que más se repitió en {duda.tema.toLowerCase()}.</p>
+            <p className="mt-2 text-chico text-granito-500">{duda.tema}</p>
           </>
         ) : (
           <p className="mt-4 text-chico text-granito-500">Sin dudas registradas.</p>

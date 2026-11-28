@@ -49,7 +49,6 @@ export default function Panel() {
   const sinDatos = metricas.filter((m) => m.desempenoPapel === null);
   const conDatos = metricas.filter((m) => m.desempenoPapel !== null);
   const dudas = ventana.sesiones.flatMap((s) => s.dudasGrupo);
-  const esDemo = [...sesiones, ...revisiones].some((x) => x.id.startsWith("demo-"));
   const misionActiva = analisis?.reportes.find((r) => r.alumnoId === seleccion) ?? analisis?.reportes[0];
 
   async function analizar() {
@@ -134,7 +133,7 @@ export default function Panel() {
         <section>
           <div className="mb-4 flex items-baseline justify-between gap-4">
             <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Tu grupo</h2>
-            <span className="text-[0.8125rem] text-granito-500">Lo que dicen contra lo que escriben{ventana.desde ? `, desde el ${ventana.desde}` : ""}</span>
+            <span className="text-[0.8125rem] text-granito-500">{ventana.desde ? `Desde el ${ventana.desde}` : ""}</span>
           </div>
           <VozPorPapel metricas={conDatos} />
           {sinDatos.length > 0 && (
@@ -153,7 +152,7 @@ export default function Panel() {
               <div>
                 <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Misiones de la semana</h2>
                 <p className="mt-0.5 text-[0.8125rem] text-granito-500">
-                  {analisisDemo ? "Borrador de ejemplo. " : "Borrador. "}Revísalas antes de enviarlas.
+                  {analisisDemo ? "Borrador de ejemplo" : "Borrador"}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -206,7 +205,6 @@ export default function Panel() {
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-hueso-300 pt-5 text-[0.8125rem] text-granito-500">
           <span>
-            {esDemo ? "Datos ficticios para el demo. " : ""}
             {sesiones.length} {sesiones.length === 1 ? "clase escuchada" : "clases escuchadas"}, {revisiones.length}{" "}
             {revisiones.length === 1 ? "hoja revisada" : "hojas revisadas"}.
           </span>

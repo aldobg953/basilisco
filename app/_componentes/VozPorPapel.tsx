@@ -85,7 +85,7 @@ export function VozPorPapel({
       </div>
 
       <div className="mt-4 flex items-center justify-between text-sm text-granito-500">
-        <span>{filtro ? CUADRANTES[filtro].coach : "Toca un grupo para ver a sus alumnos."}</span>
+        <span>{filtro ? CUADRANTES[filtro].coach : ""}</span>
         <button
           type="button"
           onClick={() => (filtro ? setFiltro(null) : setTabla((v) => !v))}
