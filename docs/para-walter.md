@@ -6,7 +6,7 @@ Regla del equipo: el menor código posible y reutilizar lo que ya existe. Las re
 
 ## Para el demo de hoy
 
-1. ✅ `3a95a15` **Prompt de misiones** (`app/api/analisis/route.ts`):
+1. ✅ `1947d46` **Prompt de misiones** (`app/api/analisis/route.ts`):
    - La evidencia va **en papel** (dibujo, tabla, receta), **nunca en foto del niño**. Hoy pide "que se pueda comprobar con una foto" (línea 16).
    - Duración de unos 15 minutos. Materiales que hay en cualquier casa y nada que cueste dinero.
    - No le da la respuesta al alumno.
@@ -18,7 +18,7 @@ Regla del equipo: el menor código posible y reutilizar lo que ya existe. Las re
 3. **Llave de Gemini**: sin `GEMINI_API_KEY`, `/api/clase` falla con "Could not load the default credentials". El front ya muestra un mensaje claro y tiene la "clase de ejemplo" como plan B. Para grabar en vivo hace falta la llave en `.env.local`.
 
 3b. **Llaves en Vercel (URL de demo: https://sinapsis-green.vercel.app, proyecto `sinapsis` en la cuenta de Jorge)**: hoy no tiene `ANTHROPIC_API_KEY` ni `GEMINI_API_KEY`. Las pantallas y el Word funcionan con los datos demo, pero `/api/revision`, `/api/clase` y `/api/analisis` fallan. Pásale las llaves a Jorge para que las cargue (`vercel env add … production`) y se redespliega.
-3c. **`grupoId` en las rutas**: el cliente de universidad (`app/universidad/**`, `GRUPO_UNI` en `lib/grupo.ts`) solo corre con datos demo. Para capturar en vivo, `/api/clase`, `/api/revision` y `/api/analisis` tienen que recibir `grupoId` y armar el prompt con ese grupo, en lugar de los `ALUMNOS`, `TEMA_ACTUAL` y `GRUPO` fijos de primaria.
+3c. ✅ `31ad101` **`grupoId` en las rutas**: el cliente de universidad (`app/universidad/**`, `GRUPO_UNI` en `lib/grupo.ts`) solo corre con datos demo. Para capturar en vivo, `/api/clase`, `/api/revision` y `/api/analisis` tienen que recibir `grupoId` y armar el prompt con ese grupo, en lugar de los `ALUMNOS`, `TEMA_ACTUAL` y `GRUPO` fijos de primaria.
 
 ## Si da tiempo
 
