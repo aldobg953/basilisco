@@ -14,6 +14,30 @@ const CALIDAD: Record<string, string> = {
   parcial: "bg-amber-100 text-amber-800",
   incorrecta: "bg-rose-100 text-rose-800",
 };
+// Plan B para el escenario: si no hay red o no hay llave de Gemini, el maestro carga esta clase de ejemplo
+// (datos ficticios, mismo grupo de lib/grupo.ts). Mateo y Valentina participan bien, como en el guion del demo.
+const CLASE_EJEMPLO: Resultado = {
+  temas: ["Comparar fracciones: medios, cuartos y octavos"],
+  dudasGrupo: [{ tema: "Fracciones", texto: "¿Por qué 3/8 es más chico que 3/4 si el 8 es más grande?" }],
+  participaciones: [
+    { alumnoId: "mateo", intervenciones: 3, calidad: "correcta", evidencia: "Un cuarto es más grande que un octavo porque los pedazos son más grandes." },
+    { alumnoId: "valentina", intervenciones: 2, calidad: "correcta", evidencia: "Dos cuartos es lo mismo que un medio, como media luna." },
+    { alumnoId: "camila", intervenciones: 1, calidad: "incorrecta", evidencia: "Tres octavos es más grande porque ocho es más." },
+  ],
+  resumen:
+    "Se compararon fracciones con el mismo numerador. Mateo y Valentina explicaron bien por qué un denominador mayor da partes más chicas; Camila todavía cree que el número más grande gana.",
+  transcripcion:
+    "Maestra: Mateo, ¿qué es más grande, un cuarto o un octavo?\nMateo: Un cuarto es más grande que un octavo porque los pedazos son más grandes.\nMaestra: Valentina, ¿dos cuartos es igual a qué?\nValentina: Dos cuartos es lo mismo que un medio, como media luna.\nMaestra: Camila, ¿qué es más grande, tres octavos o tres cuartos?\nCamila: Tres octavos es más grande porque ocho es más.\nAlumno sin identificar: ¡No, es al revés!",
+};
+
+// Traduce errores técnicos a algo que el maestro (o quien hace el demo) pueda resolver.
+const mensajeError = (m: string) =>
+  /credential|api key|API_KEY|apiKey/i.test(m)
+    ? "Falta configurar la llave de Gemini (GEMINI_API_KEY en .env.local). Mientras, usa la clase de ejemplo."
+    : /413|too large|payload/i.test(m)
+      ? "El audio es demasiado grande. Graba un clip más corto (1 a 3 minutos)."
+      : m;
+
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export default function Clase() {
@@ -66,11 +90,11 @@ export default function Clase() {
       form.append("audio", new File([audio], "clase.webm", { type: audio.type.split(";")[0] }));
       const r = await fetch("/api/clase", { method: "POST", body: form });
       const json = await r.json();
-      if (!r.ok) throw new Error(json.error);
+      if (!r.ok) throw new Error(json.error ?? `Error ${r.status}`);
       setResultado(json);
       agregarSesion(json);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(mensajeError(e instanceof Error ? e.message : String(e)));
     } finally {
       setProcesando(false);
     }
@@ -96,6 +120,18 @@ export default function Clase() {
       {grabando && segundos >= 180 && (
         <p className="text-sm text-amber-700">Para el demo conviene un clip corto (1 a 3 minutos). Puedes terminar cuando quieras.</p>
       )}
+
+      <button
+        onClick={() => {
+          setError(null);
+          setResultado(CLASE_EJEMPLO);
+          agregarSesion(CLASE_EJEMPLO);
+        }}
+        disabled={grabando || procesando}
+        className="ml-3 text-sm text-slate-500 underline hover:text-slate-800 disabled:opacity-50"
+      >
+        Usar una clase de ejemplo (sin micrófono)
+      </button>
 
       {error && <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-800">{error}</p>}
 

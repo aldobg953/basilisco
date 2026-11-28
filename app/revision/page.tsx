@@ -30,6 +30,13 @@ async function reducir(archivo: File): Promise<File> {
   }
 }
 
+const mensajeError = (m: string) =>
+  /api key|API_KEY|authentication|401/i.test(m)
+    ? "Falta configurar la llave de Claude (ANTHROPIC_API_KEY en .env.local)."
+    : /413|too large|payload/i.test(m)
+      ? "Las fotos pesan demasiado. Manda menos hojas a la vez."
+      : m;
+
 const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
 
 export default function Revision() {
@@ -62,13 +69,13 @@ export default function Revision() {
         const form = new FormData();
         lote.forEach((f) => form.append("imagenes", f));
         const r = await fetch("/api/revision", { method: "POST", body: form });
-        const json = await r.json();
-        if (!r.ok) throw new Error(json.error);
+        const json = await r.json().catch(() => ({ error: `Error ${r.status}` }));
+        if (!r.ok) throw new Error(json.error ?? `Error ${r.status}`);
         todos.push(...json);
       }
       setResultado(todos);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(mensajeError(e instanceof Error ? e.message : String(e)));
       if (todos.length) setResultado(todos);
     } finally {
       setProgreso(null);
