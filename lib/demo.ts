@@ -92,3 +92,233 @@ export const ANALISIS_DEMO: Analisis = {
     ],
   },
 };
+
+// ---- Grupo universitario ficticio (Cálculo I, GRUPO_UNI en lib/grupo.ts) ----
+// Dos semanas: límites (16 y 18 nov) y derivadas (23 y 25 nov). Ventana de 7 días: solo cuenta la semana 2.
+export const SESIONES_DEMO_UNI: SesionClase[] = [
+  {
+    id: "demo-uni-sesion-0",
+    fecha: "2026-11-16T15:00:00.000Z",
+    temas: ["Límites por evaluación directa", "Indeterminación 0/0 y factorización"],
+    dudasGrupo: [{ tema: "Límites", texto: "Si al evaluar sale 0/0, ¿el límite ya es cero?" }],
+    participaciones: [
+      { alumnoId: "ximena", intervenciones: 2, calidad: "parcial", evidencia: "Si sale cero entre cero, ya no se puede, ¿no?" },
+      { alumnoId: "emilio", intervenciones: 2, calidad: "correcta", evidencia: "Hay que factorizar y se cancela el de abajo." },
+      { alumnoId: "jesus", intervenciones: 1, calidad: "incorrecta", evidencia: "Da cero arriba, entonces el límite es cero." },
+      { alumnoId: "daniela", intervenciones: 1, calidad: "parcial", evidencia: "Se puede cancelar el de abajo y ya." },
+    ],
+    resumen:
+      "Se introdujo la evaluación directa de límites y la indeterminación 0/0. Varios alumnos cancelan factores sin revisar si valen cero.",
+    transcripcion:
+      "Maestro: ¿Qué pasa si evaluamos (x² − 4) / (x − 2) cuando x tiende a 2?\nXimena: Si sale cero entre cero, ya no se puede, ¿no?\nMaestro: Buena duda. Emilio, ¿qué harías?\nEmilio: Hay que factorizar y se cancela el de abajo.\nMaestro: Jesús, ¿y tú?\nJesús: Da cero arriba, entonces el límite es cero.\nAlumno sin identificar: ¿Y si el de abajo no se cancela?\nMaestro: Daniela, ¿qué dices de cancelar?\nDaniela: Se puede cancelar el de abajo y ya.",
+  },
+  {
+    id: "demo-uni-sesion-1",
+    fecha: "2026-11-18T15:00:00.000Z",
+    temas: ["Límites laterales", "Continuidad en un punto"],
+    dudasGrupo: [{ tema: "Límites", texto: "Si los límites laterales no coinciden, ¿el límite no existe?" }],
+    participaciones: [
+      { alumnoId: "paola", intervenciones: 2, calidad: "correcta", evidencia: "Si por la izquierda da 2 y por la derecha da 3, no hay límite." },
+      { alumnoId: "fernanda", intervenciones: 1, calidad: "parcial", evidencia: "Creo que es el mismo número de los dos lados." },
+      { alumnoId: "luis", intervenciones: 1, calidad: "parcial", evidencia: "¿Entonces la función sí existe en ese punto?" },
+    ],
+    resumen:
+      "Se revisaron límites laterales y la idea de continuidad en un punto. El grupo dudó sobre qué pasa cuando los dos lados coinciden pero la función no está definida.",
+    transcripcion:
+      "Maestro: Si por la izquierda la función tiende a 2 y por la derecha a 3, ¿qué pasa en el punto?\nPaola: Si por la izquierda da 2 y por la derecha da 3, no hay límite.\nMaestro: Fernanda, ¿y en un punto donde los dos lados coinciden?\nFernanda: Creo que es el mismo número de los dos lados.\nMaestro: Luis, ¿qué sigue?\nLuis: ¿Entonces la función sí existe en ese punto?\nAlumno sin identificar: Eso es lo de continuidad, ¿no?\nMaestro: Sí. La continuidad pide que el límite, el valor de la función y el punto coincidan.",
+  },
+  {
+    id: "demo-uni-sesion-2",
+    fecha: "2026-11-23T15:00:00.000Z",
+    temas: ["Derivada como razón de cambio", "Regla del producto y del cociente"],
+    dudasGrupo: [{ tema: "Derivadas", texto: "En la regla del cociente, ¿el orden de la resta sí importa?" }],
+    participaciones: [
+      { alumnoId: "ximena", intervenciones: 2, calidad: "correcta", evidencia: "Primero la de arriba por la de abajo, y luego la resta en ese orden." },
+      { alumnoId: "emilio", intervenciones: 3, calidad: "correcta", evidencia: "Lo de abajo se eleva al cuadrado y se queda así." },
+      { alumnoId: "paola", intervenciones: 2, calidad: "parcial", evidencia: "La derivada del producto es nada más multiplicar las derivadas." },
+      { alumnoId: "fernanda", intervenciones: 1, calidad: "correcta", evidencia: "La derivada de x al cuadrado es 2x." },
+      { alumnoId: "luis", intervenciones: 1, calidad: "parcial", evidencia: "¿Eso es la pendiente de la curva en un punto?" },
+    ],
+    resumen:
+      "Se introdujo la derivada como razón de cambio y las reglas del producto y del cociente. Varios alumnos tratan la regla del producto como si fuera multiplicar derivadas, y el signo de la resta en el cociente sigue confundiendo.",
+    transcripcion:
+      "Maestro: ¿Qué es la derivada en un punto, para ustedes?\nLuis: ¿Eso es la pendiente de la curva en un punto?\nMaestro: Sí, y también la razón de cambio. Emilio, ¿cómo va el cociente?\nEmilio: Lo de abajo se eleva al cuadrado y se queda así.\nMaestro: Ximena, ¿y el orden de la resta?\nXimena: Primero la de arriba por la de abajo, y luego la resta en ese orden.\nMaestro: Paola, ¿y el producto?\nPaola: La derivada del producto es nada más multiplicar las derivadas.\nMaestro: Fernanda, ¿cuánto es la derivada de x al cuadrado?\nFernanda: La derivada de x al cuadrado es 2x.\nAlumno sin identificar: ¿Y por qué no se multiplican nomás?",
+  },
+  {
+    id: "demo-uni-sesion-3",
+    fecha: "2026-11-25T15:00:00.000Z",
+    temas: ["Regla de la cadena", "Derivada de funciones compuestas"],
+    dudasGrupo: [{ tema: "Regla de la cadena", texto: "¿Por qué también hay que derivar lo de adentro?" }],
+    participaciones: [
+      { alumnoId: "ximena", intervenciones: 2, calidad: "correcta", evidencia: "La de afuera se queda igual y luego multiplico por la derivada de adentro." },
+      { alumnoId: "jesus", intervenciones: 2, calidad: "incorrecta", evidencia: "Solo derivo lo de afuera y ya, el 2 de adentro se queda." },
+      { alumnoId: "adrian", intervenciones: 1, calidad: "parcial", evidencia: "¿Y el 3 de adentro dónde queda?" },
+    ],
+    resumen:
+      "Se trabajó la regla de la cadena con funciones compuestas. Persiste el olvido de multiplicar por la derivada de lo de adentro; se propone un ejercicio corto para la siguiente clase.",
+    transcripcion:
+      "Maestro: Derivemos (3x + 2) elevado a la quinta. ¿Qué hacemos primero?\nXimena: La de afuera se queda igual y luego multiplico por la derivada de adentro.\nMaestro: Jesús, ¿tú qué harías?\nJesús: Solo derivo lo de afuera y ya, el 2 de adentro se queda.\nMaestro: Adrián, ¿y el 3 de adentro?\nAdrián: ¿Y el 3 de adentro dónde queda?\nAlumno sin identificar: ¿Entonces siempre hay que multiplicar por algo?\nMaestro: Sí, por la derivada de lo de adentro. Ahora háganlo con (x² + 1) elevado a la cuarta.",
+  },
+];
+
+export const REVISIONES_DEMO_UNI: RevisionPapel[] = [
+  // Semana 1 · Límites
+  { id: "demo-uni-r1-1", fecha: "2026-11-16T18:00:00.000Z", alumnoId: "ximena", tema: "Límites", aciertos: 6, total: 10, errores: [
+    { tipo: "Álgebra al simplificar", descripcion: "Cancela términos sueltos en (x² − 4) / (x − 2)" },
+    { tipo: "Indeterminación 0/0", descripcion: "Escribe 0/0 y se detiene sin factorizar" },
+  ] },
+  { id: "demo-uni-r1-2", fecha: "2026-11-16T18:00:00.000Z", alumnoId: "emilio", tema: "Límites", aciertos: 7, total: 10, errores: [
+    { tipo: "Álgebra al simplificar", descripcion: "Factoriza bien, pero el signo del segundo factor queda mal" },
+  ] },
+  { id: "demo-uni-r1-3", fecha: "2026-11-16T18:00:00.000Z", alumnoId: "paola", tema: "Límites", aciertos: 8, total: 10, errores: [
+    { tipo: "Notación de límite", descripcion: "Escribe lim sin indicar hacia qué valor tiende x" },
+  ] },
+  { id: "demo-uni-r1-4", fecha: "2026-11-16T18:00:00.000Z", alumnoId: "jesus", tema: "Límites", aciertos: 4, total: 10, errores: [
+    { tipo: "Indeterminación 0/0", descripcion: "Evalúa, obtiene 0 y concluye que el límite es 0" },
+    { tipo: "Notación de límite", descripcion: "Omite \"lim\" en varios renglones" },
+  ] },
+  { id: "demo-uni-r1-5", fecha: "2026-11-16T18:00:00.000Z", alumnoId: "daniela", tema: "Límites", aciertos: 4, total: 10, errores: [
+    { tipo: "Indeterminación 0/0", descripcion: "Cancela x − 2 sin revisar que no valga cero" },
+    { tipo: "Álgebra al simplificar", descripcion: "Distribuye mal el signo menos" },
+  ] },
+  { id: "demo-uni-r1-6", fecha: "2026-11-16T18:00:00.000Z", alumnoId: "adrian", tema: "Límites", aciertos: 7, total: 10, errores: [
+    { tipo: "Álgebra al simplificar", descripcion: "Saca mal el factor común" },
+  ] },
+  { id: "demo-uni-r1-7", fecha: "2026-11-18T17:00:00.000Z", alumnoId: "fernanda", tema: "Límites", aciertos: 5, total: 10, errores: [
+    { tipo: "Notación de límite", descripcion: "Pone \"=\" en lugar de \"lim\" en un renglón" },
+    { tipo: "Indeterminación 0/0", descripcion: "No intenta factorizar cuando sale 0/0" },
+  ] },
+  { id: "demo-uni-r1-8", fecha: "2026-11-18T17:00:00.000Z", alumnoId: "luis", tema: "Límites", aciertos: 3, total: 10, errores: [
+    { tipo: "Notación de límite", descripcion: "Omite la flecha x → 2" },
+    { tipo: "Álgebra al simplificar", descripcion: "Pierde un término al desarrollar el paréntesis" },
+  ] },
+  // Semana 2 · Derivadas
+  { id: "demo-uni-r2-1", fecha: "2026-11-23T18:00:00.000Z", alumnoId: "ximena", tema: "Derivadas", aciertos: 9, total: 10, errores: [
+    { tipo: "Signo en la regla del cociente", descripcion: "Resta en el orden contrario en un ejercicio" },
+  ] },
+  { id: "demo-uni-r2-2", fecha: "2026-11-25T18:00:00.000Z", alumnoId: "ximena", tema: "Derivadas", aciertos: 9, total: 10, errores: [
+    { tipo: "Signo en la regla del cociente", descripcion: "Vuelve a invertir la resta en el segundo ejercicio" },
+  ] },
+  { id: "demo-uni-r2-3", fecha: "2026-11-23T18:00:00.000Z", alumnoId: "emilio", tema: "Derivadas", aciertos: 8, total: 10, errores: [
+    { tipo: "Signo en la regla del cociente", descripcion: "Invierte el orden de la resta en un cociente" },
+  ] },
+  { id: "demo-uni-r2-4", fecha: "2026-11-23T18:00:00.000Z", alumnoId: "paola", tema: "Derivadas", aciertos: 5, total: 10, errores: [
+    { tipo: "Regla de la cadena", descripcion: "Deriva la función de afuera y olvida multiplicar por la de adentro" },
+    { tipo: "Signo en la regla del cociente", descripcion: "Resta en el orden equivocado" },
+  ] },
+  { id: "demo-uni-r2-5", fecha: "2026-11-25T18:00:00.000Z", alumnoId: "paola", tema: "Derivadas", aciertos: 6, total: 10, errores: [
+    { tipo: "Regla de la cadena", descripcion: "Sigue sin multiplicar por la derivada de lo de adentro" },
+    { tipo: "Signo en la regla del cociente", descripcion: "Usa el signo de menos al revés" },
+  ] },
+  { id: "demo-uni-r2-6", fecha: "2026-11-25T18:00:00.000Z", alumnoId: "jesus", tema: "Derivadas", aciertos: 6, total: 10, errores: [
+    { tipo: "Regla de la cadena", descripcion: "Deriva solo la función de afuera" },
+    { tipo: "Indeterminación 0/0", descripcion: "Sustituye h = 0 antes de simplificar la definición de derivada" },
+  ] },
+  { id: "demo-uni-r2-7", fecha: "2026-11-23T18:00:00.000Z", alumnoId: "fernanda", tema: "Derivadas", aciertos: 8, total: 10, errores: [
+    { tipo: "Regla de la cadena", descripcion: "Olvida la derivada de lo de adentro en un ejercicio" },
+  ] },
+  { id: "demo-uni-r2-8", fecha: "2026-11-23T18:00:00.000Z", alumnoId: "adrian", tema: "Derivadas", aciertos: 7, total: 10, errores: [
+    { tipo: "Regla de la cadena", descripcion: "Multiplica por la derivada de adentro, pero con el coeficiente equivocado" },
+  ] },
+  { id: "demo-uni-r2-9", fecha: "2026-11-25T18:00:00.000Z", alumnoId: "adrian", tema: "Derivadas", aciertos: 8, total: 10, errores: [
+    { tipo: "Regla de la cadena", descripcion: "Usa 2 en vez de 3 como derivada de lo de adentro" },
+  ] },
+  { id: "demo-uni-r2-10", fecha: "2026-11-23T18:00:00.000Z", alumnoId: "daniela", tema: "Derivadas", aciertos: 3, total: 10, errores: [
+    { tipo: "Indeterminación 0/0", descripcion: "Sustituye h = 0 antes de simplificar la definición de derivada" },
+    { tipo: "Regla de la cadena", descripcion: "No deriva lo de adentro" },
+  ] },
+  { id: "demo-uni-r2-11", fecha: "2026-11-25T18:00:00.000Z", alumnoId: "luis", tema: "Derivadas", aciertos: 4, total: 10, errores: [
+    { tipo: "Álgebra al simplificar", descripcion: "Pierde un término al desarrollar el producto" },
+    { tipo: "Signo en la regla del cociente", descripcion: "Resta en el orden contrario" },
+  ] },
+];
+
+// Diagnóstico y misiones de arranque para el grupo universitario (hipótesis para confirmar, nunca calificación).
+// Misiones: fuera de la pantalla, ~15 min, con materiales de casa; evidencia en papel, sin fotos de personas.
+export const ANALISIS_DEMO_UNI: Analisis = {
+  reportes: [
+    {
+      alumnoId: "ximena",
+      diagnostico: "En papel tiene 9/10 en sus dos hojas de derivadas y responde bien en clase. La hipótesis a confirmar con ella: el signo de la resta en el numerador se le invierte cuando trabaja rápido. Está lista para un ejercicio de nivel más.",
+      mision: {
+        titulo: "La cubeta de la cocina",
+        instrucciones: "Con la llave de la cocina (o una jarra y una cubeta chica), llena un recipiente con agua a ritmo parejo. Cada 10 segundos marca hasta dónde llegó el agua y anota la altura. Compara cuánto subió el nivel en los primeros 10 segundos y en los últimos 10. Pista: la rapidez de cambio es lo que sube el nivel por cada segundo.",
+        evidencia: "Hoja con una gráfica (tiempo en horizontal, altura en vertical) y una frase: \"el agua sube más rápido cuando…\"",
+      },
+    },
+    {
+      alumnoId: "emilio",
+      diagnostico: "Participa con seguridad en clase y en papel va de 7/10 a 8/10 en la semana de derivadas. El error nuevo es el signo en la regla del cociente, que aparece una sola vez; conviene confirmar si fue prisa o falta de práctica.",
+      mision: {
+        titulo: "El carrito en la rampa",
+        instrucciones: "Con un cartón haz una rampa corta y suelta un carrito de juguete desde arriba. Marca con cinta cada segundo dónde está el carrito y mide la distancia recorrida. Dibuja cómo cambia la distancia con el tiempo. Pista: fíjate en cuánto avanza en cada segundo y si esa rapidez cambia.",
+        evidencia: "Hoja con la tabla de tiempo y distancia, el dibujo y una frase: \"en el segundo… el carrito iba…\"",
+      },
+    },
+    {
+      alumnoId: "paola",
+      diagnostico: "Habla con confianza en clase, pero en papel bajó de 8/10 en límites a 5/10 y 6/10 en derivadas. La hipótesis a confirmar: aplica la regla de la cadena sin multiplicar por la derivada de lo de adentro, y también se le invierte el signo del cociente.",
+      mision: {
+        titulo: "La sombra de la lámpara",
+        instrucciones: "Pon una lámpara de mesa encendida y un objeto de unos 10 cm (un lápiz o un vaso). Acerca el objeto a la lámpara en pasos de 5 cm y anota cuánto mide su sombra en la pared en cada paso. Dibuja la gráfica de la sombra contra la distancia. Pista: ¿la sombra cambia igual de rápido en cada paso?",
+        evidencia: "Tabla de cinco mediciones, la gráfica y una frase: \"la sombra crece más cuando…\"",
+      },
+    },
+    {
+      alumnoId: "jesus",
+      diagnostico: "Participa en clase, pero en papel va de 4/10 a 6/10. La hipótesis a confirmar: en la regla de la cadena deriva solo la función de afuera, y en la definición de derivada sustituye h = 0 antes de simplificar. El avance en la última hoja es real.",
+      mision: {
+        titulo: "El rebote de la pelota",
+        instrucciones: "Suelta una pelota de esponja o de trapo (de béisbol, si tienes) desde la misma altura, por ejemplo 1 metro, y mide con una regla la altura de cada uno de sus primeros 4 rebotes. Anótalas en una tabla. Pista: compara cada rebote con el anterior, no con el primero.",
+        evidencia: "Tabla de los 4 rebotes, un dibujo y la frase: \"cada rebote es… más bajo porque…\"",
+      },
+    },
+    {
+      alumnoId: "fernanda",
+      diagnostico: "En clase responde con precisión y en papel sube de 5/10 a 8/10 en derivadas. La hipótesis a confirmar: en la regla de la cadena olvida la derivada de lo de adentro, error que aparece en su última hoja. Conviene pedirle que lo explique en voz alta.",
+      mision: {
+        titulo: "El té que se enfría",
+        instrucciones: "Sirve agua caliente de un termo en una taza y mide su temperatura con un termómetro de cocina cada 2 minutos, durante 10 minutos. Dibuja la gráfica de temperatura contra tiempo. Pista: ¿la temperatura baja igual de rápido al principio que al final?",
+        evidencia: "Tabla de temperaturas, la gráfica y una frase: \"al principio baja más rápido porque…\"",
+      },
+    },
+    {
+      alumnoId: "adrian",
+      diagnostico: "Participa poco en clase, pero en papel está en 7/10 y 8/10 en derivadas. Su pregunta sobre el coeficiente de lo de adentro es un buen indicio: la hipótesis a confirmar es que no tiene claro qué derivada toca en la regla de la cadena.",
+      mision: {
+        titulo: "La carrera de cochecitos",
+        instrucciones: "Con un carrito o una moto de juguete, marca una salida y una llegada a 2 metros en el pasillo o el patio. Empújalo 3 veces con fuerza distinta y cronometra cada carrera. Calcula su rapidez en cada una: distancia entre tiempo. Pista: ¿cómo cambia la rapidez cuando empujas más fuerte?",
+        evidencia: "Tabla de las 3 carreras con su rapidez y una frase: \"la más rápida fue… porque…\"",
+      },
+    },
+    {
+      alumnoId: "daniela",
+      diagnostico: "Casi no habla en clase y en papel va de 4/10 a 3/10. La hipótesis a confirmar: sustituye h = 0 o x = 2 antes de simplificar, y la indeterminación 0/0 aparece en las dos semanas. El error de álgebra de la primera hoja ya no aparece.",
+      mision: {
+        titulo: "Gotas al ritmo",
+        instrucciones: "Usa una botella de plástico vacía con un agujerito pequeño en la tapa y llénala con agua. Mide cuánta agua queda cada 30 segundos, durante 3 minutos. Dibuja la gráfica del nivel contra el tiempo. Pista: ¿el nivel baja igual de rápido cuando la botella está llena que cuando casi está vacía?",
+        evidencia: "Tabla de las mediciones y la gráfica del nivel contra el tiempo",
+      },
+    },
+    {
+      alumnoId: "luis",
+      diagnostico: "Participa poco en clase y en papel va de 3/10 a 4/10. El error que persiste es el álgebra al simplificar (pierde términos al desarrollar), y en su última hoja aparece el signo de la regla del cociente. Conviene confirmarlo con él en un ejercicio corto.",
+      mision: {
+        titulo: "El vuelo del avión de papel",
+        instrucciones: "Haz un avión de papel y lánzalo 3 veces desde la misma altura en el patio o un pasillo largo. Mide con pasos hasta dónde llega en cada tiro y cuánto tarda (con un cronómetro o el reloj de cocina). Para cada tiro, divide la distancia entre el tiempo. Pista: ¿qué tiro tuvo la mayor rapidez?",
+        evidencia: "Tabla de los 3 vuelos con su rapidez y una frase: \"el vuelo más rápido fue… porque…\"",
+      },
+    },
+  ],
+  planeacion: {
+    campoFormativo: "Cálculo I · Ingeniería",
+    aprendizajeEsperado: "Derivadas: regla de la cadena y razón de cambio",
+    sesiones: [
+      { dia: "Lunes", actividad: "Repaso de límites: evaluación directa y factorización en 0/0.", ajusteGrupo: "Atender la duda: si sale 0/0, ¿el límite ya es cero?" },
+      { dia: "Martes", actividad: "Razón de cambio con tablas: pendiente de la secante y de la tangente.", ajusteGrupo: "Emilio y Ximena presentan sus tablas; Paola revisa la regla del cociente con un ejemplo corto." },
+      { dia: "Miércoles", actividad: "Reglas del producto y del cociente con ejercicios cortos en el pizarrón.", ajusteGrupo: "Revisar el orden de la resta en el cociente con Ximena, Emilio y Paola." },
+      { dia: "Jueves", actividad: "Regla de la cadena: funciones compuestas capa por capa.", ajusteGrupo: "Jesús y Adrián trabajan con tarjetas de \"lo de afuera\" y \"lo de adentro\"." },
+      { dia: "Viernes", actividad: "Revisión de misiones en papel y hoja corta de práctica.", ajusteGrupo: "Daniela y Luis con ejercicios guiados; Fernanda explica la regla de la cadena al grupo." },
+    ],
+  },
+};
