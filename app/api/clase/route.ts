@@ -2,16 +2,16 @@
 // Privacidad: el audio se procesa en memoria y NO se guarda. No hay huella de voz:
 // la atribución sale de los nombres que dice el maestro.
 import { geminiAudioJSON } from "@/lib/gemini";
-import { listaParaPrompt, TEMA_ACTUAL } from "@/lib/grupo";
+import { grupoParaPrompt } from "@/lib/grupo-prompt";
 import { SesionClaseSchema } from "@/lib/tipos";
 
 export const maxDuration = 120;
 
-const INSTRUCCIONES = `Eres el asistente de una maestra de primaria en Chihuahua, México. Escucha la grabación de una clase.
-Tema planeado: ${TEMA_ACTUAL}.
+const instruccionesParaGrupo = (grupo: NonNullable<ReturnType<typeof grupoParaPrompt>>) => `Eres el asistente de una maestra de ${grupo.nivel} en Chihuahua, México. Escucha la grabación de una clase.
+${grupo.contexto} Tema planeado: ${grupo.tema}.
 
 Alumnos del grupo:
-${listaParaPrompt()}
+${grupo.alumnos}
 
 Reglas para atribuir participaciones:
 - NO identifiques alumnos por su voz. Atribuye un turno a un alumno SOLO si la maestra (o el maestro) dijo su nombre justo antes ("A ver, Sofía...") o el alumno se nombró a sí mismo.
@@ -23,9 +23,11 @@ Reglas para atribuir participaciones:
 export async function POST(req: Request) {
   try {
     const form = await req.formData();
+    const grupo = grupoParaPrompt(form.get("grupoId") ?? undefined);
+    if (!grupo) return Response.json({ error: "grupoId debe ser primaria o universidad" }, { status: 400 });
     const audio = form.get("audio");
     if (!(audio instanceof File)) return Response.json({ error: "Falta el campo 'audio'" }, { status: 400 });
-    const sesion = await geminiAudioJSON(SesionClaseSchema, audio, INSTRUCCIONES);
+    const sesion = await geminiAudioJSON(SesionClaseSchema, audio, instruccionesParaGrupo(grupo));
     return Response.json(sesion);
   } catch (e) {
     console.error(e);
