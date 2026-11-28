@@ -1,7 +1,6 @@
 "use client";
 // Semáforo con estructura: resumen por color arriba (filtra), tabla en tarjeta con barra de brecha y medidor de fiabilidad.
 import { useState } from "react";
-import { Icono } from "@/components/ui";
 import { FILAS_SEMAFORO, ORDEN_COLOR, ROTULO_COLOR, type ColorSemaforo, type FilaSemaforo } from "../_lib/semaforo";
 
 const ESTADO: Record<ColorSemaforo, { etiqueta: string; punto: string; barra: string; glifo: string; texto: string }> = {
@@ -68,10 +67,9 @@ export function Semaforo() {
                 activo ? "ring-rey-600 ring-2" : "ring-black/[0.06] hover:shadow-[0_8px_24px_-16px_rgb(0_0_0/0.18)]"
               } ${filtro && !activo ? "opacity-55" : ""}`}
             >
-              <span className={`absolute inset-x-0 top-0 h-1 ${ESTADO[c].barra}`} />
               <span className="flex items-center justify-between">
-                <span className={`flex items-center gap-1.5 text-chico font-medium ${ESTADO[c].texto}`}>
-                  <Icono nombre={ESTADO[c].glifo} tamano={18} />
+                <span className="flex items-center gap-2 text-chico font-medium text-rey-950">
+                  <span className={`size-2.5 rounded-full ${ESTADO[c].punto}`} />
                   {ESTADO[c].etiqueta}
                 </span>
                 <span className="text-[2rem] leading-none font-medium tracking-[-0.03em] text-rey-950 tabular-nums">
