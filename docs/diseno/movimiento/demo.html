@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinapsis · Demo de movimiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== motion.css (inyectado) ===== */
+/* ==========================================================================
+   Sinapsis · motion.css
+   Movimiento reutilizable. Sin librerías: solo CSS + (opcional) View Transitions.
+   En Next.js 16 + Tailwind v4: importar en app/globals.css después de
+   `@import "tailwindcss";`. Las clases .m-* conviven con las utilidades de Tailwind.
+   Colores: NO se definen aquí (los cierra curaduría). Se usan currentColor y
+   variables --m-accent / --m-ok / --m-ink con valores neutros de respaldo.
+   ========================================================================== */
+
+:root {
+  /* Duraciones */
+  --dur-instant: 120ms;   /* press, toggles */
+  --dur-fast: 200ms;      /* hover, tap feedback, cambio de texto */
+  --dur-base: 320ms;      /* entrada de tarjeta, cambio de pantalla */
+  --dur-slow: 560ms;      /* barras que suben, sheets */
+  --dur-climb: 1100ms;    /* avance en la montaña */
+  --dur-celebrate: 900ms; /* pop de insignia + chispa */
+  --dur-scan: 1600ms;     /* una pasada de barrido */
+  --dur-pulse: 1400ms;    /* un ciclo de micrófono */
+  --stagger: 60ms;        /* retraso entre tarjetas hermanas */
+
+  /* Easings */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* entradas: arranca rápido, aterriza suave */
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);        /* salidas */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);    /* barridos, ida y vuelta */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* pop con rebote leve (celebración, check) */
+  --ease-climb: cubic-bezier(0.45, 0.05, 0.2, 1);   /* subida: arranque pesado, cima suave */
+
+  /* Respaldo neutro (se sobreescriben con la paleta final) */
+  --m-accent: currentColor;
+  --m-ok: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   1. Entrada de tarjetas (stagger con --i)
+   <div class="m-card-in" style="--i:2">
+   -------------------------------------------------------------------------- */
+@keyframes m-card-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+.m-card-in {
+  animation: m-card-in var(--dur-base) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Salida rápida (al descartar / cambiar de estado) */
+@keyframes m-card-out {
+  to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+.m-card-out { animation: m-card-out var(--dur-fast) var(--ease-in) both; }
+
+/* --------------------------------------------------------------------------
+   2. Pulso del micrófono ("escuchando la clase")
+   <button class="m-mic is-live"><svg…/></button>
+   -------------------------------------------------------------------------- */
+.m-mic { position: relative; isolation: isolate; }
+.m-mic::before,
+.m-mic::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: var(--m-accent);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes m-mic-ring {
+  0%   { transform: scale(1);   opacity: 0.35; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.m-mic.is-live::before { animation: m-mic-ring var(--dur-pulse) var(--ease-out) infinite; }
+.m-mic.is-live::after  { animation: m-mic-ring var(--dur-pulse) var(--ease-out) infinite;
+                         animation-delay: calc(var(--dur-pulse) / 2); }
+
+/* Barras de onda: <div class="m-wave is-live"><i style="--i:0"></i>…</div> */
+.m-wave { display: flex; align-items: center; gap: 3px; height: 32px; }
+.m-wave > i {
+  display: block; width: 3px; height: 100%;
+  border-radius: 2px; background: currentColor;
+  transform: scaleY(0.15); transform-origin: center;
+}
+@keyframes m-wave {
+  0%, 100% { transform: scaleY(0.15); }
+  50%      { transform: scaleY(var(--h, 0.8)); }
+}
+.m-wave.is-live > i {
+  animation: m-wave 900ms var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i, 0) * -137ms); /* desfase pseudoaleatorio */
+}
+
+/* --------------------------------------------------------------------------
+   3. Barrido de escaneo sobre foto/hoja ("revisando hojas")
+   <figure class="m-scan is-scanning"><img…></figure>
+   -------------------------------------------------------------------------- */
+.m-scan { position: relative; overflow: hidden; }
+.m-scan::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 28%;
+  background: linear-gradient(to bottom,
+              transparent 0%,
+              color-mix(in oklab, var(--m-accent) 22%, transparent) 85%,
+              var(--m-accent) 100%);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes m-scan {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(360%);  opacity: 0; } /* 360% de 28% ≈ llega al pie */
+}
+.m-scan.is-scanning::after { animation: m-scan var(--dur-scan) var(--ease-in-out) infinite; }
+
+/* Esquinas de encuadre (estilo escáner de documentos) */
+.m-corners { position: absolute; inset: 10px; pointer-events: none; }
+.m-corners::before, .m-corners::after {
+  content: ""; position: absolute; width: 22px; height: 22px;
+  border: 3px solid var(--m-accent);
+}
+.m-corners::before { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+.m-corners::after  { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+@keyframes m-lock { from { inset: -4px; opacity: 0; } to { inset: 10px; opacity: 1; } }
+.m-corners.is-locking { animation: m-lock var(--dur-base) var(--ease-spring) both; }
+
+/* --------------------------------------------------------------------------
+   4. Barra de progreso que sube
+   Horizontal: <div class="m-fill" style="--p:.62"></div>
+   Vertical:   <div class="m-rise" style="--p:.8"></div>
+   -------------------------------------------------------------------------- */
+@keyframes m-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--p, 1)); } }
+@keyframes m-rise { from { transform: scaleY(0); } to { transform: scaleY(var(--p, 1)); } }
+.m-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 1));
+  animation: m-fill var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.m-rise {
+  transform-origin: center bottom;
+  transform: scaleY(var(--p, 1));
+  animation: m-rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Escalador sobre la montaña: se mueve por el mismo path del rastro con offset-path.
+   Ponerlo DENTRO del <svg> (coordenadas del viewBox, escala sola):
+   <circle class="m-climber" r="9" style="offset-path: path('M…'); --d: 45%"/> */
+.m-climber {
+  offset-rotate: 0deg;
+  offset-distance: var(--d, 0%);
+  transition: offset-distance var(--dur-climb) var(--ease-climb);
+}
+/* Rastro dibujado: <path class="m-trail" pathLength="100" style="--d:45">  */
+.m-trail {
+  stroke-dasharray: 100px; /* con pathLength="100": 1px = 1% del camino */
+  stroke-dashoffset: calc((100 - var(--d, 0)) * 1px);
+  transition: stroke-dashoffset var(--dur-climb) var(--ease-climb);
+}
+
+/* Skeleton de carga */
+@keyframes m-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.m-skeleton {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.06) 25%, rgb(0 0 0 / 0.12) 50%, rgb(0 0 0 / 0.06) 75%);
+  background-size: 200% 100%;
+  animation: m-shimmer 1200ms linear infinite;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Celebración "misión cumplida": pop + chispa (guiño a La creación de Adán)
+   <div class="m-celebrate">
+     <span class="m-hand m-hand--l"></span><span class="m-hand m-hand--r"></span>
+     <div class="m-badge">✓</div>
+     <span class="m-spark" style="--a:0deg"></span> … (8 chispas, cada 45deg)
+   </div>
+   -------------------------------------------------------------------------- */
+.m-celebrate { position: relative; display: grid; place-items: center; }
+
+@keyframes m-hand-l { from { transform: translateX(-46px); opacity: 0; } 60% { opacity: 1; } to { transform: translateX(-14px); opacity: 1; } }
+@keyframes m-hand-r { from { transform: translateX(46px);  opacity: 0; } 60% { opacity: 1; } to { transform: translateX(14px);  opacity: 1; } }
+.m-hand { position: absolute; }
+.m-hand--l { animation: m-hand-l 420ms var(--ease-out) both; }
+.m-hand--r { animation: m-hand-r 420ms var(--ease-out) both; }
+
+@keyframes m-badge-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.m-badge { animation: m-badge-pop 520ms var(--ease-spring) 380ms both; }
+
+@keyframes m-spark {
+  0%   { transform: rotate(var(--a)) translateY(0) scale(1);       opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(-64px) scale(0.2); opacity: 0; }
+}
+.m-spark {
+  position: absolute; width: 6px; height: 14px; border-radius: 3px;
+  background: var(--m-accent);
+  animation: m-spark 640ms var(--ease-out) 400ms both;
+}
+
+/* Texto que entra después del pop */
+.m-after-pop { animation: m-card-in var(--dur-base) var(--ease-out) 700ms both; }
+
+/* --------------------------------------------------------------------------
+   6. Contador de racha (número que rueda hacia arriba)
+   <span class="m-counter is-rolling"><span><b>11</b><b>12</b></span></span>
+   -------------------------------------------------------------------------- */
+.m-counter {
+  display: inline-block; height: 1.2em; line-height: 1.2em;
+  overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums;
+}
+.m-counter > span { display: flex; flex-direction: column; }
+.m-counter b { font-weight: inherit; height: 1.2em; }
+@keyframes m-roll { from { transform: translateY(0); } to { transform: translateY(-1.2em); } }
+.m-counter.is-rolling > span { animation: m-roll 480ms var(--ease-spring) both; }
+
+/* Latido del ícono de racha al sumar */
+@keyframes m-bump { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); } 100% { transform: scale(1); } }
+.m-bump { animation: m-bump 480ms var(--ease-spring); }
+
+/* --------------------------------------------------------------------------
+   7. Utilidades varias
+   -------------------------------------------------------------------------- */
+/* Feedback de tap (botones primarios) */
+.m-press { transition: transform var(--dur-instant) var(--ease-out); }
+.m-press:active { transform: scale(0.96); }
+
+/* Error: sacudida corta */
+@keyframes m-shake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.m-shake { animation: m-shake 360ms var(--ease-in-out); }
+
+/* Check que se dibuja: <path class="m-check" pathLength="1"> */
+.m-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: m-draw 360ms var(--ease-out) forwards; }
+@keyframes m-draw { to { stroke-dashoffset: 0; } }
+
+/* Peso que se quita (pista en Rutina): el disco sale disparado */
+@keyframes m-plate-off { to { transform: translateY(-18px) rotate(-25deg); opacity: 0; } }
+.m-plate-off { animation: m-plate-off 380ms var(--ease-in) forwards; }
+
+/* Copy rotativo de carga: cada frase entra desde abajo */
+@keyframes m-line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.m-line-in { animation: m-line-in var(--dur-fast) var(--ease-out) both; }
+
+/* --------------------------------------------------------------------------
+   8. View Transitions (cambio de pantalla en el flujo de papás)
+   JS: document.startViewTransition?.(() => setStep(next)) ?? setStep(next)
+   -------------------------------------------------------------------------- */
+::view-transition-old(root) { animation: m-vt-out var(--dur-fast) var(--ease-in) both; }
+::view-transition-new(root) { animation: m-vt-in var(--dur-base) var(--ease-out) both; }
+@keyframes m-vt-out { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes m-vt-in  { from { opacity: 0; transform: translateX(24px); } }
+/* Elemento compartido: la foto de la misión viaja de "preview" a "enviando" */
+.vt-photo { view-transition-name: mision-foto; }
+::view-transition-group(mision-foto) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
+
+/* --------------------------------------------------------------------------
+   9. Movimiento reducido
+   Regla: nada se desplaza ni rebota; los estados siguen siendo visibles
+   (cambian opacidad/color o texto). Loops infinitos → estado estático.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-base: 1ms; --dur-slow: 1ms; --dur-climb: 1ms;
+    --dur-celebrate: 1ms; --stagger: 0ms;
+  }
+  .m-card-in, .m-after-pop, .m-line-in { animation: m-fade 160ms linear both; animation-delay: 0ms; }
+  .m-card-out { animation: none; opacity: 0; }
+
+  /* Micrófono: sin anillos; un halo fijo indica "en vivo" */
+  .m-mic.is-live::before { animation: none; opacity: 0.25; transform: scale(1.35); }
+  .m-mic.is-live::after  { animation: none; }
+  .m-wave.is-live > i    { animation: none; transform: scaleY(var(--h, 0.6)); }
+
+  /* Escaneo: sin barrido; tinte fijo sobre la hoja */
+  .m-scan.is-scanning::after { animation: none; opacity: 1; height: 100%; transform: none;
+    background: color-mix(in oklab, var(--m-accent) 12%, transparent); }
+  .m-corners.is-locking { animation: none; }
+
+  .m-fill, .m-rise { animation: none; transition: none; }
+  .m-climber, .m-trail { transition: none; }
+  .m-skeleton { animation: none; }
+
+  /* Celebración: aparece completa, sin chispas que vuelan */
+  .m-hand--l, .m-hand--r { animation: none; }
+  .m-hand--l { transform: translateX(-14px); }
+  .m-hand--r { transform: translateX(14px); }
+  .m-badge { animation: m-fade 160ms linear both; }
+  .m-spark { display: none; }
+
+  .m-counter.is-rolling > span { animation: none; transform: translateY(-1.2em); }
+  .m-bump, .m-shake, .m-plate-off { animation: none; }
+  .m-plate-off { opacity: 0; }
+  .m-check { animation: none; stroke-dashoffset: 0; }
+  .m-press:active { transform: none; }
+
+  ::view-transition-old(root), ::view-transition-new(root),
+  ::view-transition-group(*) { animation: none !important; }
+}
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* ===== Demo: colores provisionales (los reemplaza la curaduría) ===== */
+:root {
+  --azul: #2447d0; --gris: #4e5c70; --verde: #25bda2;
+  --ink: #18202c; --muted: #6b7686; --line: #e3e7ee; --bg: #eef1f5; --card: #fff;
+  --m-accent: var(--azul); --m-ok: var(--verde);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg);
+  -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; border: 0; }
+.page { max-width: 1400px; margin: 0 auto; padding: 32px 24px 64px; }
+.page > header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.page > header h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+.page > header p { margin: 0; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: 380px minmax(420px, 1fr) 380px; gap: 28px; align-items: start; }
+@media (max-width: 1280px) { .grid { grid-template-columns: 380px 1fr; } .col-c { grid-column: 1 / -1; justify-self: center; } }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; justify-items: center; } }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 4px; }
+
+/* ---------- Teléfono ---------- */
+.phone { width: 380px; height: 760px; background: #f7f8fa; border-radius: 44px; border: 10px solid #10151d;
+  position: relative; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(16 21 29 / .45); }
+.screen { position: absolute; inset: 0; overflow-y: auto; padding: 46px 18px 24px; display: none; }
+.screen.on { display: block; }
+.statusbar { position: absolute; top: 0; left: 0; right: 0; padding: 12px 28px 10px; display: flex; justify-content: space-between;
+  font-size: 13px; font-weight: 600; z-index: 5; pointer-events: none; background: linear-gradient(#f7f8fa 75%, transparent); }
+.phone.dark .statusbar { background: none; }
+.phone.dark .statusbar { color: #fff; }
+
+.hello { margin: 4px 2px 14px; }
+.hello small { color: var(--muted); font-size: 13px; }
+.hello h2 { margin: 2px 0 0; font-size: 24px; letter-spacing: -0.02em; }
+.card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--line); }
+.card h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.card p { margin: 0; font-size: 15px; line-height: 1.45; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px;
+  border-radius: 999px; background: color-mix(in oklab, var(--azul) 10%, white); color: var(--azul); }
+.tag.ok { background: color-mix(in oklab, var(--verde) 14%, white); color: #127a68; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px;
+  border-radius: 14px; font-weight: 600; font-size: 15px; background: var(--azul); color: #fff; width: 100%; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ok { background: var(--verde); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.mission h4 { margin: 8px 0 4px; font-size: 18px; letter-spacing: -0.01em; }
+.mission .btn { margin-top: 14px; }
+.dots { display: flex; gap: 6px; margin-top: 10px; }
+
+/* Montaña */
+.mountain { margin-top: 6px; }
+.mountain svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mountain .m-climber { fill: var(--azul); stroke: #fff; stroke-width: 4; offset-path: path('M 10 140 C 60 130, 80 110, 110 100 S 160 70, 190 62 S 250 40, 270 22 L 312 8'); }
+.mountain-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.mountain-meta b { color: var(--ink); }
+
+/* Cámara */
+.cam { background: #0d1117; color: #fff; }
+.viewfinder { position: relative; height: 470px; margin-top: 10px; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 30%, #2a3240, #0d1117); display: grid; place-items: center; }
+.viewfinder .sheet { width: 68%; transform: rotate(-3deg); opacity: .85; }
+.cam-hint { text-align: center; font-size: 14px; color: #c8d0dc; margin: 16px 0; }
+.shutter { width: 76px; height: 76px; border-radius: 50%; background: #fff; border: 6px solid #3a4352; margin: 0 auto; display: block;
+  box-shadow: 0 0 0 3px #fff; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 10; }
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+.flash.go { animation: flash 280ms var(--ease-out); }
+
+/* Hoja dibujada */
+.sheet { background: #fffdf7; border-radius: 6px; padding: 14px 16px 18px; color: #22305a;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, #dfe6f3 25px 26px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .18); font-family: Caveat, cursive; font-size: 22px; line-height: 26px; }
+.sheet .t { font-weight: 700; font-size: 24px; }
+.photo { border-radius: 16px; overflow: hidden; background: #d9dee6; padding: 18px; }
+.photo .sheet { transform: rotate(-1.5deg); }
+
+/* Enviando */
+.loading-copy { height: 22px; margin: 14px 0 6px; font-weight: 600; text-align: center; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--azul); border-radius: inherit; transform-origin: left; transform: scaleX(0);
+  transition: transform 2600ms var(--ease-in-out); }
+
+/* Celebración */
+.celebrate-wrap { min-height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 0 10px; }
+.m-celebrate { height: 180px; }
+.m-badge { width: 92px; height: 92px; border-radius: 50%; background: var(--verde); display: grid; place-items: center;
+  box-shadow: 0 10px 30px -10px var(--verde); z-index: 2; }
+.m-hand { width: 96px; height: 14px; border-radius: 7px; top: 50%; margin-top: -7px; }
+.m-hand--l { background: linear-gradient(to right, transparent, var(--gris)); }
+.m-hand--r { background: linear-gradient(to left, transparent, var(--gris)); }
+.m-hand--l { right: 50%; margin-right: 46px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
+.m-hand--r { left: 50%; margin-left: 46px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; }
+.m-spark { top: 50%; left: 50%; margin: -7px 0 0 -3px; background: var(--azul); }
+.m-spark:nth-child(even) { background: var(--verde); }
+.celebrate-wrap h2 { font-size: 28px; margin: 18px 0 6px; letter-spacing: -0.02em; }
+.celebrate-wrap p { color: var(--gris); margin: 0 0 22px; line-height: 1.45; }
+.pill-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; }
+
+/* Error */
+.err { border-color: #f1c7c7; background: #fff7f7; }
+
+/* ---------- Panel maestra ---------- */
+.panel { background: #fff; border-radius: 24px; border: 1px solid var(--line); padding: 22px; box-shadow: 0 30px 60px -40px rgb(16 21 29 / .35); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.panel-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tile { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fbfcfd; min-height: 230px; }
+.tile h3 { margin: 0 0 12px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.mic-zone { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.m-mic { width: 76px; height: 76px; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; }
+.m-mic.is-live { background: #d03b3b; --m-accent: #d03b3b; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; }
+.mic-zone .m-wave { color: var(--azul); }
+.mic-copy { font-size: 14px; color: var(--gris); min-height: 40px; max-width: 240px; }
+.scan-box { position: relative; border-radius: 12px; background: #d9dee6; padding: 12px; }
+.scan-box .sheet { font-size: 19px; line-height: 22px; background-image: repeating-linear-gradient(to bottom, transparent 0 21px, #dfe6f3 21px 22px); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 28px; }
+
+.quad-wrap { margin-top: 16px; display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.axis-y { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.axis-x { grid-column: 2; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.quads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; min-height: 250px; }
+.quad { border-radius: 16px; padding: 14px; border: 1px solid var(--line); background: #fff; }
+.quad .n { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+.quad h4 { margin: 0; font-size: 14px; }
+.quad p { margin: 4px 0 8px; font-size: 12px; color: var(--muted); }
+.quad.q-ok { background: color-mix(in oklab, var(--verde) 8%, white); }
+.quad.q-alert { background: color-mix(in oklab, var(--azul) 8%, white); border-color: color-mix(in oklab, var(--azul) 35%, white); }
+.avatars { display: flex; }
+.avatars span { width: 26px; height: 26px; border-radius: 50%; background: var(--gris); color: #fff; font-size: 10px; font-weight: 700;
+  display: grid; place-items: center; border: 2px solid #fff; margin-left: -6px; }
+.avatars span:first-child { margin-left: 0; }
+.quads .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 14px;
+  border: 1.5px dashed var(--line); border-radius: 16px; padding: 20px; }
+.doc-row { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+.dl { position: relative; overflow: hidden; width: auto; flex: 0 0 auto; padding: 0 22px; }
+.dl .fillbar { position: absolute; left: 0; bottom: 0; height: 100%; width: 100%; background: rgb(255 255 255 / .18);
+  transform-origin: left; transform: scaleX(0); }
+.dl.loading .fillbar { transition: transform 1500ms var(--ease-in-out); transform: scaleX(1); }
+.doc-msg { font-size: 14px; color: var(--gris); }
+
+/* ---------- Rutina ---------- */
+.rutina { background: #fff; border-radius: 28px; border: 1px solid var(--line); padding: 20px; width: 380px;
+  box-shadow: 0 30px 60px -40px rgb(16 21 29 / .35); }
+.r-head { display: flex; justify-content: space-between; align-items: center; }
+.r-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+.r-head small { color: var(--muted); font-size: 13px; display: block; }
+.streak { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+  background: color-mix(in oklab, var(--verde) 14%, white); color: #127a68; font-weight: 800; font-size: 16px; }
+.streak svg { display: block; }
+.series { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 8px; }
+.series li { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 14px; }
+.series li.active { border-color: var(--azul); box-shadow: 0 0 0 3px color-mix(in oklab, var(--azul) 12%, white); }
+.series li.done { color: var(--muted); }
+.series li.locked { opacity: .5; }
+.sets { display: flex; gap: 5px; }
+.sets i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background var(--dur-fast), transform var(--dur-fast) var(--ease-spring); }
+.sets i.on { background: var(--azul); transform: scale(1.15); }
+.problem { border-radius: 18px; background: #f6f8fb; padding: 16px; }
+.problem .q { font-size: 20px; font-weight: 700; margin: 6px 0 12px; font-family: "Cambria Math", Georgia, serif; }
+.weight { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--gris); }
+.plates { display: flex; align-items: center; gap: 3px; }
+.plates .bar-x { width: 26px; height: 4px; background: var(--gris); border-radius: 2px; }
+.plates b { display: block; width: 8px; height: 30px; border-radius: 3px; background: var(--ink); }
+.plates b:nth-child(odd) { height: 24px; }
+.hint { margin-top: 12px; font-size: 14px; line-height: 1.45; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.hint b { color: var(--azul); }
+.r-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.r-actions .btn { height: 44px; font-size: 14px; }
+.strength { margin-top: 18px; }
+.strength h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+.s-row { display: grid; grid-template-columns: 86px 1fr 34px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.s-track { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.s-track .m-fill { height: 100%; background: var(--gris); border-radius: inherit; }
+.s-row.up .m-fill { background: var(--azul); }
+.s-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 13px; white-space: nowrap; }
+.relative { position: relative; }
+.small-note { font-size: 12px; color: var(--muted); margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Sinapsis · Movimiento</h1>
+    <p>Demo vivo de las 4 superficies. Todo es clickeable. Prueba también con "reducir movimiento" activado en el sistema.</p>
+  </header>
+
+  <div class="grid">
+    <!-- ===================== A. PAPÁS ===================== -->
+    <section class="col-a">
+      <p class="label">1–2 · Papás: misión → evidencia → misión cumplida</p>
+      <div class="phone" id="phone">
+        <div class="statusbar"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="flash" id="flash"></div>
+
+        <!-- HOME -->
+        <div class="screen on" data-screen="home">
+          <div class="hello m-card-in" style="--i:0"><small>Martes 28 de noviembre</small><h2>Hola, Laura</h2></div>
+
+          <div class="card m-card-in" style="--i:1">
+            <h3>Hoy en la escuela · Mateo, 3°B</h3>
+            <p>Vieron las tablas del 6 al 8. Mateo levantó la mano dos veces y explicó bien el 7×3.</p>
+          </div>
+
+          <div class="card m-card-in" style="--i:2">
+            <h3>Dónde necesita ayuda</h3>
+            <p>Cuando lo dice en voz alta, lo sabe. Al escribirlo se le cruza la tabla del 7. Es práctica, no es que no entienda.</p>
+          </div>
+
+          <div class="card mission m-card-in" style="--i:3" id="missionCard">
+            <h3>Misión en casa <span class="tag" id="missionTag">Hoy · 15 min</span></h3>
+            <h4>Penales del 7</h4>
+            <p>Cada gol vale 7 puntos. Que tire 6 penales en el patio y apunte en una hoja cuántos puntos lleva después de cada gol.</p>
+            <button class="btn m-press" id="toCamera">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              Subir foto de la misión
+            </button>
+          </div>
+
+          <div class="card m-card-in" style="--i:4">
+            <h3>La montaña de Mateo</h3>
+            <div class="mountain">
+              <svg viewBox="0 0 320 150" aria-hidden="true">
+                <path d="M0 150 L70 90 L110 110 L190 40 L230 70 L300 0 L320 20 L320 150 Z" fill="#e6eaf0"/>
+                <path d="M300 0 L285 15 L295 13 L300 22 L306 12 L314 16 Z" fill="#fff"/>
+                <path d="M 10 140 C 60 130, 80 110, 110 100 S 160 70, 190 62 S 250 40, 270 22 L 312 8" fill="none" stroke="#c7cfdb" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+                <path class="m-trail" id="trail" pathLength="100" d="M 10 140 C 60 130, 80 110, 110 100 S 160 70, 190 62 S 250 40, 270 22 L 312 8" fill="none" stroke="var(--azul)" stroke-width="4" stroke-linecap="round" style="--d:45"/>
+                <circle class="m-climber" id="climber" r="9" style="--d:45%"/>
+              </svg>
+            </div>
+            <div class="mountain-meta"><span>Campamento <b id="camp">2</b> de 4</span><span><b id="pct">45</b>% de la subida</span></div>
+          </div>
+        </div>
+
+        <!-- CÁMARA -->
+        <div class="screen cam" data-screen="camera">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <button class="m-press" data-go="home" style="background:none;color:#fff;font-size:15px">Cancelar</button>
+            <span style="font-weight:600">Foto de la misión</span><span style="width:60px"></span>
+          </div>
+          <div class="viewfinder">
+            <div class="sheet" aria-hidden="true">
+              <div class="t">Penales del 7</div>7 · 14 · 21 · 28 · 35 · 42<br>¡6 goles = 42!
+            </div>
+            <div class="m-corners is-locking" id="corners"></div>
+          </div>
+          <p class="cam-hint">Que se vea toda la hoja. Sin prisa.</p>
+          <button class="shutter m-press" id="shutter" aria-label="Tomar foto"></button>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="screen" data-screen="preview">
+          <div class="hello"><small>Antes de enviar</small><h2>¿Se lee bien?</h2></div>
+          <div class="photo vt-photo">
+            <div class="sheet"><div class="t">Penales del 7</div>7 · 14 · 21 · 28 · 35 · 42<br>¡6 goles = 42!</div>
+          </div>
+          <p style="color:var(--gris);font-size:14px;margin:14px 2px">Si se ven los números, ya la hicimos. La maestra la ve mañana temprano.</p>
+          <div style="display:grid;gap:8px">
+            <button class="btn m-press" id="send">Enviar a la maestra</button>
+            <button class="btn ghost m-press" data-go="camera">Tomar otra</button>
+          </div>
+          <label class="small-note"><input type="checkbox" id="simErr"> Simular error de red (demo)</label>
+        </div>
+
+        <!-- ENVIANDO -->
+        <div class="screen" data-screen="sending">
+          <div class="hello"><small>Enviando</small><h2>Un momento…</h2></div>
+          <div class="photo vt-photo m-scan is-scanning">
+            <div class="sheet"><div class="t">Penales del 7</div>7 · 14 · 21 · 28 · 35 · 42<br>¡6 goles = 42!</div>
+          </div>
+          <div class="loading-copy" id="loadingCopy"></div>
+          <div class="bar"><div id="sendBar"></div></div>
+        </div>
+
+        <!-- ERROR -->
+        <div class="screen" data-screen="error">
+          <div class="hello"><small>No se envió</small><h2>Se cayó la señal</h2></div>
+          <div class="photo vt-photo" style="opacity:.6">
+            <div class="sheet"><div class="t">Penales del 7</div>7 · 14 · 21 · 28 · 35 · 42<br>¡6 goles = 42!</div>
+          </div>
+          <div class="card err" id="errCard" style="margin-top:14px">
+            <p><b>Tranqui, la foto sigue aquí.</b> Pasa seguido con el internet. Dale otra vez y listo.</p>
+          </div>
+          <button class="btn m-press" id="retry">Reintentar</button>
+        </div>
+
+        <!-- ÉXITO -->
+        <div class="screen" data-screen="success">
+          <div class="celebrate-wrap" id="celebrate"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== B. MAESTRA ===================== -->
+    <section class="col-b">
+      <p class="label">4 · Maestra: escuchar · revisar hojas · Voz × Papel · Word</p>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>3°B · Matemáticas</h2>
+          <span class="tag" id="classTag">Martes · 10:05</span>
+        </div>
+
+        <div class="row2">
+          <div class="tile">
+            <h3>Escuchar la clase</h3>
+            <div class="mic-zone">
+              <button class="m-mic m-press" id="mic" aria-label="Escuchar la clase">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+              <div class="timer" id="timer">00:00</div>
+              <div class="m-wave" id="wave"></div>
+              <div class="mic-copy" id="micCopy">Toque el micrófono y dé su clase como siempre.</div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>Revisando hojas <span id="sheetCount" style="float:right;color:var(--ink)">Hoja 1 de 24</span></h3>
+            <div class="scan-box m-scan is-scanning" id="scanBox">
+              <div class="sheet"><div class="t">Sofía R.</div>7×4 = 28 &nbsp; 7×6 = 42<br>7×8 = 54 &nbsp; 7×9 = 63</div>
+              <div class="m-corners is-locking"></div>
+            </div>
+            <div class="chips" id="chips"></div>
+          </div>
+        </div>
+
+        <div class="quad-wrap">
+          <div class="axis-y">Voz · lo que dice en clase →</div>
+          <div class="quads" id="quads">
+            <div class="empty" id="quadEmpty">Cuando termine de grabar, aquí cruzo lo que dijeron con lo que escribieron.</div>
+          </div>
+          <div class="axis-x">Papel · lo que escribe en la hoja →</div>
+        </div>
+
+        <div class="doc-row">
+          <button class="btn dl m-press" id="dl" disabled>
+            <span class="fillbar"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="dlIcon"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            <span id="dlText">Descargar reporte (.docx)</span>
+          </button>
+          <span class="doc-msg" id="docMsg">Primero grabe la clase.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== C. RUTINA ===================== -->
+    <section class="col-c">
+      <p class="label">3 · Universidad: Rutina del día</p>
+      <div class="rutina relative" id="rutina">
+        <div class="r-head">
+          <div><small>Rutina de hoy · Cálculo I</small><h2>Día de derivadas</h2></div>
+          <span class="streak" id="streak" title="Racha">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 9 8l4 6 3-4 6 11z"/></svg>
+            <span class="m-counter" id="streakNum"><span><b>11</b><b>12</b></span></span>
+          </span>
+        </div>
+
+        <ul class="series">
+          <li class="done m-card-in" style="--i:0"><span>Serie 1 · Límites</span><span class="tag ok">4/4 ✓</span></li>
+          <li class="active m-card-in" style="--i:1"><span>Serie 2 · Regla de la cadena</span><span class="sets" id="sets"><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+          <li class="locked m-card-in" style="--i:2"><span>Serie 3 · Optimización</span><span style="font-size:12px">Se abre al terminar</span></li>
+        </ul>
+
+        <div class="problem m-card-in" style="--i:3">
+          <div class="weight">
+            <span id="probN">Problema 3 de 4</span>
+            <span class="plates" id="plates"><b></b><b></b><span class="bar-x"></span><b></b><b></b></span>
+            <span><b id="kg">20</b> kg</span>
+          </div>
+          <div class="q" id="q">d/dx [ sin(x²) ]</div>
+          <div id="hints"></div>
+          <div class="r-actions">
+            <button class="btn ghost m-press" id="hintBtn">Pista · −5 kg</button>
+            <button class="btn m-press" id="solved">Lo resolví</button>
+          </div>
+        </div>
+
+        <div class="strength">
+          <h3>Fuerza por tema</h3>
+          <div class="s-row"><span>Límites</span><div class="s-track"><div class="m-fill" style="--p:.82;--i:0"></div></div><span>82</span></div>
+          <div class="s-row" id="sDeriv"><span>Derivadas</span><div class="s-track"><div class="m-fill" id="derivFill" style="--p:.54;--i:1"></div></div><span id="derivN">54</span></div>
+          <div class="s-row"><span>Integrales</span><div class="s-track"><div class="m-fill" style="--p:.31;--i:2"></div></div><span>31</span></div>
+          <div class="s-row"><span>Series</span><div class="s-track"><div class="m-fill" style="--p:.12;--i:3"></div></div><span>12</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vt = (fn) => (document.startViewTransition && !reduce) ? document.startViewTransition(fn) : fn();
+
+/* ============ A. Papás ============ */
+const phone = $('#phone');
+let progress = 45;
+function show(name) {
+  vt(() => {
+    document.querySelectorAll('[data-screen]').forEach(s => s.classList.toggle('on', s.dataset.screen === name));
+    phone.classList.toggle('dark', name === 'camera');
+    if (name === 'camera') { const c = $('#corners'); c.classList.remove('is-locking'); void c.offsetWidth; c.classList.add('is-locking'); }
+  });
+  if (name === 'sending') startSending();
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+$('#toCamera').addEventListener('click', () => show('camera'));
+$('#shutter').addEventListener('click', () => {
+  const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  setTimeout(() => show('preview'), reduce ? 0 : 220);
+});
+$('#send').addEventListener('click', () => show('sending'));
+$('#retry').addEventListener('click', () => { $('#simErr').checked = false; show('sending'); });
+
+const lines = ['Subiendo la hoja…', 'Contando los goles de Mateo…', 'Revisando la tabla del 7…', 'Avisándole a la maestra…'];
+let sendTimers = [];
+function startSending() {
+  sendTimers.forEach(clearTimeout); sendTimers = [];
+  const bar = $('#sendBar'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+  bar.style.transition = ''; requestAnimationFrame(() => bar.style.transform = 'scaleX(1)');
+  const fail = $('#simErr').checked;
+  lines.forEach((t, i) => sendTimers.push(setTimeout(() => {
+    $('#loadingCopy').innerHTML = `<span class="m-line-in" style="display:inline-block">${t}</span>`;
+  }, i * 700)));
+  sendTimers.push(setTimeout(() => {
+    if (fail) { show('error'); const e = $('#errCard'); e.classList.remove('m-shake'); void e.offsetWidth; e.classList.add('m-shake'); }
+    else { renderCelebrate(); show('success'); }
+  }, 2800));
+}
+function renderCelebrate() {
+  const sparks = Array.from({ length: 10 }, (_, i) => `<span class="m-spark" style="--a:${i * 36}deg"></span>`).join('');
+  $('#celebrate').innerHTML = `
+    <div class="m-celebrate">
+      <span class="m-hand m-hand--l"></span><span class="m-hand m-hand--r"></span>
+      ${sparks}
+      <div class="m-badge"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="m-check" pathLength="1" d="M5 12.5 10 17 19 7" style="animation-delay:700ms"/></svg></div>
+    </div>
+    <h2 class="m-after-pop">¡Misión cumplida!</h2>
+    <p class="m-after-pop" style="animation-delay:780ms">Mateo hizo los 6 penales y sumó 42 sin equivocarse. Eso es practicar la tabla del 7 sin darse cuenta.</p>
+    <div class="pill-row m-after-pop" style="animation-delay:860ms"><span class="tag ok">+25% de subida</span><span class="tag">Campamento 3</span></div>
+    <button class="btn m-press m-after-pop" style="animation-delay:940ms" id="toMountain">Ver la montaña</button>`;
+  $('#toMountain').addEventListener('click', () => {
+    show('home');
+    $('#missionTag').textContent = 'Cumplida ✓'; $('#missionTag').classList.add('ok');
+    const b = $('#toCamera'); b.disabled = true; b.textContent = 'Mañana llega otra misión';
+    setTimeout(() => $('#climber').closest('.card').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), reduce ? 0 : 340);
+    setTimeout(() => setProgress(70, 3), reduce ? 0 : 900);
+  });
+}
+function setProgress(p, camp) {
+  progress = p;
+  $('#climber').style.setProperty('--d', p + '%');
+  $('#trail').style.setProperty('--d', p);
+  $('#camp').textContent = camp;
+  countTo($('#pct'), +$('#pct').textContent, p, reduce ? 0 : 1100);
+}
+function countTo(el, from, to, ms) {
+  if (!ms) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / ms); const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ============ B. Maestra ============ */
+const wave = $('#wave');
+wave.innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--i:${i};--h:${(0.35 + ((i * 37) % 60) / 100).toFixed(2)}"></i>`).join('');
+const micLines = ['Escuchando la clase. Usted enseñe, yo tomo nota.', 'Ya llevo a 14 niños que participaron.', 'Sigo aquí. No hace falta hablarle al celular.'];
+let micOn = false, micT = null, micSec = 0, micLineT = null;
+$('#mic').addEventListener('click', () => {
+  micOn = !micOn;
+  const mic = $('#mic');
+  mic.classList.toggle('is-live', micOn); wave.classList.toggle('is-live', micOn);
+  mic.innerHTML = micOn
+    ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+    : '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  if (micOn) {
+    micSec = 0; setMicLine(0);
+    micT = setInterval(() => { micSec += 1; $('#timer').textContent = new Date(micSec * 1000).toISOString().slice(14, 19); }, 1000);
+    let k = 0; micLineT = setInterval(() => setMicLine(++k % micLines.length), 2600);
+  } else {
+    clearInterval(micT); clearInterval(micLineT);
+    $('#micCopy').innerHTML = '<span class="m-line-in" style="display:inline-block">Listo, maestra. Cruzando voz con hojas…</span>';
+    $('#quadEmpty').innerHTML = '<div style="width:100%;display:grid;gap:10px"><div class="m-skeleton" style="height:18px"></div><div class="m-skeleton" style="height:18px;width:70%"></div><div class="m-skeleton" style="height:18px;width:85%"></div></div>';
+    setTimeout(renderQuads, reduce ? 0 : 1400);
+  }
+});
+function setMicLine(i) { $('#micCopy').innerHTML = `<span class="m-line-in" style="display:inline-block">${micLines[i]}</span>`; }
+function av(list) { return `<div class="avatars">${list.map(n => `<span>${n}</span>`).join('')}</div>`; }
+function renderQuads() {
+  $('#quads').innerHTML = `
+    <div class="quad q-ok m-card-in" style="--i:0"><div class="n">11</div><h4>Lo dice y lo escribe</h4><p>Van sobrados. Subirles el reto.</p>${av(['SR','AL','JP','MG','+7'])}</div>
+    <div class="quad m-card-in" style="--i:1"><div class="n">5</div><h4>Calladitos, pero lo saben</h4><p>La hoja va bien; invitarlos a hablar.</p>${av(['DV','KC','+3'])}</div>
+    <div class="quad m-card-in" style="--i:2"><div class="n">6</div><h4>Lo dice, no lo escribe</h4><p>Entienden; falta pasarlo al papel.</p>${av(['MA','LF','+4'])}</div>
+    <div class="quad q-alert m-card-in" style="--i:3"><div class="n">2</div><h4>Necesitan apoyo ya</h4><p>Ni en voz ni en hoja. Misión en casa enviada.</p>${av(['RT','EO'])}</div>`;
+  $('#micCopy').innerHTML = '<span class="m-line-in" style="display:inline-block">Clase guardada. 24 niños, 24 hojas.</span>';
+  $('#dl').disabled = false; $('#docMsg').textContent = 'Reporte del día y planeación de refuerzo.';
+}
+// Hojas: contador que avanza con cada pasada del barrido
+const sheetNames = ['Sofía R.', 'Mateo A.', 'Luis F.', 'Ana L.', 'Diego V.'];
+const sheetChips = ['Sofía · 3/4', 'Mateo · 2/4', 'Luis · 4/4', 'Ana · 4/4', 'Diego · 1/4'];
+let sheetI = 0;
+setInterval(() => {
+  sheetI = (sheetI + 1) % 24;
+  $('#sheetCount').textContent = `Hoja ${sheetI + 1} de 24`;
+  $('#scanBox .t').textContent = sheetNames[sheetI % 5];
+  const chips = $('#chips');
+  const c = document.createElement('span'); c.className = 'tag m-card-in'; c.textContent = sheetChips[(sheetI + 4) % 5];
+  chips.prepend(c); while (chips.children.length > 3) chips.lastChild.remove();
+}, 1600);
+// Word
+$('#dl').addEventListener('click', () => {
+  const b = $('#dl'); if (b.classList.contains('loading')) return;
+  b.classList.add('loading'); $('#dlText').textContent = 'Armando el documento…';
+  setTimeout(() => {
+    b.classList.remove('loading'); b.classList.add('ok');
+    $('#dlIcon').innerHTML = '<path class="m-check" pathLength="1" d="M5 12.5 10 17 19 7"/>';
+    $('#dlText').textContent = 'Descargado';
+    $('#docMsg').innerHTML = '<span class="m-line-in" style="display:inline-block">Listo. Ya está en Descargas: <b>3B_28nov.docx</b></span>';
+  }, reduce ? 300 : 1550);
+});
+
+/* ============ C. Rutina ============ */
+let kg = 20, hintN = 0, done = 2;
+const hints = [
+  '¿Qué función está <b>adentro</b> de cuál? Nómbralas antes de derivar.',
+  'Si le llamas <b>u</b> a lo de adentro, ¿cuánto vale du/dx?',
+  '¿Qué le pasa a la derivada de afuera cuando la evalúas en u y no en x?'
+];
+$('#hintBtn').addEventListener('click', () => {
+  if (hintN >= hints.length) return;
+  const plates = [...$('#plates').querySelectorAll('b:not(.m-plate-off)')];
+  const p = plates[plates.length - 1]; if (p) p.classList.add('m-plate-off');
+  kg -= 5; $('#kg').textContent = kg;
+  const h = document.createElement('div'); h.className = 'hint m-card-in'; h.innerHTML = `<b>Pregunta guía ${hintN + 1}.</b> ${hints[hintN]}`;
+  $('#hints').append(h); hintN++;
+  if (hintN >= hints.length) { $('#hintBtn').disabled = true; $('#hintBtn').textContent = 'Ya tienes las 3 pistas'; }
+});
+$('#solved').addEventListener('click', () => {
+  if (done >= 4) return;
+  done++;
+  const dots = $('#sets').children; dots[done - 1].classList.add('on');
+  toast(`+${kg} kg levantados. ${kg === 20 ? 'Sin pistas. Bestia.' : 'Bien. La próxima, con más peso.'}`);
+  // Fuerza en derivadas sube
+  const n = Math.min(100, +$('#derivN').textContent + Math.round(kg / 2.5));
+  $('#derivFill').style.setProperty('--p', n / 100); $('#sDeriv').classList.add('up');
+  countTo($('#derivN'), +$('#derivN').textContent, n, reduce ? 0 : 560);
+  // reset problema
+  kg = 20; hintN = 0; $('#kg').textContent = kg; $('#hints').innerHTML = '';
+  $('#plates').querySelectorAll('b').forEach(b => b.classList.remove('m-plate-off'));
+  $('#hintBtn').disabled = false; $('#hintBtn').textContent = 'Pista · −5 kg';
+  $('#q').textContent = done === 3 ? 'd/dx [ e^(3x+1) ]' : '¡Serie completa!';
+  $('#probN').textContent = done === 3 ? 'Problema 4 de 4' : 'Serie 2 lista';
+  if (done === 4) {
+    $('#streakNum').classList.add('is-rolling');
+    const s = $('#streak'); s.classList.remove('m-bump'); void s.offsetWidth; s.classList.add('m-bump');
+    $('#solved').disabled = true; $('#hintBtn').disabled = true;
+    setTimeout(() => toast('Racha de 12 días. Nadie te la regaló.'), 900);
+  }
+});
+let toastT;
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast m-line-in'; t.textContent = msg; $('#rutina').append(t);
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2200);
+}
+
+/* ?end=1 congela todo en su estado final (solo para capturas de revisión) */
+if (new URLSearchParams(location.search).get('end')) {
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:0s!important;animation-duration:0s!important;transition:none!important}';
+  document.head.append(st);
+}
+/* ============ Atajos para revisar estados: demo.html?s=success|preview|camera|error|quads ============ */
+const s = new URLSearchParams(location.search).get('s');
+if (s === 'success') { renderCelebrate(); document.querySelectorAll('[data-screen]').forEach(x => x.classList.toggle('on', x.dataset.screen === 'success')); }
+else if (['camera', 'preview', 'error', 'sending'].includes(s)) { document.querySelectorAll('[data-screen]').forEach(x => x.classList.toggle('on', x.dataset.screen === s)); phone.classList.toggle('dark', s === 'camera'); if (s === 'sending') startSending(); }
+if (s === 'climb') { const h = $('[data-screen=home]'); h.scrollTop = h.scrollHeight; setTimeout(() => setProgress(70, 3), 300); }
+if (s === 'quads' || s === 'success') { renderQuads(); $('#mic').classList.add('is-live'); wave.classList.add('is-live'); }
+</script>
+</body>
+</html>

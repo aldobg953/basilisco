@@ -1,0 +1,304 @@
+/* ==========================================================================
+   Sinapsis · motion.css
+   Movimiento reutilizable. Sin librerías: solo CSS + (opcional) View Transitions.
+   En Next.js 16 + Tailwind v4: importar en app/globals.css después de
+   `@import "tailwindcss";`. Las clases .m-* conviven con las utilidades de Tailwind.
+   Colores: NO se definen aquí (los cierra curaduría). Se usan currentColor y
+   variables --m-accent / --m-ok / --m-ink con valores neutros de respaldo.
+   ========================================================================== */
+
+:root {
+  /* Duraciones */
+  --dur-instant: 120ms;   /* press, toggles */
+  --dur-fast: 200ms;      /* hover, tap feedback, cambio de texto */
+  --dur-base: 320ms;      /* entrada de tarjeta, cambio de pantalla */
+  --dur-slow: 560ms;      /* barras que suben, sheets */
+  --dur-climb: 1100ms;    /* avance en la montaña */
+  --dur-celebrate: 900ms; /* pop de insignia + chispa */
+  --dur-scan: 1600ms;     /* una pasada de barrido */
+  --dur-pulse: 1400ms;    /* un ciclo de micrófono */
+  --stagger: 60ms;        /* retraso entre tarjetas hermanas */
+
+  /* Easings */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* entradas: arranca rápido, aterriza suave */
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);        /* salidas */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);    /* barridos, ida y vuelta */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* pop con rebote leve (celebración, check) */
+  --ease-climb: cubic-bezier(0.45, 0.05, 0.2, 1);   /* subida: arranque pesado, cima suave */
+
+  /* Respaldo neutro (se sobreescriben con la paleta final) */
+  --m-accent: currentColor;
+  --m-ok: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   1. Entrada de tarjetas (stagger con --i)
+   <div class="m-card-in" style="--i:2">
+   -------------------------------------------------------------------------- */
+@keyframes m-card-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+.m-card-in {
+  animation: m-card-in var(--dur-base) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* Salida rápida (al descartar / cambiar de estado) */
+@keyframes m-card-out {
+  to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+.m-card-out { animation: m-card-out var(--dur-fast) var(--ease-in) both; }
+
+/* --------------------------------------------------------------------------
+   2. Pulso del micrófono ("escuchando la clase")
+   <button class="m-mic is-live"><svg…/></button>
+   -------------------------------------------------------------------------- */
+.m-mic { position: relative; isolation: isolate; }
+.m-mic::before,
+.m-mic::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: var(--m-accent);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes m-mic-ring {
+  0%   { transform: scale(1);   opacity: 0.35; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.m-mic.is-live::before { animation: m-mic-ring var(--dur-pulse) var(--ease-out) infinite; }
+.m-mic.is-live::after  { animation: m-mic-ring var(--dur-pulse) var(--ease-out) infinite;
+                         animation-delay: calc(var(--dur-pulse) / 2); }
+
+/* Barras de onda: <div class="m-wave is-live"><i style="--i:0"></i>…</div> */
+.m-wave { display: flex; align-items: center; gap: 3px; height: 32px; }
+.m-wave > i {
+  display: block; width: 3px; height: 100%;
+  border-radius: 2px; background: currentColor;
+  transform: scaleY(0.15); transform-origin: center;
+}
+@keyframes m-wave {
+  0%, 100% { transform: scaleY(0.15); }
+  50%      { transform: scaleY(var(--h, 0.8)); }
+}
+.m-wave.is-live > i {
+  animation: m-wave 900ms var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i, 0) * -137ms); /* desfase pseudoaleatorio */
+}
+
+/* --------------------------------------------------------------------------
+   3. Barrido de escaneo sobre foto/hoja ("revisando hojas")
+   <figure class="m-scan is-scanning"><img…></figure>
+   -------------------------------------------------------------------------- */
+.m-scan { position: relative; overflow: hidden; }
+.m-scan::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 28%;
+  background: linear-gradient(to bottom,
+              transparent 0%,
+              color-mix(in oklab, var(--m-accent) 22%, transparent) 85%,
+              var(--m-accent) 100%);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes m-scan {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(360%);  opacity: 0; } /* 360% de 28% ≈ llega al pie */
+}
+.m-scan.is-scanning::after { animation: m-scan var(--dur-scan) var(--ease-in-out) infinite; }
+
+/* Esquinas de encuadre (estilo escáner de documentos) */
+.m-corners { position: absolute; inset: 10px; pointer-events: none; }
+.m-corners::before, .m-corners::after {
+  content: ""; position: absolute; width: 22px; height: 22px;
+  border: 3px solid var(--m-accent);
+}
+.m-corners::before { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+.m-corners::after  { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+@keyframes m-lock { from { inset: -4px; opacity: 0; } to { inset: 10px; opacity: 1; } }
+.m-corners.is-locking { animation: m-lock var(--dur-base) var(--ease-spring) both; }
+
+/* --------------------------------------------------------------------------
+   4. Barra de progreso que sube
+   Horizontal: <div class="m-fill" style="--p:.62"></div>
+   Vertical:   <div class="m-rise" style="--p:.8"></div>
+   -------------------------------------------------------------------------- */
+@keyframes m-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--p, 1)); } }
+@keyframes m-rise { from { transform: scaleY(0); } to { transform: scaleY(var(--p, 1)); } }
+.m-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 1));
+  animation: m-fill var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.m-rise {
+  transform-origin: center bottom;
+  transform: scaleY(var(--p, 1));
+  animation: m-rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Escalador sobre la montaña: se mueve por el mismo path del rastro con offset-path.
+   Ponerlo DENTRO del <svg> (coordenadas del viewBox, escala sola):
+   <circle class="m-climber" r="9" style="offset-path: path('M…'); --d: 45%"/> */
+.m-climber {
+  offset-rotate: 0deg;
+  offset-distance: var(--d, 0%);
+  transition: offset-distance var(--dur-climb) var(--ease-climb);
+}
+/* Rastro dibujado: <path class="m-trail" pathLength="100" style="--d:45">  */
+.m-trail {
+  stroke-dasharray: 100px; /* con pathLength="100": 1px = 1% del camino */
+  stroke-dashoffset: calc((100 - var(--d, 0)) * 1px);
+  transition: stroke-dashoffset var(--dur-climb) var(--ease-climb);
+}
+
+/* Skeleton de carga */
+@keyframes m-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.m-skeleton {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.06) 25%, rgb(0 0 0 / 0.12) 50%, rgb(0 0 0 / 0.06) 75%);
+  background-size: 200% 100%;
+  animation: m-shimmer 1200ms linear infinite;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Celebración "misión cumplida": pop + chispa (guiño a La creación de Adán)
+   <div class="m-celebrate">
+     <span class="m-hand m-hand--l"></span><span class="m-hand m-hand--r"></span>
+     <div class="m-badge">✓</div>
+     <span class="m-spark" style="--a:0deg"></span> … (8 chispas, cada 45deg)
+   </div>
+   -------------------------------------------------------------------------- */
+.m-celebrate { position: relative; display: grid; place-items: center; }
+
+@keyframes m-hand-l { from { transform: translateX(-46px); opacity: 0; } 60% { opacity: 1; } to { transform: translateX(-14px); opacity: 1; } }
+@keyframes m-hand-r { from { transform: translateX(46px);  opacity: 0; } 60% { opacity: 1; } to { transform: translateX(14px);  opacity: 1; } }
+.m-hand { position: absolute; }
+.m-hand--l { animation: m-hand-l 420ms var(--ease-out) both; }
+.m-hand--r { animation: m-hand-r 420ms var(--ease-out) both; }
+
+@keyframes m-badge-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.m-badge { animation: m-badge-pop 520ms var(--ease-spring) 380ms both; }
+
+@keyframes m-spark {
+  0%   { transform: rotate(var(--a)) translateY(0) scale(1);       opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(-64px) scale(0.2); opacity: 0; }
+}
+.m-spark {
+  position: absolute; width: 6px; height: 14px; border-radius: 3px;
+  background: var(--m-accent);
+  animation: m-spark 640ms var(--ease-out) 400ms both;
+}
+
+/* Texto que entra después del pop */
+.m-after-pop { animation: m-card-in var(--dur-base) var(--ease-out) 700ms both; }
+
+/* --------------------------------------------------------------------------
+   6. Contador de racha (número que rueda hacia arriba)
+   <span class="m-counter is-rolling"><span><b>11</b><b>12</b></span></span>
+   -------------------------------------------------------------------------- */
+.m-counter {
+  display: inline-block; height: 1.2em; line-height: 1.2em;
+  overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums;
+}
+.m-counter > span { display: flex; flex-direction: column; }
+.m-counter b { font-weight: inherit; height: 1.2em; }
+@keyframes m-roll { from { transform: translateY(0); } to { transform: translateY(-1.2em); } }
+.m-counter.is-rolling > span { animation: m-roll 480ms var(--ease-spring) both; }
+
+/* Latido del ícono de racha al sumar */
+@keyframes m-bump { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); } 100% { transform: scale(1); } }
+.m-bump { animation: m-bump 480ms var(--ease-spring); }
+
+/* --------------------------------------------------------------------------
+   7. Utilidades varias
+   -------------------------------------------------------------------------- */
+/* Feedback de tap (botones primarios) */
+.m-press { transition: transform var(--dur-instant) var(--ease-out); }
+.m-press:active { transform: scale(0.96); }
+
+/* Error: sacudida corta */
+@keyframes m-shake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.m-shake { animation: m-shake 360ms var(--ease-in-out); }
+
+/* Check que se dibuja: <path class="m-check" pathLength="1"> */
+.m-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: m-draw 360ms var(--ease-out) forwards; }
+@keyframes m-draw { to { stroke-dashoffset: 0; } }
+
+/* Peso que se quita (pista en Rutina): el disco sale disparado */
+@keyframes m-plate-off { to { transform: translateY(-18px) rotate(-25deg); opacity: 0; } }
+.m-plate-off { animation: m-plate-off 380ms var(--ease-in) forwards; }
+
+/* Copy rotativo de carga: cada frase entra desde abajo */
+@keyframes m-line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.m-line-in { animation: m-line-in var(--dur-fast) var(--ease-out) both; }
+
+/* --------------------------------------------------------------------------
+   8. View Transitions (cambio de pantalla en el flujo de papás)
+   JS: document.startViewTransition?.(() => setStep(next)) ?? setStep(next)
+   -------------------------------------------------------------------------- */
+::view-transition-old(root) { animation: m-vt-out var(--dur-fast) var(--ease-in) both; }
+::view-transition-new(root) { animation: m-vt-in var(--dur-base) var(--ease-out) both; }
+@keyframes m-vt-out { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes m-vt-in  { from { opacity: 0; transform: translateX(24px); } }
+/* Elemento compartido: la foto de la misión viaja de "preview" a "enviando" */
+.vt-photo { view-transition-name: mision-foto; }
+::view-transition-group(mision-foto) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
+
+/* --------------------------------------------------------------------------
+   9. Movimiento reducido
+   Regla: nada se desplaza ni rebota; los estados siguen siendo visibles
+   (cambian opacidad/color o texto). Loops infinitos → estado estático.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-base: 1ms; --dur-slow: 1ms; --dur-climb: 1ms;
+    --dur-celebrate: 1ms; --stagger: 0ms;
+  }
+  .m-card-in, .m-after-pop, .m-line-in { animation: m-fade 160ms linear both; animation-delay: 0ms; }
+  .m-card-out { animation: none; opacity: 0; }
+
+  /* Micrófono: sin anillos; un halo fijo indica "en vivo" */
+  .m-mic.is-live::before { animation: none; opacity: 0.25; transform: scale(1.35); }
+  .m-mic.is-live::after  { animation: none; }
+  .m-wave.is-live > i    { animation: none; transform: scaleY(var(--h, 0.6)); }
+
+  /* Escaneo: sin barrido; tinte fijo sobre la hoja */
+  .m-scan.is-scanning::after { animation: none; opacity: 1; height: 100%; transform: none;
+    background: color-mix(in oklab, var(--m-accent) 12%, transparent); }
+  .m-corners.is-locking { animation: none; }
+
+  .m-fill, .m-rise { animation: none; transition: none; }
+  .m-climber, .m-trail { transition: none; }
+  .m-skeleton { animation: none; }
+
+  /* Celebración: aparece completa, sin chispas que vuelan */
+  .m-hand--l, .m-hand--r { animation: none; }
+  .m-hand--l { transform: translateX(-14px); }
+  .m-hand--r { transform: translateX(14px); }
+  .m-badge { animation: m-fade 160ms linear both; }
+  .m-spark { display: none; }
+
+  .m-counter.is-rolling > span { animation: none; transform: translateY(-1.2em); }
+  .m-bump, .m-shake, .m-plate-off { animation: none; }
+  .m-plate-off { opacity: 0; }
+  .m-check { animation: none; stroke-dashoffset: 0; }
+  .m-press:active { transform: none; }
+
+  ::view-transition-old(root), ::view-transition-new(root),
+  ::view-transition-group(*) { animation: none !important; }
+}
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }

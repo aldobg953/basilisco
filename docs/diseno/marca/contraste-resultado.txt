@@ -1,0 +1,45 @@
+CONTRASTE WCAG 2.x · SInapsis "La chispa en la cumbre"
+────────────────────────────────────────────────────────────────────────────────────────────
+ 14.71:1  AAA           #0e1740 / #f4ecdc  Texto principal sobre fondo hueso
+ 16.29:1  AAA           #0e1740 / #fbf8f1  Texto principal sobre tarjeta
+  6.11:1  AA            #4d586b / #f4ecdc  Texto secundario sobre fondo
+  6.77:1  AA            #4d586b / #fbf8f1  Texto secundario sobre tarjeta
+  6.78:1  AA            #2340c8 / #f4ecdc  Titulares y links azul rey sobre fondo
+  7.50:1  AAA           #2340c8 / #fbf8f1  Azul rey sobre tarjeta
+  7.50:1  AAA           #fbf8f1 / #2340c8  Botón primario: hueso sobre azul rey
+  9.65:1  AAA           #fbf8f1 / #1c33a3  Botón primario en hover
+  6.78:1  AA            #f4ecdc / #2340c8  Texto hueso en banda azul del hero
+  4.78:1  AA            #bcc7f5 / #2340c8  Texto secundario en banda azul (rey-200)
+ 13.32:1  AAA           #fbf8f1 / #172661  Texto en tarjeta de misión (rey-900)
+  7.30:1  AAA           #5bcdb6 / #172661  Etiqueta verde en tarjeta de misión
+  8.50:1  AAA           #bcc7f5 / #172661  Texto secundario en tarjeta de misión
+  7.31:1  AAA           #0e1740 / #25bda2  Tinta sobre chip/botón verde lago
+  5.46:1  AA            #0b6b5c / #f4ecdc  Verde para texto sobre fondo
+  6.05:1  AA            #0b6b5c / #fbf8f1  Verde para texto sobre tarjeta
+  4.18:1  AA UI/grande  #0f7f6d / #f4ecdc  Barra de progreso (lago-600) sobre fondo claro
+  4.63:1  AA UI/grande  #0f7f6d / #fbf8f1  Barra de progreso sobre tarjeta
+  5.97:1  AA UI/grande  #25bda2 / #172661  Chispa / barra de progreso sobre azul noche
+  7.50:1  AAA           #fbf8f1 / #2340c8  Cuadrante ▲ Participa y domina
+  5.16:1  AA            #0b6b5c / #c6efe6  Cuadrante ◐ Callado pero bien en papel
+ 13.90:1  AAA           #0e1740 / #c6efe6  Texto general en cuadrante ◐
+  9.10:1  AAA           #3c4555 / #fbf8f1  Cuadrante ◇ Habla pero falla en papel
+  5.31:1  AA            #8a4706 / #f8dcb0  Cuadrante ■ Rezago oculto
+ 13.05:1  AAA           #0e1740 / #f8dcb0  Texto general en cuadrante ■
+  5.42:1  AA            #4d586b / #f8dcb0  Texto secundario en cuadrante ■
+  5.78:1  AA            #4d586b / #c6efe6  Texto secundario en cuadrante ◐
+  6.24:1  AA            #dde3fb / #2340c8  Texto secundario en cuadrante ▲
+  6.78:1  AA UI/grande  #2340c8 / #f4ecdc  Borde de botón secundario / íconos
+  1.35:1  decorativo    #dccca9 / #f4ecdc  Línea divisoria (decorativa, sin requisito)
+
+DALTONISMO · distancia mínima OKLab entre cuadrantes (Machado 2009). >0.10 = se distinguen bien; <0.05 = se confunden
+────────────────────────────────────────────────────────────────────────────────────────────
+fondos de tarjeta      visión típica  min ΔE 0.075  (◐ callado vs ◇ habla)
+fondos de tarjeta      protanopia     min ΔE 0.042  (◐ callado vs ◇ habla)
+fondos de tarjeta      deuteranopia   min ΔE 0.063  (◐ callado vs ◇ habla)
+fondos de tarjeta      tritanopia     min ΔE 0.086  (◐ callado vs ◇ habla)
+color de acento/glifo  visión típica  min ΔE 0.121  (acento ◐ vs acento ◇)
+color de acento/glifo  protanopia     min ΔE 0.106  (acento ◐ vs acento ■)
+color de acento/glifo  deuteranopia   min ΔE 0.090  (acento ◐ vs acento ◇)
+color de acento/glifo  tritanopia     min ΔE 0.052  (acento ▲ vs acento ◐)
+
+✓ Todos los pares cumplen su mínimo.
