@@ -33,12 +33,20 @@ export default function PanelUniversidad() {
           </p>
           <h1 className="text-3xl font-bold">{GRUPO_UNI.tema}</h1>
         </div>
-        <Link
-          href="/universidad/tutoria"
-          className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
-        >
-          Alerta temprana (tutoría) →
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/universidad/tutoria"
+            className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+          >
+            Alerta temprana (tutoría) →
+          </Link>
+          <Link
+            href="/universidad/semaforo"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            Semáforo de carreras →
+          </Link>
+        </div>
       </section>
 
       <p className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-500">
