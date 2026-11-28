@@ -1,7 +1,7 @@
 "use client";
 // Voz × Papel estilo ElevenLabs: el color vive en mosaicos de imagen (grabado en duotono),
 // los datos viven en filas limpias sobre blanco. Nada de cajas con borde de color.
-// Imágenes: public/cuadrantes/*.jpg, recortes de dominio público (Miguel Ángel; Barrancas del Cobre, Wikimedia Commons).
+// Imágenes: public/cuadrantes/*.jpg — Friedrich, Durero y Rafael (dominio público / CC0); créditos en public/cuadrantes/CREDITOS.md.
 import Link from "next/link";
 import { useState } from "react";
 import { Icono } from "@/components/ui/Icono";
