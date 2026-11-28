@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Sinapsis · Un gimnasio para la mente",
+  description: "Super Intelligence para el aula real: voz y papel entran, salen diagnóstico, misiones y papeleo.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+        <header className="border-b border-slate-200 bg-white">
+          <nav className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
+            <Link href="/" className="text-xl font-bold tracking-tight">
+              <span className="text-violet-600">SI</span>napsis
+            </Link>
+            <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">Panel</Link>
+            <Link href="/clase" className="text-sm text-slate-600 hover:text-slate-900">🎙 Clase</Link>
+            <Link href="/revision" className="text-sm text-slate-600 hover:text-slate-900">📄 Revisión</Link>
+            <span className="ml-auto text-xs text-slate-400">Un gimnasio para la mente</span>
+          </nav>
+        </header>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">{children}</main>
+      </body>
+    </html>
+  );
+}
