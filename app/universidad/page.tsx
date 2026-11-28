@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Icono } from "@/components/ui";
 import { ANALISIS_DEMO_UNI, REVISIONES_DEMO_UNI, SESIONES_DEMO_UNI } from "@/lib/demo";
 import { GRUPO_UNI } from "@/lib/grupo";
+import { Compositor } from "../_componentes/Compositor";
 import { MINUTOS_MISION, MisionCard, ParaManana, type Reporte } from "../_componentes/panel";
 import { VozPorPapel } from "../_componentes/VozPorPapel";
 import { recientes } from "../_lib/progreso";
@@ -61,6 +62,14 @@ export default function PanelUniversidad() {
           {GRUPO_UNI.tema}
         </h1>
       </header>
+
+      <Compositor
+        grupoId="universidad"
+        sesiones={SESIONES_DEMO_UNI}
+        revisiones={REVISIONES_DEMO_UNI}
+        analisis={{ ...ANALISIS_DEMO_UNI, reportes }}
+        onUsarMision={(id, mision) => editar(id, (r) => ({ ...r, mision }))}
+      />
 
       <section aria-label="Secciones" className="grid gap-6 md:grid-cols-3">
         {SECCIONES.map((s) => (

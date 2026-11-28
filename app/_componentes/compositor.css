@@ -1,0 +1,18 @@
+/* Impresión del borrador del compositor: solo la hoja del borrador, tamaño carta, sin navegación. */
+.cmp-impresion {
+  display: none;
+}
+
+@page {
+  size: letter;
+  margin: 1.5cm;
+}
+
+@media print {
+  body[data-imprimir="borrador"] > *:not(.cmp-impresion) {
+    display: none !important;
+  }
+  body[data-imprimir="borrador"] .cmp-impresion {
+    display: block;
+  }
+}

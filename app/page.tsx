@@ -11,6 +11,7 @@ import { VozPorPapel } from "./_componentes/VozPorPapel";
 import { MisionesCarrusel } from "./_componentes/MisionesCarrusel";
 import { evidenciaEnPapel, MINUTOS_MISION, MisionCard, type Reporte } from "./_componentes/panel";
 import { Hoy } from "./_componentes/Hoy";
+import { Compositor } from "./_componentes/Compositor";
 import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
 
@@ -117,6 +118,14 @@ export default function Panel() {
             </Boton>
           </div>
         </header>
+
+        <Compositor
+          grupoId="primaria"
+          sesiones={sesiones}
+          revisiones={revisiones}
+          analisis={analisis}
+          onUsarMision={(id, mision) => editar(id, (r) => ({ ...r, mision }))}
+        />
 
         {error && (
           <p className="flex items-start gap-2 rounded-xl bg-hueso-50 px-4 py-3 text-chico text-rey-950">
