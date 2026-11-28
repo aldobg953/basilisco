@@ -21,6 +21,13 @@ NEVER use emojis in UI, button text, titles or copy. Always use `<Icono nombre="
 - **ElevenLabs-like surfaces.** White background, gray `#f7f7f8` surfaces, 1 px lines `#e6e6e9`; color lives in images (tiles), not in pastel boxes with colored borders. Sinapsis blue `#2340c8` is the only strong accent. No purple. Reuse `@/components/ui` (see `/estilo`).
 - CSS Modules don't work in this repo (turbopack rule in `next.config.ts`): use a plain CSS file with a unique class prefix.
 
+## Rule #4 — UI copy is for humans, not a spec
+The screen shows what to do; it does not explain the product's principles. NEVER put in the UI:
+- Disclaimers or design rationale: "Espejo privado para el maestro", "Sin rankings", "no contra otros alumnos", "Solo para el maestro", "el modelo no califica", "Guía para conversar, no un ranking". These are pitch/docs material.
+- Meta-instructions about how to read the screen: "Orden alfabético", "Cada número se lee junto a…", "Toca un grupo para…".
+- Subtitles that repeat the title, or "Datos ficticios" on every page (one place only: the sidebar footer).
+Rules: titles of 1–4 words, one optional short line under a section only if it adds a fact (a date, a count). Labels name things ("Promedio del grupo 3"), they don't justify them. Privacy is shown by design (no ranking, no biometrics), not announced on each screen.
+
 ## Commands
 ```bash
 npm install
