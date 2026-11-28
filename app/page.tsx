@@ -1,5 +1,6 @@
 "use client";
 // Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { Icono } from "@/components/ui/Icono";
 import { Boton } from "@/components/ui/Boton";
 import { useEffect, useState } from "react";
@@ -117,19 +118,15 @@ export default function Panel() {
   return (
     <>
       <div className="space-y-14 print:hidden">
-        <header className="flex flex-wrap items-end justify-between gap-6">
-          <div className="min-w-0">
-            <p className="text-chico text-granito-500">
-              {GRUPO}, {TEMA_ACTUAL.toLowerCase()}
-            </p>
-            <h1 className="mt-1 text-[2.25rem] leading-tight font-medium tracking-[-0.035em] text-rey-950">
-              Hola, {MAESTRA.split(" ")[1] ?? MAESTRA}
-            </h1>
-          </div>
-          <Boton variante="secundario" href="/fichas" icono={<Icono nombre="assignment" />}>
-            Fichas
-          </Boton>
-        </header>
+        <EncabezadoPagina
+          contexto={TEMA_ACTUAL}
+          titulo={`Hola, ${MAESTRA.split(" ")[1] ?? MAESTRA}`}
+          acciones={
+            <Boton variante="secundario" href="/fichas" icono={<Icono nombre="assignment" />}>
+              Fichas
+            </Boton>
+          }
+        />
 
         <Compositor
           grupoId="primaria"

@@ -2,10 +2,11 @@
 // Módulo papel: fotos de las hojas → /api/revision → el maestro confirma → agregarRevisiones().
 // Las fotos se reducen en el navegador (lado largo 2,576 px, JPEG 0.8) y se mandan en lotes de 3
 // para no pasar los límites de la API ni de Vercel (docs/investigacion/04 §4).
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { Boton, Icono, Insignia, Progreso, Skeleton, Cargando, cx } from "@/components/ui";
 import { useEffect, useMemo, useState, type DragEvent } from "react";
 import { agregarRevisiones } from "@/lib/almacen";
-import { ALUMNOS, nombreDe } from "@/lib/grupo";
+import { ALUMNOS, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { RevisionPapel } from "@/lib/tipos";
 
 type Resultado = Omit<RevisionPapel, "id" | "fecha">;
@@ -143,10 +144,8 @@ export default function Revision() {
   );
 
   return (
-    <div className="mx-auto max-w-4xl space-y-10 pb-16">
-      <header className="max-w-2xl space-y-3">
-        <h1 className="text-h2 font-light text-rey-950">Revisar hojas en papel</h1>
-      </header>
+    <div className="max-w-4xl space-y-10 pb-16">
+      <EncabezadoPagina contexto={TEMA_ACTUAL} titulo="Revisar hojas" />
 
       {!resultado && !leyendo && archivos.length === 0 && (
         <section className="space-y-10">

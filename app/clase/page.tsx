@@ -2,12 +2,13 @@
 // Módulo micrófono: grabar → /api/clase → guardar sesión con agregarSesion().
 // Graba a 16 kbps: Gemini baja el audio a 16 kbps de todos modos y así una clase larga cabe en la petición
 // (docs/investigacion/04 §4). El audio vive solo en memoria y se descarta al terminar.
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { Boton, Cargando, FranjaMetricas, Icono, Insignia, Metrica, Skeleton, SkeletonTexto, type TonoInsignia } from "@/components/ui";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import "./clase.css";
 import { agregarSesion } from "@/lib/almacen";
-import { ALUMNOS, nombreDe } from "@/lib/grupo";
+import { ALUMNOS, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { SesionClase } from "@/lib/tipos";
 
 type Resultado = Omit<SesionClase, "id" | "fecha">;
@@ -137,9 +138,7 @@ export default function Clase() {
 
   return (
     <div className="space-y-12">
-      <header className="max-w-2xl">
-        <h1 className="text-h2 font-light text-rey-950 md:text-[3.25rem] md:leading-[1.02] md:tracking-[-0.04em]">Escuchar la clase</h1>
-      </header>
+      <EncabezadoPagina contexto={TEMA_ACTUAL} titulo="Escuchar la clase" />
 
       {procesando ? (
         <Procesando />

@@ -1,5 +1,6 @@
 "use client";
 // Panel del profesor universitario: el mismo cruce voz × papel del panel de primaria, sobre datos ficticios fijos.
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import Link from "next/link";
 import { useState } from "react";
 import { Icono } from "@/components/ui";
@@ -54,14 +55,7 @@ export default function PanelUniversidad() {
 
   return (
     <div className="space-y-16">
-      <header className="space-y-3 pt-2">
-        <p className="text-[0.9375rem] text-granito-600">
-          {GRUPO_UNI.profesor}, {GRUPO_UNI.materia}, grupo {GRUPO_UNI.grupo}, {GRUPO_UNI.institucion}
-        </p>
-        <h1 className="max-w-[22ch] text-[2.75rem] leading-[1.05] font-light tracking-[-0.035em] text-rey-950 sm:text-[3.25rem]">
-          {GRUPO_UNI.tema}
-        </h1>
-      </header>
+      <EncabezadoPagina contexto={`${GRUPO_UNI.materia}, grupo ${GRUPO_UNI.grupo}`} titulo={GRUPO_UNI.tema} />
 
       <Compositor
         grupoId="universidad"

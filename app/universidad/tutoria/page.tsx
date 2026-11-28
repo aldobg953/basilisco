@@ -1,6 +1,7 @@
 "use client";
 // Alerta temprana para tutoría: quién está en riesgo en el grupo, con el mismo cruce voz × papel.
 // Espejo privado para quien tutora: no es un ranking. El orden es el fijo del grupo (ORDEN_UNI).
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import Link from "next/link";
 import { CUADRANTES, type Metricas } from "@/lib/almacen";
 import { SESIONES_DEMO_UNI, REVISIONES_DEMO_UNI } from "@/lib/demo";
@@ -35,17 +36,10 @@ const sinExamenes = metricas.filter((m) => m.desempenoPapel === null).length;
 export default function Tutoria() {
   return (
     <div className="space-y-12">
-      <header className="space-y-3">
-        <Link href="/universidad" className="inline-flex items-center gap-1 text-sm text-granito-600 hover:text-rey-950">
-          <Icono nombre="arrow_back" tamano={18} />
-          Universidad
-        </Link>
-        <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.035em] text-rey-950">Alerta temprana</h1>
-        <p className="max-w-[64ch] text-[0.9375rem] text-granito-600">
-          {GRUPO_UNI.materia}, grupo {GRUPO_UNI.grupo}
-          {ventana.desde ? `, desde el ${ventana.desde}` : ""}
-        </p>
-      </header>
+      <EncabezadoPagina
+        contexto={`${GRUPO_UNI.materia}, grupo ${GRUPO_UNI.grupo}${ventana.desde ? `, desde el ${ventana.desde}` : ""}`}
+        titulo="Alerta temprana"
+      />
 
       <FranjaMetricas titulo="Resumen de la semana" className="lg:grid-cols-3!">
         <Metrica

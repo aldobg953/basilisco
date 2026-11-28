@@ -1,11 +1,12 @@
 "use client";
 // Espejo privado del grupo para el maestro: resumen, distribución por cuadrante, errores y cada alumno frente al promedio.
 // Todo se ordena alfabéticamente y los números se leen contra el promedio del grupo, nunca contra otros alumnos.
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { alCambiar, CUADRANTES, getRevisiones, getSesiones } from "@/lib/almacen";
-import { ALUMNOS, ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
+import { ALUMNOS, TEMA_ACTUAL } from "@/lib/grupo";
 import { erroresQueSeVan, pct, type EstadoError } from "@/app/_lib/progreso";
 import type { Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
 import Grafica from "@/app/_lib/Grafica";
@@ -74,30 +75,17 @@ function Contenido() {
 
   return (
     <div className="space-y-14">
-      <section className="space-y-5">
-        <Link href="/" className="inline-flex items-center gap-1 text-sm text-granito-500 hover:text-rey-950">
-          <Icono nombre="arrow_back" tamano={18} /> Panel
-        </Link>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="space-y-2">
-            <p className="text-sm text-granito-500">{ESCUELA}</p>
-            <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950">
-              {cte ? "Vista para Dirección" : "Estadísticas del grupo"}
-            </h1>
-            <p className="text-[0.9375rem] text-granito-600">
-              {cte ? `Grupo ${GRUPO}, ${TEMA_ACTUAL}` : `${GRUPO}, ${MAESTRA}, ${TEMA_ACTUAL}`}
-            </p>
-            <p className="text-sm text-granito-500">
-              {resumen.clases} clases, {resumen.hojas} hojas revisadas
-            </p>
-          </div>
-          {!cte && (
-            <Boton href="/grupo?vista=cte" variante="secundario" tamano="chico" icono={<Icono nombre="visibility" />}>
+      <EncabezadoPagina
+        contexto={`${TEMA_ACTUAL}, ${resumen.clases} clases, ${resumen.hojas} hojas`}
+        titulo={cte ? "Vista para Dirección" : "Tu grupo"}
+        acciones={
+          !cte && (
+            <Boton href="/grupo?vista=cte" variante="secundario" icono={<Icono nombre="visibility" />}>
               Ver como Dirección
             </Boton>
-          )}
-        </div>
-      </section>
+          )
+        }
+      />
 
       <section className="space-y-3">
         <FranjaMetricas titulo="Resumen del grupo">

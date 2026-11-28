@@ -1,6 +1,7 @@
 "use client";
 // Fichas de entrenamiento: una hoja carta por alumno (docs/investigacion/14 §10.1).
 // Cara 1: la escribe el alumno. Cara 2: la escribe la maestra. Solo papel: nunca compara a un alumno con otro.
+import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { useEffect, useState, type ReactNode } from "react";
 import { Boton, Icono, TabsPill, cx } from "@/components/ui";
 import { alCambiar, getRevisiones, getSesiones } from "@/lib/almacen";
@@ -232,17 +233,15 @@ export default function FichasPage() {
       <div aria-hidden className="fixed inset-0 -z-10 bg-hueso-50 print:hidden" />
 
       <div className="mx-auto max-w-[21.59cm] space-y-5 print:hidden">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <Boton href="/" variante="fantasma" tamano="chico" icono={<Icono nombre="arrow_back" />} className="-ml-3">
-              Volver al panel
+        <EncabezadoPagina
+          contexto={TEMA_ACTUAL}
+          titulo="Fichas"
+          acciones={
+            <Boton onClick={() => window.print()} icono={<Icono nombre="print" />}>
+              Imprimir
             </Boton>
-            <h1 className="text-2xl font-semibold tracking-[-0.02em]">Fichas de entrenamiento</h1>
-          </div>
-          <Boton onClick={() => window.print()} icono={<Icono nombre="print" />}>
-            Imprimir fichas
-          </Boton>
-        </div>
+          }
+        />
         <div className="flex flex-col gap-3">
           <div className="overflow-x-auto">
             <TabsPill

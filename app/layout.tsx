@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Navegacion, NavegacionMovil } from "./_componentes/Navegacion";
+import { BarraSuperior } from "./_componentes/BarraSuperior";
 import { Geist_Mono, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -36,7 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={null}>
               <NavegacionMovil />
             </Suspense>
-            <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 md:px-10 print:max-w-none print:p-0">{children}</main>
+            <Suspense fallback={null}>
+              <BarraSuperior />
+            </Suspense>
+            <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 md:px-10 print:max-w-none print:p-0">{children}</main>
           </div>
         </div>
       </body>
