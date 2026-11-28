@@ -2,7 +2,7 @@
 
 > Para Aldo, Walter y Jorge. Cada pregunta tiene respuesta corta para decir en voz alta, el documento que la respalda y quién contesta. Cifras solo con marca (V) en `docs/`. Lo que no está construido se dice como diseño. Las 5 preguntas que ya estaban en [`docs/investigacion/README.md` §5](../investigacion/README.md) no se repiten aquí: este archivo las amplía (atribución por nombre → 18; grupo de 30 → 3; privacidad → 1; evidencia → 10; sin internet → 5).
 >
-> **Costos:** `docs/investigacion/10-costo-por-grupo.md` todavía no existe → en la pregunta 6 dice "ver 10". No dar cifras hasta que Walter lo escriba.
+> **Costos:** las cifras de costo salen de `docs/investigacion/10-costo-por-grupo.md` (todas (est.)). La pregunta 6 ya las trae; la 14 apunta a §6.3.
 
 ## Las 3 más peligrosas (ensayarlas primero)
 
@@ -68,10 +68,10 @@
 **Ojo:** No digas "funciona sin conexión". La cola no existe en el código; es diseño.
 
 ### 6. «¿Cuánto cuesta por grupo?»
-**Respuesta (2 líneas, para decir en voz alta):** Todavía no tenemos la cifra cerrada; el desglose de costos por grupo está pendiente y Walter lo va a calcular. Lo que sí podemos decir sin número: el costo variable es por cada llamada a los modelos, no compramos hardware, y el niño no necesita dispositivo porque su parte es papel.
-**Respaldo:** `docs/investigacion/10-costo-por-grupo.md` (aún no existe; ver "10"). Principio de "sin hardware propio": `docs/alcance.md` y el track en `docs/investigacion/06-hackathon-reglas-y-rubrica.md`.
+**Respuesta (2 líneas, para decir en voz alta):** Con el modelo de hoy, un grupo de 30 de primaria cuesta unos MXN 700 al mes con modelos y copias, unos 24 pesos por alumno; con la versión optimizada, unos MXN 236 al mes, unos 8 pesos por alumno (est.). No incluye celular, servidor, tiempo del maestro ni desarrollo, y no compramos hardware.
+**Respaldo:** `docs/investigacion/10-costo-por-grupo.md` §1 (resumen), §6.3 (grupo de 30 con copias: MXN 707 y 236 al mes; por alumno: MXN 23.57 y 7.88) y §8 (frase para el pitch). Principio de "sin hardware propio": `docs/alcance.md` y el track en `docs/investigacion/06-hackathon-reglas-y-rubrica.md`.
 **Contesta:** Walter.
-**Ojo:** No inventes ni des un rango. Si insisten, explica cómo se calcula (llamadas por clase, por hoja y por misión), no un número. Recuerda que la llave de pago para un piloto es un costo que aún no está calculado.
+**Ojo:** Di siempre "(est.)" y "por mes". No des la versión mínima (sin probar) ni el rango de Nigeria como si fuera el mismo programa (doc 10 §8). Si insisten en el desglose, explica cómo se calcula (llamadas por clase, por hoja y por análisis, doc 10 §2). La llave de pago para un piloto no está incluida en esta cifra.
 
 ### 7. «¿Por qué esto no es otra pantalla más?»
 **Respuesta (2 líneas, para decir en voz alta):** El niño no usa pantalla: la pantalla es del maestro, para revisar y firmar. La misión se hace fuera de la pantalla, en casa o en la calle, y la evidencia vuelve en papel; por eso encaja con el track "SI for the Real World", que pide entender lo que pasa afuera del salón.
@@ -118,9 +118,9 @@
 
 ### 14. «¿Cuál es el modelo de negocio y quién paga?»
 **Respuesta (2 líneas, para decir en voz alta):** Todavía no hay modelo validado. Hipótesis: la escuela o la secretaría estatal paga, y el maestro es quien lo usa; el padre no paga ni califica, y antes de cobrar proponemos un piloto que mida cuánto papeleo ahorra.
-**Respaldo:** `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` §1 (escuela pública = sujeto obligado; quién es responsable). Costos: `docs/investigacion/10-costo-por-grupo.md` todavía no existe; no hay cifra de precio ni de costo.
+**Respaldo:** `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` §1 (escuela pública = sujeto obligado; quién es responsable). Costo por alumno (est., solo modelos y copias): `docs/investigacion/10-costo-por-grupo.md` §6.3 (ver doc 10 §8).
 **Contesta:** Jorge
-**Ojo:** Decir "hipótesis" y "piloto", no "modelo". No dar precios, ni horas ahorradas, ni cifras de costo; ese número se mide en el piloto.
+**Ojo:** Decir "hipótesis" y "piloto", no "modelo". El costo de doc 10 es costo variable, no precio de venta: no des precio ni horas ahorradas. Si citas el costo por alumno, di que es estimado (est.).
 
 ### 15. «¿Cómo escala esto a una secretaría o a todo el estado?»
 **Respuesta (2 líneas, para decir en voz alta):** Técnicamente: el audio largo se sube por partes o con la Files API de Gemini, las fotos en lotes chicos, y los datos pasan de localStorage a una base por grupo. Legalmente, una secretaría debe hacer una evaluación de impacto (LGPDPPSO, arts. 68–69) y firmar contrato y aviso; en Chihuahua hay 2,358 escuelas multigrado, 44 % de las de básica (ciclo 2021-22).

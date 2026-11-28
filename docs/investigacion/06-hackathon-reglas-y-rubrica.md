@@ -152,6 +152,8 @@ Hay un aviso en Reu.mx que pone este hackathon el 2-dic a las 18:00. Está desac
 
 ## 8. Qué significa para Sinapsis
 
+> **Reemplazado:** los borradores de esta sección ya fueron sustituidos por [`../entrega.md`](../entrega.md) (textos finales campo por campo y checklist de entrega). Se conservan solo como historial.
+
 Cotejo con el código actual (`app/`, `lib/`) y con `04-que-tenemos-y-que-falta.md`. Como no hay rúbrica oficial, uso los criterios de la sección 2.
 
 | Criterio (de facto) | Qué tiene hoy Sinapsis | Qué falta para el puntaje máximo | Dueño |
@@ -166,7 +168,7 @@ Cotejo con el código actual (`app/`, `lib/`) y con `04-que-tenemos-y-que-falta.
 | **8. Herramientas aliadas** (premios aparte) | No usa Lovable, ElevenLabs ni Clerk. | Opcional y solo si sobra tiempo: ElevenLabs para **leer la misión en voz alta** a la familia (audio por WhatsApp). Encaja con "fuera de la pantalla" y con familias que leen poco. Declararlo solo si de verdad está en el demo. | Walter |
 | **9. Valor de Paperwork** | Ya hace el Word con línea de firma. | Decirlo en el pitch con las palabras del reto de Equity Link: "documento lleno, con la fuente de cada dato, listo para que un humano lo firme". Mejor aún si cada dato del reporte dice de qué hoja o turno salió. | Walter (Word), Aldo (pitch) |
 
-### Textos propuestos para la plataforma (revisar antes de pegar)
+### (REEMPLAZADO) Textos propuestos para la plataforma (revisar antes de pegar)
 
 > **Reemplazados por [`../entrega.md`](../entrega.md).** Estos borradores mencionan misiones impresas y WhatsApp, que todavía no están en el código. Usa los textos de `entrega.md`.
 
@@ -174,7 +176,7 @@ Cotejo con el código actual (`app/`, `lib/`) y con `04-que-tenemos-y-que-falta.
 - **Problema:** "En primaria, el maestro no alcanza a saber qué entiende cada uno de sus alumnos. El que habla mucho puede fallar en papel y el callado puede ir bien, y nadie se entera a tiempo. Además, el maestro pierde horas en planeaciones y reportes."
 - **Solución:** "El maestro graba la clase con su celular y toma foto de las hojas. Sinapsis cruza lo que cada alumno dijo con lo que escribió y detecta su tipo de error. Luego le da una misión fuera de la pantalla con sus intereses, que se imprime o se manda por WhatsApp, y deja el reporte en Word listo para que el maestro lo revise y lo firme. Sin biometría: un turno se atribuye a un alumno solo si el maestro dijo su nombre. Datos ficticios."
 
-### Las 3 acciones más importantes
+### (REEMPLAZADO) Las 3 acciones más importantes
 
 1. **Entregar bien antes de las 19:00.** Hacer push, llenar los campos de la plataforma con los textos de arriba (y corregir "publciarse"), pegar el video y preguntar a los organizadores cómo se marca "entregado" y cuánto dura el pitch.
 2. **Cerrar el ciclo fuera de la pantalla y enseñarlo en papel.** Imprimir misiones con un recuadro de evidencia, más el enlace de WhatsApp. Es lo que pide el track palabra por palabra.
