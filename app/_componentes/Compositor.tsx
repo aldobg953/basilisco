@@ -210,7 +210,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
   async function copiar() {
     if (!borrador) return;
     try {
-      await navigator.clipboard.writeText(textoDeBorrador(borrador));
+      await navigator.clipboard.writeText(textoPlano(borrador));
       setAviso("Copiado");
     } catch {
       setAviso("No se pudo copiar");
@@ -236,6 +236,8 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
     setAviso("Misión actualizada");
   }
 
+  // Un mensaje se manda tal cual: sin título ni etiqueta "Mensaje:" delante.
+  const textoPlano = (b: Borrador) => (b.tipo === "mensaje" ? b.bloques.map((x) => x.texto).join("\n\n") : textoDeBorrador(b));
   const info = borrador ? TIPO[borrador.tipo] : null;
   const conEvidencia = borrador?.tipo === "ficha" || borrador?.tipo === "mision";
   const paraQuien = borrador?.alumnoIds.length ? borrador.alumnoIds.map(nombre).join(", ") : "Todo el grupo";
@@ -333,7 +335,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
             {borrador.tipo === "mensaje" && (
               <Boton
                 variante="secundario"
-                href={`https://wa.me/?text=${encodeURIComponent(textoDeBorrador(borrador))}`}
+                href={`https://wa.me/?text=${encodeURIComponent(textoPlano(borrador))}`}
                 target="_blank"
                 rel="noreferrer"
                 icono={<Icono nombre="send" />}
@@ -393,7 +395,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
 
       {borrador && createPortal(
         <div className="cmp-impresion p-2 text-black">
-          <div className="flex min-h-[24cm] flex-col gap-4">
+          <div className="flex min-h-[24cm] flex-col gap-4 print:min-h-[29cm] print:gap-3 print:[zoom:0.8]">
             <header className="border-b-2 border-black pb-2">
               <p className="text-xs">{uni ? GRUPO_UNI.institucion : `${ESCUELA.replace(" · ", ", ")}, grupo ${GRUPO}`}</p>
               <h1 className="text-2xl font-bold">{borrador.titulo}</h1>
@@ -406,7 +408,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
               </div>
             ))}
             {conEvidencia && (
-              <div className="min-h-[6cm] flex-1 rounded-lg border-2 border-dashed border-black p-3">
+              <div className="min-h-[5cm] flex-1 break-inside-avoid rounded-lg border-2 border-dashed border-black p-3">
                 <p className="text-sm font-semibold">Mi evidencia</p>
               </div>
             )}
