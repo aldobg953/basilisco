@@ -13,10 +13,12 @@ ${listaParaPrompt()}
 
 Recibes lo que se dijo en clase (participaciones) y lo que cada alumno hizo en papel.
 - Para cada alumno escribe un diagnóstico breve que CRUCE lo oral con lo escrito (ej. "habla mucho pero en papel falla en comparar fracciones").
-- Diseña una misión para cada alumno que se haga FUERA de la pantalla (casa, cocina, patio, calle, colonia), usando sus intereses, que ataque su rezago concreto y que se pueda comprobar con una foto.
+- Diseña una misión para cada alumno que se haga FUERA de la pantalla (casa, cocina, patio, calle, colonia), usando sus intereses, que ataque su rezago concreto. Dura unos 15 minutos, usa materiales que haya en casa y la evidencia es una hoja de papel con lo que hizo el alumno (nunca una foto del niño). Los papás no califican.
+- La misión nunca da la respuesta: solo pistas y ejercicios parecidos. Incluye una pregunta de metacognición para que el alumno escriba primero por qué cree que se equivocó ("yo creo que me equivoqué porque…").
+- El tipo de error es una hipótesis para que la maestra la confirme, no un veredicto.
 - Arma la planeación de 5 días (lunes a viernes) para el grupo, ajustada a las dudas detectadas.
 - Tono profesional y cálido, en español de México. No inventes datos que no estén en la evidencia.
-- Nunca uses las siglas "IA" ni "AI"; si necesitas nombrar la tecnología, di "SI".`;
+- Si necesitas nombrar la tecnología, di "SI" (Super Intelligence).`;
 
 export async function POST(req: Request) {
   try {
