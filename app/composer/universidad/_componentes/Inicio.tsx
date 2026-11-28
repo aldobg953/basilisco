@@ -61,7 +61,7 @@ export function Inicio() {
     <div className="-mx-1 flex w-full gap-1.5 overflow-x-auto px-1 pb-0.5">
       {ficha(
         "Tareas pendientes",
-        "assignment",
+        "description",
         "¿Qué tareas tengo pendientes?",
         datos ? pendientes.length : undefined,
       )}

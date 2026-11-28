@@ -133,10 +133,8 @@ export function CajaComposer({
           <PromptInputTextarea enfocar={enfocar} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={placeholder} aria-label="Mensaje para Sinapsis" />
           <PromptInputFooter>
             <PromptInputTools>
-              <PromptInputButton onClick={() => setSelector((s) => !s)} aria-expanded={selector} aria-label="Adjuntar algo de la app" className="text-[20px] leading-none">
-                <span aria-hidden className="-mt-px">
-                  +
-                </span>
+              <PromptInputButton onClick={() => setSelector((s) => !s)} aria-expanded={selector} aria-label="Adjuntar algo de la app" >
+                <Icono nombre="add" tamano={20} />
               </PromptInputButton>
             </PromptInputTools>
             <PromptInputSubmit enCurso={enCurso} onDetener={onDetener} disabled={!texto.trim() && !adjuntos.length} />

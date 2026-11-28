@@ -210,7 +210,7 @@ export function Ejercicio({
                   aria-label="Subir"
                   className="grid size-7 place-items-center rounded-full hover:bg-[#f4f4f6] disabled:opacity-30"
                 >
-                  <Icono nombre="arrow_upward" tamano={16} />
+                  <Icono nombre="chevron_right" tamano={16} className="-rotate-90" />
                 </button>
                 <button
                   type="button"
@@ -219,11 +219,7 @@ export function Ejercicio({
                   aria-label="Bajar"
                   className="grid size-7 place-items-center rounded-full hover:bg-[#f4f4f6] disabled:opacity-30"
                 >
-                  <Icono
-                    nombre="arrow_upward"
-                    tamano={16}
-                    className="rotate-180"
-                  />
+                  <Icono nombre="chevron_right" tamano={16} className="rotate-90" />
                 </button>
               </li>
             ))}
@@ -238,7 +234,7 @@ export function Ejercicio({
                 className="cp-entra flex gap-2 rounded-[8px] bg-[#f7f7f8] px-3 py-2 text-[14px] text-[#3c4555]"
               >
                 <Icono
-                  nombre="lightbulb"
+                  nombre="info"
                   tamano={16}
                   className="mt-0.5 text-[#2340c8]"
                 />
@@ -291,7 +287,7 @@ export function Ejercicio({
             disabled={vistas >= pistas.length || deshabilitado}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e6e9] px-3 py-1.5 text-[14px] text-[#3c4555] hover:bg-[#f7f7f8] disabled:opacity-40"
           >
-            <Icono nombre="lightbulb" tamano={16} />
+            <Icono nombre="info" tamano={16} />
             {vistas >= pistas.length
               ? "Sin más pistas"
               : `Pista (${pistas.length - vistas})`}
@@ -309,8 +305,7 @@ export function Ejercicio({
               onClick={otraVez}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#0e1740] px-4 py-1.5 text-[14px] font-medium text-[#ffffff]"
             >
-              <Icono nombre="refresh" tamano={16} />
-              Casi · Otra vez
+                            Casi · Otra vez
             </button>
           ) : (
             <button

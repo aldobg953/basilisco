@@ -157,7 +157,7 @@ export function PromptInputSubmit({
       aria-label="Enviar"
       className={`grid ${tam} place-items-center rounded-full bg-[#2340c8] text-[#ffffff] disabled:bg-[#e6e6e9] disabled:text-[#8a93a3]`}
     >
-      <Icono nombre="arrow_upward" tamano={18} />
+      <Icono nombre="send" tamano={18} />
     </button>
   );
 }

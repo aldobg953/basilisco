@@ -11,11 +11,10 @@ export function generateStaticParams() {
   return GRUPO_UNI.alumnos.map((a) => ({ alumnoId: a.id }));
 }
 
-export async function generateMetadata({ params }: LayoutProps<"/composer/universidad/[alumnoId]">): Promise<Metadata> {
-  const { alumnoId } = await params;
-  const a = alumnoDe(alumnoId);
-  return { title: a ? `${a.nombre} · Sinapsis` : "Sinapsis" };
-}
+// Ruta bloqueante: el alumno se valida con params antes de pintar el marco.
+export const instant = false;
+
+export const metadata: Metadata = { title: "Sinapsis · Universidad" };
 
 export default async function LayoutComposer({ params, children }: LayoutProps<"/composer/universidad/[alumnoId]">) {
   const { alumnoId } = await params;

@@ -13,16 +13,6 @@ export type ItemMenu = {
   cuenta?: number;
 };
 
-function Hamburguesa() {
-  return (
-    <span aria-hidden className="grid gap-[4px]">
-      <span className="block h-[2px] w-[18px] rounded bg-current" />
-      <span className="block h-[2px] w-[18px] rounded bg-current" />
-      <span className="block h-[2px] w-[18px] rounded bg-current" />
-    </span>
-  );
-}
-
 export function Shell({
   marca,
   menu,
@@ -167,7 +157,7 @@ export function Shell({
             aria-label="Abrir menú"
             className="grid size-9 place-items-center rounded-[6px] text-[#0e1740] hover:bg-[#f4f4f6]"
           >
-            <Hamburguesa />
+            <Icono nombre="menu" tamano={22} />
           </button>
           <p className="min-w-0 flex-1 truncate text-[15px] font-medium">
             {titulo}

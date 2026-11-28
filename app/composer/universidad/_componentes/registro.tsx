@@ -39,7 +39,7 @@ export function BotonPreguntar({
       onClick={() => acciones.preguntar(recurso)}
       className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-medium text-[#2340c8] hover:bg-[#eef1fd]"
     >
-      <Icono nombre="forum" tamano={15} />
+      <Icono nombre="edit_note" tamano={15} />
       {texto}
     </button>
   );
@@ -88,7 +88,7 @@ const SinDato = () => (
 // ───────────────────────── Tareas ─────────────────────────
 
 const ICONO_CLASE: Record<VistaTarea["clase"], string> = {
-  hoja: "assignment",
+  hoja: "description",
   mision: "flag",
   defensa: "record_voice_over",
 };
@@ -108,7 +108,7 @@ export function Tareas({
   return (
     <Tarjeta>
       <Encabezado
-        icono="assignment"
+        icono="description"
         titulo="Tareas"
         extra={
           <span className="text-[13px] tabular-nums text-[#4d586b]">

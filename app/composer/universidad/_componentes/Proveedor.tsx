@@ -54,7 +54,7 @@ export function useComposerUni() {
 }
 
 const ICONOS: Record<string, string> = {
-  tarea: "assignment",
+  tarea: "description",
   materia: "school",
   calificaciones: "fact_check",
   ejercicio: "fitness_center",
@@ -242,7 +242,7 @@ export function Proveedor({
     {
       href: `${base}/tareas`,
       etiqueta: "Tareas",
-      icono: "assignment",
+      icono: "description",
       activo: ruta === `${base}/tareas`,
       cuenta: pendientes,
     },
