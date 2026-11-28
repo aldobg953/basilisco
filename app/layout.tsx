@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="es-MX" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <header className="border-b border-slate-200 bg-white">
+        <header className="border-b border-slate-200 bg-white print:hidden">
           <nav className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
             <Link href="/" className="text-xl font-bold tracking-tight">
               <span className="text-violet-600">SI</span>napsis
@@ -26,7 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span className="ml-auto text-xs text-slate-400">Un gimnasio para la mente</span>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 print:max-w-none print:p-0">{children}</main>
+        <footer className="border-t border-slate-200 bg-white print:hidden">
+          <p className="mx-auto max-w-6xl px-6 py-3 text-xs text-slate-400">
+            Privacidad por diseño: el audio no se guarda · sin huella de voz, cámaras ni biometría · sin rankings · la maestra
+            revisa y firma · datos ficticios en el demo.
+          </p>
+        </footer>
       </body>
     </html>
   );

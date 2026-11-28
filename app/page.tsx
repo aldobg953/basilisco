@@ -1,8 +1,8 @@
 "use client";
-// Panel del maestro.
+// Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones, reiniciarDemo, type Metricas } from "@/lib/almacen";
-import { ALUMNOS, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
+import { ALUMNOS, CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
 
 const COLORES: Record<string, string> = {
@@ -12,6 +12,19 @@ const COLORES: Record<string, string> = {
   rose: "border-rose-300 bg-rose-50",
 };
 const ORDEN: Cuadrante[] = ["callado-bien", "domina", "rezago-oculto", "parece-que-entiende"];
+// Tope de la misión: muy por debajo del límite del 双减 (promedio de 60 min al día en 3.º–6.º; docs/investigacion/05 §1.4).
+const MINUTOS_MISION = 15;
+
+type Reporte = Analisis["reportes"][number];
+
+// La evidencia de una misión va en papel, nunca en foto del niño (AGENTS.md, invariantes de pedagogía).
+const evidenciaEnPapel = (texto: string) =>
+  /foto|fotograf|video|selfie/i.test(texto) ? "Dibuja o escribe en el recuadro de esta hoja lo que hiciste." : texto;
+
+const textoWhatsApp = (r: Reporte) =>
+  `Hola. Esta es la misión de ${nombreDe(r.alumnoId)} (${GRUPO}) para esta semana: "${r.mision.titulo}". ` +
+  `${r.mision.instrucciones} Toma unos ${MINUTOS_MISION} minutos. ${nombreDe(r.alumnoId)} lleva su evidencia en papel ` +
+  `a clase; no hace falta que ustedes la califiquen. Gracias. ${MAESTRA}`;
 
 export default function Panel() {
   const [sesiones, setSesiones] = useState<SesionClase[]>([]);
@@ -30,7 +43,11 @@ export default function Panel() {
   }, []);
 
   const metricas = calcularMetricas(sesiones, revisiones);
+  // Sin hojas no hay cruce posible: se muestra aparte para no levantar una falsa alarma de "rezago oculto".
+  const sinDatos = metricas.filter((m) => m.desempenoPapel === null);
+  const conDatos = metricas.filter((m) => m.desempenoPapel !== null);
   const dudas = sesiones.flatMap((s) => s.dudasGrupo);
+  const esDemo = [...sesiones, ...revisiones].some((x) => x.id.startsWith("demo-"));
 
   async function analizar() {
     setCargando(true);
@@ -47,89 +64,141 @@ export default function Panel() {
     }
   }
 
+  function editar(alumnoId: string, cambio: (r: Reporte) => Reporte) {
+    setAnalisis((a) => a && { ...a, reportes: a.reportes.map((r) => (r.alumnoId === alumnoId ? cambio(r) : r)) });
+  }
+
   async function descargarPapeleo() {
-    const r = await fetch("/api/papeleo", { method: "POST", body: JSON.stringify({ analisis }) });
-    const url = URL.createObjectURL(await r.blob());
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `sinapsis-${GRUPO}-planeacion.docx`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const r = await fetch("/api/papeleo", { method: "POST", body: JSON.stringify({ analisis }) });
+      if (!r.ok) throw new Error("No se pudo generar el Word.");
+      const url = URL.createObjectURL(await r.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sinapsis-${GRUPO}-planeacion.docx`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
   }
 
   return (
-    <div className="space-y-8">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-slate-500">{MAESTRA} · Grupo {GRUPO}</p>
-          <h1 className="text-3xl font-bold">{TEMA_ACTUAL}</h1>
-          <p className="text-sm text-slate-500">
-            {sesiones.length} clase(s) escuchada(s) · {revisiones.length} hoja(s) revisada(s)
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button onClick={reiniciarDemo} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-white">
-            Reiniciar demo
-          </button>
-          <button
-            onClick={analizar}
-            disabled={cargando}
-            className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
-          >
-            {cargando ? "Analizando…" : "Generar diagnóstico y misiones"}
-          </button>
-        </div>
-      </section>
-
-      {error && <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-800">{error}</p>}
-
-      <section>
-        <h2 className="mb-1 text-lg font-semibold">Voz × Papel</h2>
-        <p className="mb-4 text-sm text-slate-500">Cruce de lo que cada alumno dijo en clase con lo que hizo en papel.</p>
-        <div className="grid gap-4 md:grid-cols-2">
-          {ORDEN.map((c) => (
-            <CuadranteCard key={c} c={c} alumnos={metricas.filter((m) => m.cuadrante === c)} />
-          ))}
-        </div>
-      </section>
-
-      {dudas.length > 0 && (
-        <section>
-          <h2 className="mb-2 text-lg font-semibold">Dudas del grupo</h2>
-          <ul className="space-y-2">
-            {dudas.map((d, i) => (
-              <li key={i} className="rounded-lg border border-slate-200 bg-white p-3 text-sm">
-                <span className="font-medium">{d.tema}:</span> {d.texto}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {analisis && (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Misiones fuera de la pantalla</h2>
-            <button onClick={descargarPapeleo} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
-              📝 Descargar planeación + reporte (Word)
+    <>
+      <div className="space-y-8 print:hidden">
+        <section className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm text-slate-500">
+              {MAESTRA} · Grupo {GRUPO} · {ESCUELA}
+            </p>
+            <h1 className="text-3xl font-bold">{TEMA_ACTUAL}</h1>
+            <p className="text-sm text-slate-500">
+              {CAMPO_FORMATIVO} · {sesiones.length} clase(s) escuchada(s) · {revisiones.length} hoja(s) revisada(s)
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button onClick={reiniciarDemo} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-white">
+              Reiniciar demo
+            </button>
+            <button
+              onClick={analizar}
+              disabled={cargando}
+              className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
+            >
+              {cargando ? "Analizando…" : "Generar diagnóstico y misiones"}
             </button>
           </div>
+        </section>
+
+        {esDemo && (
+          <p className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-500">
+            Grupo y datos <b>ficticios</b> para el demo. Lo que grabes o fotografíes se suma a estos datos.
+          </p>
+        )}
+
+        {error && <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-800">{error}</p>}
+
+        <section>
+          <h2 className="mb-1 text-lg font-semibold">Voz × Papel</h2>
+          <p className="mb-4 text-sm text-slate-500">
+            Cruce de lo que cada alumno dijo en clase con lo que hizo en papel. Es un espejo privado para ti, no un ranking.
+          </p>
           <div className="grid gap-4 md:grid-cols-2">
-            {analisis.reportes.map((r) => (
-              <article key={r.alumnoId} className="rounded-xl border border-slate-200 bg-white p-4">
-                <h3 className="font-semibold">{nombreDe(r.alumnoId)}</h3>
-                <p className="mt-1 text-sm text-slate-600">{r.diagnostico}</p>
-                <div className="mt-3 rounded-lg bg-violet-50 p-3 text-sm">
-                  <p className="font-semibold text-violet-800">🎯 {r.mision.titulo}</p>
-                  <p className="mt-1">{r.mision.instrucciones}</p>
-                  <p className="mt-1 text-xs text-slate-500">Evidencia: {r.mision.evidencia}</p>
-                </div>
-              </article>
+            {ORDEN.map((c) => (
+              <CuadranteCard key={c} c={c} alumnos={conDatos.filter((m) => m.cuadrante === c)} />
             ))}
           </div>
+          {sinDatos.length > 0 && (
+            <p className="mt-3 rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-500">
+              <b>Sin hojas todavía:</b> {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}. Fotografía su trabajo en{" "}
+              <a href="/revision" className="underline">
+                Revisión
+              </a>{" "}
+              para ubicarlos.
+            </p>
+          )}
         </section>
-      )}
-    </div>
+
+        <ParaManana dudas={dudas} metricas={conDatos} />
+
+        {analisis && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-semibold">Misiones fuera de la pantalla</h2>
+                <p className="text-sm text-slate-500">
+                  Borrador: revisa y edita antes de imprimir o firmar. Cada misión dura unos {MINUTOS_MISION} min y la evidencia
+                  regresa en papel.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => window.print()}
+                  className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white"
+                >
+                  🖨 Imprimir misiones
+                </button>
+                <button onClick={descargarPapeleo} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                  📝 Planeación + reporte para firmar (Word)
+                </button>
+              </div>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {analisis.reportes.map((r) => (
+                <MisionCard key={r.alumnoId} r={r} editar={(f) => editar(r.alumnoId, f)} />
+              ))}
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <h3 className="font-semibold">Planeación de la semana</h3>
+              <p className="text-sm text-slate-500">
+                {analisis.planeacion.campoFormativo} · {analisis.planeacion.aprendizajeEsperado}
+              </p>
+              <table className="mt-3 w-full text-left text-sm">
+                <thead className="text-xs uppercase text-slate-400">
+                  <tr>
+                    <th className="py-1 pr-3">Día</th>
+                    <th className="py-1 pr-3">Actividad</th>
+                    <th className="py-1">Ajuste por el grupo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {analisis.planeacion.sesiones.map((s, i) => (
+                    <tr key={i} className="border-t border-slate-100 align-top">
+                      <td className="py-2 pr-3 font-medium">{s.dia}</td>
+                      <td className="py-2 pr-3">{s.actividad}</td>
+                      <td className="py-2 text-slate-600">{s.ajusteGrupo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </div>
+
+      {analisis && <HojasImprimibles reportes={analisis.reportes} />}
+    </>
   );
 }
 
@@ -157,6 +226,166 @@ function CuadranteCard({ c, alumnos }: { c: Cuadrante; alumnos: Metricas[] }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+// "Qué explicar mañana y a quién mirar": la hoja del maestro del ciclo chino (docs/investigacion/05 §1.3).
+function ParaManana({ dudas, metricas }: { dudas: SesionClase["dudasGrupo"]; metricas: Metricas[] }) {
+  const mirar = metricas.filter((m) => m.cuadrante === "rezago-oculto" || m.cuadrante === "parece-que-entiende");
+  const retar = metricas.filter((m) => m.cuadrante === "domina");
+  const animar = metricas.filter((m) => m.cuadrante === "callado-bien");
+  if (!dudas.length && !mirar.length && !retar.length && !animar.length) return null;
+  const nombres = (ms: Metricas[]) => ms.map((m) => nombreDe(m.alumnoId)).join(", ");
+  return (
+    <section className="rounded-xl border border-slate-200 bg-white p-4">
+      <h2 className="text-lg font-semibold">Para mañana</h2>
+      <div className="mt-3 grid gap-4 text-sm md:grid-cols-3">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Explicar al grupo</p>
+          {dudas.length ? (
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {dudas.map((d, i) => (
+                <li key={i}>
+                  <span className="font-medium">{d.tema}:</span> {d.texto}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-slate-400">Sin dudas registradas.</p>
+          )}
+        </div>
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">A quién mirar</p>
+          <p className="mt-1">{mirar.length ? nombres(mirar) : "—"}</p>
+          <p className="mt-1 text-xs text-slate-500">Pídeles que expliquen cómo lo resolvieron, en voz alta o en papel.</p>
+        </div>
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Retar y animar</p>
+          <p className="mt-1">
+            {retar.length > 0 && (
+              <>
+                <b>Un nivel más:</b> {nombres(retar)}.{" "}
+              </>
+            )}
+            {animar.length > 0 && (
+              <>
+                <b>Darle la palabra:</b> {nombres(animar)}.
+              </>
+            )}
+            {!retar.length && !animar.length && "—"}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MisionCard({ r, editar }: { r: Reporte; editar: (f: (r: Reporte) => Reporte) => void }) {
+  const [editando, setEditando] = useState(false);
+  const campo = "w-full rounded border border-slate-300 bg-white p-2 text-sm";
+  return (
+    <article className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-semibold">{nombreDe(r.alumnoId)}</h3>
+        <div className="flex gap-3 text-xs">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(textoWhatsApp(r))}`}
+            target="_blank"
+            rel="noreferrer"
+            className="text-emerald-700 hover:underline"
+          >
+            Enviar a la familia (WhatsApp)
+          </a>
+          <button onClick={() => setEditando((e) => !e)} className="text-violet-700 hover:underline">
+            {editando ? "Listo" : "Editar"}
+          </button>
+        </div>
+      </div>
+      {editando ? (
+        <div className="mt-2 space-y-2">
+          <textarea
+            className={campo}
+            rows={3}
+            value={r.diagnostico}
+            onChange={(e) => editar((x) => ({ ...x, diagnostico: e.target.value }))}
+          />
+          <input
+            className={campo}
+            value={r.mision.titulo}
+            onChange={(e) => editar((x) => ({ ...x, mision: { ...x.mision, titulo: e.target.value } }))}
+          />
+          <textarea
+            className={campo}
+            rows={4}
+            value={r.mision.instrucciones}
+            onChange={(e) => editar((x) => ({ ...x, mision: { ...x.mision, instrucciones: e.target.value } }))}
+          />
+          <input
+            className={campo}
+            value={r.mision.evidencia}
+            onChange={(e) => editar((x) => ({ ...x, mision: { ...x.mision, evidencia: e.target.value } }))}
+          />
+        </div>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-slate-600">{r.diagnostico}</p>
+          <div className="mt-3 rounded-lg bg-violet-50 p-3 text-sm">
+            <p className="font-semibold text-violet-800">🎯 {r.mision.titulo}</p>
+            <p className="mt-1">{r.mision.instrucciones}</p>
+            <p className="mt-1 text-xs text-slate-500">Evidencia en papel: {evidenciaEnPapel(r.mision.evidencia)}</p>
+          </div>
+        </>
+      )}
+    </article>
+  );
+}
+
+// Una hoja tamaño carta por alumno. El niño la llena en casa y la trae; la maestra la fotografía en /revision
+// y el ciclo se cierra: papel → datos → papel → datos.
+function HojasImprimibles({ reportes }: { reportes: Reporte[] }) {
+  const hoy = new Date().toLocaleDateString("es-MX", { dateStyle: "long" });
+  return (
+    <div className="hidden print:block">
+      {reportes.map((r) => (
+        <section key={r.alumnoId} className="flex min-h-[25cm] break-after-page flex-col gap-4 p-2 text-black">
+          <header className="flex items-baseline justify-between border-b-2 border-black pb-2">
+            <div>
+              <p className="text-xs">
+                {ESCUELA} · Grupo {GRUPO}
+              </p>
+              <h1 className="text-2xl font-bold">Misión de {nombreDe(r.alumnoId)}</h1>
+            </div>
+            <p className="text-right text-xs">
+              {hoy}
+              <br />⏱ unos {MINUTOS_MISION} minutos
+            </p>
+          </header>
+          <div>
+            <h2 className="text-xl font-semibold">🎯 {r.mision.titulo}</h2>
+            <p className="mt-1 text-base leading-relaxed">{r.mision.instrucciones}</p>
+          </div>
+          <div className="flex-1 rounded-lg border-2 border-dashed border-black p-3">
+            <p className="text-sm font-semibold">Mi evidencia</p>
+            <p className="text-xs">{evidenciaEnPapel(r.mision.evidencia)}</p>
+          </div>
+          <div className="space-y-3 text-sm">
+            <p>
+              <b>¿Cómo lo resolví?</b> ______________________________________________________________
+            </p>
+            <p>
+              <b>Si me equivoqué, yo creo que fue porque…</b> ____________________________________________ □ No sé
+            </p>
+            <p>
+              <b>¿Qué tan seguro estoy de mi respuesta?</b> □ Nada □ Un poco □ Mucho
+            </p>
+          </div>
+          <footer className="border-t border-black pt-2 text-xs">
+            Trae esta hoja a clase. Tu maestra la fotografía en Sinapsis y la usa para tu siguiente misión. La familia no
+            necesita calificarla.
+          </footer>
+        </section>
+      ))}
     </div>
   );
 }
