@@ -13,7 +13,7 @@ Carpeta de consulta para el equipo (Aldo, Walter, Jorge). Todo tiene fuentes con
 | — | [China: gobierno](china-gobierno.md) (Aldo) | Planes nacionales, guías del Ministerio de Educación de 2025 (los alumnos de primaria no usan herramientas generativas por su cuenta), "doble reducción", carga docente y datos de menores. | Resúmenes de búsqueda; ver marcas "no verificado" |
 | — | [China: aula](china-aula.md) (Aldo) | Squirrel/Yixue, revisión de tareas por foto, monitoreo de clase (Hangzhou, BrainCo) y contraste con Sinapsis. | Parcialmente verificado |
 
-Hay otra investigación en curso, en otro hilo, sobre planes SEP, mercado laboral de Chihuahua, programas y resultados educativos. Todavía no está en el repo: hoy vive en una carpeta local de Jorge. Cuando termine conviene agregarla aquí como `05-...`.
+**Investigación de Chihuahua** (planes SEP y NEM, mercado laboral y brechas, programas y rutas, resultados educativos): está en [`chihuahua/`](chihuahua/README.md). Empieza por su [resumen ejecutivo](chihuahua/00_resumen_ejecutivo.md); el [mapa de brechas](chihuahua/mapa_brechas_chihuahua.html) es interactivo. Los datos (CSV, JSON) y los scripts que los generan están en [`../datos/`](../datos/README.md). Ojo: el índice de brecha es una estimación propia, no un dato oficial (ver el README de `chihuahua/`).
 
 ---
 
