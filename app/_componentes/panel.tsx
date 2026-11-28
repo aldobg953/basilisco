@@ -214,7 +214,7 @@ export function MisionCard({
   const nombre = alumno?.nombre ?? r.alumnoId;
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-tarjeta bg-hueso-50 sm:flex-row">
-      <Obra id={r.alumnoId} />
+      {nivel === "primaria" && <Obra id={r.alumnoId} />}
       <div className="flex min-w-0 flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[0.8125rem] text-granito-500">
