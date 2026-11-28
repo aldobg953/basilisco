@@ -103,7 +103,7 @@ body:has(.vista-alumno) > main {
   color: var(--mv-granito);
 }
 .mv-titular {
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1.05;
   text-wrap: balance;

@@ -379,3 +379,12 @@ p, li, dd { text-wrap: pretty; }
   background: #fff;
   box-shadow: 0 1px 2px 0 rgb(14 23 64 / 0.06), inset 0 -1px 0 0 rgb(14 23 64 / 0.05);
 }
+
+/* ───────── Pesos de Inter: nada delgado ─────────
+   Decisión de marca: no usar pesos 100–300. Las clases font-thin / font-extralight / font-light
+   que ya existen en las páginas se leen como peso normal (400). Para títulos usa 400–500. */
+@theme {
+  --font-weight-thin: 400;
+  --font-weight-extralight: 400;
+  --font-weight-light: 400;
+}
