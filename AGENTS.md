@@ -11,13 +11,16 @@ NUNCA escribas "AI", "IA" ni "inteligencia artificial" en código, UI, textos, c
 - `lib/almacen.ts` guarda todo en localStorage (`agregarSesion`, `agregarRevisiones`, `getSesiones`, `getRevisiones`, `calcularMetricas`). Las páginas se comunican SOLO por aquí.
 - `lib/grupo.ts` tiene el grupo ficticio (5 alumnos con intereses). Datos ficticios siempre.
 
-## Quién es dueño de qué (para no pisarnos en git)
-| Dueño | Archivos |
-|---|---|
-| Walter | `app/clase/**`, `app/api/clase/**`, `lib/gemini.ts` |
-| Jorge | `app/revision/**`, `app/api/revision/**` |
-| Aldo | `app/page.tsx`, `app/api/analisis/**`, `app/api/papeleo/**`, `lib/almacen.ts`, `lib/demo.ts` |
-| Compartido (avisar antes) | `lib/tipos.ts`, `lib/grupo.ts`, `lib/claude.ts`, `app/layout.tsx` |
+## Roles y quién es dueño de qué (para no pisarnos en git)
+| Quién | Rol | Archivos |
+|---|---|---|
+| **Walter** | Técnico: sistema, datos, modelos y la estructura de "mejora" (cómo se mide el progreso de cada alumno en el tiempo, como en un gimnasio) | `lib/**` (excepto `lib/grupo.ts` y `lib/demo.ts`), `app/api/**` |
+| **Jorge** | Investigación, documentación y alcance (qué entra al demo y qué queda como visión) | `docs/**`, `README.md`, `lib/grupo.ts`, `lib/demo.ts` (datos ficticios realistas) |
+| **Aldo** | Branding, identidad, personalidad y producto (cómo se ve, cómo habla y qué hace la experiencia) | `app/**/page.tsx`, `app/layout.tsx`, `app/globals.css`, `public/**`, componentes de UI |
+| Compartido (avisar antes) | | `lib/tipos.ts` (contrato), `AGENTS.md` |
+
+- Los textos que dice la SI (prompts en `app/api/**`) son de Walter, pero el **tono y la personalidad** los define Aldo. Si cambias la voz de Sinapsis, avisa a los dos.
+- Si tu tarea necesita un archivo de otro, pídeselo o avísale antes de tocarlo.
 
 ## Modelos
 - **Claude** (`lib/claude.ts` → `claudeJSON(schema, contenido, system)`): leer fotos de hojas y redactar análisis y papeleo. Modelo por defecto `claude-opus-5-5`.

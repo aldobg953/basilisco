@@ -1,4 +1,4 @@
-// Módulo papel (dueño: Jorge). Recibe fotos de hojas escritas a mano → RevisionPapel[].
+// Módulo papel. Recibe fotos de hojas escritas a mano → RevisionPapel[].
 import { z } from "zod";
 import { claudeJSON, imagenDeArchivo } from "@/lib/claude";
 import { listaParaPrompt, TEMA_ACTUAL } from "@/lib/grupo";

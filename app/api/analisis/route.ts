@@ -1,4 +1,4 @@
-// Panel (dueño: Aldo). Cruza sesiones de clase + revisiones de papel → diagnóstico, misiones y planeación.
+// Panel. Cruza sesiones de clase + revisiones de papel → diagnóstico, misiones y planeación.
 import { claudeJSON } from "@/lib/claude";
 import { CAMPO_FORMATIVO, GRUPO, listaParaPrompt, TEMA_ACTUAL } from "@/lib/grupo";
 import { AnalisisSchema, type RevisionPapel, type SesionClase } from "@/lib/tipos";

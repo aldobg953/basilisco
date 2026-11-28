@@ -1,6 +1,6 @@
 "use client";
-// Módulo papel (dueño: Jorge). Versión mínima funcional: subir fotos → /api/revision → guardar revisiones.
-// Jorge: mejora la UI (vista previa, cámara del celular, marcar errores sobre la hoja), pero conserva agregarRevisiones().
+// Módulo papel. Versión mínima funcional: subir fotos → /api/revision → guardar revisiones.
+// UI: mejorar (vista previa, cámara del celular, marcar errores sobre la hoja), pero conserva agregarRevisiones().
 import { useState } from "react";
 import { agregarRevisiones } from "@/lib/almacen";
 import { nombreDe } from "@/lib/grupo";

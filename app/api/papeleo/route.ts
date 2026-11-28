@@ -1,4 +1,4 @@
-// Papeleo (dueño: Aldo). Toma el análisis ya generado y arma un .docx editable. No llama a ningún modelo: es instantáneo.
+// Papeleo. Toma el análisis ya generado y arma un .docx editable. No llama a ningún modelo: es instantáneo.
 import { AlignmentType, Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
 import { ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis } from "@/lib/tipos";

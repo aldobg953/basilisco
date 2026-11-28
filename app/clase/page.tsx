@@ -1,6 +1,6 @@
 "use client";
-// Módulo micrófono (dueño: Walter). Versión mínima funcional: grabar → /api/clase → guardar sesión.
-// Walter: mejora la UI (onda de audio, contador, transcripción bonita), pero conserva agregarSesion().
+// Módulo micrófono. Versión mínima funcional: grabar → /api/clase → guardar sesión.
+// UI: mejorar (onda de audio, contador, transcripción bonita), pero conserva agregarSesion().
 import { useRef, useState } from "react";
 import { agregarSesion } from "@/lib/almacen";
 import { nombreDe } from "@/lib/grupo";

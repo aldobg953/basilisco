@@ -1,4 +1,4 @@
-// Módulo micrófono (dueño: Walter). Recibe audio de la clase → SesionClase.
+// Módulo micrófono. Recibe audio de la clase → SesionClase.
 // Privacidad: el audio se procesa en memoria y NO se guarda. No hay huella de voz:
 // la atribución sale de los nombres que dice el maestro.
 import { geminiAudioJSON } from "@/lib/gemini";

@@ -1,5 +1,5 @@
 "use client";
-// Panel del maestro (dueño: Aldo).
+// Panel del maestro.
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones, reiniciarDemo, type Metricas } from "@/lib/almacen";
 import { ALUMNOS, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
