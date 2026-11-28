@@ -1,6 +1,7 @@
 "use client";
 // Hipótesis de error del modelo: el maestro confirma, descarta o marca "no sé". Se guarda con confirmar().
 import { confirmar, type Confirmacion } from "@/app/_lib/vista";
+import type { Nivel } from "@/app/_componentes/nivel";
 
 type Props = {
   alumnoId: string;
@@ -8,6 +9,7 @@ type Props = {
   veces: number;
   ejemplos: string[];
   valor: Confirmacion | undefined;
+  nivel?: Nivel;
 };
 
 const OPCIONES: { v: Confirmacion; texto: string }[] = [
@@ -16,13 +18,13 @@ const OPCIONES: { v: Confirmacion; texto: string }[] = [
   { v: "no-se", texto: "No sé" },
 ];
 
-const TEXTO_ESTADO: Record<Confirmacion, string> = {
-  si: "Confirmada por el maestro",
-  no: "Descartada por el maestro",
-  "no-se": "El maestro no lo sabe todavía",
-};
-
-export default function HipotesisError({ alumnoId, tipo, veces, ejemplos, valor }: Props) {
+export default function HipotesisError({ alumnoId, tipo, veces, ejemplos, valor, nivel = "primaria" }: Props) {
+  const quien = nivel === "universidad" ? "profesor" : "maestro";
+  const TEXTO_ESTADO: Record<Confirmacion, string> = {
+    si: `Confirmada por el ${quien}`,
+    no: `Descartada por el ${quien}`,
+    "no-se": `El ${quien} no lo sabe todavía`,
+  };
   return (
     <article className="rounded-lg border border-amber-200 bg-amber-50 p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">

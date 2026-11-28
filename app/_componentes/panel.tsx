@@ -7,6 +7,7 @@ import { useState } from "react";
 import { CUADRANTES, type Metricas } from "@/lib/almacen";
 import { ALUMNOS, GRUPO, MAESTRA } from "@/lib/grupo";
 import type { Alumno, Analisis, Cuadrante, SesionClase } from "@/lib/tipos";
+import type { Nivel } from "./nivel";
 
 const COLORES: Record<string, string> = {
   emerald: "border-emerald-300 bg-emerald-50",
@@ -22,8 +23,12 @@ export type Reporte = Analisis["reportes"][number];
 // El cuadrante usa solo la última semana; el historial completo va en el diagnóstico y en la ficha (app/_lib/progreso.ts).
 
 // La evidencia de una misión va en papel, nunca en foto del niño (AGENTS.md, invariantes de pedagogía).
-export const evidenciaEnPapel = (texto: string) =>
-  /foto|fotograf|video|selfie/i.test(texto) ? "Dibuja o escribe en el recuadro de esta hoja lo que hiciste." : texto;
+export const evidenciaEnPapel = (texto: string, nivel: Nivel = "primaria") =>
+  /foto|fotograf|video|selfie/i.test(texto)
+    ? nivel === "universidad"
+      ? "Dibuja o escribe en tu cuaderno lo que hiciste."
+      : "Dibuja o escribe en el recuadro de esta hoja lo que hiciste."
+    : texto;
 
 const textoWhatsApp = (r: Reporte, nombre: string) =>
   `Hola. Esta es la misión de ${nombre} (${GRUPO}) para esta semana: "${r.mision.titulo}". ` +
@@ -35,11 +40,13 @@ export function CuadranteCard({
   alumnos,
   grupo = ALUMNOS,
   base = "/alumno",
+  nivel = "primaria",
 }: {
   c: Cuadrante;
   alumnos: Metricas[];
   grupo?: Alumno[];
   base?: string;
+  nivel?: Nivel;
 }) {
   const info = CUADRANTES[c];
   const nombre = (id: string) => grupo.find((a) => a.id === id)?.nombre ?? id;
@@ -62,7 +69,7 @@ export function CuadranteCard({
               </span>
             </span>
             <span className="text-slate-600">
-              <Icono nombre="mic" /> {m.intervenciones} · <Icono nombre="description" /> {m.desempenoPapel === null ? "sin hojas" : `${Math.round(m.desempenoPapel * 100)}%`}
+              <Icono nombre="mic" /> {m.intervenciones} · <Icono nombre="description" /> {m.desempenoPapel === null ? (nivel === "universidad" ? "sin examen" : "sin hojas") :`${Math.round(m.desempenoPapel * 100)}%`}
             </span>
           </li>
         ))}
@@ -137,12 +144,14 @@ export function MisionCard({
   grupo = ALUMNOS,
   base = "/alumno",
   whatsapp = true,
+  nivel = "primaria",
 }: {
   r: Reporte;
   editar: (f: (r: Reporte) => Reporte) => void;
   grupo?: Alumno[];
   base?: string;
   whatsapp?: boolean;
+  nivel?: Nivel;
 }) {
   const [editando, setEditando] = useState(false);
   const campo = "w-full rounded border border-slate-300 bg-white p-2 text-sm";
@@ -202,7 +211,7 @@ export function MisionCard({
           <div className="mt-3 rounded-lg bg-violet-50 p-3 text-sm">
             <p className="font-semibold text-violet-800"><Icono nombre="flag" /> {r.mision.titulo}</p>
             <p className="mt-1">{r.mision.instrucciones}</p>
-            <p className="mt-1 text-xs text-slate-500">Evidencia en papel: {evidenciaEnPapel(r.mision.evidencia)}</p>
+            <p className="mt-1 text-xs text-slate-500">Evidencia en papel: {evidenciaEnPapel(r.mision.evidencia, nivel)}</p>
           </div>
         </>
       )}
