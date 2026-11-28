@@ -1,6 +1,7 @@
 "use client";
 // Expediente de progreso del alumno: una hoja carta, imprimible. Lee el almacén y los helpers de front; no escribe nada.
 // Progreso contra su propio punto de partida. Sin ranking ni promedio del grupo.
+import { Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -162,7 +163,7 @@ function ExpedienteAlumno() {
           onClick={() => window.print()}
           className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
         >
-          🖨 Imprimir expediente
+          <Icono nombre="print" /> Imprimir expediente
         </button>
       </nav>
 

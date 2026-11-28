@@ -1,5 +1,6 @@
 "use client";
 // Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
+import { Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo } from "@/lib/almacen";
@@ -109,7 +110,7 @@ export default function Panel() {
               Reiniciar demo
             </button>
             <Link href="/fichas" className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white">
-              🖨 Fichas de entrenamiento
+              <Icono nombre="print" /> Fichas de entrenamiento
             </Link>
             <button
               onClick={analizar}
@@ -173,10 +174,10 @@ export default function Panel() {
                   onClick={() => window.print()}
                   className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white"
                 >
-                  🖨 Imprimir misiones
+                  <Icono nombre="print" /> Imprimir misiones
                 </button>
                 <button onClick={descargarPapeleo} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
-                  📝 Planeación + reporte para firmar (Word)
+                  <Icono nombre="description" /> Planeación + reporte para firmar (Word)
                 </button>
               </div>
             </div>
@@ -236,11 +237,11 @@ function HojasImprimibles({ reportes }: { reportes: Reporte[] }) {
             </div>
             <p className="text-right text-xs">
               {hoy}
-              <br />⏱ unos {MINUTOS_MISION} minutos
+              <br /><Icono nombre="timer" /> unos {MINUTOS_MISION} minutos
             </p>
           </header>
           <div>
-            <h2 className="text-xl font-semibold">🎯 {r.mision.titulo}</h2>
+            <h2 className="text-xl font-semibold"><Icono nombre="flag" /> {r.mision.titulo}</h2>
             <p className="mt-1 text-base leading-relaxed">{r.mision.instrucciones}</p>
           </div>
           <div className="flex-1 rounded-lg border-2 border-dashed border-black p-3">

@@ -1,5 +1,6 @@
 // Plan de trabajo del alumno: misión fuera de la pantalla (de getAnalisis) y pasos del maestro según su cuadrante.
 // Regla: nunca dar la respuesta al alumno, solo pistas. La evidencia va en papel, nunca en foto del niño.
+import { Icono } from "@/components/ui/Icono";
 import type { Analisis, Cuadrante } from "@/lib/tipos";
 
 type Reporte = Analisis["reportes"][number];
@@ -50,7 +51,7 @@ export default function PlanTrabajo({ nombre, cuadrante, reporte }: Props) {
             <p className="text-xs font-medium uppercase tracking-wide text-violet-700">
               Misión fuera de la pantalla · unos {MINUTOS_MISION} min
             </p>
-            <p className="mt-1 font-semibold text-violet-800">🎯 {reporte.mision.titulo}</p>
+            <p className="mt-1 font-semibold text-violet-800"><Icono nombre="flag" /> {reporte.mision.titulo}</p>
             <p className="mt-1">{reporte.mision.instrucciones}</p>
             <p className="mt-2 text-xs text-slate-600">Evidencia en papel: {evidenciaEnPapel(reporte.mision.evidencia)}</p>
           </div>

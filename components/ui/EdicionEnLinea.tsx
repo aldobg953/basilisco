@@ -1,5 +1,6 @@
 "use client";
 
+import { Icono } from "./Icono";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { cx } from "./cx";
 
@@ -63,7 +64,7 @@ export function EdicionEnLinea({
           ))}
         </dl>
         <span aria-live="polite" className="absolute top-2.5 right-12 text-xs font-medium text-lago-700">
-          {guardado && "Guardado ✓"}
+          {guardado && <>Guardado <Icono nombre="check" /></>}
         </span>
         <button
           ref={lapiz}
@@ -114,10 +115,10 @@ export function EdicionEnLinea({
       <div className="mt-3 flex items-center justify-end gap-2">
         <span className="mr-auto hidden text-xs text-granito-500 sm:inline">Esc para cancelar · Ctrl + Enter para guardar</span>
         <button type="button" onClick={cancelar} className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-[0.8125rem] font-medium text-granito-700 hover:bg-hueso-200">
-          <span aria-hidden="true">✕</span> Cancelar
+          <Icono nombre="close" /> Cancelar
         </button>
         <button type="submit" className="inline-flex h-8 items-center gap-1 rounded-full bg-rey-600 px-3.5 text-[0.8125rem] font-medium text-hueso-50 shadow-boton hover:bg-rey-700">
-          <span aria-hidden="true">✓</span> Listo
+          <Icono nombre="check" /> Listo
         </button>
       </div>
     </form>

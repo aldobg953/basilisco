@@ -1,3 +1,4 @@
+import { Icono } from "@/components/ui/Icono";
 import type { Metadata } from "next";
 import {
   Boton,
@@ -201,7 +202,7 @@ export default function Estilo() {
                         estado === "listo" ? "bg-lago-400 text-rey-950" : estado === "aquí" ? "bg-rey-600 text-hueso-50" : "ring-1 ring-hueso-400 text-granito-600"
                       }`}
                     >
-                      {estado === "listo" ? "✓" : k + 1}
+                      {estado === "listo" ? <Icono nombre="check" tamano={14} /> : k + 1}
                     </span>
                     <span className={estado === "aquí" ? "font-semibold" : estado === "listo" ? "text-granito-600" : ""}>{paso}</span>
                     {estado && (

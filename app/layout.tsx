@@ -1,12 +1,22 @@
+import { Icono } from "@/components/ui/Icono";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // Inter de Google Fonts (https://fonts.google.com/specimen/Inter). next/font la descarga al compilar
 // y la sirve desde la app: no depende de la red del lugar durante el demo.
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Material Symbols Rounded (Google Fonts, Apache 2.0) · Fill 0–1 · Weight 400 · Grade 0 · Optical size 24.
+// Servida desde la app. display "block" evita que se vea el nombre del ícono mientras carga.
+const iconos = localFont({
+  src: "./fonts/material-symbols-rounded.woff2",
+  variable: "--font-iconos",
+  display: "block",
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   title: "Sinapsis · Un gimnasio para la mente",
@@ -15,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-MX" className={`${inter.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="es-MX" className={`${inter.variable} ${geistMono.variable} ${iconos.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
         <header className="border-b border-slate-200 bg-white print:hidden">
           <nav className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
@@ -24,10 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="font-light">napsis</span>
             </Link>
             <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">Panel</Link>
-            <Link href="/clase" className="text-sm text-slate-600 hover:text-slate-900">🎙 Clase</Link>
-            <Link href="/revision" className="text-sm text-slate-600 hover:text-slate-900">📄 Revisión</Link>
-            <Link href="/grupo" className="text-sm text-slate-600 hover:text-slate-900">👥 Grupo</Link>
-            <Link href="/universidad" className="text-sm text-slate-600 hover:text-slate-900">🎓 Universidad</Link>
+            <Link href="/clase" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="mic" /> Clase</Link>
+            <Link href="/revision" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="document_scanner" /> Revisión</Link>
+            <Link href="/grupo" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="group" /> Grupo</Link>
+            <Link href="/universidad" className="text-sm text-slate-600 hover:text-slate-900"><Icono nombre="school" /> Universidad</Link>
             <span className="ml-auto text-xs text-slate-400">Un gimnasio para la mente</span>
           </nav>
         </header>

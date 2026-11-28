@@ -2,6 +2,7 @@
 // Módulo micrófono: grabar → /api/clase → guardar sesión con agregarSesion().
 // Graba a 16 kbps: Gemini baja el audio a 16 kbps de todos modos y así una clase larga cabe en la petición
 // (docs/investigacion/04 §4). El audio vive solo en memoria y se descarta al terminar.
+import { Icono } from "@/components/ui/Icono";
 import { useEffect, useRef, useState } from "react";
 import { agregarSesion } from "@/lib/almacen";
 import { ALUMNOS, nombreDe } from "@/lib/grupo";
@@ -103,7 +104,7 @@ export default function Clase() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">🎙 Escuchar la clase</h1>
+        <h1 className="text-3xl font-bold"><Icono nombre="mic" /> Escuchar la clase</h1>
         <p className="text-sm text-slate-500">
           El audio se procesa en memoria y se descarta. Sin huella de voz: un turno es de un alumno solo si dices su nombre
           (“A ver, Mateo…”).

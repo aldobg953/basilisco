@@ -6,6 +6,9 @@ Producto: **Sinapsis, un gimnasio para la mente.** El aula física (voz + papel)
 ## Regla #1 — palabra prohibida
 NUNCA escribas "AI", "IA" ni "inteligencia artificial" en código, UI, textos, commits, nombres de archivo ni prompts. Usa **"SI"** (Super Intelligence) o palabras neutras ("modelo", "motor"). Esto incluye nombres de variables y paquetes: no instales el paquete npm `ai` (Vercel); usa los SDK directos.
 
+## Regla #2 — cero emojis: íconos de Material Symbols
+NUNCA uses emojis en la UI, textos de botones, títulos ni copy. Usa siempre `<Icono nombre="..." />` de `@/components/ui` (Material Symbols **Rounded**, Fill 0 · Weight 400 · Grade 0 · Optical size 24; la fuente se sirve desde `app/fonts/`). Nombres en https://fonts.google.com/icons (p. ej. `mic`, `print`, `flag`, `check`, `photo_camera`, `school`). Usa `relleno` para estados activos y `etiqueta` si el ícono va solo, sin texto.
+
 ## Contrato (no lo rompas)
 - `lib/tipos.ts` es el contrato compartido (esquemas Zod = tipos + formato de salida de los modelos). Si necesitas cambiar un campo, avisa al equipo.
 - `lib/almacen.ts` guarda todo en localStorage (`agregarSesion`, `agregarRevisiones`, `getSesiones`, `getRevisiones`, `calcularMetricas`). Las páginas se comunican SOLO por aquí.

@@ -1,6 +1,7 @@
 "use client";
 // Fichas de entrenamiento: una hoja carta por alumno (docs/investigacion/14 §10.1).
 // Cara 1: la escribe el alumno. Cara 2: la escribe la maestra. Solo papel: nunca compara a un alumno con otro.
+import { Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, getRevisiones, getSesiones } from "@/lib/almacen";
@@ -134,7 +135,7 @@ export default function FichasPage() {
           onClick={() => window.print()}
           className="rounded-lg border border-slate-900 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-white"
         >
-          🖨 Imprimir fichas
+          <Icono nombre="print" /> Imprimir fichas
         </button>
         <div className="flex w-full flex-wrap gap-2">
           {TIPOS.map((t) => (
@@ -241,7 +242,7 @@ function FichaAlumno({
           <h2 className="font-semibold">Mi misión</h2>
           {reporte ? (
             <>
-              <p className="font-semibold">🎯 {reporte.mision.titulo}</p>
+              <p className="font-semibold"><Icono nombre="flag" /> {reporte.mision.titulo}</p>
               <p className="text-sm">{reporte.mision.instrucciones}</p>
             </>
           ) : (

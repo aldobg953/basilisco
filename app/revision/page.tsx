@@ -2,6 +2,7 @@
 // Módulo papel: fotos de las hojas → /api/revision → el maestro confirma → agregarRevisiones().
 // Las fotos se reducen en el navegador (lado largo 2,576 px, JPEG 0.8) y se mandan en lotes de 3
 // para no pasar los límites de la API ni de Vercel (docs/investigacion/04 §4).
+import { Icono } from "@/components/ui/Icono";
 import { useEffect, useMemo, useState } from "react";
 import { agregarRevisiones } from "@/lib/almacen";
 import { ALUMNOS, nombreDe } from "@/lib/grupo";
@@ -106,7 +107,7 @@ export default function Revision() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">📄 Revisar hojas en papel</h1>
+        <h1 className="text-3xl font-bold"><Icono nombre="document_scanner" /> Revisar hojas en papel</h1>
         <p className="text-sm text-slate-500">
           Toma foto de las hojas del grupo. Sinapsis lee la letra, cuenta aciertos y propone una <b>hipótesis</b> del tipo de
           error. Tú confirmas antes de guardar.
@@ -115,7 +116,7 @@ export default function Revision() {
 
       <div className="flex flex-wrap items-center gap-3">
         <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50">
-          📷 Tomar o elegir fotos
+          <Icono nombre="photo_camera" /> Tomar o elegir fotos
           <input
             type="file"
             accept="image/*"
@@ -217,7 +218,7 @@ export default function Revision() {
               disabled={guardado || sinNombre > 0}
               className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
             >
-              {guardado ? "✓ Guardado en el panel" : "Confirmar y guardar en el panel"}
+              {guardado ? <><Icono nombre="check" /> Guardado en el panel</> : "Confirmar y guardar en el panel"}
             </button>
             {sinNombre > 0 && <span className="text-sm text-amber-700">Asigna {sinNombre} hoja(s) sin nombre antes de guardar.</span>}
           </div>

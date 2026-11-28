@@ -1,5 +1,6 @@
 "use client";
 
+import { Icono } from "./Icono";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { cx } from "./cx";
 
@@ -90,7 +91,7 @@ export function BotonSubir({
                   foto ? "bg-lago-100 text-lago-800" : "bg-rey-50 text-rey-700 hover:bg-rey-100",
                 )}
               >
-                <span aria-hidden="true">{foto ? "✓" : "＋"}</span>
+                <Icono nombre={foto ? "check" : "add"} />
                 <span className="truncate">{foto ? foto.name : "Elegir foto"}</span>
               </label>
               <input

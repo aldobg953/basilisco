@@ -18,3 +18,4 @@ export { TabsPill, type Pestana } from "./TabsPill";
 export { MenuMas, type OpcionMenu } from "./MenuMas";
 export { BotonSubir } from "./BotonSubir";
 export { EdicionEnLinea, type CampoEditable } from "./EdicionEnLinea";
+export { Icono } from "./Icono";

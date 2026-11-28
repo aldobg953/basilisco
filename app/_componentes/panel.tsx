@@ -1,6 +1,7 @@
 "use client";
 // Piezas del panel del maestro: cruce voz × papel, "para mañana" y misiones editables.
 // Por defecto usan el grupo de primaria (lib/grupo); otra página puede pasar su grupo y su ruta base.
+import { Icono } from "@/components/ui/Icono";
 import Link from "next/link";
 import { useState } from "react";
 import { CUADRANTES, type Metricas } from "@/lib/almacen";
@@ -61,7 +62,7 @@ export function CuadranteCard({
               </span>
             </span>
             <span className="text-slate-600">
-              🎙 {m.intervenciones} · 📄 {m.desempenoPapel === null ? "sin hojas" : `${Math.round(m.desempenoPapel * 100)}%`}
+              <Icono nombre="mic" /> {m.intervenciones} · <Icono nombre="description" /> {m.desempenoPapel === null ? "sin hojas" : `${Math.round(m.desempenoPapel * 100)}%`}
             </span>
           </li>
         ))}
@@ -199,7 +200,7 @@ export function MisionCard({
         <>
           <p className="mt-1 text-sm text-slate-600">{r.diagnostico}</p>
           <div className="mt-3 rounded-lg bg-violet-50 p-3 text-sm">
-            <p className="font-semibold text-violet-800">🎯 {r.mision.titulo}</p>
+            <p className="font-semibold text-violet-800"><Icono nombre="flag" /> {r.mision.titulo}</p>
             <p className="mt-1">{r.mision.instrucciones}</p>
             <p className="mt-1 text-xs text-slate-500">Evidencia en papel: {evidenciaEnPapel(r.mision.evidencia)}</p>
           </div>
