@@ -2,19 +2,33 @@
 // Módulo micrófono: grabar → /api/clase → guardar sesión con agregarSesion().
 // Graba a 16 kbps: Gemini baja el audio a 16 kbps de todos modos y así una clase larga cabe en la petición
 // (docs/investigacion/04 §4). El audio vive solo en memoria y se descarta al terminar.
-import { Icono } from "@/components/ui/Icono";
+import { Boton, Cargando, FranjaMetricas, Icono, Insignia, Metrica, Skeleton, SkeletonTexto, type TonoInsignia } from "@/components/ui";
+import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
+import "./clase.css";
 import { agregarSesion } from "@/lib/almacen";
 import { ALUMNOS, nombreDe } from "@/lib/grupo";
 import type { SesionClase } from "@/lib/tipos";
 
 type Resultado = Omit<SesionClase, "id" | "fecha">;
 
-const CALIDAD: Record<string, string> = {
-  correcta: "bg-emerald-100 text-emerald-800",
-  parcial: "bg-amber-100 text-amber-800",
-  incorrecta: "bg-rose-100 text-rose-800",
+// Calidad de cada participación: tonos sobrios de la marca (azul, gris, ámbar), sin rosa.
+const CALIDAD: Record<string, { tono: TonoInsignia; icono: string; texto: string }> = {
+  correcta: { tono: "rey", icono: "check", texto: "Correcta" },
+  parcial: { tono: "neutro", icono: "contrast", texto: "Parcial" },
+  incorrecta: { tono: "rezago", icono: "close", texto: "Incorrecta" },
 };
+
+// Frases de coach mientras graba: recuerdan la buena práctica sin interrumpir la clase.
+const FRASES = [
+  "Escuchando. Tú da la clase, yo tomo nota.",
+  "Di el nombre antes de preguntar: “A ver, Mateo…”.",
+  "No hace falta hablarle al celular.",
+  "Las dudas del grupo también cuentan: deja que salgan.",
+];
+
+// Alturas fijas de la onda (pseudoaleatorias, como en el demo de marca).
+const BARRAS = Array.from({ length: 36 }, (_, i) => 0.3 + ((i * 37) % 62) / 100);
 // Plan B para el escenario: si no hay red o no hay llave de Gemini, el maestro carga esta clase de ejemplo
 // (datos ficticios, mismo grupo de lib/grupo.ts). Mateo y Valentina participan bien, como en el guion del demo.
 const CLASE_EJEMPLO: Resultado = {
@@ -39,7 +53,7 @@ const mensajeError = (m: string) =>
       ? "El audio es demasiado grande. Graba un clip más corto (1 a 3 minutos)."
       : m;
 
-const reloj = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const reloj = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function Clase() {
   const [grabando, setGrabando] = useState(false);
@@ -49,6 +63,20 @@ export default function Clase() {
   const grabadora = useRef<MediaRecorder | null>(null);
   const trozos = useRef<Blob[]>([]);
   const [segundos, setSegundos] = useState(0);
+  // La frase de coach cambia cada 6 s, derivada del cronómetro.
+  const frase = Math.floor(segundos / 6) % FRASES.length;
+
+  // Solo para capturas de revisión: /clase?vista=grabando|procesando|resultado. No toca el micrófono.
+  useEffect(() => {
+    const vista = new URLSearchParams(window.location.search).get("vista");
+    const t = setTimeout(() => {
+      if (vista === "grabando") setGrabando(true);
+      if (vista === "procesando") setProcesando(true);
+      if (vista === "resultado") setResultado(CLASE_EJEMPLO);
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
 
   useEffect(() => {
     if (!grabando) return;
@@ -101,72 +129,226 @@ export default function Clase() {
     }
   }
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold"><Icono nombre="mic" /> Escuchar la clase</h1>
-        <p className="text-sm text-slate-500">
-          El audio se procesa en memoria y se descarta. Sin huella de voz: un turno es de un alumno solo si dices su nombre
-          (“A ver, Mateo…”).
-        </p>
-      </div>
+  function usarEjemplo() {
+    setError(null);
+    setResultado(CLASE_EJEMPLO);
+    agregarSesion(CLASE_EJEMPLO);
+  }
 
-      <button
-        onClick={grabando ? detener : iniciar}
-        disabled={procesando}
-        className={`rounded-full px-8 py-4 text-lg font-semibold text-white disabled:opacity-50 ${grabando ? "animate-pulse bg-rose-600" : "bg-violet-600 hover:bg-violet-700"}`}
-      >
-        {procesando ? "Analizando la clase…" : grabando ? `■ Terminar clase · ${reloj(segundos)}` : "● Empezar clase"}
-      </button>
-      {grabando && segundos >= 180 && (
-        <p className="text-sm text-amber-700">Para el demo conviene un clip corto (1 a 3 minutos). Puedes terminar cuando quieras.</p>
+  return (
+    <div className="space-y-12">
+      <header className="max-w-2xl">
+        <h1 className="text-h2 font-light text-rey-950 md:text-[3.25rem] md:leading-[1.02] md:tracking-[-0.04em]">Escuchar la clase</h1>
+        <p className="mt-3 text-cuerpo text-granito-600">
+          Da una clase corta como siempre. Al terminar, aquí aparece lo que se vio, quién participó y qué dudas quedaron.
+        </p>
+      </header>
+
+      {procesando ? (
+        <Procesando />
+      ) : (
+        !resultado && (
+          <section className="space-y-4">
+            <div className="flex min-h-[26rem] flex-col items-center justify-center overflow-hidden rounded-[1.5rem] bg-hueso-50 px-6 py-16 text-center">
+              {grabando ? (
+                <>
+                  <div aria-hidden="true" className="clase-mic clase-vivo boton-plastico mt-4">
+                    <Icono nombre="mic" tamano={44} />
+                  </div>
+                  <p role="timer" aria-label="Tiempo de grabación" className="mt-10 text-[3.5rem] leading-none font-light tracking-[-0.04em] text-rey-950 tabular-nums">
+                    {reloj(segundos)}
+                  </p>
+                  <div aria-hidden="true" className="clase-onda mt-6">
+                    {BARRAS.map((h, i) => (
+                      <i key={i} style={{ "--i": i, "--h": h.toFixed(2) } as CSSProperties} />
+                    ))}
+                  </div>
+                  <p aria-live="polite" className="mt-6 min-h-12 max-w-sm text-cuerpo text-granito-600">
+                    <span key={frase} className="clase-frase block">
+                      {FRASES[frase]}
+                    </span>
+                  </p>
+                  {segundos >= 180 && (
+                    <p className="mt-1 max-w-sm text-[0.8125rem] text-granito-500">
+                      Para el demo conviene un clip corto (1 a 3 minutos). Puedes terminar cuando quieras.
+                    </p>
+                  )}
+                  <Boton onClick={detener} icono={<Icono nombre="stop" relleno />} className="mt-8 h-11 px-6">
+                    Terminar la clase
+                  </Boton>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={iniciar}
+                    aria-label="Empezar la clase"
+                    className="clase-mic boton-plastico focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rey-600"
+                  >
+                    <Icono nombre="mic" tamano={44} />
+                  </button>
+                  <p className="mt-8 text-h3 font-normal text-rey-950">Toca para empezar la clase</p>
+                  <p className="mt-2 text-chico text-granito-500">Basta con 1 a 3 minutos. Dilo como lo dirías al grupo.</p>
+                  <Boton variante="fantasma" tamano="chico" onClick={usarEjemplo} className="mt-8">
+                    Usar una clase de ejemplo (sin micrófono)
+                  </Boton>
+                </>
+              )}
+            </div>
+            <p className="flex items-start gap-2 text-[0.8125rem] text-granito-500">
+              <Icono nombre="lock" tamano={16} className="mt-px" />
+              El audio no se guarda. Sin huella de voz; los turnos se atribuyen por el nombre que dice la maestra.
+            </p>
+          </section>
+        )
       )}
 
-      <button
-        onClick={() => {
-          setError(null);
-          setResultado(CLASE_EJEMPLO);
-          agregarSesion(CLASE_EJEMPLO);
-        }}
-        disabled={grabando || procesando}
-        className="ml-3 text-sm text-slate-500 underline hover:text-slate-800 disabled:opacity-50"
-      >
-        Usar una clase de ejemplo (sin micrófono)
-      </button>
+      {error && (
+        <p role="alert" className="flex items-start gap-2.5 rounded-tarjeta bg-hueso-50 px-4 py-3 text-chico text-rey-950">
+          <Icono nombre="error" tamano={18} className="mt-px text-ambar-700" />
+          {error}
+        </p>
+      )}
 
-      {error && <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-800">{error}</p>}
+      {resultado && !procesando && <ResultadoClase resultado={resultado} onOtra={iniciar} />}
+    </div>
+  );
+}
 
-      {resultado && (
-        <div className="grid gap-4 md:grid-cols-2">
-          <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="font-semibold">Resumen</h2>
-            <p className="mt-1 text-sm">{resultado.resumen}</p>
-            <h2 className="mt-4 font-semibold">Participaciones</h2>
-            <ul className="mt-1 space-y-2 text-sm">
-              {resultado.participaciones.map((p, i) => (
-                <li key={i}>
-                  <b>{nombreDe(p.alumnoId)}</b>{" "}
-                  <span className={`rounded px-1.5 py-0.5 text-xs ${CALIDAD[p.calidad] ?? "bg-slate-100"}`}>{p.calidad}</span>{" "}
-                  <span className="text-xs text-slate-500">× {p.intervenciones}</span>
-                  <br />
-                  <span className="text-slate-600">“{p.evidencia}”</span>
-                </li>
-              ))}
-            </ul>
-            <Cobertura resultado={resultado} />
-            <h2 className="mt-4 font-semibold">Dudas del grupo</h2>
-            <ul className="mt-1 list-disc pl-5 text-sm">
-              {resultado.dudasGrupo.map((d, i) => (
-                <li key={i}>{d.texto}</li>
-              ))}
+function Procesando() {
+  return (
+    <Cargando texto="Leyendo la clase" className="space-y-10">
+      <p className="flex items-center gap-2 text-cuerpo text-granito-600">
+        <Icono nombre="progress_activity" className="animate-spin motion-reduce:animate-none" />
+        Leyendo la clase. Tarda unos segundos.
+      </p>
+      <div className="max-w-3xl space-y-3">
+        <Skeleton className="h-7 w-full" />
+        <Skeleton className="h-7 w-11/12" />
+        <Skeleton className="h-7 w-2/3" />
+      </div>
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-tarjeta border border-hueso-300 bg-hueso-300 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="space-y-3 bg-hueso-50 px-5 py-4">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-8 w-16" />
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div className="divide-y divide-hueso-300">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="space-y-2.5 py-4">
+              <Skeleton className="h-4 w-32" />
+              <SkeletonTexto lineas={2} />
+            </div>
+          ))}
+        </div>
+        <div className="rounded-tarjeta bg-hueso-50 p-6">
+          <SkeletonTexto lineas={7} />
+        </div>
+      </div>
+    </Cargando>
+  );
+}
+
+// Divide la transcripción en turnos "Quién: qué dijo" para alinearlos en dos columnas.
+function turnos(transcripcion: string) {
+  return transcripcion
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const m = l.match(/^([^:]{1,40}):\s*(.*)$/);
+      return m ? { quien: m[1], texto: m[2] } : { quien: "", texto: l };
+    });
+}
+
+function ResultadoClase({ resultado, onOtra }: { resultado: Resultado; onOtra: () => void }) {
+  return (
+    <div className="space-y-14">
+      <section className="max-w-3xl">
+        {resultado.temas.length > 0 && <p className="text-chico text-granito-500">{resultado.temas.join(", ")}</p>}
+        <p className="mt-3 text-[1.625rem] leading-[1.35] font-light tracking-[-0.02em] text-rey-950 md:text-[1.875rem]">
+          {resultado.resumen}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <Boton href="/" variante="secundario" tamano="chico">
+            Ver en el panel
+          </Boton>
+          <Boton variante="fantasma" tamano="chico" icono={<Icono nombre="mic" />} onClick={onOtra}>
+            Grabar otra clase
+          </Boton>
+        </div>
+      </section>
+
+      <Cobertura resultado={resultado} />
+
+      <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="space-y-12">
+          <section>
+            <h2 className="text-h3 font-normal text-rey-950">Participaciones</h2>
+            <ul className="mt-3 divide-y divide-hueso-300 border-y border-hueso-300">
+              {resultado.participaciones.map((p, i) => {
+                const c = CALIDAD[p.calidad];
+                return (
+                  <li key={i} className="py-4">
+                    <div className="flex items-center gap-3">
+                      <span className="font-medium text-rey-950">{nombreDe(p.alumnoId)}</span>
+                      {c ? (
+                        <Insignia tono={c.tono} icono={<Icono nombre={c.icono} tamano={14} />}>
+                          {c.texto}
+                        </Insignia>
+                      ) : (
+                        <Insignia>{p.calidad}</Insignia>
+                      )}
+                      <span className="ml-auto text-[0.8125rem] text-granito-500 tabular-nums">
+                        {p.intervenciones} {p.intervenciones === 1 ? "turno" : "turnos"}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-chico text-granito-600">“{p.evidencia}”</p>
+                  </li>
+                );
+              })}
             </ul>
           </section>
-          <section className="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 className="font-semibold">Transcripción</h2>
-            <pre className="mt-1 whitespace-pre-wrap font-sans text-sm text-slate-700">{resultado.transcripcion}</pre>
+
+          <section>
+            <h2 className="text-h3 font-normal text-rey-950">Dudas del grupo</h2>
+            {resultado.dudasGrupo.length > 0 ? (
+              <ul className="mt-3 divide-y divide-hueso-300 border-y border-hueso-300">
+                {resultado.dudasGrupo.map((d, i) => (
+                  <li key={i} className="flex items-start gap-3 py-3.5 text-chico text-rey-950">
+                    <Icono nombre="help" tamano={18} className="mt-px text-granito-400" />
+                    <span>
+                      {d.texto}
+                      {d.tema && <span className="mt-0.5 block text-[0.8125rem] text-granito-500">{d.tema}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-chico text-granito-500">No quedaron dudas dichas en voz alta.</p>
+            )}
           </section>
         </div>
-      )}
+
+        <section>
+          <h2 className="text-h3 font-normal text-rey-950">Transcripción</h2>
+          <div className="mt-3 rounded-tarjeta bg-hueso-50 p-6">
+            <dl className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-3 text-chico">
+              {turnos(resultado.transcripcion).map((t, i) => (
+                <div key={i} className="contents">
+                  <dt className={t.quien === "Maestra" || t.quien === "Maestro" ? "font-semibold text-rey-950" : "text-granito-500"}>
+                    {t.quien && `${t.quien}:`}
+                  </dt>
+                  <dd className="text-granito-700">{t.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
@@ -177,11 +359,21 @@ function Cobertura({ resultado }: { resultado: Resultado }) {
   const conVoz = new Set(resultado.participaciones.map((p) => p.alumnoId).filter((id) => ALUMNOS.some((a) => a.id === id)));
   const sinNombre = (resultado.transcripcion.match(/Alumno sin identificar:/g) ?? []).length;
   const faltan = ALUMNOS.filter((a) => !conVoz.has(a.id)).map((a) => a.nombre);
+  const turnosAlumnos = resultado.participaciones.reduce((n, p) => n + p.intervenciones, 0);
   return (
-    <p className="mt-3 rounded-lg bg-slate-50 p-2 text-xs text-slate-600">
-      Le diste la palabra a {conVoz.size} de {ALUMNOS.length} alumnos
-      {faltan.length > 0 && ` (faltó: ${faltan.join(", ")})`}.
-      {sinNombre > 0 && ` ${sinNombre} turno(s) quedaron sin nombre: di el nombre antes de preguntar.`}
-    </p>
+    <section>
+      <FranjaMetricas titulo="Cobertura de la palabra">
+        <Metrica etiqueta="Alumnos con la palabra" valor={conVoz.size} de={ALUMNOS.length} ayuda="Alumnos del grupo a quienes se nombró y respondieron en la grabación." />
+        <Metrica etiqueta="Turnos de alumnos" valor={turnosAlumnos} ayuda="Suma de intervenciones atribuidas por nombre." />
+        <Metrica etiqueta="Turnos sin nombre" valor={sinNombre} ayuda="Líneas marcadas como “Alumno sin identificar” en la transcripción." />
+        <Metrica etiqueta="Dudas del grupo" valor={resultado.dudasGrupo.length} ayuda="Preguntas o confusiones que el grupo dijo en voz alta." />
+      </FranjaMetricas>
+      {(faltan.length > 0 || sinNombre > 0) && (
+        <p className="mt-3 text-chico text-granito-600">
+          {faltan.length > 0 && `Faltó darle la palabra a ${faltan.join(", ")}.`}
+          {sinNombre > 0 && ` ${sinNombre === 1 ? "Un turno quedó" : `${sinNombre} turnos quedaron`} sin nombre: di el nombre antes de preguntar.`}
+        </p>
+      )}
+    </section>
   );
 }
