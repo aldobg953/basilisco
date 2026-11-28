@@ -2,7 +2,8 @@ export { Boton, clasesBoton, type BotonProps, type VarianteBoton } from "./Boton
 export { Tarjeta, TarjetaEncabezado } from "./Tarjeta";
 export { EncabezadoSeccion } from "./EncabezadoSeccion";
 export { Metrica, FranjaMetricas, type Delta } from "./Metrica";
-export { Insignia, FichaAlumno, type TonoInsignia } from "./Insignia";
+export { Insignia, FichaAlumno, TONO_CUADRANTE, type TonoInsignia } from "./Insignia";
+export { GlifoCuadrante } from "./GlifoCuadrante";
 export { Skeleton, SkeletonTexto, Cargando } from "./Skeleton";
 export { EstadoVacio } from "./EstadoVacio";
 export { Trama } from "./Trama";

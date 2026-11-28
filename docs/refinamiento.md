@@ -46,12 +46,12 @@ La marca no cambia (azul rey sobre hueso, chispa lago, Inter 300, trama y sierra
 ## 7. Controles nuevos
 - **Pestañas en píldora** con indicador que se desliza: `<TabsPill>`. La variante `flotante` es la tab bar oscura para móvil. Ref.: `img/calendar-admin.jpg`, `img/credit-card-app.jpg`.
 - **Botón que se vuelve campo:** `<BotonSubir>` ("Subir foto de la misión" → foto + nota + Enviar, con rebote `ease-rebote`). Ref.: `frames/notify-me-bouncy.jpg`.
-- **Chips de estado** (`<Insignia tono punto>`): Borrador / En revisión / Firmado. Ref.: `img/calendar-admin.jpg`.
+- **Chips sin borde ni punto:** solo relleno (`<Insignia tono="lago">Firmado</Insignia>`). `border border-… px-2 rounded` → `<Insignia>`. Ref.: `img/calendar-admin.jpg`.
 
 ## 8. Iconografía
 - SVG de trazo de 1.5 px a 16 px y `currentColor`. `[&_svg]:size-4` ya viene en `<Boton>`.
 - **Quita los emojis de la navegación** (🎙 📄): rompen el grabado. Úsalos solo en el copy de una misión (🍕), nunca como ícono de UI.
-- Glifos de cuadrante ▲ ◐ ◇ ■: toma siempre `CUADRANTES[q].glifo` de `components/ui/cuadrantes.ts`.
+- **Estilo de alumno = ícono propio:** `<GlifoCuadrante cuadrante={q}>` (cumbre con chispa, mitad puntos y mitad renglones, rombo con voz y papel roto, cuadro achurado con mirilla). En chip: `<Insignia cuadrante={q}>`. En Word e impresión sigue el texto ▲ ◐ ◇ ■ (`CUADRANTES[q].glifo`).
 
 ## 9. Microcopy de coach
 - Sobre el alumno, no sobre el sistema. `"Error al procesar"` → `"No pude leer esta hoja. ¿Le tomas otra foto con más luz?"`.

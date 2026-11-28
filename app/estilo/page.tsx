@@ -9,6 +9,7 @@ import {
   EstadoVacio,
   FichaAlumno,
   FranjaMetricas,
+  GlifoCuadrante,
   Insignia,
   Metrica,
   Progreso,
@@ -40,6 +41,13 @@ const Descarga = () => (
 );
 
 // Cuadrícula Voz × Papel: arriba mucha voz, abajo poca; izquierda papel flojo, derecha papel firme.
+const TILE: Record<Cuadrante, string> = {
+  domina: "bg-rey-600 text-hueso-50",
+  "callado-bien": "bg-lago-100 text-lago-800",
+  "parece-que-entiende": "bg-hueso-200 text-granito-700",
+  "rezago-oculto": "bg-ambar-100 text-ambar-800",
+};
+
 const MATRIZ: Array<{ q: Cuadrante; alumnos: string[] }> = [
   { q: "parece-que-entiende", alumnos: ["Valentina"] },
   { q: "domina", alumnos: ["Sofía", "Camila"] },
@@ -141,7 +149,7 @@ export default function Estilo() {
                           </span>
                         )}
                         <p className={`flex items-center gap-2 text-[0.9375rem] font-semibold ${c.titulo}`}>
-                          <span aria-hidden="true">{c.glifo}</span>
+                          <GlifoCuadrante cuadrante={q} tamano={18} />
                           {c.etiqueta}
                         </p>
                         <p className="mt-1 text-[0.8125rem] leading-snug opacity-90">{c.coach}</p>
@@ -267,29 +275,32 @@ export default function Estilo() {
           <Muestra titulo="Insignia y ficha" archivo="Insignia.tsx">
             <div className="flex flex-wrap items-center gap-2">
               <Insignia>Borrador</Insignia>
-              <Insignia tono="rey" punto>
-                En revisión
-              </Insignia>
-              <Insignia tono="lago" punto>
-                Firmado
-              </Insignia>
-              <Insignia tono="rezago" glifo="■">
-                Rezago oculto
-              </Insignia>
+              <Insignia tono="rey">En revisión</Insignia>
+              <Insignia tono="lago">Firmado</Insignia>
               <Insignia tono="solido" mayusculas>
                 Voz × Papel
               </Insignia>
-              <Insignia tono="contorno" mayusculas>
+              <Insignia tono="rey" mayusculas>
                 Esta semana
               </Insignia>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {(Object.keys(CUADRANTES) as Cuadrante[]).map((q) => (
-                <Insignia key={q} tono={q === "rezago-oculto" ? "rezago" : q === "domina" ? "rey" : q === "callado-bien" ? "lago" : "neutro"} glifo={CUADRANTES[q].glifo}>
+                <Insignia key={q} cuadrante={q}>
                   {CUADRANTES[q].corto}
                 </Insignia>
               ))}
             </div>
+            <ul className="mt-5 grid grid-cols-4 gap-2" aria-label="Íconos de estilo de alumno">
+              {(Object.keys(CUADRANTES) as Cuadrante[]).map((q) => (
+                <li key={q} className="flex flex-col items-center gap-2 text-center">
+                  <span className={`grid size-16 place-items-center rounded-tarjeta ${TILE[q]}`}>
+                    <GlifoCuadrante cuadrante={q} tamano={36} />
+                  </span>
+                  <span className="text-[0.6875rem] leading-tight text-granito-600">{CUADRANTES[q].etiqueta}</span>
+                </li>
+              ))}
+            </ul>
             <div className="mt-3 flex flex-wrap gap-2">
               <FichaAlumno nombre="Sofía" />
               <FichaAlumno nombre="Mateo" tono="lago" />
