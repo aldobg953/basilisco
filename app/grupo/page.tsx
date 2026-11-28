@@ -170,7 +170,7 @@ function Contenido() {
                   {alumnos.length === 0 ? (
                     <p className="text-granito-400">Nadie por ahora</p>
                   ) : cte ? (
-                    <p className="text-granito-600">{alumnos.length} alumnos</p>
+                    <p className="text-granito-600">{alumnos.length} {alumnos.length === 1 ? "alumno" : "alumnos"}</p>
                   ) : (
                     <NombresLista alumnos={alumnos} />
                   )}
@@ -195,7 +195,7 @@ function Contenido() {
                     <Insignia icono={<Icono nombre="help" tamano={14} />}>Por confirmar</Insignia>
                   </div>
                   <p className="text-sm text-granito-500 tabular-nums">
-                    {e.veces} veces, afecta a {e.alumnos.length} alumnos
+                    {e.veces} {e.veces === 1 ? "vez" : "veces"}, afecta a {e.alumnos.length} {e.alumnos.length === 1 ? "alumno" : "alumnos"}
                   </p>
                 </div>
                 {!cte && (
@@ -312,7 +312,7 @@ function Contenido() {
                               ? `${MENOS}${Math.abs(redondear(f.difVsGrupo))} pts bajo el promedio`
                               : "en el promedio"}
                       </td>
-                      <td className="py-3 text-right tabular-nums text-granito-600">{f.intervenciones} intervenciones</td>
+                      <td className="py-3 text-right tabular-nums text-granito-600">{f.intervenciones} {f.intervenciones === 1 ? "intervención" : "intervenciones"}</td>
                       <td className="py-3 text-right">
                         <Link href={`/alumno/${f.id}`} aria-label={`Abrir la ficha de ${f.nombre}`}>
                           <Icono nombre="chevron_right" className="text-granito-400 transition-colors group-hover:text-rey-950" />
