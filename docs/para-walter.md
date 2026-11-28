@@ -6,7 +6,7 @@ Regla del equipo: el menor código posible y reutilizar lo que ya existe. Las re
 
 ## Para el demo de hoy
 
-1. **Prompt de misiones** (`app/api/analisis/route.ts`):
+1. ✅ `3a95a15` **Prompt de misiones** (`app/api/analisis/route.ts`):
    - La evidencia va **en papel** (dibujo, tabla, receta), **nunca en foto del niño**. Hoy pide "que se pueda comprobar con una foto" (línea 16).
    - Duración de unos 15 minutos. Materiales que hay en cualquier casa y nada que cueste dinero.
    - No le da la respuesta al alumno.
@@ -14,7 +14,7 @@ Regla del equipo: el menor código posible y reutilizar lo que ya existe. Las re
    - Cuando encaje, conecta con un oficio de Chihuahua. Las 5 líneas propuestas están en `investigacion/11` §5.
    - Quita la línea 19, que escribe las siglas prohibidas para prohibirlas. Basta con "di SI".
    - Mientras tanto, el front cambia "foto" por "dibuja o escribe en el recuadro" en pantalla, pero el Word sale tal cual.
-2. **`max_tokens: 16000`** en `lib/claude.ts`: con 30 o 40 alumnos el análisis llega a 12,500–15,500 tokens y se puede cortar (`investigacion/10` §4). Súbelo.
+2. ✅ `4ec72d6` (ya estaba en main) **`max_tokens: 16000`** en `lib/claude.ts`: con 30 o 40 alumnos el análisis llega a 12,500–15,500 tokens y se puede cortar (`investigacion/10` §4). Súbelo.
 3. **Llave de Gemini**: sin `GEMINI_API_KEY`, `/api/clase` falla con "Could not load the default credentials". El front ya muestra un mensaje claro y tiene la "clase de ejemplo" como plan B. Para grabar en vivo hace falta la llave en `.env.local`.
 
 3b. **Llaves en Vercel (URL de demo: https://sinapsis-green.vercel.app, proyecto `sinapsis` en la cuenta de Jorge)**: hoy no tiene `ANTHROPIC_API_KEY` ni `GEMINI_API_KEY`. Las pantallas y el Word funcionan con los datos demo, pero `/api/revision`, `/api/clase` y `/api/analisis` fallan. Pásale las llaves a Jorge para que las cargue (`vercel env add … production`) y se redespliega.
