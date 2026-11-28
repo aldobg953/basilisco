@@ -37,6 +37,14 @@ const mensajeError = (m: string) =>
       ? "Las fotos pesan demasiado. Manda menos hojas a la vez."
       : m;
 
+// Plan B sin llave de modelo: hojas ficticias del mismo grupo (lib/grupo.ts). Pasan por la misma confirmación
+// del maestro. Mateo trae dos hojas buenas y Camila una con errores, como en el guion del demo.
+const HOJAS_EJEMPLO: Resultado[] = [
+  { alumnoId: "mateo", tema: "Fracciones: medios, cuartos y octavos", aciertos: 9, total: 10, errores: [{ tipo: "Comparación", descripcion: "En un ejercicio dijo que 3/8 es mayor que 3/4." }] },
+  { alumnoId: "mateo", tema: "Fracciones: medios, cuartos y octavos", aciertos: 10, total: 10, errores: [] },
+  { alumnoId: "camila", tema: "Fracciones: medios, cuartos y octavos", aciertos: 4, total: 10, errores: [{ tipo: "Lectura", descripcion: "Invierte numerador y denominador (escribe 4/1 por 1/4)." }, { tipo: "Comparación", descripcion: "Elige la fracción con el número más grande abajo." }] },
+];
+
 const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
 
 export default function Revision() {
@@ -123,6 +131,17 @@ export default function Revision() {
           className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
         >
           {progreso ?? `Revisar ${archivos.length || ""} hoja(s)`}
+        </button>
+        <button
+          onClick={() => {
+            setError(null);
+            setGuardado(false);
+            setResultado(HOJAS_EJEMPLO);
+          }}
+          disabled={!!progreso}
+          className="text-sm text-slate-500 underline hover:text-slate-800 disabled:opacity-50"
+        >
+          Usar hojas de ejemplo (sin cámara)
         </button>
         {archivos.length > 0 && (
           <span className="text-xs text-slate-500">

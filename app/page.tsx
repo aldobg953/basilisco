@@ -51,11 +51,16 @@ export default function Panel() {
     setError(null);
     try {
       const r = await fetch("/api/analisis", { method: "POST", body: JSON.stringify({ sesiones, revisiones }) });
-      const json = await r.json();
-      if (!r.ok) throw new Error(json.error);
+      const json = await r.json().catch(() => ({ error: `Error ${r.status}` }));
+      if (!r.ok) throw new Error(json.error ?? `Error ${r.status}`);
       guardarAnalisis(json);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      const m = e instanceof Error ? e.message : String(e);
+      setError(
+        /api key|API_KEY|authentication|401/i.test(m)
+          ? "Sin llave de modelo no se puede generar un diagnóstico nuevo. Abajo sigue el diagnóstico de ejemplo; puedes editarlo, imprimirlo y bajar el Word."
+          : m,
+      );
     } finally {
       setCargando(false);
     }
