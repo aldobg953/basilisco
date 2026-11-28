@@ -19,13 +19,15 @@ const BOLETO = "flex min-h-[12cm] break-inside-avoid flex-col gap-3 border-b-2 b
 const LETRAS = ["A", "B", "C", "D"];
 
 // Tipos de hoja del selector. Contenido de ejemplo sobre el tema actual; la clave de respuestas nunca se imprime.
-type TipoHoja = "semanal" | "boleto" | "rondas" | "practica";
+type TipoHoja = "semanal" | "boleto" | "rondas" | "practica" | "familia";
 const TIPOS: { id: TipoHoja; etiqueta: string }[] = [
   { id: "semanal", etiqueta: "Ficha semanal" },
   { id: "boleto", etiqueta: "Boleto de salida" },
   { id: "rondas", etiqueta: "Dos rondas" },
   { id: "practica", etiqueta: "Práctica a la medida" },
+  { id: "familia", etiqueta: "Hoja para la familia" },
 ];
+const MINUTOS_MISION = 15; // Convención de AGENTS.md: misión de unos 15 minutos.
 const BOLETO_PREGUNTAS = [
   "Dibuja un círculo y píntale 1/4.",
   "¿Cuál es más grande, 1/2 o 1/4? Dibuja y explica.",
@@ -165,6 +167,11 @@ export default function FichasPage() {
         ALUMNOS.map((a, i) => <BoletoSalida key={a.id} a={a} cortaPagina={i % 2 === 1} />)}
       {listo && tipo === "rondas" && ALUMNOS.map((a) => <HojaRondas key={a.id} a={a} />)}
       {listo && tipo === "practica" && ALUMNOS.map((a) => <PracticaMedida key={a.id} a={a} revisiones={revisiones} />)}
+      {listo &&
+        tipo === "familia" &&
+        ALUMNOS.map((a) => (
+          <HojaFamilia key={a.id} a={a} reporte={analisis?.reportes.find((r) => r.alumnoId === a.id)} />
+        ))}
     </div>
   );
 }
@@ -391,6 +398,78 @@ function HojaRondas({ a }: { a: Alumno }) {
       <footer className="mt-auto border-t border-black pt-2 text-xs">
         Tu maestra lo usa para ver cómo piensas, no es calificación.
       </footer>
+    </section>
+  );
+}
+
+// Hoja para la familia: una carta por alumno con la misión de la semana. Sin calificación, sin fotos del niño o la niña.
+function ListaFamilia({ titulo, items }: { titulo: string; items: string[] }) {
+  return (
+    <div className="space-y-2">
+      <p className="font-semibold">{titulo}</p>
+      <ul className="list-disc space-y-1 pl-6">
+        {items.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function HojaFamilia({ a, reporte }: { a: Alumno; reporte: Analisis["reportes"][number] | undefined }) {
+  return (
+    <section className={HOJA}>
+      <Encabezado titulo={`Carta para la familia de ${a.nombre}`} derecha={fechaHoy()} />
+
+      <div className="space-y-3">
+        <p>Estimada familia:</p>
+        <p>{`Esta semana ${a.nombre} trae una misión para hacer fuera de la pantalla, con lo que le gusta (${a.intereses.join(" y ")}). Es una actividad para hacer en casa, en la calle o en el patio.`}</p>
+      </div>
+
+      <div className="space-y-2">
+        <h2 className="font-semibold">La misión de {a.nombre}</h2>
+        {reporte ? (
+          <>
+            <p className="font-semibold">
+              <Icono nombre="flag" /> {reporte.mision.titulo}
+            </p>
+            <p>{reporte.mision.instrucciones}</p>
+          </>
+        ) : (
+          <p>La maestra les avisará la misión de esta semana.</p>
+        )}
+        <p>
+          <Icono nombre="timer" /> Toma unos {MINUTOS_MISION} minutos.
+        </p>
+      </div>
+
+      <ListaFamilia
+        titulo="Lo que sí pueden hacer"
+        items={[
+          "Preguntarle “¿cómo lo resolviste?” y escuchar su respuesta.",
+          "Si la misión es de un oficio, ser la persona adulta a la que el niño o la niña entrevista.",
+          "Dejar que se equivoque y lo intente otra vez.",
+        ]}
+      />
+
+      <ListaFamilia
+        titulo="Lo que no hace falta (ni conviene) hacer"
+        items={[
+          "No calificarla.",
+          "No darle la respuesta. Si se atora, una pista o un ejemplo parecido.",
+          "No tomarle fotos al niño o a la niña. La evidencia es en papel.",
+        ]}
+      />
+
+      <div className="space-y-2">
+        <p>{a.nombre} trae la hoja a clase.</p>
+        <p>La maestra también se las manda por WhatsApp.</p>
+      </div>
+
+      <div className="mt-auto space-y-3">
+        <p>{MAESTRA}</p>
+        <p>Firma: ____________________</p>
+      </div>
     </section>
   );
 }
