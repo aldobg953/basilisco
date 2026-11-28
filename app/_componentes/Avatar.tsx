@@ -1,5 +1,6 @@
 "use client";
 // Avatar del alumno: su obra (public/misiones/<id>.jpg) en círculo; si no hay obra, su inicial.
+import Image from "next/image";
 import { useState } from "react";
 
 export function Avatar({ id, nombre, tamano = 28 }: { id: string; nombre: string; tamano?: number }) {
@@ -13,8 +14,7 @@ export function Avatar({ id, nombre, tamano = 28 }: { id: string; nombre: string
       {falla ? (
         nombre.slice(0, 1)
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={`/misiones/${id}.jpg`} alt="" onError={() => setFalla(true)} className="h-full w-full object-cover" />
+        <Image src={`/misiones/${id}.jpg`} alt="" width={tamano} height={tamano} quality={85} onError={() => setFalla(true)} className="h-full w-full object-cover" />
       )}
     </span>
   );

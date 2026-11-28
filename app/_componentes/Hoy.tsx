@@ -1,6 +1,7 @@
 "use client";
 // "Hoy": lo primero que ve la maestra. Tres cosas que hacer, con quién y un solo botón cada una.
 // Reemplaza en el panel a "Para mañana": la misma información, menos texto y con jerarquía.
+import Image from "next/image";
 import Link from "next/link";
 import { Icono } from "@/components/ui/Icono";
 import type { Metricas } from "@/lib/almacen";
@@ -40,8 +41,7 @@ export function Hoy({
     <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
       {/* 1 · Lo urgente: la tarjeta con más peso visual */}
       <div className="relative flex min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-6 text-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/cuadrantes/rezago-oculto.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src="/cuadrantes/rezago-oculto.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" quality={85} fetchPriority="high" loading="eager" className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_10_4/0.92)_0%,rgb(20_10_4/0.65)_45%,rgb(20_10_4/0.15)_100%)]" />
         <div className="relative">
           <p className="flex items-center gap-1.5 text-[0.8125rem] text-white/80">

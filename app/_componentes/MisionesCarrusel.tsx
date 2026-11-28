@@ -1,6 +1,7 @@
 "use client";
 // Carrusel de misiones por interés, estilo ElevenLabs: un mosaico de imagen por alumno con su misión encima.
 // Obras mexicanas y de dominio público, en tres tonos de la marca. Créditos: public/misiones/CREDITOS.md.
+import Image from "next/image";
 import { Icono } from "@/components/ui/Icono";
 import { ALUMNOS } from "@/lib/grupo";
 import type { Analisis } from "@/lib/tipos";
@@ -38,10 +39,12 @@ export function MisionesCarrusel({
             } ${seleccion === r.alumnoId ? "outline-2 outline-rey-600 outline" : ""}`}
           >
             {obra && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={obra.img}
                 alt=""
+                fill
+                sizes="224px"
+                quality={85}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             )}

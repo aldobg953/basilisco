@@ -2,6 +2,7 @@
 // Espejo privado del grupo para el maestro: resumen, distribución por cuadrante, errores y cada alumno frente al promedio.
 // Todo se ordena alfabéticamente y los números se leen contra el promedio del grupo, nunca contra otros alumnos.
 import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -140,8 +141,7 @@ function Contenido() {
             return (
               <div key={c} className="space-y-3">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-hueso-200">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/cuadrantes/${c}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                  <Image src={`/cuadrantes/${c}.jpg`} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" quality={85} className="absolute inset-0 h-full w-full object-cover" />
                   <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.88)_0%,rgb(6_10_30/0.6)_40%,rgb(6_10_30/0.1)_72%,transparent_100%)]" />
                   <span className="absolute top-3 right-3 grid min-w-11 place-items-center rounded-full bg-black/55 px-3 py-1.5 text-[1.375rem] leading-none font-medium tracking-[-0.02em] text-white tabular-nums ring-1 ring-white/15">
                     {alumnos.length}
@@ -275,8 +275,7 @@ function Contenido() {
                     <tr key={f.id} className="group border-b border-hueso-300 transition-colors hover:bg-hueso-50">
                       <td className="py-3 pr-4">
                         <Link href={`/alumno/${f.id}`} className="flex items-center gap-3">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={`/misiones/${f.id}.jpg`} alt="" className="size-10 shrink-0 rounded-full bg-hueso-200 object-cover" />
+                          <Image src={`/misiones/${f.id}.jpg`} alt="" width={40} height={40} quality={85} className="size-10 shrink-0 rounded-full bg-hueso-200 object-cover" />
                           <span className="min-w-0">
                             <span className="block font-medium text-rey-950">{f.nombre}</span>
                             <span className="block truncate text-[0.8125rem] text-granito-500">{alumno?.intereses.join(", ")}</span>

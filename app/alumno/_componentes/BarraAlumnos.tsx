@@ -1,5 +1,6 @@
 "use client";
 // Barra con los 5 alumnos en orden alfabético. Sin puntajes ni cuadrante. En móvil se despliega con un botón.
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Icono } from "@/components/ui";
@@ -33,8 +34,7 @@ export default function BarraAlumnos({ actualId }: { actualId: string }) {
                   actual ? "bg-hueso-200 font-medium text-rey-950" : "text-granito-600 hover:bg-hueso-50 hover:text-rey-950"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/misiones/${a.id}.jpg`} alt="" className="size-6 shrink-0 rounded-full object-cover" />
+                <Image src={`/misiones/${a.id}.jpg`} alt="" width={24} height={24} quality={85} className="size-6 shrink-0 rounded-full object-cover" />
                 {a.nombre}
               </Link>
             </li>

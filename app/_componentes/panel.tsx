@@ -1,6 +1,7 @@
 "use client";
 // Piezas del panel del maestro: cruce voz × papel, "para mañana" y misiones editables.
 // Por defecto usan el grupo de primaria (lib/grupo); otra página puede pasar su grupo y su ruta base.
+import Image from "next/image";
 import { Icono } from "@/components/ui/Icono";
 import { clasesBoton } from "@/components/ui/Boton";
 import Link from "next/link";
@@ -49,8 +50,7 @@ export function CuadranteCard({
   return (
     <div className="overflow-hidden rounded-tarjeta bg-hueso-50">
       <div className="relative h-28 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/cuadrantes/${c}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={`/cuadrantes/${c}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" quality={85} className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.88)_0%,rgb(6_10_30/0.5)_50%,rgb(6_10_30/0.1)_100%)]" />
         <span className="absolute inset-x-4 bottom-3 text-white">
           <span className="block text-[0.9375rem] font-medium">{info.titulo}</span>

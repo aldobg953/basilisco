@@ -1,6 +1,7 @@
 "use client";
 // Panel del profesor universitario: el mismo cruce voz × papel del panel de primaria, sobre datos ficticios fijos.
 import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Icono } from "@/components/ui";
@@ -66,16 +67,19 @@ export default function PanelUniversidad() {
       />
 
       <section aria-label="Secciones" className="grid gap-6 md:grid-cols-3">
-        {SECCIONES.map((s) => (
+        {SECCIONES.map((s, i) => (
           <Link
             key={s.href}
             href={s.href}
             className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-hueso-200 md:aspect-[3/4]"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={s.img}
               alt=""
+              fill
+              sizes="(min-width: 768px) 560px, 620px"
+              quality={85}
+              {...(i === 0 ? { fetchPriority: "high" as const, loading: "eager" as const } : null)}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
             <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.9)_0%,rgb(6_10_30/0.62)_42%,rgb(6_10_30/0.08)_75%,transparent_100%)]" />
