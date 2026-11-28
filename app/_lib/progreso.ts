@@ -96,3 +96,66 @@ export function turnosSinIdentificar(sesiones: SesionClase[]) {
 }
 
 export const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
+
+// ---- Métricas de progreso contra sí mismo (docs/investigacion/14 §10.2) ----
+// Umbrales (est.): con total = 10, un ejercicio vale 0.1; 0.2 es el mínimo para llamar "marca nueva".
+const UMBRAL = 0.2;
+const EPS = 1e-9;
+export const SIN_COMPARAR = "Aún no hay con qué comparar";
+
+/** Ventana de los últimos N días, contados desde el registro más reciente (mismo criterio que el panel). */
+export function recientes(sesiones: SesionClase[], revisiones: RevisionPapel[], dias = 7) {
+  const fechas = [...sesiones, ...revisiones].map((x) => Date.parse(x.fecha)).filter((n) => !Number.isNaN(n));
+  if (!fechas.length) return { sesiones, revisiones, desde: null as string | null };
+  const corte = Math.max(...fechas) - dias * 24 * 3600 * 1000;
+  const dentro = (x: { fecha: string }) => Date.parse(x.fecha) > corte;
+  return {
+    sesiones: sesiones.filter(dentro),
+    revisiones: revisiones.filter(dentro),
+    desde: new Date(corte).toLocaleDateString("es-MX", { day: "numeric", month: "long" }),
+  };
+}
+
+export type EtiquetaMarca = "nueva mejor marca" | "a la par" | "semana pesada";
+
+/** M1 · Mi marca: última hoja contra su mejor marca previa. null si hay menos de 2 hojas. */
+export function miMarca(linea: PuntoProgreso[]) {
+  const ps = linea.map((p) => p.papel).filter((v): v is number => v !== null);
+  if (ps.length < 2) return null;
+  const actual = ps[ps.length - 1];
+  const marcaPrevia = Math.max(...ps.slice(0, -1));
+  const avance = actual - marcaPrevia;
+  const etiqueta: EtiquetaMarca =
+    avance >= UMBRAL - EPS ? "nueva mejor marca" : avance <= -UMBRAL + EPS ? "semana pesada" : "a la par";
+  return { actual, marcaPrevia, avance, desdeInicio: actual - ps[0], etiqueta };
+}
+
+export type EstadoError = "persistente" | "superado" | "nuevo";
+
+/** M2 · Errores que se van: con las últimas 3 hojas (por día), cada tipo de error queda persistente, superado o nuevo. */
+export function erroresQueSeVan(alumnoId: string, revisiones: RevisionPapel[]) {
+  const porDia = new Map<string, Set<string>>();
+  for (const r of revisiones.filter((r) => r.alumnoId === alumnoId && r.total > 0)) {
+    const s = porDia.get(dia(r.fecha)) ?? new Set<string>();
+    r.errores.forEach((e) => s.add(e.tipo));
+    porDia.set(dia(r.fecha), s);
+  }
+  const hojas = [...porDia.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-3).map(([, s]) => s);
+  if (hojas.length < 2) return null;
+  const ultima = hojas[hojas.length - 1];
+  const previas = new Set(hojas.slice(0, -1).flatMap((s) => [...s]));
+  const tipos = [...new Set([...previas, ...ultima])];
+  return tipos.map((tipo) => ({
+    tipo,
+    estado: (ultima.has(tipo) ? (previas.has(tipo) ? "persistente" : "nuevo") : "superado") as EstadoError,
+  }));
+}
+
+/** M3 · Voz con calidad: calidad oral de la última clase contra el promedio de sus clases previas. */
+export function vozConCalidad(linea: PuntoProgreso[]) {
+  const qs = linea.map((p) => p.calidadOral).filter((v): v is number => v !== null);
+  if (qs.length < 2) return null;
+  const actual = qs[qs.length - 1];
+  const previo = qs.slice(0, -1).reduce((a, b) => a + b, 0) / (qs.length - 1);
+  return { actual, previo, cambio: actual - previo };
+}
