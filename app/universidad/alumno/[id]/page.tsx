@@ -140,7 +140,7 @@ function Ficha() {
           <div className={`rounded-xl border-2 px-4 py-2 ${COLORES[info.color]}`}>
             <p className="text-sm font-semibold">{info.titulo}</p>
             <p className="text-xs text-slate-600">Acción sugerida: {info.accion}</p>
-            {sinHojas && <p className="text-xs text-slate-500">Provisional: aún no hay hojas de {alumno.nombre}.</p>}
+            {sinHojas && <p className="text-xs text-slate-500">Provisional: aún no hay exámenes de {alumno.nombre}.</p>}
           </div>
         </div>
       </header>
@@ -180,7 +180,7 @@ function Ficha() {
 
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">Mi marca y señales de progreso</h2>
-          <TarjetaMetricas alumnoId={alumno.id} sesiones={SESIONES_DEMO_UNI} revisiones={REVISIONES_DEMO_UNI} />
+          <TarjetaMetricas alumnoId={alumno.id} sesiones={SESIONES_DEMO_UNI} revisiones={REVISIONES_DEMO_UNI} nivel="universidad" />
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-4">
@@ -191,7 +191,7 @@ function Ficha() {
             <div className="mt-2 grid gap-4 text-sm md:grid-cols-2">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Hojas con 70% o más: {fortalezas.hojasBien.length} de {fortalezas.hojas}
+                  Exámenes con 70% o más: {fortalezas.hojasBien.length} de {fortalezas.hojas}
                 </p>
                 <ul className="mt-1 list-disc space-y-1 pl-5">
                   {fortalezas.hojasBien.map((h, i) => (
@@ -234,6 +234,7 @@ function Ficha() {
                   veces={e.veces}
                   ejemplos={unicos(e.descripciones).slice(0, 3)}
                   valor={confirmaciones[`${alumno.id}:${e.tipo}`]}
+                  nivel="universidad"
                 />
               ))}
             </div>
@@ -260,7 +261,7 @@ function Ficha() {
         <section className="rounded-xl border border-slate-200 bg-white p-4">
           <h2 className="text-lg font-semibold">Plan de trabajo</h2>
           <p className="mb-3 text-sm text-slate-500">Pistas, no respuestas: el alumno llega a la solución con sus manos.</p>
-          <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} />
+          <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} nivel="universidad" />
         </section>
 
         <RutaComplemento carrera={alumno.carrera} />

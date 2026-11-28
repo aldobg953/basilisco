@@ -127,6 +127,7 @@ export const ANALISIS_DEMO: Analisis = {
 };
 
 // ---- Grupo universitario ficticio (Cálculo I, GRUPO_UNI en lib/grupo.ts) ----
+// En las transcripciones el profesor sigue como "Maestro:" a propósito: progreso.ts (turnosSinIdentificar) lee esa etiqueta; la UI dice "profesor".
 // Dos semanas: límites (16 y 18 nov) y derivadas (23 y 25 nov). Ventana de 7 días: solo cuenta la semana 2.
 export const SESIONES_DEMO_UNI: SesionClase[] = [
   {
@@ -272,11 +273,11 @@ export const ANALISIS_DEMO_UNI: Analisis = {
   reportes: [
     {
       alumnoId: "ximena",
-      diagnostico: "En papel tiene 9/10 en sus dos hojas de derivadas y responde bien en clase. La hipótesis a confirmar con ella: el signo de la resta en el numerador se le invierte cuando trabaja rápido. Está lista para un ejercicio de nivel más.",
+      diagnostico: "En papel tiene 9/10 en sus dos exámenes de derivadas y responde bien en clase. La hipótesis a confirmar con ella: el signo de la resta en el numerador se le invierte cuando trabaja rápido. Está lista para un ejercicio de nivel más.",
       mision: {
         titulo: "La cubeta de la cocina",
         instrucciones: "Con la llave de la cocina (o una jarra y una cubeta chica), llena un recipiente con agua a ritmo parejo. Cada 10 segundos marca hasta dónde llegó el agua y anota la altura. Compara cuánto subió el nivel en los primeros 10 segundos y en los últimos 10. Pista: la rapidez de cambio es lo que sube el nivel por cada segundo.",
-        evidencia: "Hoja con una gráfica (tiempo en horizontal, altura en vertical) y una frase: \"el agua sube más rápido cuando…\"",
+        evidencia: "Cuaderno con una gráfica (tiempo en horizontal, altura en vertical) y una frase: \"el agua sube más rápido cuando…\"",
       },
     },
     {
@@ -285,7 +286,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       mision: {
         titulo: "El carrito en la rampa",
         instrucciones: "Con un cartón haz una rampa corta y suelta un carrito de juguete desde arriba. Marca con cinta cada segundo dónde está el carrito y mide la distancia recorrida. Dibuja cómo cambia la distancia con el tiempo. Pista: fíjate en cuánto avanza en cada segundo y si esa rapidez cambia.",
-        evidencia: "Hoja con la tabla de tiempo y distancia, el dibujo y una frase: \"en el segundo… el carrito iba…\"",
+        evidencia: "Cuaderno con la tabla de tiempo y distancia, el dibujo y una frase: \"en el segundo… el carrito iba…\"",
       },
     },
     {
@@ -299,7 +300,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
     },
     {
       alumnoId: "jesus",
-      diagnostico: "Participa en clase, pero en papel va de 4/10 a 6/10. La hipótesis a confirmar: en la regla de la cadena deriva solo la función de afuera, y en la definición de derivada sustituye h = 0 antes de simplificar. El avance en la última hoja es real.",
+      diagnostico: "Participa en clase, pero en papel va de 4/10 a 6/10. La hipótesis a confirmar: en la regla de la cadena deriva solo la función de afuera, y en la definición de derivada sustituye h = 0 antes de simplificar. El avance en el último examen es real.",
       mision: {
         titulo: "El rebote de la pelota",
         instrucciones: "Suelta una pelota de esponja o de trapo (de béisbol, si tienes) desde la misma altura, por ejemplo 1 metro, y mide con una regla la altura de cada uno de sus primeros 4 rebotes. Anótalas en una tabla. Pista: compara cada rebote con el anterior, no con el primero.",
@@ -308,7 +309,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
     },
     {
       alumnoId: "fernanda",
-      diagnostico: "En clase responde con precisión y en papel sube de 5/10 a 8/10 en derivadas. La hipótesis a confirmar: en la regla de la cadena olvida la derivada de lo de adentro, error que aparece en su última hoja. Conviene pedirle que lo explique en voz alta.",
+      diagnostico: "En clase responde con precisión y en papel sube de 5/10 a 8/10 en derivadas. La hipótesis a confirmar: en la regla de la cadena olvida la derivada de lo de adentro, error que aparece en su último examen. Conviene pedirle que lo explique en voz alta.",
       mision: {
         titulo: "El té que se enfría",
         instrucciones: "Sirve agua caliente de un termo en una taza y mide su temperatura con un termómetro de cocina cada 2 minutos, durante 10 minutos. Dibuja la gráfica de temperatura contra tiempo. Pista: ¿la temperatura baja igual de rápido al principio que al final?",
@@ -326,7 +327,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
     },
     {
       alumnoId: "daniela",
-      diagnostico: "Casi no habla en clase y en papel va de 4/10 a 3/10. La hipótesis a confirmar: sustituye h = 0 o x = 2 antes de simplificar, y la indeterminación 0/0 aparece en las dos semanas. El error de álgebra de la primera hoja ya no aparece.",
+      diagnostico: "Casi no habla en clase y en papel va de 4/10 a 3/10. La hipótesis a confirmar: sustituye h = 0 o x = 2 antes de simplificar, y la indeterminación 0/0 aparece en las dos semanas. El error de álgebra del primer examen ya no aparece.",
       mision: {
         titulo: "Gotas al ritmo",
         instrucciones: "Usa una botella de plástico vacía con un agujerito pequeño en la tapa y llénala con agua. Mide cuánta agua queda cada 30 segundos, durante 3 minutos. Dibuja la gráfica del nivel contra el tiempo. Pista: ¿el nivel baja igual de rápido cuando la botella está llena que cuando casi está vacía?",
@@ -335,7 +336,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
     },
     {
       alumnoId: "luis",
-      diagnostico: "Participa poco en clase y en papel va de 3/10 a 4/10. El error que persiste es el álgebra al simplificar (pierde términos al desarrollar), y en su última hoja aparece el signo de la regla del cociente. Conviene confirmarlo con él en un ejercicio corto.",
+      diagnostico: "Participa poco en clase y en papel va de 3/10 a 4/10. El error que persiste es el álgebra al simplificar (pierde términos al desarrollar), y en su último examen aparece el signo de la regla del cociente. Conviene confirmarlo con él en un ejercicio corto.",
       mision: {
         titulo: "El vuelo del avión de papel",
         instrucciones: "Haz un avión de papel y lánzalo 3 veces desde la misma altura en el patio o un pasillo largo. Mide con pasos hasta dónde llega en cada tiro y cuánto tarda (con un cronómetro o el reloj de cocina). Para cada tiro, divide la distancia entre el tiempo. Pista: ¿qué tiro tuvo la mayor rapidez?",
@@ -351,7 +352,7 @@ export const ANALISIS_DEMO_UNI: Analisis = {
       { dia: "Martes", actividad: "Razón de cambio con tablas: pendiente de la secante y de la tangente.", ajusteGrupo: "Emilio y Ximena presentan sus tablas; Paola revisa la regla del cociente con un ejemplo corto." },
       { dia: "Miércoles", actividad: "Reglas del producto y del cociente con ejercicios cortos en el pizarrón.", ajusteGrupo: "Revisar el orden de la resta en el cociente con Ximena, Emilio y Paola." },
       { dia: "Jueves", actividad: "Regla de la cadena: funciones compuestas capa por capa.", ajusteGrupo: "Jesús y Adrián trabajan con tarjetas de \"lo de afuera\" y \"lo de adentro\"." },
-      { dia: "Viernes", actividad: "Revisión de misiones en papel y hoja corta de práctica.", ajusteGrupo: "Daniela y Luis con ejercicios guiados; Fernanda explica la regla de la cadena al grupo." },
+      { dia: "Viernes", actividad: "Revisión de misiones en papel y ejercicios cortos de práctica.", ajusteGrupo: "Daniela y Luis con ejercicios guiados; Fernanda explica la regla de la cadena al grupo." },
     ],
   },
 };

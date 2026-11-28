@@ -26,7 +26,7 @@ export type AlumnoUni = Alumno & { carrera: string };
 
 export const GRUPO_UNI = {
   institucion: "Instituto Tecnológico (ficticio) · Chihuahua",
-  materia: "Cálculo I",
+  materia: "Cálculo I (Cálculo Diferencial)",
   grupo: "1A",
   profesor: "Dr. Ricardo Salazar (ficticio)",
   tema: "Límites y derivadas",

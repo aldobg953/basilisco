@@ -68,6 +68,7 @@ export default function PanelUniversidad() {
               alumnos={conDatos.filter((m) => m.cuadrante === c)}
               grupo={GRUPO_UNI.alumnos}
               base="/universidad/alumno"
+              nivel="universidad"
             />
           ))}
         </div>
@@ -91,6 +92,7 @@ export default function PanelUniversidad() {
               grupo={GRUPO_UNI.alumnos}
               base="/universidad/alumno"
               whatsapp={false}
+              nivel="universidad"
             />
           ))}
         </div>
