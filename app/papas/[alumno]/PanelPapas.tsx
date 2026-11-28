@@ -97,7 +97,6 @@ export function PanelPapas({ alumno }: { alumno: Alumno }) {
           <h1 className="mv-titular mt-1 text-[38px]">
             Hola, familia de <span className="whitespace-nowrap">{alumno.nombre}</span>
           </h1>
-          <p className="mt-2 text-[14px] text-[#dde3fb]">Lo que vio la escuela esta semana, en palabras sencillas.</p>
           <CrestaSierra className="absolute inset-x-0 -bottom-px h-10" />
         </header>
 
@@ -116,7 +115,7 @@ export function PanelPapas({ alumno }: { alumno: Alumno }) {
         </main>
 
         <footer className="border-t border-[#e2e2e6] px-5 py-5 text-[12px] leading-relaxed text-[#4d586b]">
-          {MAESTRA} revisa todo antes de que llegue a usted. La SI de Sinapsis sugiere; la maestra decide. Datos ficticios del demo.
+          {MAESTRA} revisa todo antes de que llegue a usted.
         </footer>
       </div>
     </div>
@@ -228,7 +227,7 @@ function Contenido({ alumno, datos, estadoDebug }: { alumno: Alumno; datos: Dato
           <span className="text-[12px] text-[#4d586b]">2 semanas</span>
         </div>
         <p className="mt-2 text-[15px] leading-relaxed text-[#3c4555]">
-          Cada hoja revisada, cada vez que habla en clase y cada misión en casa lo acercan a la cumbre. Se mide contra su propio punto de partida.
+          Cada hoja, cada vez que habla en clase y cada misión lo acercan a la cumbre.
         </p>
         <div className="mt-4">
           <Montana progreso={sub.total} nombre={alumno.nombre} />
@@ -309,7 +308,7 @@ function Mision({
     return (
       <section className="mv-tarjeta mv-entra border border-dashed border-[#e2e2e6] p-5" style={{ "--i": 2 } as React.CSSProperties} aria-labelledby="t-mision">
         <h2 id="t-mision" className="mv-etiqueta">Misión en casa</h2>
-        <p className="mt-3 text-[17px] leading-relaxed">La maestra todavía no arma la misión de esta semana. Le avisamos por aquí en cuanto esté.</p>
+        <p className="mt-3 text-[17px] leading-relaxed">La misión de esta semana llega pronto. Le avisamos por aquí.</p>
       </section>
     );
   }
@@ -404,7 +403,6 @@ function Mision({
               <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#bcc7f5]"><Icono nombre="photo_camera" /> Qué foto mandar</p>
               <p className="mt-1 text-[15px] leading-snug">{m.evidencia}</p>
             </div>
-            <p className="mt-3 text-[13px] text-[#bcc7f5]">Usted no califica: solo acompaña y toma la foto.</p>
             <button type="button" className="mv-boton mv-boton--lago mt-5 w-full" onClick={() => input.current?.click()}>
               <IconoCamara /> Subir foto de la misión
             </button>
@@ -444,7 +442,7 @@ function Mision({
             {paso === "error" && (
               <>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#dde3fb]">
-                  Tranqui, la foto sigue aquí. Pasa seguido con el internet. Dale otra vez y listo.
+                  Tranqui, la foto sigue aquí. Dale otra vez.
                 </p>
                 <div className="mt-4 grid gap-2">
                   <button type="button" className="mv-boton mv-boton--lago w-full" onClick={enviar}>
@@ -515,7 +513,7 @@ function ErrorCarga({ onReintentar }: { onReintentar: () => void }) {
   return (
     <section className="mv-tarjeta mv-entra -mt-3 bg-[#e6e9ef] p-6 text-center" role="alert">
             <p className="mt-3 text-[20px] font-light leading-snug tracking-[-0.02em]">No pude traer lo de hoy.</p>
-      <p className="mt-2 text-[14px] text-[#4d586b]">No es nada que usted hizo. Revise su internet y vuelva a intentar.</p>
+      <p className="mt-2 text-[14px] text-[#4d586b]">Revise su internet y vuelva a intentar.</p>
       <button type="button" className="mv-boton mt-5" onClick={onReintentar}>
         Reintentar
       </button>

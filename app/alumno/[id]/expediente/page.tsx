@@ -160,7 +160,7 @@ function ExpedienteAlumno() {
       <div className="mx-auto max-w-xl space-y-3 rounded-tarjeta bg-hueso-50 p-8">
         <h1 className="text-[1.75rem] font-light tracking-[-0.03em] text-rey-950">No encontramos a ese alumno</h1>
         <p className="text-chico text-granito-600">
-          El identificador «{id}» no está en el grupo {GRUPO}. Revisa la lista de alumnos en el panel.
+          «{id}» no está en el grupo {GRUPO}.
         </p>
         <Boton variante="secundario" href="/" icono={<Icono nombre="arrow_back" />}>
           Volver al panel
@@ -221,7 +221,7 @@ function ExpedienteAlumno() {
           </div>
         </dl>
 
-        <Seccion titulo="Su avance contra su propio punto de partida">
+        <Seccion titulo="Su avance">
           {linea.length === 0 ? (
             <p className="text-granito-500">Todavía no hay hojas ni clases con fecha para este alumno.</p>
           ) : (
@@ -238,7 +238,7 @@ function ExpedienteAlumno() {
                       {Math.abs(Math.round(avance.cambio * 100))} puntos)
                     </>
                   )}
-                  .{avance.hojas === 1 && " Solo hay una hoja, así que todavía no hay cambio que medir."}
+                  .{avance.hojas === 1 && " Solo hay una hoja."}
                 </p>
               ) : (
                 <p className="text-granito-500">Sin hojas revisadas todavía.</p>
@@ -267,7 +267,7 @@ function ExpedienteAlumno() {
             <div className="rounded-[6px] bg-hueso-50 p-4 print:border print:border-hueso-300 print:bg-white">
               <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
                 <Icono nombre="flag" tamano={16} />
-                Misión fuera de la pantalla, unos {MINUTOS_MISION} minutos
+                Misión, unos {MINUTOS_MISION} minutos
               </p>
               <p className="mt-1.5 text-[0.9375rem] font-medium">{mision.titulo}</p>
               <p className="mt-1">{mision.instrucciones}</p>
@@ -277,10 +277,10 @@ function ExpedienteAlumno() {
               </p>
             </div>
           ) : (
-            <p className="text-granito-500">Aún no hay misión para este alumno. Genérala desde el panel.</p>
+            <p className="text-granito-500">Aún no hay misión.</p>
           )}
 
-          <p className="pt-3 font-medium">Hipótesis de error y lo que confirmó la maestra</p>
+          <p className="pt-3 font-medium">Errores a trabajar</p>
           {hipotesis.length === 0 ? (
             <p className="text-granito-500">Sin errores registrados en las hojas.</p>
           ) : (
@@ -329,13 +329,11 @@ function ExpedienteAlumno() {
             </div>
             <div className="border-t border-rey-950 pt-2">
               <p className="font-medium">Enterado: madre, padre o tutor</p>
-              <p className="text-granito-500">Confirma que leyó este expediente; no lo califica.</p>
             </div>
           </div>
           <div className="flex items-end justify-between gap-6 border-t border-hueso-300 pt-3 text-[10.5px] text-granito-500">
             <p className="max-w-[34rem]">
-              Borrador generado con Sinapsis. La maestra revisó y decide. Sin clasificaciones ni comparaciones públicas. Datos
-              ficticios.
+              Generado con Sinapsis.
             </p>
             <span className="shrink-0 text-[0.8125rem] tracking-[-0.03em] text-rey-600" aria-hidden>
               <span className="font-extrabold">SI</span>

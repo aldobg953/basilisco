@@ -72,7 +72,7 @@ export default function PlanTrabajo({ nombre, cuadrante, reporte, nivel = "prima
           <div className="rounded-xl bg-white p-4 text-sm ring-1 ring-hueso-300">
             <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
               <Icono nombre="flag" tamano={16} className="text-rey-600" />
-              Misión fuera de la pantalla, unos {MINUTOS_MISION} min
+              Misión, unos {MINUTOS_MISION} min
             </p>
             <p className="mt-2 text-[0.9375rem] font-semibold tracking-[-0.015em] text-rey-950">{reporte.mision.titulo}</p>
             <p className="mt-1 leading-relaxed text-granito-700">{reporte.mision.instrucciones}</p>

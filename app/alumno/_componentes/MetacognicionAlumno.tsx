@@ -12,10 +12,7 @@ export default function MetacognicionAlumno({ alumnoId, nombre, inicial }: Props
 
   return (
     <div className="rounded-tarjeta bg-hueso-50 p-5">
-      <p className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-rey-950">Primero, con tus palabras: lo que escribió {nombre}</p>
-      <p className="mt-1 text-sm text-granito-600">
-        Primero se captura lo que escribió el alumno; después se compara con la hipótesis del modelo.
-      </p>
+      <p className="text-[0.9375rem] font-semibold tracking-[-0.015em] text-rey-950">Lo que escribió {nombre}</p>
       <label htmlFor="causa-alumno" className="mt-4 block text-sm text-granito-700 italic">
         “Yo creo que me equivoqué porque…”
       </label>
@@ -41,12 +38,12 @@ export default function MetacognicionAlumno({ alumnoId, nombre, inicial }: Props
             setGuardado(true);
           }}
         >
-          Guardar lo que escribió
+          Guardar
         </Boton>
         {guardado && (
           <span className="inline-flex items-center gap-1 text-xs text-lago-700">
             <Icono nombre="check" tamano={16} />
-            Guardado en este navegador.
+            Guardado
           </span>
         )}
       </div>

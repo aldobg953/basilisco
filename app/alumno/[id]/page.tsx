@@ -157,33 +157,32 @@ function Ficha() {
                 titulo="Intervenciones en clase"
                 valor={String(resumen.intervenciones)}
                 cambioPts={null}
-                grupo={`Promedio del grupo: ${Math.round(resumen.intervencionesGrupo)} por alumno. Solo para el maestro.`}
+                grupo={`Promedio del grupo: ${Math.round(resumen.intervencionesGrupo)}`}
               />
               <TarjetaEstadistica
                 titulo="Calidad oral"
                 valor={pct(resumen.calidadOral?.actual ?? null)}
                 cambioPts={resumen.calidadOral ? cambioPts(resumen.calidadOral.cambio) : null}
                 detalleCambio={resumen.calidadOral ? `desde ${pct(resumen.calidadOral.inicio)}` : undefined}
-                grupo={`Promedio del grupo: ${pct(resumen.calidadOralGrupo)}. Solo para el maestro.`}
+                grupo={`Promedio del grupo: ${pct(resumen.calidadOralGrupo)}`}
               />
               <TarjetaEstadistica
                 titulo="Desempeño en papel"
                 valor={pct(resumen.papel?.actual ?? null)}
                 cambioPts={resumen.papel ? cambioPts(resumen.papel.cambio) : null}
                 detalleCambio={resumen.papel ? `desde ${pct(resumen.papel.inicio)}` : undefined}
-                grupo={`Promedio del grupo: ${pct(resumen.papelGrupo)}. Solo para el maestro.`}
+                grupo={`Promedio del grupo: ${pct(resumen.papelGrupo)}`}
               />
             </dl>
           </section>
 
           <section>
-            <h2 className="text-xl font-medium tracking-[-0.02em]">Progreso en papel</h2>
-            <p className="mt-1 mb-4 text-sm text-granito-500">Avance de este alumno contra su propio punto de partida.</p>
+            <h2 className="mb-4 text-xl font-medium tracking-[-0.02em]">Progreso en papel</h2>
             <Grafica titulo={`Avance en papel de ${alumno.nombre}`} series={serie} />
           </section>
 
           <section>
-            <h2 className="mb-4 text-xl font-medium tracking-[-0.02em]">Mi marca y señales de progreso</h2>
+            <h2 className="mb-4 text-xl font-medium tracking-[-0.02em]">Señales de progreso</h2>
             <TarjetaMetricas alumnoId={alumno.id} sesiones={sesiones} revisiones={revisiones} />
           </section>
 
@@ -224,12 +223,7 @@ function Ficha() {
           </section>
 
           <section className="space-y-3">
-            <div className="mb-4">
-              <h2 className="text-xl font-medium tracking-[-0.02em]">Cosas a trabajar</h2>
-              <p className="mt-1 text-sm text-granito-500">
-                Son hipótesis del modelo, no veredictos. Antes de confirmarlas, escucha lo que el alumno piensa.
-              </p>
-            </div>
+            <h2 className="mb-4 text-xl font-medium tracking-[-0.02em]">Cosas a trabajar</h2>
             <MetacognicionAlumno key={alumno.id} alumnoId={alumno.id} nombre={alumno.nombre} inicial={causas[alumno.id] ?? ""} />
             {errores.length === 0 ? (
               <p className="rounded-tarjeta bg-hueso-50 p-5 text-sm text-granito-500">Sin errores registrados en papel.</p>
@@ -279,8 +273,7 @@ function Ficha() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium tracking-[-0.02em]">Plan de trabajo</h2>
-            <p className="mt-1 mb-4 text-sm text-granito-500">Pistas, no respuestas: el alumno llega a la solución con sus manos.</p>
+            <h2 className="mb-4 text-xl font-medium tracking-[-0.02em]">Plan de trabajo</h2>
             <Tarjeta relleno="amplio">
               <PlanTrabajo nombre={alumno.nombre} cuadrante={cuadrante} reporte={reporte} />
             </Tarjeta>
@@ -288,9 +281,6 @@ function Ficha() {
         </div>
       </div>
 
-      <p className="border-t border-hueso-300 pt-4 text-xs text-granito-500">
-        Espejo privado para el maestro. Datos ficticios. El maestro revisa y decide; el modelo no califica.
-      </p>
     </div>
   );
 }

@@ -139,9 +139,6 @@ export default function Clase() {
     <div className="space-y-12">
       <header className="max-w-2xl">
         <h1 className="text-h2 font-light text-rey-950 md:text-[3.25rem] md:leading-[1.02] md:tracking-[-0.04em]">Escuchar la clase</h1>
-        <p className="mt-3 text-cuerpo text-granito-600">
-          Da una clase corta como siempre. Al terminar, aquí aparece lo que se vio, quién participó y qué dudas quedaron.
-        </p>
       </header>
 
       {procesando ? (
@@ -170,7 +167,7 @@ export default function Clase() {
                   </p>
                   {segundos >= 180 && (
                     <p className="mt-1 max-w-sm text-[0.8125rem] text-granito-500">
-                      Para el demo conviene un clip corto (1 a 3 minutos). Puedes terminar cuando quieras.
+                      Puedes terminar cuando quieras.
                     </p>
                   )}
                   <Boton onClick={detener} icono={<Icono nombre="stop" relleno />} className="mt-8 h-11 px-6">
@@ -188,17 +185,13 @@ export default function Clase() {
                     <Icono nombre="mic" tamano={44} />
                   </button>
                   <p className="mt-8 text-h3 font-normal text-rey-950">Toca para empezar la clase</p>
-                  <p className="mt-2 text-chico text-granito-500">Basta con 1 a 3 minutos. Dilo como lo dirías al grupo.</p>
+                  <p className="mt-2 text-chico text-granito-500">Basta con 1 a 3 minutos.</p>
                   <Boton variante="fantasma" tamano="chico" onClick={usarEjemplo} className="mt-8">
-                    Usar una clase de ejemplo (sin micrófono)
+                    Usar clase de ejemplo
                   </Boton>
                 </>
               )}
             </div>
-            <p className="flex items-start gap-2 text-[0.8125rem] text-granito-500">
-              <Icono nombre="lock" tamano={16} className="mt-px" />
-              El audio no se guarda. Sin huella de voz; los turnos se atribuyen por el nombre que dice la maestra.
-            </p>
           </section>
         )
       )}

@@ -420,7 +420,7 @@ function FichaAlumno({
         <div className="flex items-center justify-between gap-6 border-t border-hueso-300 pt-3">
           <div>
             <p className="text-base font-semibold">¿Cuánto me costó?</p>
-            <p className="text-xs text-granito-600">Trae esta hoja a clase. No se compara con nadie: es tu marca contra tu marca.</p>
+            <p className="text-xs text-granito-600">Trae esta hoja a clase.</p>
           </div>
           <div className="flex shrink-0 gap-1.5">
             {ESCALA.map((n) => (
@@ -439,8 +439,8 @@ function FichaAlumno({
         <Encabezado antetitulo="Notas de la maestra" titulo={a.nombre} derecha={MAESTRA} />
 
         <div className="space-y-3">
-          <Paso titulo="Hipótesis del error (tú decides)" />
-          <p className="text-sm text-granito-600">La hipótesis es del sistema; la confirmas tú. ✗ la quita del diagnóstico.</p>
+          <Paso titulo="Hipótesis del error" />
+          <p className="text-sm text-granito-600">✗ la quita del diagnóstico.</p>
           {filas.length ? (
             <div className="divide-y divide-hueso-300 rounded-xl border border-hueso-300">
               {filas.map((f) => (
@@ -481,7 +481,7 @@ function FichaAlumno({
             <span className="whitespace-nowrap pb-1">Fecha:</span>
             <Linea className="w-40 flex-none" />
           </div>
-          <Pie>Después de llenarla, fotografía solo la hoja (nunca al niño) en Revisión.</Pie>
+          <Pie>Después de llenarla, fotografía la hoja en Revisión.</Pie>
         </div>
       </section>
     </>
@@ -517,7 +517,6 @@ function BoletoSalida({ a, cortaPagina }: { a: Alumno; cortaPagina: boolean }) {
           <Linea />
         </div>
       </div>
-      <Pie>Es para ver cómo vas, no es calificación.</Pie>
     </section>
   );
 }
@@ -576,7 +575,6 @@ function HojaRondas({ a }: { a: Alumno }) {
         </div>
       </div>
 
-      <Pie className="mt-auto">Tu maestra lo usa para ver cómo piensas, no es calificación.</Pie>
     </section>
   );
 }
@@ -636,7 +634,7 @@ function HojaFamilia({ a, reporte }: { a: Alumno; reporte: Analisis["reportes"][
       />
 
       <ListaFamilia
-        titulo="Lo que no hace falta (ni conviene) hacer"
+        titulo="Lo que conviene evitar"
         items={[
           "No calificarla.",
           "No darle la respuesta. Si se atora, una pista o un ejemplo parecido.",
@@ -720,7 +718,6 @@ function PracticaMedida({ a, revisiones }: { a: Alumno; revisiones: RevisionPape
         </div>
       </div>
 
-      <Pie>Es una práctica para ti, no es calificación. La hipótesis de tu error la confirma tu maestra.</Pie>
     </section>
   );
 }

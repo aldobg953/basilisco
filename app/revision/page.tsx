@@ -146,10 +146,6 @@ export default function Revision() {
     <div className="mx-auto max-w-4xl space-y-10 pb-16">
       <header className="max-w-2xl space-y-3">
         <h1 className="text-h2 font-light text-rey-950">Revisar hojas en papel</h1>
-        <p className="text-cuerpo text-granito-600">
-          Toma foto de las hojas del grupo. Sinapsis lee la letra, cuenta aciertos y propone una hipótesis del tipo de
-          error. Tú confirmas antes de guardar.
-        </p>
       </header>
 
       {!resultado && !leyendo && archivos.length === 0 && (
@@ -171,7 +167,7 @@ export default function Revision() {
             </span>
             <div className="space-y-1.5">
               <p className="text-xl tracking-[-0.02em] text-rey-950">Toma foto de las hojas o arrástralas aquí</p>
-              <p className="text-chico text-granito-600">Una foto por hoja. Se reducen en tu equipo antes de enviarse.</p>
+              <p className="text-chico text-granito-600">Una foto por hoja.</p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {selectorFotos("Tomar o elegir fotos", "primario")}
@@ -180,25 +176,6 @@ export default function Revision() {
               </Boton>
             </div>
             {progreso && <p className="text-chico text-granito-600">{progreso}</p>}
-          </div>
-
-          <div>
-            <h2 className="mb-4 text-chico font-medium text-rey-950">Así funciona</h2>
-            <ol className="grid gap-6 sm:grid-cols-3">
-              {[
-                { icono: "photo_camera", titulo: "Fotografía las hojas", texto: "Con el teléfono o desde tu computadora." },
-                { icono: "fact_check", titulo: "Sinapsis las lee", texto: "Cuenta aciertos y propone el tipo de error." },
-                { icono: "verified", titulo: "Tú confirmas", texto: "Corriges lo que haga falta y se guarda en el panel." },
-              ].map((p) => (
-                <li key={p.titulo} className="flex gap-3">
-                  <Icono nombre={p.icono} tamano={22} className="mt-0.5 shrink-0 text-rey-600" />
-                  <div>
-                    <p className="text-chico font-medium text-rey-950">{p.titulo}</p>
-                    <p className="text-[0.8125rem] text-granito-600">{p.texto}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
       )}
@@ -285,7 +262,7 @@ export default function Revision() {
               <h2 className="text-h3 font-semibold text-rey-950">
                 <span className="tabular">{resultado.length}</span> {resultado.length === 1 ? "hoja revisada" : "hojas revisadas"}
               </h2>
-              <p className="text-[0.8125rem] text-granito-600">Los errores son hipótesis: revísalos antes de guardar.</p>
+              <p className="text-[0.8125rem] text-granito-600">Revisa los errores antes de guardar.</p>
             </div>
             <Boton variante="fantasma" tamano="chico" icono={<Icono nombre="restart_alt" />} onClick={() => { setResultado(null); setArchivos([]); setGuardado(false); setError(null); }}>
               Empezar de nuevo

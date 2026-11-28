@@ -61,7 +61,7 @@ export default function TarjetaMetricas({
 
   return (
     <div className="grid gap-3 sm:grid-cols-3">
-      <Caja titulo="Mi marca" nota={`Se compara solo contra ${t.propias}.`}>
+      <Caja titulo="Mi marca">
         {marca ? (
           <>
             <p className="text-2xl leading-tight font-light tracking-[-0.03em] tabular-nums">{ETIQUETA_MARCA[marca.etiqueta]}</p>
@@ -74,7 +74,7 @@ export default function TarjetaMetricas({
         )}
       </Caja>
 
-      <Caja titulo="Errores que se van" nota="Hipótesis del modelo, no veredicto.">
+      <Caja titulo="Errores que se van">
         {errores ? (
           errores.length === 0 ? (
             <p className="text-granito-600">{t.sinErrores}</p>
@@ -93,7 +93,7 @@ export default function TarjetaMetricas({
         )}
       </Caja>
 
-      <Caja titulo="Voz con calidad" nota="Última clase contra el promedio de sus clases previas.">
+      <Caja titulo="Voz con calidad">
         {voz ? (
           <>
             <p className="text-2xl leading-tight font-light tracking-[-0.03em] tabular-nums">{pct(voz.actual)}</p>

@@ -26,9 +26,6 @@ export default function Familias() {
           <CrestaSierra className="absolute inset-x-0 -bottom-px h-10" />
         </header>
         <main className="px-4 pb-10">
-          <p className="mt-2 px-1 text-[14px] text-[#4d586b]">
-            Cada familia recibe su propio enlace por WhatsApp. Para el demo, aquí están las cinco.
-          </p>
           <ul className="mt-4 grid gap-2">
             {ALUMNOS.map((a, i) => (
               <li key={a.id}>
@@ -50,7 +47,7 @@ export default function Familias() {
             ))}
           </ul>
           <Link href="/rutina" className="mv-enlace mt-6 inline-block rounded px-1 text-[14px] text-[#2340c8] hover:underline">
-            Ver la visión universitaria: Tu rutina de hoy
+            Ver Tu rutina de hoy
           </Link>
         </main>
       </div>

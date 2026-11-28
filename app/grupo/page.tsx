@@ -82,7 +82,7 @@ function Contenido() {
           <div className="space-y-2">
             <p className="text-sm text-granito-500">{ESCUELA}</p>
             <h1 className="text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950">
-              {cte ? "Vista para Dirección / CTE" : "Estadísticas del grupo"}
+              {cte ? "Vista para Dirección" : "Estadísticas del grupo"}
             </h1>
             <p className="text-[0.9375rem] text-granito-600">
               {cte ? `Grupo ${GRUPO}, ${TEMA_ACTUAL}` : `${GRUPO}, ${MAESTRA}, ${TEMA_ACTUAL}`}
@@ -93,16 +93,10 @@ function Contenido() {
           </div>
           {!cte && (
             <Boton href="/grupo?vista=cte" variante="secundario" tamano="chico" icono={<Icono nombre="visibility" />}>
-              Ver como Dirección / CTE
+              Ver como Dirección
             </Boton>
           )}
         </div>
-        {cte && (
-          <p className="flex items-start gap-2 rounded-xl bg-hueso-50 px-4 py-3 text-sm text-granito-600">
-            <Icono nombre="lock" tamano={18} className="mt-0.5 text-granito-400" />
-            Datos agregados del grupo, sin nombres de alumnos. Para conversar en el CTE, no para evaluar al docente.
-          </p>
-        )}
       </section>
 
       <section className="space-y-3">
@@ -110,7 +104,7 @@ function Contenido() {
           <Metrica
             etiqueta="Papel del grupo"
             valor={pct(resumen.papelActual)}
-            ayuda="Promedio de aciertos del grupo en la hoja más reciente."
+            ayuda="Aciertos en la hoja más reciente."
             delta={
               resumen.papelCambioPts === null
                 ? undefined
@@ -127,7 +121,7 @@ function Contenido() {
           <Dato
             etiqueta="Participación por clase"
             valor={resumen.participacionPorClase === null ? "—" : resumen.participacionPorClase.toFixed(1)}
-            nota="intervenciones por alumno en cada clase"
+            nota="intervenciones por alumno"
           />
           <Dato
             etiqueta="Turnos con nombre"
@@ -138,7 +132,7 @@ function Contenido() {
         </FranjaMetricas>
         <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
           <Icono nombre="record_voice_over" tamano={16} className="text-granito-400" />
-          Decir el nombre del alumno al darle la palabra mejora el registro.
+          Di el nombre del alumno al darle la palabra.
         </p>
       </section>
 
@@ -150,12 +144,7 @@ function Contenido() {
       </section>
 
       <section className="space-y-5">
-        <div className="space-y-1">
-          <h2 className={H2}>¿Dónde está cada quien?</h2>
-          <p className="text-sm text-granito-500">
-            {cte ? "Distribución por cuadrante." : "Distribución por cuadrante. Los nombres van en orden alfabético."}
-          </p>
-        </div>
+        <h2 className={H2}>¿Dónde está cada quien?</h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
           {ORDEN.map((c) => {
             const info = CUADRANTES[c];
@@ -203,7 +192,7 @@ function Contenido() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-[0.9375rem] font-medium text-rey-950">{e.tipo}</h3>
-                    <Insignia icono={<Icono nombre="help" tamano={14} />}>Hipótesis del modelo; confírmala</Insignia>
+                    <Insignia icono={<Icono nombre="help" tamano={14} />}>Por confirmar</Insignia>
                   </div>
                   <p className="text-sm text-granito-500 tabular-nums">
                     {e.veces} veces, afecta a {e.alumnos.length} alumnos
@@ -211,7 +200,7 @@ function Contenido() {
                 </div>
                 {!cte && (
                   <div className="space-y-1 text-sm">
-                    <p className="text-[0.8125rem] text-granito-500">Agrupa a estos alumnos para revisar este error:</p>
+                    <p className="text-[0.8125rem] text-granito-500">Repasar juntos:</p>
                     <NombresLista alumnos={e.alumnos} />
                   </div>
                 )}
@@ -219,9 +208,6 @@ function Contenido() {
             ))}
           </ul>
         )}
-        <p className="text-sm text-granito-500">
-          Reagrupar por tipo de error, no por nivel, ayuda a enseñar a quien lo necesita sin etiquetar a nadie.
-        </p>
       </section>
 
       {cte && (
@@ -244,7 +230,7 @@ function Contenido() {
           <section className="space-y-5">
             <div className="space-y-1">
               <h2 className={H2}>Errores que persisten</h2>
-              <p className="text-sm text-granito-500">Cuántos alumnos tienen cada error, en las últimas hojas.</p>
+              <p className="text-sm text-granito-500">Alumnos por error en las últimas hojas.</p>
             </div>
             {persisten.size === 0 ? (
               <p className="rounded-xl bg-hueso-50 px-5 py-6 text-sm text-granito-500">Aún no hay suficientes hojas para comparar.</p>
@@ -281,17 +267,14 @@ function Contenido() {
           <h2 className={H2}>Cada alumno frente al grupo</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[880px] text-[0.9375rem]">
-              <caption className="caption-bottom pt-3 text-left text-[0.8125rem] text-granito-500">
-                Orden alfabético. Cada número se lee junto al promedio del grupo, no contra otros alumnos.
-              </caption>
               <thead>
                 <tr className="border-b border-hueso-300 text-left text-[0.8125rem] text-granito-500">
                   <th className="py-2.5 font-normal">Alumno</th>
                   <th className="py-2.5 font-normal">Estilo</th>
                   <th className="py-2.5 text-right font-normal">Papel al inicio</th>
                   <th className="py-2.5 text-right font-normal">Papel ahora</th>
-                  <th className="py-2.5 text-right font-normal">Cambio vs sí mismo</th>
-                  <th className="py-2.5 pl-6 font-normal">Vs. promedio del grupo</th>
+                  <th className="py-2.5 text-right font-normal">Cambio</th>
+                  <th className="py-2.5 pl-6 font-normal">Vs. grupo</th>
                   <th className="py-2.5 text-right font-normal">Participación</th>
                   <th className="w-8" />
                 </tr>
@@ -344,10 +327,6 @@ function Contenido() {
         </section>
       )}
 
-      <p className="flex items-center gap-1.5 border-t border-hueso-300 pt-4 text-[0.8125rem] text-granito-500">
-        <Icono nombre="lock" tamano={16} className="text-granito-400" />
-        Espejo privado para el maestro. Datos ficticios. Sin rankings.
-      </p>
     </div>
   );
 }
