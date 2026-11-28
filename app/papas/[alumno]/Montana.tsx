@@ -83,14 +83,14 @@ export function Montana({ progreso, nombre }: { progreso: number; nombre: string
         <path d={LEJOS} fill={`url(#trama-${id})`} />
         {/* Sierra del frente con curvas de nivel */}
         <path d={FRENTE} fill="#2340c8" />
-        <g clipPath={`url(#frente-${id})`} fill="none" stroke="#fbf8f1" strokeOpacity="0.22" strokeWidth="0.9">
+        <g clipPath={`url(#frente-${id})`} fill="none" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="0.9">
           {[10, 22, 36, 52, 70, 90].map((dy, i) => (
             <path key={dy} d={CRESTA} transform={`translate(${i % 2 ? 4 : -3} ${dy})`} />
           ))}
         </g>
         <path d={CRESTA} fill="none" stroke="#1c33a3" strokeWidth="1.2" />
         {/* Sendero por recorrer y rastro recorrido */}
-        <path ref={ruta} d={RUTA} fill="none" stroke="#fbf8f1" strokeOpacity="0.55" strokeWidth="2.2" strokeDasharray="1.5 5" strokeLinecap="round" />
+        <path ref={ruta} d={RUTA} fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2.2" strokeDasharray="1.5 5" strokeLinecap="round" />
         <path
           d={RUTA}
           pathLength={100}
@@ -106,7 +106,7 @@ export function Montana({ progreso, nombre }: { progreso: number; nombre: string
           const alcanzado = campVisto >= i + 1;
           return (
             <g key={i} transform={`translate(${c.x} ${c.y})`}>
-              <path d="M-6 3 L0 -7 L6 3 Z" fill={alcanzado ? "#25bda2" : "#fbf8f1"} stroke="#0e1740" strokeWidth="1" strokeLinejoin="round" />
+              <path d="M-6 3 L0 -7 L6 3 Z" fill={alcanzado ? "#25bda2" : "#ffffff"} stroke="#0e1740" strokeWidth="1" strokeLinejoin="round" />
               <path d="M-1.4 3 L0 0 L1.4 3 Z" fill="#0e1740" />
             </g>
           );
@@ -118,7 +118,7 @@ export function Montana({ progreso, nombre }: { progreso: number; nombre: string
         {/* Escalador */}
         <g transform={`translate(${pos.x} ${pos.y})`}>
           <circle r="11" fill="#25bda2" opacity="0.25" />
-          <circle r="7.5" fill="#fbf8f1" stroke="#0e1740" strokeWidth="1.6" />
+          <circle r="7.5" fill="#ffffff" stroke="#0e1740" strokeWidth="1.6" />
           <circle r="3" fill="#0e1740" />
         </g>
       </svg>

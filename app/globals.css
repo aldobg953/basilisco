@@ -85,8 +85,8 @@
   --color-ambar-800: #6e3905;
 
   /* ───────── Semánticos ───────── */
-  --color-primary: var(--color-rey-950); /* CTA casi negro; el azul rey queda como acento de marca */
-  --color-primary-hover: #1f2a55;
+  --color-primary: var(--color-rey-600); /* azul Sinapsis */
+  --color-primary-hover: var(--color-rey-700);
   --color-on-primary: #ffffff;
   --color-accent: var(--color-lago-400);      /* chispa, progreso, foco */
   --color-accent-texto: var(--color-lago-700);
@@ -200,8 +200,8 @@
   --color-violet-300: #8e9fec;
   --color-violet-400: #5f76e0;
   --color-violet-500: #3a55d4;
-  --color-violet-600: #0e1740; /* CTA casi negro */
-  --color-violet-700: #1f2a55;
+  --color-violet-600: #2340c8;
+  --color-violet-700: #1c33a3;
   --color-violet-800: #192c80;
   --color-violet-900: #172661;
 
@@ -333,4 +333,54 @@ p, li, dd { text-wrap: pretty; }
   text-rendering: optimizeLegibility;
   font-feature-settings: "liga";
   font-variation-settings: "FILL" var(--icono-relleno, 0), "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ───────── Botón de plástico: azul Sinapsis brillante, pastilla, relieve sutil ─────────
+   Degradado vertical (luz arriba), brillo interior de 1 px, borde inferior más oscuro
+   y una sombra azul corta: se siente tocable, como plástico, sin verse "3D". */
+:root {
+  --boton-plastico:
+    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.32), transparent 60%),
+    linear-gradient(180deg, #4d6dff 0%, #2f52ec 48%, #2340c8 100%);
+  --boton-plastico-sombra:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.45),
+    inset 0 -2px 0 0 rgb(12 24 110 / 0.35),
+    0 0 0 1px rgb(28 51 163 / 0.9),
+    0 1px 1px 0 rgb(14 23 64 / 0.2),
+    0 8px 18px -8px rgb(35 64 200 / 0.7);
+  --boton-plastico-presionado:
+    inset 0 2px 4px 0 rgb(12 24 110 / 0.45),
+    0 0 0 1px rgb(28 51 163 / 0.9);
+}
+.boton-plastico,
+:where(button, a).bg-slate-900,
+:where(button, a).bg-violet-600,
+:where(button, a).bg-primary {
+  background: var(--boton-plastico) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  box-shadow: var(--boton-plastico-sombra);
+  text-shadow: 0 1px 0 rgb(10 20 90 / 0.35);
+  transition: filter 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+.boton-plastico:hover,
+:where(button, a).bg-slate-900:hover,
+:where(button, a).bg-violet-600:hover,
+:where(button, a).bg-primary:hover {
+  filter: brightness(1.06) saturate(1.05);
+}
+.boton-plastico:active,
+:where(button, a).bg-slate-900:active,
+:where(button, a).bg-violet-600:active,
+:where(button, a).bg-primary:active {
+  transform: translateY(1px);
+  box-shadow: var(--boton-plastico-presionado);
+  filter: brightness(0.98);
+}
+/* Botones secundarios (contorno) también en pastilla y suaves. */
+:where(button, a)[class*="border-slate-"][class*="rounded-lg"] {
+  border-radius: 999px;
+  border-color: var(--color-hueso-300);
+  background: #fff;
+  box-shadow: 0 1px 2px 0 rgb(14 23 64 / 0.06), inset 0 -1px 0 0 rgb(14 23 64 / 0.05);
 }

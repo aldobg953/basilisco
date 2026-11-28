@@ -14,7 +14,7 @@ const base =
 
 const variantes: Record<VarianteBoton, string> = {
   // Tinta sólida con brillo interior de 1 px (Clerk): se ve "impreso", no plano.
-  primario: "bg-rey-600 text-hueso-50 shadow-boton hover:bg-rey-700 active:bg-rey-800",
+  primario: "boton-plastico",
   // Papel con borde de 1 px y sombra de una línea (Polaris).
   secundario:
     "bg-hueso-50 text-rey-950 ring-1 ring-inset ring-hueso-300 shadow-boton-claro hover:bg-white hover:ring-hueso-400 active:bg-hueso-100",

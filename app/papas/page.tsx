@@ -14,12 +14,12 @@ export default function Familias() {
   return (
     <div className="vista-alumno mv-escena">
       <div className="mv-telefono">
-        <header className="mv-trama-clara relative bg-[#2340c8] px-5 pb-12 pt-5 text-[#fbf8f1]">
+        <header className="mv-trama-clara relative bg-[#2340c8] px-5 pb-12 pt-5 text-[#ffffff]">
           <div className="flex items-center justify-between">
             <Link href="/" className="mv-enlace rounded-full text-[22px]" aria-label="Sinapsis, ir al panel de la maestra">
               <Logo claro />
             </Link>
-            <span className="rounded-full border border-[#fbf8f1]/40 px-3 py-1 text-xs font-semibold">{GRUPO}</span>
+            <span className="rounded-full border border-[#ffffff]/40 px-3 py-1 text-xs font-semibold">{GRUPO}</span>
           </div>
           <h1 className="mv-titular mt-8 text-[38px]">Familias del {GRUPO}</h1>
           <p className="mt-2 text-[14px] text-[#dde3fb]">{ESCUELA}</p>
@@ -34,7 +34,7 @@ export default function Familias() {
               <li key={a.id}>
                 <Link href={`/papas/${a.id}`} className="mv-tarjeta mv-enlace flex items-center gap-4 p-4 transition-colors hover:bg-white">
                   <span
-                    className="grid size-11 shrink-0 place-items-center rounded-full text-[17px] font-semibold text-[#fbf8f1]"
+                    className="grid size-11 shrink-0 place-items-center rounded-full text-[17px] font-semibold text-[#ffffff]"
                     style={{ background: INICIAL_COLOR[i % INICIAL_COLOR.length] }}
                     aria-hidden
                   >

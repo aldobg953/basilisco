@@ -86,12 +86,12 @@ export function PanelPapas({ alumno }: { alumno: Alumno }) {
   return (
     <div className={`vista-alumno mv-escena ${debug.fin ? "mv-congelado" : ""}`}>
       <div className="mv-telefono">
-        <header className="mv-trama-clara relative bg-[#2340c8] px-5 pb-12 pt-5 text-[#fbf8f1]">
+        <header className="mv-trama-clara relative bg-[#2340c8] px-5 pb-12 pt-5 text-[#ffffff]">
           <div className="flex items-center justify-between">
             <Link href="/papas" className="mv-enlace rounded-full text-[22px]" aria-label="Sinapsis, ver todas las familias">
               <Logo claro />
             </Link>
-            <span className="rounded-full border border-[#fbf8f1]/40 px-3 py-1 text-xs font-semibold">{GRUPO}</span>
+            <span className="rounded-full border border-[#ffffff]/40 px-3 py-1 text-xs font-semibold">{GRUPO}</span>
           </div>
           <p className="mt-7 text-[13px] text-[#bcc7f5]">{hoy}</p>
           <h1 className="mv-titular mt-1 text-[38px]">
@@ -115,7 +115,7 @@ export function PanelPapas({ alumno }: { alumno: Alumno }) {
           {carga.tipo === "listo" && <Contenido alumno={alumno} datos={carga.datos} estadoDebug={debug.estado} />}
         </main>
 
-        <footer className="border-t border-[#dccca9] px-5 py-5 text-[12px] leading-relaxed text-[#4d586b]">
+        <footer className="border-t border-[#e2e2e6] px-5 py-5 text-[12px] leading-relaxed text-[#4d586b]">
           {MAESTRA} revisa todo antes de que llegue a usted. La SI de Sinapsis sugiere; la maestra decide. Datos ficticios del demo.
         </footer>
       </div>
@@ -201,7 +201,7 @@ function Contenido({ alumno, datos, estadoDebug }: { alumno: Alumno; datos: Dato
                 ))}
               </ul>
             )}
-            <div className="mt-4 flex gap-3 border-t border-dashed border-[#dccca9] pt-4">
+            <div className="mt-4 flex gap-3 border-t border-dashed border-[#e2e2e6] pt-4">
               <Icono nombre="restaurant" tamano={20} className="mt-0.5 text-[#2340c8]" />
               <p className="text-[15px] leading-relaxed text-[#3c4555]">
                 <b className="font-semibold text-[#0e1740]">En la cena: </b>
@@ -233,7 +233,7 @@ function Contenido({ alumno, datos, estadoDebug }: { alumno: Alumno; datos: Dato
         <div className="mt-4">
           <Montana progreso={sub.total} nombre={alumno.nombre} />
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-[#dccca9] pt-4 text-center">
+        <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-[#e2e2e6] pt-4 text-center">
           <div>
             <dt className="text-[11px] text-[#4d586b]">Hojas revisadas</dt>
             <dd className="text-[22px] font-light tabular-nums tracking-[-0.03em]">{sub.hojas}</dd>
@@ -307,7 +307,7 @@ function Mision({
 
   if (!reporte) {
     return (
-      <section className="mv-tarjeta mv-entra border border-dashed border-[#dccca9] p-5" style={{ "--i": 2 } as React.CSSProperties} aria-labelledby="t-mision">
+      <section className="mv-tarjeta mv-entra border border-dashed border-[#e2e2e6] p-5" style={{ "--i": 2 } as React.CSSProperties} aria-labelledby="t-mision">
         <h2 id="t-mision" className="mv-etiqueta">Misión en casa</h2>
         <p className="mt-3 text-[17px] leading-relaxed">La maestra todavía no arma la misión de esta semana. Le avisamos por aquí en cuanto esté.</p>
       </section>
@@ -369,7 +369,7 @@ function Mision({
     <section
       ref={tarjeta}
       key={sacude}
-      className={`mv-entra relative overflow-hidden rounded-[4px] bg-[#172661] p-5 text-[#fbf8f1] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)] ${sacude ? "mv-sacude" : ""}`}
+      className={`mv-entra relative overflow-hidden rounded-[4px] bg-[#172661] p-5 text-[#ffffff] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)] ${sacude ? "mv-sacude" : ""}`}
       style={{ "--i": 2 } as React.CSSProperties}
       aria-labelledby="t-mision"
     >
@@ -379,7 +379,7 @@ function Mision({
           {hecha ? (
             <span className="mv-chip mv-chip--ok mv-pulso"><Icono nombre="check" /> Cumplida</span>
           ) : (
-            <span className="mv-chip !bg-[#fbf8f1]/10 !text-[#fbf8f1]"><Icono nombre="schedule" /> ~15 min</span>
+            <span className="mv-chip !bg-[#ffffff]/10 !text-[#ffffff]"><Icono nombre="schedule" /> ~15 min</span>
           )}
         </div>
         <h3 className="mt-3 text-[26px] font-light leading-tight tracking-[-0.03em]">{m.titulo}</h3>
@@ -392,7 +392,7 @@ function Mision({
             {m.instrucciones.length > 220 && (
               <button
                 type="button"
-                className="mv-enlace mt-1 inline-flex items-center gap-1 rounded text-[14px] font-semibold text-[#92e0cf] hover:text-[#fbf8f1]"
+                className="mv-enlace mt-1 inline-flex items-center gap-1 rounded text-[14px] font-semibold text-[#92e0cf] hover:text-[#ffffff]"
                 aria-expanded={completas}
                 aria-controls="instrucciones"
                 onClick={() => setCompletas((v) => !v)}
@@ -400,7 +400,7 @@ function Mision({
                 {completas ? "Ver menos" : "Leer todo"} <Icono nombre={completas ? "expand_less" : "expand_more"} />
               </button>
             )}
-            <div className="mt-4 rounded-[4px] border border-[#fbf8f1]/15 bg-[#fbf8f1]/[0.06] p-3">
+            <div className="mt-4 rounded-[4px] border border-[#ffffff]/15 bg-[#ffffff]/[0.06] p-3">
               <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[#bcc7f5]"><Icono nombre="photo_camera" /> Qué foto mandar</p>
               <p className="mt-1 text-[15px] leading-snug">{m.evidencia}</p>
             </div>
@@ -408,7 +408,7 @@ function Mision({
             <button type="button" className="mv-boton mv-boton--lago mt-5 w-full" onClick={() => input.current?.click()}>
               <IconoCamara /> Subir foto de la misión
             </button>
-            <button type="button" className="mv-enlace mx-auto mt-3 block rounded text-[13px] text-[#bcc7f5] underline decoration-dotted underline-offset-4 hover:text-[#fbf8f1]" onClick={usarEjemplo}>
+            <button type="button" className="mv-enlace mx-auto mt-3 block rounded text-[13px] text-[#bcc7f5] underline decoration-dotted underline-offset-4 hover:text-[#ffffff]" onClick={usarEjemplo}>
               ¿Sin foto a la mano? Usar una de ejemplo
             </button>
           </>
@@ -418,8 +418,8 @@ function Mision({
           <div className="mt-4">
             <p className="text-[15px] text-[#dde3fb]">
               {paso === "vista" && "¿Se lee bien? Si se ven los dibujos, ya la hicimos."}
-              {paso === "enviando" && <span key={frase} className="mv-linea inline-block font-semibold text-[#fbf8f1]">{FRASES_ENVIO[frase]}</span>}
-              {paso === "error" && <b className="text-[#fbf8f1]">Se cayó la señal</b>}
+              {paso === "enviando" && <span key={frase} className="mv-linea inline-block font-semibold text-[#ffffff]">{FRASES_ENVIO[frase]}</span>}
+              {paso === "error" && <b className="text-[#ffffff]">Se cayó la señal</b>}
             </p>
             <figure className={`relative mt-3 overflow-hidden rounded-[4px] bg-[#0e1740] ${paso === "enviando" ? "mv-scan is-scanning" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- foto local (blob), no pasa por next/image */}
@@ -427,7 +427,7 @@ function Mision({
               {paso === "vista" && <div className="mv-esquinas" aria-hidden />}
             </figure>
             {paso === "enviando" && (
-              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#fbf8f1]/15" role="progressbar" aria-label="Enviando foto" aria-valuemin={0} aria-valuemax={100} aria-valuenow={barra ? 90 : 5}>
+              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#ffffff]/15" role="progressbar" aria-label="Enviando foto" aria-valuemin={0} aria-valuemax={100} aria-valuenow={barra ? 90 : 5}>
                 <div className="mv-subida h-full rounded-full bg-[#25bda2]" style={{ transform: `scaleX(${barra ? 1 : 0.02})` }} />
               </div>
             )}
@@ -462,7 +462,7 @@ function Mision({
         {hecha && cumplida && (
           <div className="mt-4 flex gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element -- miniatura local (data URL) */}
-            <img src={cumplida.foto} alt={`Evidencia enviada de “${m.titulo}”`} className="h-28 w-24 shrink-0 rounded-[4px] object-cover ring-1 ring-[#fbf8f1]/20" />
+            <img src={cumplida.foto} alt={`Evidencia enviada de “${m.titulo}”`} className="h-28 w-24 shrink-0 rounded-[4px] object-cover ring-1 ring-[#ffffff]/20" />
             <div className="min-w-0">
               <p className="text-[16px] leading-snug">Foto enviada a la maestra.</p>
               <p className="mt-1 text-[13px] text-[#bcc7f5]">
@@ -471,7 +471,7 @@ function Mision({
                 La maestra la ve mañana temprano.
               </p>
               <p className="mt-3 text-[13px] text-[#92e0cf]">Mañana llega otra misión.</p>
-              <button type="button" onClick={repetirDemo} className="mv-enlace mt-2 rounded text-[12px] text-[#8e9fec] underline decoration-dotted underline-offset-4 hover:text-[#fbf8f1]">
+              <button type="button" onClick={repetirDemo} className="mv-enlace mt-2 rounded text-[12px] text-[#8e9fec] underline decoration-dotted underline-offset-4 hover:text-[#ffffff]">
                 Repetir la misión (demo)
               </button>
             </div>

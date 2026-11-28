@@ -2,7 +2,7 @@
 
 export function Logo({ className = "", claro = false }: { className?: string; claro?: boolean }) {
   return (
-    <span className={`tracking-[-0.03em] ${claro ? "text-[#fbf8f1]" : "text-[#2340c8]"} ${className}`} aria-label="Sinapsis">
+    <span className={`tracking-[-0.03em] ${claro ? "text-[#ffffff]" : "text-[#2340c8]"} ${className}`} aria-label="Sinapsis">
       <span className="font-extrabold" aria-hidden>
         SI
       </span>
@@ -50,7 +50,7 @@ export function CrestaSierra({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden className={`block w-full ${className}`}>
       <path
         d="M0 48 L0 34 L28 26 L52 31 L84 14 L108 22 L134 10 L160 20 L196 4 L222 16 L248 12 L280 26 L312 8 L340 22 L372 18 L400 30 L400 48 Z"
-        fill="#f4ecdc"
+        fill="#f7f7f8"
       />
       <path
         d="M0 34 L28 26 L52 31 L84 14 L108 22 L134 10 L160 20 L196 4 L222 16 L248 12 L280 26 L312 8 L340 22 L372 18 L400 30"

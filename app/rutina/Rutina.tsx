@@ -117,7 +117,7 @@ export function Rutina() {
   const descanso = debug.estado === "descanso";
 
   return (
-    <div className={`vista-alumno min-h-screen bg-[#f4ecdc] ${debug.fin ? "mv-congelado" : ""}`}>
+    <div className={`vista-alumno min-h-screen bg-[#f7f7f8] ${debug.fin ? "mv-congelado" : ""}`}>
       <div className="mx-auto max-w-[1200px] px-6 pb-14 pt-6 lg:px-10">
         {/* Barra superior */}
         <div className="flex items-center justify-between">
@@ -148,7 +148,7 @@ export function Rutina() {
         </header>
 
         {descanso ? (
-          <section className="mv-tarjeta mt-10 overflow-hidden border border-dashed border-[#dccca9] p-12 pb-0 text-center">
+          <section className="mv-tarjeta mt-10 overflow-hidden border border-dashed border-[#e2e2e6] p-12 pb-0 text-center">
             <h2 className="mv-titular text-[36px]">Hoy es día de descanso.</h2>
             <p className="mt-3 text-[17px] text-[#4d586b]">El músculo también crece así. Tu racha no se rompe en días de descanso.</p>
             <CurvasNivel className="mt-10 h-20" />
@@ -198,7 +198,7 @@ export function Rutina() {
                             <span key={k} className="flex-1">
                               <span
                                 className={`block h-2 rounded-full transition-colors duration-200 ${
-                                  kg !== undefined ? (kg === PESO_INICIAL ? "bg-[#2340c8]" : "bg-[#8e9fec]") : activa && k === n ? "mv-achurado bg-[#eef1fd] text-[#8e9fec]" : "bg-[#ebdfc6]"
+                                  kg !== undefined ? (kg === PESO_INICIAL ? "bg-[#2340c8]" : "bg-[#8e9fec]") : activa && k === n ? "mv-achurado bg-[#eef1fd] text-[#8e9fec]" : "bg-[#ececef]"
                                 } ${kg !== undefined && activa && k === n - 1 ? "mv-pulso" : ""}`}
                               />
                               <span className="mt-1 block text-[11px] tabular-nums text-[#4d586b]">{kg !== undefined ? `${kg} kg` : " "}</span>
@@ -219,7 +219,7 @@ export function Rutina() {
             {/* Problema activo */}
             <section className="lg:col-span-5" aria-labelledby="t-problema">
               <h2 id="t-problema" className="mv-etiqueta">Problema activo</h2>
-              <div className="relative mt-3 overflow-hidden rounded-[4px] bg-[#172661] p-6 pb-16 text-[#fbf8f1] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)]">
+              <div className="relative mt-3 overflow-hidden rounded-[4px] bg-[#172661] p-6 pb-16 text-[#ffffff] shadow-[0_16px_32px_-12px_rgb(14_23_64/0.45)]">
                 {problema ? (
                   <>
                     <div className="flex items-center justify-between text-[13px] text-[#bcc7f5]">
@@ -232,7 +232,7 @@ export function Rutina() {
                       {problema.enunciado}
                     </p>
 
-                    <div className="mt-7 flex items-end justify-between rounded-[4px] border border-[#fbf8f1]/12 bg-[#fbf8f1]/[0.05] px-4 py-4">
+                    <div className="mt-7 flex items-end justify-between rounded-[4px] border border-[#ffffff]/12 bg-[#ffffff]/[0.05] px-4 py-4">
                       <div>
                         <p className="text-[13px] font-medium text-[#bcc7f5]">Peso del problema</p>
                         <p className="mt-1 text-[44px] font-light leading-none tracking-[-0.05em] tabular-nums" aria-live="polite">
@@ -245,7 +245,7 @@ export function Rutina() {
 
                     <div className="mt-5 grid gap-2" aria-live="polite">
                       {problema.pistas.slice(0, pistas).map((p, i) => (
-                        <div key={i} className="mv-entra rounded-[4px] bg-[#fbf8f1] p-3.5 text-[15px] leading-relaxed text-[#0e1740]">
+                        <div key={i} className="mv-entra rounded-[4px] bg-[#ffffff] p-3.5 text-[15px] leading-relaxed text-[#0e1740]">
                           <b className="text-[#2340c8]">Pregunta guía {i + 1}.</b> {p}
                         </div>
                       ))}
@@ -254,7 +254,7 @@ export function Rutina() {
                     <div className="mt-5 grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        className="mv-boton w-full !bg-transparent !shadow-[0_0_0_1px_rgb(251_248_241/0.35)] hover:!bg-[#fbf8f1]/10"
+                        className="mv-boton w-full !bg-transparent !shadow-[0_0_0_1px_rgb(251_248_241/0.35)] hover:!bg-[#ffffff]/10"
                         onClick={pedirPista}
                         disabled={pistas >= 3 || guardando}
                       >
@@ -294,7 +294,7 @@ export function Rutina() {
                             {t.valor}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#ebdfc6] text-[#dccca9]">
+                        <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#ececef] text-[#e2e2e6]">
                           <div className="mv-achurado h-full w-full">
                             <div
                               className={`mv-fill h-full rounded-full ${hoy ? "bg-[#2340c8]" : "bg-[#4d586b]"}`}
@@ -354,7 +354,7 @@ export function Rutina() {
           <p
             key={aviso.id}
             className={`mv-linea rounded-full px-5 py-3 text-[15px] font-medium shadow-[0_12px_30px_-10px_rgb(14_23_64/0.5)] ${
-              aviso.tono === "error" ? "bg-[#fdf0dc] text-[#6e3905] ring-1 ring-[#e0952b]" : "bg-[#0e1740] text-[#fbf8f1]"
+              aviso.tono === "error" ? "bg-[#fdf0dc] text-[#6e3905] ring-1 ring-[#e0952b]" : "bg-[#0e1740] text-[#ffffff]"
             }`}
           >
             {aviso.texto}
@@ -387,7 +387,7 @@ function Barra({ discos }: { discos: number }) {
   const disco = (k: number) => {
     const visible = k < discos || k === saliendo;
     if (!visible) return <span key={k} className="block h-9 w-2.5 opacity-0" />;
-    return <span key={k} className={`block w-2.5 rounded-[2px] bg-[#fbf8f1] ${k >= 2 ? "h-8" : "h-10"} ${k === saliendo ? "mv-disco-fuera" : ""}`} />;
+    return <span key={k} className={`block w-2.5 rounded-[2px] bg-[#ffffff] ${k >= 2 ? "h-8" : "h-10"} ${k === saliendo ? "mv-disco-fuera" : ""}`} />;
   };
   return (
     <div className="flex items-center" role="img" aria-label={`${discos} de ${DISCOS} discos en la barra`}>

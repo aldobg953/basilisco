@@ -16,10 +16,10 @@
   --mv-lago: #25bda2;
   --mv-lago-100: #c6efe6;
   --mv-lago-texto: #0b6b5c;
-  --mv-hueso: #f4ecdc;
-  --mv-hueso-200: #ebdfc6;
-  --mv-hueso-300: #dccca9;
-  --mv-papel: #fbf8f1;
+  --mv-hueso: #f4f4f6;
+  --mv-hueso-200: #ececef;
+  --mv-hueso-300: #e2e2e6;
+  --mv-papel: #ffffff;
   --mv-ambar: #8a4706;
   --mv-ambar-50: #fdf0dc;
 
@@ -130,6 +130,7 @@ body:has(.vista-alumno) > main {
 }
 .mv-boton {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -138,14 +139,15 @@ body:has(.vista-alumno) > main {
   border-radius: 999px;
   font-weight: 600;
   font-size: 15px;
-  background: var(--mv-rey);
-  color: var(--mv-papel);
-  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 1px 2px 0 rgb(14 23 64 / 0.24), 0 0 0 1px var(--mv-rey-700);
-  transition: transform var(--mv-instant) var(--mv-out), background-color var(--mv-fast);
+  background: var(--boton-plastico);
+  color: #fff;
+  box-shadow: var(--boton-plastico-sombra);
+  text-shadow: 0 1px 0 rgb(10 20 90 / 0.35);
+  transition: transform var(--mv-instant) var(--mv-out), filter var(--mv-fast), box-shadow var(--mv-fast);
   cursor: pointer;
 }
 .mv-boton:hover {
-  background: var(--mv-rey-700);
+  filter: brightness(1.06) saturate(1.05);
 }
 .mv-boton:active {
   transform: scale(0.96);
@@ -156,6 +158,7 @@ body:has(.vista-alumno) > main {
   transform: none;
 }
 .mv-boton--claro {
+  text-shadow: none;
   background: var(--mv-papel);
   color: var(--mv-tinta);
   box-shadow: 0 0 0 1px var(--mv-hueso-300), 0 1px 2px 0 rgb(14 23 64 / 0.06);
@@ -164,6 +167,7 @@ body:has(.vista-alumno) > main {
   background: #fff;
 }
 .mv-boton--lago {
+  text-shadow: none;
   background: var(--mv-lago);
   color: var(--mv-tinta);
   box-shadow: 0 1px 2px 0 rgb(14 23 64 / 0.2), 0 0 0 1px #189c86;
