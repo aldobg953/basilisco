@@ -22,12 +22,13 @@ function escribir<T>(k: string, v: T[]) {
 export const getSesiones = () => leer<SesionClase>(K_SES, SESIONES_DEMO);
 export const getRevisiones = () => leer<RevisionPapel>(K_REV, REVISIONES_DEMO);
 
+// Al guardar lo primero en vivo se descarta el demo de esa colección: se parte de lo guardado (vacío), no de la semilla.
 export const agregarSesion = (s: Omit<SesionClase, "id" | "fecha">) =>
-  escribir(K_SES, [...getSesiones(), { ...s, id: crypto.randomUUID(), fecha: new Date().toISOString() }]);
+  escribir(K_SES, [...leer<SesionClase>(K_SES, []), { ...s, id: crypto.randomUUID(), fecha: new Date().toISOString() }]);
 
 export const agregarRevisiones = (rs: Omit<RevisionPapel, "id" | "fecha">[]) =>
   escribir(K_REV, [
-    ...getRevisiones(),
+    ...leer<RevisionPapel>(K_REV, []),
     ...rs.map((r) => ({ ...r, id: crypto.randomUUID(), fecha: new Date().toISOString() })),
   ]);
 
