@@ -59,16 +59,16 @@ export function VozPorPapel({
                 alt=""
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-              <span className="absolute top-3 right-3 text-[1.75rem] leading-none font-light tracking-[-0.03em] text-white tabular-nums">
+              <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.88)_0%,rgb(6_10_30/0.62)_38%,rgb(6_10_30/0.12)_68%,transparent_100%)]" />
+              <span className="absolute top-3 right-3 grid min-w-11 place-items-center rounded-full bg-black/55 px-3 py-1.5 text-[1.375rem] leading-none font-medium tracking-[-0.02em] text-white tabular-nums ring-1 ring-white/15 backdrop-blur-sm">
                 {n}
               </span>
-              <span className="absolute inset-x-3 bottom-3 text-white">
+              <span className="absolute inset-x-3 bottom-3 text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]">
                 <span className="flex items-center gap-1.5 text-[0.9375rem] font-medium">
                   <Icono nombre={ICONO[c]} tamano={20} />
                   {info.etiqueta}
                 </span>
-                <span className="mt-0.5 block text-xs leading-snug text-white/80">{info.coach}</span>
+                <span className="mt-1 block text-[0.8125rem] leading-snug text-white/95">{info.coach}</span>
               </span>
             </button>
           );

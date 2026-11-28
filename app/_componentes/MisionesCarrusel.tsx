@@ -33,17 +33,17 @@ export function MisionesCarrusel({ reportes }: { reportes: Analisis["reportes"] 
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             )}
-            <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+            <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.9)_0%,rgb(6_10_30/0.65)_40%,rgb(6_10_30/0.1)_72%,transparent_100%)]" />
             <span className="absolute top-3 left-3 rounded-full bg-white/85 px-2.5 py-1 text-xs text-rey-950 backdrop-blur">
               {alumno?.intereses[0]}
             </span>
-            <span className="absolute inset-x-3 bottom-3 text-white">
-              <span className="block text-xs text-white/75">{alumno?.nombre}</span>
+            <span className="absolute inset-x-3 bottom-3 text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]">
+              <span className="block text-[0.8125rem] text-white/90">{alumno?.nombre}</span>
               <span className="mt-0.5 flex items-start gap-1.5 text-[0.9375rem] leading-snug font-medium">
                 <Icono nombre="flag" tamano={18} className="mt-0.5" />
                 {r.mision.titulo}
               </span>
-              {obra && <span className="mt-1.5 block text-[0.6875rem] text-white/60">{obra.obra}</span>}
+              {obra && <span className="mt-1.5 block text-[0.6875rem] text-white/80">{obra.obra}</span>}
             </span>
           </a>
         );
