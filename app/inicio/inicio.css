@@ -1,0 +1,220 @@
+/* Portada pública (/inicio). Clases con prefijo ini-. Solo transform y opacity; sin degradados decorativos. */
+
+html:has(.ini) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.ini) {
+    scroll-behavior: auto;
+  }
+}
+.ini [id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Entrada al desplazarse: solo con scroll-driven animations; sin soporte, el bloque ya está visible. */
+@supports (animation-timeline: view()) {
+  .ini-rev {
+    animation: ini-sube linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@keyframes ini-sube {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ini-rev {
+    animation: none;
+  }
+}
+
+/* Franja "Funciona con": se desliza sola; con movimiento reducido queda quieta y en varias líneas. */
+.ini-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ini-marquee-pista {
+  display: flex;
+  width: max-content;
+  animation: ini-desliza 36s linear infinite;
+}
+.ini-marquee-grupo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+@keyframes ini-desliza {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ini-marquee {
+    mask-image: none;
+  }
+  .ini-marquee-pista {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ini-marquee-grupo[aria-hidden="true"] {
+    display: none;
+  }
+  .ini-marquee-grupo {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    gap: 1rem 2.5rem;
+  }
+}
+
+/* Rutina de hoy: los tramos se llenan en orden cuando la tarjeta entra en pantalla. */
+.ini-disco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-hueso-400);
+  background: #fff;
+  overflow: hidden;
+  color: var(--color-granito-500);
+}
+.ini-disco-pendiente {
+  border-style: dashed;
+}
+.ini-disco-relleno {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-rey-600);
+  transform: scale(0);
+  transition: transform 420ms var(--ease-tinta);
+  transition-delay: calc(var(--i) * 280ms);
+}
+.ini-disco-marca {
+  position: relative;
+  opacity: 0;
+  color: #fff;
+  transition: opacity 200ms linear;
+  transition-delay: calc(var(--i) * 280ms + 200ms);
+}
+.ini-rutina[data-visto] .ini-disco-relleno {
+  transform: scale(1);
+}
+.ini-rutina[data-visto] .ini-disco-marca {
+  opacity: 1;
+}
+.ini-camino {
+  position: absolute;
+  left: 1.25rem;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 1.5px;
+  background: var(--color-hueso-300);
+}
+.ini-camino > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-rey-600);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.1s var(--ease-tinta);
+}
+.ini-rutina[data-visto] .ini-camino > i {
+  transform: scaleY(0.78);
+}
+.ini-barra > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-lago-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-tinta) 200ms;
+}
+.ini-rutina[data-visto] .ini-barra > i {
+  transform: scaleX(0.8);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ini-disco-relleno,
+  .ini-camino > i,
+  .ini-barra > i {
+    transition: none;
+  }
+  .ini-disco-marca {
+    transition: none;
+  }
+}
+
+/* Barras de la voz (paso 1): estáticas, alturas fijas. */
+.ini-onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2.5rem;
+}
+.ini-onda > i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-rey-600);
+}
+
+/* Preguntas: <details> nativo, sin JavaScript. */
+.ini-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ini-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ini-faq details[open] .ini-faq-mas {
+  transform: rotate(180deg);
+}
+.ini-faq-mas {
+  transition: transform 200ms var(--ease-chispa);
+}
+.ini-faq details[open] > summary ~ * {
+  animation: ini-abre 220ms var(--ease-subida) both;
+}
+@keyframes ini-abre {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ini-faq details[open] > summary ~ * {
+    animation: none;
+  }
+}
+
+/* Pantalla completa: el cascarón de la app (barra lateral y contenedor) se aparta solo en esta ruta. */
+body:has(.ini) > div > aside,
+body:has(.ini) > div > div.w-60,
+body:has(.ini) > div > div > nav {
+  display: none;
+}
+body:has(.ini) > div > div > main {
+  max-width: none;
+  padding: 0;
+}

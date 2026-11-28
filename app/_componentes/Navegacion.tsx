@@ -17,6 +17,8 @@ const ALUMNO = [
   { href: "/universidad", nombre: "Universidad", icono: "school" },
 ];
 
+const OTROS = [{ href: "/inicio", nombre: "Inicio", icono: "landscape" }];
+
 function Enlace({ href, nombre, icono }: { href: string; nombre: string; icono: string }) {
   const ruta = usePathname();
   const activo = href === "/" ? ruta === "/" : ruta === href || ruta.startsWith(href + "/");
@@ -54,7 +56,10 @@ export function Navegacion() {
       </Link>
       <Grupo enlaces={PRINCIPAL} />
       <Grupo titulo="Alumnos y familias" enlaces={ALUMNO} />
-      <p className="mt-auto px-2.5 text-xs text-granito-500">Datos ficticios para el demo</p>
+      <div className="mt-auto">
+        <Grupo enlaces={OTROS} />
+        <p className="mt-4 px-2.5 text-xs text-granito-500">Datos ficticios para el demo</p>
+      </div>
     </aside>
   );
 }
