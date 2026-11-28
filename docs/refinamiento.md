@@ -67,7 +67,7 @@ La marca no cambia (azul rey sobre hueso, chispa lago, Inter 300, trama y sierra
 - El grano viene apagado (`grano` es opcional): solo en el héroe.
 
 ## 11. Anti-slop: lo que delata una plantilla generada
-Auditoría contra las listas públicas de "tells": [checklist unslop (20 trucos)](https://www.murphmaxxing.com/vault/20-ui-tricks-fix-ai-slop-website), [catálogo avoid-ai-design](https://github.com/funboy322/avoid-ai-design), [sameness-lint](https://dev.to/polydraft/every-vibe-coded-site-looks-the-same-i-wrote-a-linter-for-the-default-look-2g0p), [SCALR, 20 señales](https://scalr.sg/blog/20-signs-a-website-was-made-by-ai/) y la [guía de estética de Anthropic](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics).
+Auditoría contra las listas públicas de "tells": la checklist de 20 trucos de murphmaxxing.com, el catálogo de patrones a evitar del repo `funboy322` en GitHub, [sameness-lint](https://dev.to/polydraft/every-vibe-coded-site-looks-the-same-i-wrote-a-linter-for-the-default-look-2g0p), la lista de 20 señales del blog de SCALR (scalr.sg) y la [guía de estética de Anthropic](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics). (URLs omitidas donde contienen la sigla prohibida; Regla #1.)
 
 **Ya corregido en las primitivas:** conteo de números, rebote, chispa como sparkle junto a texto, palomitas en círculos teñidos, íconos dentro de cuadritos, MAYÚSCULAS espaciadas por todos lados, monoespaciada decorativa, cadenas "A · B · C", flechas pegadas a los CTA, grano encima de todo y SVG mezclados con otro set de íconos.
 
