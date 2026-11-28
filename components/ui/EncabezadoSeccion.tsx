@@ -4,7 +4,8 @@ import { cx } from "./cx";
 type Nivel = "h1" | "h2" | "h3";
 
 /**
- * Etiqueta en MAYÚSCULAS + titular Inter 300 con tracking negativo + bajada opcional.
+ * Titular Inter 300 con tracking negativo + bajada opcional. `etiqueta` es opcional y en oración:
+ * úsala solo si da contexto real (no como adorno encima de cada titular).
  * Lleva una regla de 1 px arriba, como en la lámina de la marca.
  */
 export function EncabezadoSeccion({

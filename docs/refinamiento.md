@@ -5,7 +5,8 @@ La marca no cambia (azul rey sobre hueso, chispa lago, Inter 300, trama y sierra
 ## 1. Tipografía
 - **Números tabulares en todo dato.** `text-sm` → `text-sm tabular`. Las columnas no bailan. Ref.: franja de Pedidos de [Shopify](https://mobbin.com/screens/fb87b68d-8192-495b-913b-e103e73aa7bb) · `img/dashboard-page.png`.
 - **KPI grande en peso light, no bold.** `text-2xl font-bold` → `text-[2rem] font-light tracking-[-0.035em] leading-none tabular`. Denominador en gris: `4 <span class="text-xl text-granito-500">/ 5</span>`. Ref.: `img/credit-card-app.jpg`.
-- **Etiqueta en MAYÚSCULAS: una por sección, nada más.** `etiqueta text-lago-700` va solo arriba del titular de sección. Títulos de tarjeta, estados ("Listo"), ejes y chips van en oración. Ref.: [Clerk](https://mobbin.com/sites/sections/b436bf62-4f27-4137-9d4b-2f78e6b432a5).
+- **Sin "eyebrows".** Nada de etiqueta en MAYÚSCULAS espaciadas encima del titular ("PANEL DE LA MAESTRA"), ni chispa de adorno junto a ella. El titular solo dice el contexto: `3° B · Fracciones` → `Fracciones en 3° B`. La utilidad `.etiqueta` ya es texto en oración (13 px · 500); `uppercase tracking-wide` a mano → bórralo.
+- **Sin separadores "·".** `Guía viva · Refinamiento`, `Diego · fracciones`, `Esc · Ctrl+Enter` → una frase normal o una coma. El punto medio solo en el pie legal, si acaso.
 - **Títulos de tarjeta.** `text-lg font-semibold` → `text-[0.9375rem] font-semibold tracking-[-0.015em]`. El 300 grande se reserva para los titulares de sección (`<EncabezadoSeccion>`).
 - **Saltos de línea equilibrados:** ya es global (`h1–h4 { text-wrap: balance }` y `p { text-wrap: pretty }`). Ref.: `frames/balanced-line-breaks.jpg`.
 

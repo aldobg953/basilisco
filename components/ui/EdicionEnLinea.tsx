@@ -110,7 +110,7 @@ export function EdicionEnLinea({
         })}
       </div>
       <div className="mt-3 flex items-center justify-end gap-2">
-        <span className="mr-auto hidden text-xs text-granito-500 sm:inline">Esc para cancelar · Ctrl + Enter para guardar</span>
+        <span className="mr-auto hidden text-xs text-granito-500 sm:inline">Esc cancela, Ctrl + Enter guarda</span>
         <button type="button" onClick={cancelar} className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-[0.8125rem] font-medium text-granito-700 hover:bg-hueso-200">
           <Icono nombre="close" /> Cancelar
         </button>

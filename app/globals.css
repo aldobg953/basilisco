@@ -280,13 +280,13 @@ p, li, dd { text-wrap: pretty; }
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum", "cv11", "ss01";
 }
-/* Etiqueta de sección: 12 px · 600 · MAYÚSCULAS · +0.14em. */
+/* Etiqueta: texto de contexto chico, en oración y con tracking normal.
+   Antes era MAYÚSCULAS + 0.14em: es el "eyebrow" de plantilla. Ya no. */
 @utility etiqueta {
-  font-size: var(--text-etiqueta);
-  line-height: var(--text-etiqueta--line-height);
-  letter-spacing: var(--tracking-etiqueta);
-  font-weight: 600;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 500;
 }
 
 /* Grano de papel: ruido SVG muy tenue, para bloques grandes (no para tarjetas de datos). */

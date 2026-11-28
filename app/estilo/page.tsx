@@ -25,7 +25,7 @@ import type { Cuadrante } from "@/lib/tipos";
 import { DemoEdicion, DemoMenu, DemoTabs } from "./demos";
 
 export const metadata: Metadata = {
-  title: "Guía viva · Sinapsis",
+  title: "Guía viva de Sinapsis",
   description: "Las piezas de interfaz de Sinapsis, juntas y listas para copiar.",
 };
 
@@ -54,7 +54,6 @@ export default function Estilo() {
       <section className="relative isolate -mx-6 -mt-8 overflow-hidden border-b border-hueso-300 px-6 pt-14">
         <Trama desvanecer="esquina" opacidad={0.3} paso={5} grano className="-z-10" />
         <div className="max-w-3xl">
-          <p className="etiqueta mb-4 text-lago-700">Guía viva</p>
           <h1 className="text-[3rem] leading-[0.95] font-light tracking-[-0.055em] text-rey-600 sm:text-[4.5rem]">
             Los detalles que hacen subir la cumbre.
           </h1>
@@ -71,10 +70,9 @@ export default function Estilo() {
       {/* ───────── Mini panel 3° B ───────── */}
       <section className="space-y-6" aria-labelledby="panel-demo">
         <EncabezadoSeccion
-          etiqueta="Panel de la maestra"
           titulo={
             <span id="panel-demo">
-              <b className="font-semibold">3° B</b> · Fracciones
+              Fracciones en 3° B
             </span>
           }
           descripcion="Tu grupo ya va subiendo. Hoy toca reforzar fracciones con Diego: habla poco y en la hoja se le atoran los cuartos."
@@ -122,7 +120,7 @@ export default function Estilo() {
                     return (
                       <li key={q} className={`relative rounded-tarjeta p-4 ${c.caja}`}>
                         {q === "rezago-oculto" && (
-                          <span className="absolute -top-2.5 right-3 rounded-[3px] bg-ambar-700 px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-[0.12em] text-hueso-50 uppercase">
+                          <span className="absolute -top-2.5 right-3 rounded-[3px] bg-ambar-700 px-2 py-0.5 text-[0.6875rem] font-semibold text-hueso-50">
                             Empezar aquí
                           </span>
                         )}
@@ -152,7 +150,7 @@ export default function Estilo() {
           <Tarjeta tono="noche" relleno="ninguno" className="flex flex-col">
             <Trama tono="hueso" desvanecer="esquina" opacidad={0.18} grano={false} />
             <div className="relative p-6 pb-0">
-              <p className="etiqueta text-lago-300">Misión para Diego</p>
+              <p className="text-chico font-medium text-lago-300">Misión para Diego</p>
               <h3 className="mt-3 text-2xl leading-tight font-light tracking-[-0.025em] text-hueso-50">
                 Parte una tortilla <b className="font-semibold">en cuartos</b>
               </h3>
@@ -224,7 +222,6 @@ export default function Estilo() {
       {/* ───────── Primitivas ───────── */}
       <section className="space-y-6">
         <EncabezadoSeccion
-          etiqueta="Primitivas"
           titulo="Piezas sueltas"
           descripcion="Importa todo desde @/components/ui. Cada pieza tiene foco visible, nombres accesibles y respeta reducir movimiento."
         />
