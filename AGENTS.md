@@ -15,6 +15,12 @@ Check before every commit: `grep -rniE '\b(ai|ia)\b|inteligencia artificial|arti
 ## Rule #2 — no emojis: Material Symbols icons
 NEVER use emojis in UI, button text, titles or copy. Always use `<Icono nombre="..." />` from `@/components/ui` (Material Symbols **Rounded**, Fill 0 · Weight 400 · Grade 0 · Optical size 24; the font is served from `app/fonts/`). Names at https://fonts.google.com/icons (e.g. `mic`, `print`, `flag`, `check`, `photo_camera`, `school`). Use `relleno` for active states and `etiqueta` when the icon stands alone.
 
+## Rule #3 — visual style
+- **Inter, never thin.** Use weights 400 (body and large titles), 500 (emphasis) and 600–800 (short labels, the "SI" of the logo). Never 100–300: `font-light`, `font-extralight` and `font-thin` are remapped to 400 in `globals.css`.
+- **Subtle only.** No colored shadows and no strong shadows (max: black at 5–12 %, 1–2 px). No glows, no text-shadow.
+- **ElevenLabs-like surfaces.** White background, gray `#f7f7f8` surfaces, 1 px lines `#e6e6e9`; color lives in images (tiles), not in pastel boxes with colored borders. Sinapsis blue `#2340c8` is the only strong accent. No purple. Reuse `@/components/ui` (see `/estilo`).
+- CSS Modules don't work in this repo (turbopack rule in `next.config.ts`): use a plain CSS file with a unique class prefix.
+
 ## Commands
 ```bash
 npm install
