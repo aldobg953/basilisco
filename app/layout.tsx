@@ -19,6 +19,7 @@ const iconos = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sinapsis-green.vercel.app"),
   title: "Sinapsis · Un gimnasio para la mente",
   description: "Super Intelligence para el aula real: voz y papel entran, salen diagnóstico, misiones y papeleo.",
 };
