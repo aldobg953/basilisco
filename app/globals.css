@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ═══════════════════════════════════════════════════════════════
+   Marca Sinapsis · "La chispa en la cumbre"
+   Tinta azul rey sobre papel hueso, chispa verde lago, Inter.
+   Fuente: branding/final/tokens.css (curaduría de estilo).
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  /* ───────── Tipografía ───────── */
+  --font-sans: var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --text-display: 6rem;      /* 96px  · hero, peso 300 */
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.055em;
+  --text-h1: 4rem;           /* 64px  · titular de sección, 300 */
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.045em;
+  --text-h2: 2.25rem;        /* 36px  · 300–400 */
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 1.25rem;        /* 20px  · 600, tarjetas */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+  --text-cuerpo: 1.0625rem;  /* 17px  · 400 */
+  --text-cuerpo--line-height: 1.55;
+  --text-chico: 0.875rem;    /* 14px  · 400–500 */
+  --text-chico--line-height: 1.45;
+  --text-etiqueta: 0.75rem;  /* 12px  · 600, MAYÚSCULAS */
+  --text-etiqueta--line-height: 1.2;
+  --text-etiqueta--letter-spacing: 0.14em;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --tracking-titular: -0.055em;
+  --tracking-subtitulo: -0.03em;
+  --tracking-etiqueta: 0.14em;
+
+  /* ───────── Azul rey · la tinta ───────── */
+  --color-rey-50: #eef1fd;
+  --color-rey-100: #dde3fb;
+  --color-rey-200: #bcc7f5;
+  --color-rey-300: #8e9fec;
+  --color-rey-400: #5f76e0;
+  --color-rey-500: #3a55d4;
+  --color-rey-600: #2340c8; /* primary */
+  --color-rey-700: #1c33a3;
+  --color-rey-800: #192c80;
+  --color-rey-900: #172661;
+  --color-rey-950: #0e1740; /* tinta de texto */
+
+  /* ───────── Gris frío · granito ───────── */
+  --color-granito-50: #f3f5f8;
+  --color-granito-100: #e6e9ef;
+  --color-granito-200: #cfd5df;
+  --color-granito-300: #aeb7c5;
+  --color-granito-400: #8792a4;
+  --color-granito-500: #667186;
+  --color-granito-600: #4d586b; /* texto secundario */
+  --color-granito-700: #3c4555;
+  --color-granito-800: #2a313d;
+  --color-granito-900: #1b2029;
+
+  /* ───────── Verde lago · el glaciar ───────── */
+  --color-lago-50: #e6f8f4;
+  --color-lago-100: #c6efe6;
+  --color-lago-200: #92e0cf;
+  --color-lago-300: #5bcdb6;
+  --color-lago-400: #25bda2; /* la chispa · solo relleno */
+  --color-lago-500: #189c86;
+  --color-lago-600: #0f7f6d;
+  --color-lago-700: #0b6b5c; /* verde para texto */
+  --color-lago-800: #0a5449;
+  --color-lago-900: #08443c;
+
+  /* ───────── Hueso · el papel ───────── */
+  --color-hueso-50: #fbf8f1;  /* superficie / tarjetas */
+  --color-hueso-100: #f4ecdc; /* fondo */
+  --color-hueso-200: #ebdfc6;
+  --color-hueso-300: #dccca9; /* líneas */
+  --color-hueso-400: #c6b189;
+
+  /* ───────── Ámbar · solo "Rezago oculto" ───────── */
+  --color-ambar-50: #fdf0dc;
+  --color-ambar-100: #f8dcb0;
+  --color-ambar-400: #e0952b;
+  --color-ambar-700: #8a4706;
+  --color-ambar-800: #6e3905;
+
+  /* ───────── Semánticos ───────── */
+  --color-primary: var(--color-rey-600);
+  --color-primary-hover: var(--color-rey-700);
+  --color-on-primary: var(--color-hueso-50);
+  --color-accent: var(--color-lago-400);      /* chispa, progreso, foco */
+  --color-accent-texto: var(--color-lago-700);
+  --color-progreso: var(--color-lago-600);     /* barra de progreso sobre fondos claros */
+  --color-on-accent: var(--color-rey-950);
+  --color-fondo: var(--color-hueso-100);
+  --color-superficie: var(--color-hueso-50);
+  --color-borde: var(--color-hueso-300);
+  --color-texto: var(--color-rey-950);
+  --color-texto-2: var(--color-granito-600);
+  --color-tinta: var(--color-rey-600);        /* titulares e ilustración */
+  --color-noche: var(--color-rey-900);        /* bloques de impacto */
+  --color-foco: var(--color-lago-400);
+  --color-alerta: var(--color-ambar-700);
+
+  /* ───────── Cuadrantes Voz × Papel ─────────
+     Color + glifo + estilo de relleno + etiqueta. Nunca solo color. */
+  --color-q-domina: var(--color-rey-600);      /* ▲ relleno sólido azul, texto hueso */
+  --color-q-domina-bg: var(--color-rey-600);
+  --color-q-domina-texto: var(--color-hueso-50);
+  --color-q-callado: var(--color-lago-700);    /* ◐ tinte lago */
+  --color-q-callado-bg: var(--color-lago-100);
+  --color-q-habla: var(--color-granito-700);   /* ◇ borde punteado, papel */
+  --color-q-habla-bg: var(--color-hueso-50);
+  --color-q-rezago: var(--color-ambar-700);    /* ■ achurado + borde grueso */
+  --color-q-rezago-bg: var(--color-ambar-100);
+
+  /* ───────── Forma ───────── */
+  --radius-tarjeta: 0.25rem;  /* lámina: casi recta */
+  --radius-boton: 999px;
+
+  /* ───────── Movimiento ───────── */
+  --ease-subida: cubic-bezier(0.2, 0.7, 0.2, 1);    /* entradas: arranca firme, aterriza suave */
+  --ease-tinta: cubic-bezier(0.65, 0, 0.35, 1);     /* trazos y llenados */
+  --ease-chispa: cubic-bezier(0.4, 0, 0.2, 1);
+  --duracion-micro: 160ms;   /* hover, press */
+  --duracion-ui: 320ms;      /* tabs, chips, tooltips */
+  --duracion-entrada: 800ms; /* bloques al entrar; escalón de 90ms */
+  --duracion-trazo: 2400ms;  /* curvas de nivel, ruta de misión */
+  --duracion-chispa: 2400ms;
+
+  --animate-entrada: entrada 800ms var(--ease-subida) both;
+  --animate-chispa: chispa 2.4s var(--ease-chispa) infinite;
+  --animate-onda: onda 2.4s var(--ease-chispa) infinite;
+  --animate-remolino: remolino 120s linear infinite;
+  --animate-trazo: trazo 2.4s var(--ease-tinta) both;
+  --animate-llenado: llenado 1.6s var(--ease-tinta) both;
+  --animate-niebla: niebla 60s linear infinite;
+
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes chispa {
+    0%, 100% { transform: scale(0.85); opacity: 0.85; }
+    50%      { transform: scale(1.12); opacity: 1; }
+  }
+  @keyframes onda {
+    from { transform: scale(0.4); opacity: 0.7; }
+    to   { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes remolino {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes trazo {
+    from { stroke-dashoffset: var(--largo, 1200); }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes llenado {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes niebla {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
   }
 }
 
+/* Fuera de @theme: apagar movimiento cuando el sistema lo pide. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ───────── Puente con las clases de Tailwind que ya usan las páginas ─────────
+   Las páginas usan slate / violet / emerald / sky / white. En lugar de reescribirlas,
+   esos nombres apuntan a la paleta de la marca. Para código nuevo usa los nombres
+   de marca: rey-*, granito-*, lago-*, hueso-*, ambar-*, primary, texto, fondo… */
+@theme {
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-white: #fbf8f1; /* hueso-50: tarjetas sobre papel */
+
+  --color-slate-50: #f4ecdc;  /* fondo hueso */
+  --color-slate-100: #ebdfc6;
+  --color-slate-200: #dccca9; /* bordes */
+  --color-slate-300: #aeb7c5;
+  --color-slate-400: #667186; /* más oscuro que el gris original: sí pasa AA sobre hueso */
+  --color-slate-500: #4d586b; /* texto secundario */
+  --color-slate-600: #3c4555;
+  --color-slate-700: #2a313d;
+  --color-slate-800: #172661;
+  --color-slate-900: #0e1740; /* tinta */
+
+  --color-violet-50: #eef1fd;
+  --color-violet-100: #dde3fb;
+  --color-violet-200: #bcc7f5;
+  --color-violet-300: #8e9fec;
+  --color-violet-400: #5f76e0;
+  --color-violet-500: #3a55d4;
+  --color-violet-600: #2340c8;
+  --color-violet-700: #1c33a3;
+  --color-violet-800: #192c80;
+  --color-violet-900: #172661;
+
+  --color-emerald-50: #e6f8f4;
+  --color-emerald-100: #c6efe6;
+  --color-emerald-200: #92e0cf;
+  --color-emerald-300: #5bcdb6;
+  --color-emerald-400: #25bda2;
+  --color-emerald-500: #189c86;
+  --color-emerald-600: #0f7f6d;
+  --color-emerald-700: #0b6b5c;
+  --color-emerald-800: #0a5449;
+  --color-emerald-900: #08443c;
+
+  --color-sky-50: #eef1fd;
+  --color-sky-100: #dde3fb;
+  --color-sky-300: #8e9fec;
+  --color-sky-700: #1c33a3;
+  --color-sky-800: #192c80;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-lago-200);
+  color: var(--color-rey-950);
 }
