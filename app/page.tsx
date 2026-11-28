@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones, reiniciarDemo, type Metricas } from "@/lib/almacen";
 import { ALUMNOS, CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
+import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
 
 const COLORES: Record<string, string> = {
@@ -19,21 +20,7 @@ const MINUTOS_MISION = 15;
 
 type Reporte = Analisis["reportes"][number];
 
-// El cuadrante muestra cómo está el alumno AHORA: solo la evidencia de los últimos 7 días (contando desde el registro
-// más reciente). Así una hoja nueva pesa lo que debe y no se diluye con semanas viejas (docs/investigacion/04 §3).
-// El historial completo se usa en el diagnóstico y en el progreso por alumno.
-const DIAS_VENTANA = 7;
-function recientes(sesiones: SesionClase[], revisiones: RevisionPapel[]) {
-  const fechas = [...sesiones, ...revisiones].map((x) => Date.parse(x.fecha)).filter((n) => !Number.isNaN(n));
-  if (!fechas.length) return { sesiones, revisiones, desde: null as string | null };
-  const corte = Math.max(...fechas) - DIAS_VENTANA * 24 * 3600 * 1000;
-  const dentro = (x: { fecha: string }) => Date.parse(x.fecha) > corte;
-  return {
-    sesiones: sesiones.filter(dentro),
-    revisiones: revisiones.filter(dentro),
-    desde: new Date(corte).toLocaleDateString("es-MX", { day: "numeric", month: "long" }),
-  };
-}
+// El cuadrante usa solo la última semana; el historial completo va en el diagnóstico y en la ficha (app/_lib/progreso.ts).
 
 // La evidencia de una misión va en papel, nunca en foto del niño (AGENTS.md, invariantes de pedagogía).
 const evidenciaEnPapel = (texto: string) =>
