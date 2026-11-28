@@ -13,17 +13,29 @@ const OBRA: Record<string, { img: string; obra: string }> = {
   camila: { img: "/misiones/camila.jpg", obra: "Colibríes del Valle de México · J. M. Velasco" },
 };
 
-export function MisionesCarrusel({ reportes }: { reportes: Analisis["reportes"] }) {
+export function MisionesCarrusel({
+  reportes,
+  seleccion,
+  onSeleccionar,
+}: {
+  reportes: Analisis["reportes"];
+  seleccion?: string;
+  onSeleccionar?: (alumnoId: string) => void;
+}) {
   return (
     <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:none]">
       {reportes.map((r) => {
         const alumno = ALUMNOS.find((a) => a.id === r.alumnoId);
         const obra = OBRA[r.alumnoId];
         return (
-          <a
+          <button
+            type="button"
             key={r.alumnoId}
-            href={`#mision-${r.alumnoId}`}
-            className="group relative aspect-[4/5] w-56 shrink-0 snap-start overflow-hidden rounded-2xl bg-hueso-200"
+            onClick={() => onSeleccionar?.(r.alumnoId)}
+            aria-pressed={seleccion === r.alumnoId}
+            className={`group relative aspect-[4/5] w-52 shrink-0 snap-start overflow-hidden rounded-2xl bg-hueso-200 text-left outline-offset-2 transition-opacity ${
+              seleccion && seleccion !== r.alumnoId ? "opacity-60 hover:opacity-90" : ""
+            } ${seleccion === r.alumnoId ? "outline-2 outline-rey-600 outline" : ""}`}
           >
             {obra && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -45,7 +57,7 @@ export function MisionesCarrusel({ reportes }: { reportes: Analisis["reportes"] 
               </span>
               {obra && <span className="mt-1.5 block text-[0.6875rem] text-white/80">{obra.obra}</span>}
             </span>
-          </a>
+          </button>
         );
       })}
     </div>

@@ -5,11 +5,12 @@ import { Boton } from "@/components/ui/Boton";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, getRevisiones, getSesiones, reiniciarDemo } from "@/lib/almacen";
-import { CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
+import { ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
 import { VozPorPapel } from "./_componentes/VozPorPapel";
 import { MisionesCarrusel } from "./_componentes/MisionesCarrusel";
-import { evidenciaEnPapel, MINUTOS_MISION, ParaManana, MisionCard, type Reporte } from "./_componentes/panel";
+import { evidenciaEnPapel, MINUTOS_MISION, MisionCard, type Reporte } from "./_componentes/panel";
+import { Hoy } from "./_componentes/Hoy";
 import { recientes } from "./_lib/progreso";
 import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
 
@@ -21,6 +22,7 @@ export default function Panel() {
   const [analisisDemo, setAnalisisDemo] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [seleccion, setSeleccion] = useState<string | null>(null);
 
   useEffect(() => {
     const cargar = () => {
@@ -48,6 +50,7 @@ export default function Panel() {
   const conDatos = metricas.filter((m) => m.desempenoPapel !== null);
   const dudas = ventana.sesiones.flatMap((s) => s.dudasGrupo);
   const esDemo = [...sesiones, ...revisiones].some((x) => x.id.startsWith("demo-"));
+  const misionActiva = analisis?.reportes.find((r) => r.alumnoId === seleccion) ?? analisis?.reportes[0];
 
   async function analizar() {
     setCargando(true);
@@ -96,131 +99,121 @@ export default function Panel() {
 
   return (
     <>
-      <div className="space-y-16 print:hidden">
-        <header className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="min-w-0">
-              <p className="text-chico text-granito-500">
-                {MAESTRA}, grupo {GRUPO}, {ESCUELA.replace(" · ", ", ")}
-              </p>
-              <h1 className="mt-2 text-[2.75rem] leading-[1.05] font-light tracking-[-0.04em] text-rey-950 sm:text-[3.25rem]">
-                {TEMA_ACTUAL}
-              </h1>
-              <p className="mt-3 text-chico text-granito-500">
-                {CAMPO_FORMATIVO}. {sesiones.length} {sesiones.length === 1 ? "clase escuchada" : "clases escuchadas"},{" "}
-                {revisiones.length} {revisiones.length === 1 ? "hoja revisada" : "hojas revisadas"}.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Boton variante="secundario" onClick={reiniciar} icono={<Icono nombre="restart_alt" />}>
-                Reiniciar demo
-              </Boton>
-              <Boton variante="secundario" href="/fichas" icono={<Icono nombre="print" />}>
-                Fichas
-              </Boton>
-              <Boton onClick={analizar} cargando={cargando}>
-                {cargando ? "Analizando…" : "Generar diagnóstico y misiones"}
-              </Boton>
-            </div>
-          </div>
-          {esDemo && (
-            <p className="flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
-              <Icono nombre="info" tamano={16} className="text-granito-400" />
-              Grupo y datos ficticios para el demo. Lo que grabes o fotografíes se suma a estos datos.
+      <div className="space-y-14 print:hidden">
+        <header className="flex flex-wrap items-end justify-between gap-6">
+          <div className="min-w-0">
+            <p className="text-chico text-granito-500">
+              {GRUPO}, {TEMA_ACTUAL.toLowerCase()}
             </p>
-          )}
+            <h1 className="mt-1 text-[2.25rem] leading-tight font-medium tracking-[-0.035em] text-rey-950">
+              Hola, {MAESTRA.split(" ")[1] ?? MAESTRA}
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Boton variante="secundario" href="/revision" icono={<Icono nombre="document_scanner" />}>
+              Revisar hojas
+            </Boton>
+            <Boton href="/clase" icono={<Icono nombre="mic" />}>
+              Grabar clase
+            </Boton>
+          </div>
         </header>
 
         {error && (
-          <p className="flex items-start gap-2 rounded-tarjeta bg-hueso-50 px-4 py-3 text-chico text-rey-950">
+          <p className="flex items-start gap-2 rounded-xl bg-hueso-50 px-4 py-3 text-chico text-rey-950">
             <Icono nombre="error" tamano={18} className="mt-px text-ambar-700" />
             {error}
           </p>
         )}
 
         <section>
-          <h2 className="text-[1.75rem] leading-tight font-light tracking-[-0.03em] text-rey-950">Voz × Papel</h2>
-          <p className="mt-1 mb-6 max-w-2xl text-chico text-granito-500">
-            Cruce de lo que cada alumno dijo en clase con lo que hizo en papel
-            {ventana.desde ? ` desde el ${ventana.desde} (última semana)` : ""}. Es un espejo privado para ti, no un ranking.
-          </p>
+          <h2 className="mb-4 text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Hoy</h2>
+          <Hoy dudas={dudas} metricas={conDatos} />
+        </section>
+
+        <section>
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Tu grupo</h2>
+            <span className="text-[0.8125rem] text-granito-500">Lo que dicen contra lo que escriben{ventana.desde ? `, desde el ${ventana.desde}` : ""}</span>
+          </div>
           <VozPorPapel metricas={conDatos} />
           {sinDatos.length > 0 && (
-            <p className="mt-4 flex items-start gap-1.5 text-[0.8125rem] text-granito-500">
-              <Icono nombre="description" tamano={16} className="mt-px text-granito-400" />
-              <span>
-              <span className="text-rey-950">Sin hojas todavía:</span> {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}. Fotografía su trabajo en{" "}
-              <Link href="/revision" className="underline">
-                Revisión
-              </Link>{" "}
-              para ubicarlos.
-              </span>
+            <p className="mt-3 text-[0.8125rem] text-granito-500">
+              Sin hojas: {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}.{" "}
+              <Link href="/revision" className="text-rey-600 hover:underline">
+                Revisar sus hojas
+              </Link>
             </p>
           )}
         </section>
 
-        <ParaManana dudas={dudas} metricas={conDatos} />
-
         {analisis && (
-          <section className="space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <h2 className="text-[1.75rem] leading-tight font-light tracking-[-0.03em] text-rey-950">Misiones fuera de la pantalla</h2>
-                <p className="mt-1 text-chico text-granito-500">
-                  Borrador: revisa y edita antes de imprimir o firmar. Cada misión dura unos {MINUTOS_MISION} min y la evidencia
-                  regresa en papel.
+          <section className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Misiones de la semana</h2>
+                <p className="mt-0.5 text-[0.8125rem] text-granito-500">
+                  {analisisDemo ? "Borrador de ejemplo. " : "Borrador. "}Revísalas antes de enviarlas.
                 </p>
-                {analisisDemo && (
-                  <p className="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-granito-500">
-                    <Icono nombre="info" tamano={16} className="text-granito-400" />
-                    Diagnóstico de ejemplo. Pulsa “Generar diagnóstico y misiones” para hacerlo con los datos de hoy.
-                  </p>
-                )}
               </div>
               <div className="flex flex-wrap gap-2">
-                <Boton variante="secundario" onClick={() => window.print()} icono={<Icono nombre="print" />}>
-                  Imprimir misiones
+                <Boton variante="fantasma" onClick={() => window.print()} icono={<Icono nombre="print" />}>
+                  Imprimir
                 </Boton>
-                <Boton variante="secundario" onClick={descargarPapeleo} icono={<Icono nombre="description" />}>
-                  Planeación y reporte (Word)
+                <Boton variante="fantasma" href="/fichas" icono={<Icono nombre="assignment" />}>
+                  Fichas
+                </Boton>
+                <Boton variante="secundario" onClick={analizar} cargando={cargando} icono={<Icono nombre="refresh" />}>
+                  {cargando ? "Actualizando…" : "Actualizar con lo de hoy"}
                 </Boton>
               </div>
             </div>
-            <MisionesCarrusel reportes={analisis.reportes} />
-            <div className="grid gap-6 lg:grid-cols-2">
-              {analisis.reportes.map((r) => (
-                <div key={r.alumnoId} id={`mision-${r.alumnoId}`} className="scroll-mt-6">
-                  <MisionCard r={r} editar={(f) => editar(r.alumnoId, f)} />
+            <MisionesCarrusel
+              reportes={analisis.reportes}
+              seleccion={misionActiva?.alumnoId}
+              onSeleccionar={setSeleccion}
+            />
+            {misionActiva && (
+              <div className="max-w-3xl">
+                <MisionCard key={misionActiva.alumnoId} r={misionActiva} editar={(f) => editar(misionActiva.alumnoId, f)} />
+              </div>
+            )}
+          </section>
+        )}
+
+        {analisis && (
+          <section id="planeacion" className="scroll-mt-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-rey-950">Planeación de la semana</h2>
+                <p className="mt-0.5 text-[0.8125rem] text-granito-500">{analisis.planeacion.campoFormativo}</p>
+              </div>
+              <Boton onClick={descargarPapeleo} icono={<Icono nombre="download" />}>
+                Descargar para firmar
+              </Boton>
+            </div>
+            <div className="mt-5 overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06]">
+              {analisis.planeacion.sesiones.map((s, i) => (
+                <div key={i} className="grid gap-1 border-b border-hueso-300 px-5 py-4 last:border-0 sm:grid-cols-[7rem_1fr_1fr] sm:gap-6">
+                  <span className="font-medium text-rey-950">{s.dia}</span>
+                  <span className="text-rey-950">{s.actividad}</span>
+                  <span className="text-chico text-granito-500">{s.ajusteGrupo}</span>
                 </div>
               ))}
             </div>
-
-            <div className="pt-10">
-              <h2 className="text-[1.75rem] leading-tight font-light tracking-[-0.03em] text-rey-950">Planeación de la semana</h2>
-              <p className="mt-1 text-chico text-granito-500">
-                {analisis.planeacion.campoFormativo}. {analisis.planeacion.aprendizajeEsperado}
-              </p>
-              <table className="mt-6 w-full text-left text-[0.9375rem]">
-                <thead>
-                  <tr className="border-b border-hueso-300 text-[0.8125rem] text-granito-500">
-                    <th className="w-28 py-2.5 pr-4 font-normal">Día</th>
-                    <th className="py-2.5 pr-4 font-normal">Actividad</th>
-                    <th className="py-2.5 font-normal">Ajuste por el grupo</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {analisis.planeacion.sesiones.map((s, i) => (
-                    <tr key={i} className="border-b border-hueso-300 align-top">
-                      <td className="py-3.5 pr-4 font-medium text-rey-950">{s.dia}</td>
-                      <td className="py-3.5 pr-4 text-rey-950">{s.actividad}</td>
-                      <td className="py-3.5 text-granito-600">{s.ajusteGrupo}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
           </section>
         )}
+
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-hueso-300 pt-5 text-[0.8125rem] text-granito-500">
+          <span>
+            {esDemo ? "Datos ficticios para el demo. " : ""}
+            {sesiones.length} {sesiones.length === 1 ? "clase escuchada" : "clases escuchadas"}, {revisiones.length}{" "}
+            {revisiones.length === 1 ? "hoja revisada" : "hojas revisadas"}.
+          </span>
+          <button type="button" onClick={reiniciar} className="inline-flex items-center gap-1 hover:text-rey-950">
+            <Icono nombre="restart_alt" tamano={16} /> Reiniciar demo
+          </button>
+        </footer>
       </div>
 
       {analisis && <HojasImprimibles reportes={analisis.reportes} />}

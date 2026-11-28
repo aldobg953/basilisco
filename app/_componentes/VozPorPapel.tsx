@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icono } from "@/components/ui/Icono";
 import { Insignia } from "@/components/ui/Insignia";
+import { Avatares } from "./Avatar";
 import { CUADRANTES } from "@/components/ui/cuadrantes";
 import type { Metricas } from "@/lib/almacen";
 import { ALUMNOS } from "@/lib/grupo";
@@ -31,6 +32,7 @@ export function VozPorPapel({
   sinPapel?: string;
 }) {
   const [filtro, setFiltro] = useState<Cuadrante | null>(null);
+  const [tabla, setTabla] = useState(false);
   const alumno = (id: string) => grupo.find((a) => a.id === id);
   const filas = [...metricas]
     .filter((m) => !filtro || m.cuadrante === filtro)
@@ -60,31 +62,41 @@ export function VozPorPapel({
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
               <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(6_10_30/0.88)_0%,rgb(6_10_30/0.62)_38%,rgb(6_10_30/0.12)_68%,transparent_100%)]" />
-              <span className="absolute top-3 right-3 grid min-w-11 place-items-center rounded-full bg-black/55 px-3 py-1.5 text-[1.375rem] leading-none font-medium tracking-[-0.02em] text-white tabular-nums ring-1 ring-white/15 backdrop-blur-sm">
+              <span className="absolute top-3 right-3 grid min-w-8 place-items-center rounded-full bg-black/45 px-2.5 py-1 text-[0.9375rem] leading-none font-medium text-white tabular-nums backdrop-blur-sm">
                 {n}
               </span>
               <span className="absolute inset-x-3 bottom-3 text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]">
+                {n > 0 && (
+                  <span className="mb-2.5 block">
+                    <Avatares
+                      alumnos={metricas.filter((m) => m.cuadrante === c).map((m) => ({ id: m.alumnoId, nombre: alumno(m.alumnoId)?.nombre ?? m.alumnoId }))}
+                      tamano={30}
+                    />
+                  </span>
+                )}
                 <span className="flex items-center gap-1.5 text-[0.9375rem] font-medium">
                   <Icono nombre={ICONO[c]} tamano={20} />
                   {info.etiqueta}
                 </span>
-                <span className="mt-1 block text-[0.8125rem] leading-snug text-white/95">{info.coach}</span>
               </span>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-5 flex items-center justify-between text-sm text-granito-500">
-        <span>{filtro ? CUADRANTES[filtro].etiqueta : "Todo el grupo"}</span>
-        {filtro && (
-          <button type="button" onClick={() => setFiltro(null)} className="text-rey-950 hover:underline">
-            Ver todos
-          </button>
-        )}
+      <div className="mt-4 flex items-center justify-between text-sm text-granito-500">
+        <span>{filtro ? CUADRANTES[filtro].coach : "Toca un grupo para ver a sus alumnos."}</span>
+        <button
+          type="button"
+          onClick={() => (filtro ? setFiltro(null) : setTabla((v) => !v))}
+          className="inline-flex shrink-0 items-center gap-1 text-rey-950 hover:underline"
+        >
+          {filtro ? "Ver todos" : tabla ? "Ocultar lista" : "Ver lista completa"}
+          {!filtro && <Icono nombre={tabla ? "expand_less" : "expand_more"} tamano={18} />}
+        </button>
       </div>
 
-      <table className="mt-2 w-full text-[0.9375rem]">
+      {(tabla || filtro) && <table className="mt-2 w-full text-[0.9375rem]">
         <thead>
           <tr className="border-b border-hueso-300 text-left text-[0.8125rem] text-granito-500">
             <th className="py-2.5 font-normal">Alumno</th>
@@ -121,7 +133,7 @@ export function VozPorPapel({
             );
           })}
         </tbody>
-      </table>
+      </table>}
     </div>
   );
 }

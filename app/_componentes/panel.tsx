@@ -207,6 +207,7 @@ export function MisionCard({
   nivel?: Nivel;
 }) {
   const [editando, setEditando] = useState(false);
+  const [abierta, setAbierta] = useState(false);
   const campo =
     "w-full rounded-md border border-hueso-300 bg-white px-3 py-2 text-chico text-rey-950 outline-none transition-[border-color,box-shadow] focus:border-rey-500 focus:shadow-[0_0_0_3px_var(--color-rey-100)]";
   const etiqueta = "mb-1 block text-[0.8125rem] text-granito-500";
@@ -283,8 +284,21 @@ export function MisionCard({
         ) : (
           <>
             <h3 className="mt-2 text-[1.125rem] leading-snug font-medium tracking-[-0.015em] text-rey-950">{r.mision.titulo}</h3>
-            <p className="mt-2 text-chico text-granito-700">{r.mision.instrucciones}</p>
-            <p className="mt-3 text-[0.8125rem] leading-relaxed text-granito-500">{r.diagnostico}</p>
+            <p className={`mt-2 text-chico text-granito-700 ${abierta ? "" : "line-clamp-3"}`}>{r.mision.instrucciones}</p>
+            {abierta && (
+              <p className="mt-3 rounded-lg bg-white p-3 text-[0.8125rem] leading-relaxed text-granito-600">
+                <span className="font-medium text-rey-950">Por qué esta misión. </span>
+                {r.diagnostico}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => setAbierta((v) => !v)}
+              className="mt-2 inline-flex items-center gap-0.5 self-start text-[0.8125rem] font-medium text-rey-600 hover:underline"
+            >
+              {abierta ? "Ver menos" : "Leer todo"}
+              <Icono nombre={abierta ? "expand_less" : "expand_more"} tamano={16} />
+            </button>
             <div className="mt-auto pt-4">
             <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-hueso-300 pt-3 text-[0.8125rem] text-granito-600">
               <span className="inline-flex items-center gap-1.5">
