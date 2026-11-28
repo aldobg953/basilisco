@@ -71,11 +71,11 @@
   --color-lago-900: #08443c;
 
   /* ───────── Hueso · el papel ───────── */
-  --color-hueso-50: #fbf8f1;  /* superficie / tarjetas */
-  --color-hueso-100: #f4ecdc; /* fondo */
-  --color-hueso-200: #ebdfc6;
-  --color-hueso-300: #dccca9; /* líneas */
-  --color-hueso-400: #c6b189;
+  --color-hueso-50: #f7f7f8;  /* superficie gris neutra (antes papel hueso) */
+  --color-hueso-100: #ffffff; /* fondo blanco neutro (estilo ElevenLabs) */
+  --color-hueso-200: #efeff1; /* hover / activo */
+  --color-hueso-300: #e6e6e9; /* líneas de 1 px */
+  --color-hueso-400: #c8c8ce;
 
   /* ───────── Ámbar · solo "Rezago oculto" ───────── */
   --color-ambar-50: #fdf0dc;
@@ -85,9 +85,9 @@
   --color-ambar-800: #6e3905;
 
   /* ───────── Semánticos ───────── */
-  --color-primary: var(--color-rey-600);
-  --color-primary-hover: var(--color-rey-700);
-  --color-on-primary: var(--color-hueso-50);
+  --color-primary: var(--color-rey-950); /* CTA casi negro; el azul rey queda como acento de marca */
+  --color-primary-hover: #1f2a55;
+  --color-on-primary: #ffffff;
   --color-accent: var(--color-lago-400);      /* chispa, progreso, foco */
   --color-accent-texto: var(--color-lago-700);
   --color-progreso: var(--color-lago-600);     /* barra de progreso sobre fondos claros */
@@ -115,7 +115,7 @@
   --color-q-rezago-bg: var(--color-ambar-100);
 
   /* ───────── Forma ───────── */
-  --radius-tarjeta: 0.25rem;  /* lámina: casi recta */
+  --radius-tarjeta: 0.875rem; /* superficie suave, sin sombra (ElevenLabs) */
   --radius-boton: 999px;
 
   /* ───────── Movimiento ───────── */
@@ -181,16 +181,16 @@
 @theme {
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-white: #fbf8f1; /* hueso-50: tarjetas sobre papel */
+  --color-white: #ffffff;
 
-  --color-slate-50: #f4ecdc;  /* fondo hueso */
-  --color-slate-100: #ebdfc6;
-  --color-slate-200: #dccca9; /* bordes */
+  --color-slate-50: #f7f7f8;  /* superficie gris neutra */
+  --color-slate-100: #efeff1;
+  --color-slate-200: #e6e6e9; /* bordes */
   --color-slate-300: #aeb7c5;
-  --color-slate-400: #667186; /* más oscuro que el gris original: sí pasa AA sobre hueso */
-  --color-slate-500: #4d586b; /* texto secundario */
-  --color-slate-600: #3c4555;
-  --color-slate-700: #2a313d;
+  --color-slate-400: #6b6b76; /* gris neutro, AA sobre blanco */
+  --color-slate-500: #55555f; /* texto secundario */
+  --color-slate-600: #3f3f47;
+  --color-slate-700: #27272d;
   --color-slate-800: #172661;
   --color-slate-900: #0e1740; /* tinta */
 
@@ -200,8 +200,8 @@
   --color-violet-300: #8e9fec;
   --color-violet-400: #5f76e0;
   --color-violet-500: #3a55d4;
-  --color-violet-600: #2340c8;
-  --color-violet-700: #1c33a3;
+  --color-violet-600: #0e1740; /* CTA casi negro */
+  --color-violet-700: #1f2a55;
   --color-violet-800: #192c80;
   --color-violet-900: #172661;
 
@@ -242,10 +242,10 @@ body {
    ═══════════════════════════════════════════════════════════════ */
 @theme {
   /* Sombras en capas: borde de 1 px + sombra corta + sombra larga y difusa (Clerk / Polaris). */
-  --shadow-lamina: 0 0 0 1px rgb(14 23 64 / 0.02), 0 1px 2px 0 rgb(14 23 64 / 0.05), 0 4px 12px -6px rgb(14 23 64 / 0.10);
+  --shadow-lamina: none; /* tarjetas planas: borde de 1 px o fondo gris, sin sombra */
   --shadow-lamina-alta: 0 0 0 1px rgb(14 23 64 / 0.03), 0 2px 4px -1px rgb(14 23 64 / 0.06), 0 16px 32px -12px rgb(14 23 64 / 0.18);
-  --shadow-boton: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 1px 2px 0 rgb(14 23 64 / 0.24), 0 0 0 1px var(--color-rey-700);
-  --shadow-boton-claro: inset 0 -1px 0 0 rgb(14 23 64 / 0.06), 0 1px 2px 0 rgb(14 23 64 / 0.06);
+  --shadow-boton: none;
+  --shadow-boton-claro: none;
 
   --animate-brillo: brillo 1.6s var(--ease-chispa) infinite;
   @keyframes brillo {

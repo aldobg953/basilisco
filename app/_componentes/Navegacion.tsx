@@ -1,0 +1,87 @@
+"use client";
+// Barra lateral estilo ElevenLabs: lista plana con íconos, gris suave en el activo, sin bordes ni sombras.
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Icono } from "@/components/ui/Icono";
+
+const PRINCIPAL = [
+  { href: "/", nombre: "Panel", icono: "home" },
+  { href: "/clase", nombre: "Clase", icono: "mic" },
+  { href: "/revision", nombre: "Revisión", icono: "document_scanner" },
+  { href: "/grupo", nombre: "Grupo", icono: "group" },
+  { href: "/fichas", nombre: "Fichas", icono: "print" },
+];
+const ALUMNO = [
+  { href: "/papas", nombre: "Familias", icono: "family_restroom" },
+  { href: "/rutina", nombre: "Rutina", icono: "fitness_center" },
+  { href: "/universidad", nombre: "Universidad", icono: "school" },
+];
+const OTROS = [
+  { href: "/demo", nombre: "Demo", icono: "play_circle" },
+  { href: "/estilo", nombre: "Guía de estilo", icono: "palette" },
+];
+
+function Enlace({ href, nombre, icono }: { href: string; nombre: string; icono: string }) {
+  const ruta = usePathname();
+  const activo = href === "/" ? ruta === "/" : ruta === href || ruta.startsWith(href + "/");
+  return (
+    <Link
+      href={href}
+      aria-current={activo ? "page" : undefined}
+      className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[0.9375rem] transition-colors ${
+        activo ? "bg-hueso-200 text-rey-950" : "text-granito-600 hover:bg-hueso-200/70 hover:text-rey-950"
+      }`}
+    >
+      <Icono nombre={icono} relleno={activo} tamano={20} />
+      {nombre}
+    </Link>
+  );
+}
+
+function Grupo({ titulo, enlaces }: { titulo?: string; enlaces: typeof PRINCIPAL }) {
+  return (
+    <div className="space-y-0.5">
+      {titulo && <p className="px-2.5 pt-5 pb-1.5 text-[0.8125rem] text-granito-500">{titulo}</p>}
+      {enlaces.map((e) => (
+        <Enlace key={e.href} {...e} />
+      ))}
+    </div>
+  );
+}
+
+export function Navegacion() {
+  return (
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-hueso-300 bg-hueso-50 px-3 py-4 md:flex print:hidden">
+      <Link href="/" className="mb-5 px-2.5 text-[1.375rem] tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
+        <span className="font-extrabold">SI</span>
+        <span className="font-light">napsis</span>
+      </Link>
+      <Grupo enlaces={PRINCIPAL} />
+      <Grupo titulo="Alumnos y familias" enlaces={ALUMNO} />
+      <div className="mt-auto">
+        <Grupo enlaces={OTROS} />
+        <p className="mt-4 px-2.5 text-xs leading-relaxed text-granito-500">
+          El audio no se guarda. Sin biometría ni rankings. La maestra revisa y firma. Datos ficticios.
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+/** Barra superior compacta para celular (la lateral se oculta bajo md). */
+export function NavegacionMovil() {
+  return (
+    <nav className="flex items-center gap-1 overflow-x-auto border-b border-hueso-300 bg-white px-3 py-2 md:hidden print:hidden">
+      <Link href="/" className="mr-2 text-lg tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
+        <span className="font-extrabold">SI</span>
+        <span className="font-light">napsis</span>
+      </Link>
+      {[...PRINCIPAL, ...ALUMNO].map((e) => (
+        <Link key={e.href} href={e.href} className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-sm text-granito-600 hover:bg-hueso-200">
+          <Icono nombre={e.icono} tamano={18} />
+          {e.nombre}
+        </Link>
+      ))}
+    </nav>
+  );
+}

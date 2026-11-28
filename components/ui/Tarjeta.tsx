@@ -13,7 +13,7 @@ type TarjetaProps<T extends ElementType = "div"> = {
 
 const rellenos = { ninguno: "", normal: "p-5", amplio: "p-6 sm:p-8" };
 
-/** Lámina: radio casi recto (4 px), borde de 1 px hueso y sombra en capas. */
+/** Superficie plana estilo ElevenLabs: fondo gris neutro, radio suave, sin borde ni sombra. */
 export function Tarjeta<T extends ElementType = "div">({
   as,
   interactiva,
@@ -28,11 +28,11 @@ export function Tarjeta<T extends ElementType = "div">({
       className={cx(
         "relative rounded-tarjeta",
         tono === "papel"
-          ? "border border-hueso-300 bg-hueso-50 text-rey-950 shadow-lamina"
+          ? "bg-hueso-50 text-rey-950"
           : "sobre-noche overflow-hidden bg-rey-900 text-hueso-50 shadow-lamina-alta ring-1 ring-rey-800",
         rellenos[relleno],
         interactiva &&
-          "transition-[box-shadow,border-color,transform] duration-[160ms] hover:-translate-y-px hover:border-hueso-400 hover:shadow-lamina-alta",
+          "transition-colors duration-[160ms] hover:bg-hueso-200",
         className,
       )}
       {...resto}
