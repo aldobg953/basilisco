@@ -18,11 +18,12 @@ const BOLETO = "flex min-h-[12cm] break-inside-avoid flex-col gap-3 border-b-2 b
 const LETRAS = ["A", "B", "C", "D"];
 
 // Tipos de hoja del selector. Contenido de ejemplo sobre el tema actual; la clave de respuestas nunca se imprime.
-type TipoHoja = "semanal" | "boleto" | "rondas";
+type TipoHoja = "semanal" | "boleto" | "rondas" | "practica";
 const TIPOS: { id: TipoHoja; etiqueta: string }[] = [
   { id: "semanal", etiqueta: "Ficha semanal" },
   { id: "boleto", etiqueta: "Boleto de salida" },
   { id: "rondas", etiqueta: "Dos rondas" },
+  { id: "practica", etiqueta: "Práctica a la medida" },
 ];
 const BOLETO_PREGUNTAS = [
   "Dibuja un círculo y píntale 1/4.",
@@ -34,9 +35,39 @@ const RONDAS = {
   opciones: ["1/4", "1/2", "1/3", "4/1"],
 };
 
+// Banco de práctica por tipo de error (offline). Ejercicios parecidos al error, nunca su respuesta; solo pistas, nunca soluciones.
+const BANCO: Record<string, { enunciado: string; pista: string }[]> = {
+  Comparación: [
+    { enunciado: "¿Qué es más grande, 1/3 o 1/6? Dibuja las dos.", pista: "Mira el tamaño de cada pedazo, no el número." },
+    { enunciado: "¿Qué es más grande, 1/5 o 1/2? Dibuja un rectángulo para cada una.", pista: "Pon los dos dibujos del mismo tamaño y mira cuánto mide cada pedazo." },
+    { enunciado: "Escribe > o < entre 2/8 y 2/4. Dibuja las dos del mismo tamaño para comprobarlo.", pista: "Dibuja el entero igual en las dos y cuenta cuántos pedazos iguales pintaste." },
+  ],
+  Representación: [
+    { enunciado: "Dibuja un rectángulo, divídelo en 4 partes iguales y pinta 3.", pista: "Antes de pintar, revisa que las 4 partes sean del mismo tamaño." },
+    { enunciado: "Dibuja un círculo, divídelo en 8 partes iguales y pinta 5.", pista: "Si lo doblas a la mitad varias veces, las partes quedan más parejas." },
+    { enunciado: "Dibuja una tira, divídela en 6 partes iguales y pinta 2 de ellas.", pista: "Primero marca las partes iguales y cuéntalas antes de pintar." },
+  ],
+  Lectura: [
+    { enunciado: "Lee en voz alta 5/8 y escríbelo con palabras.", pista: "El número de abajo dice en cuántas partes iguales se partió el entero." },
+    { enunciado: "Escribe con números: tres cuartos.", pista: "Cuartos quiere decir partes iguales de un entero. ¿Cuántas partes?" },
+    { enunciado: "Una pizza se partió en 6 partes iguales y te comiste 2. Escribe con números la fracción que te comiste.", pista: "Arriba va lo que tomaste; abajo, en cuántas partes iguales se partió la pizza." },
+  ],
+};
+
+// Calentamiento: algo que ya domina, para empezar sin presión.
+const CALENTAMIENTO = { enunciado: "Dibuja un círculo y píntale la mitad.", pista: "Una mitad son 2 partes iguales." };
+
 // El registro más reciente por fecha (ISO).
 const masReciente = <T extends { fecha: string }>(xs: T[]): T | undefined =>
   [...xs].sort((x, y) => y.fecha.localeCompare(x.fecha))[0];
+
+// Errores de la semana de un alumno: M2 (erroresQueSeVan) o, sin historial, los tipos de su última hoja como "nuevo".
+function filasDeErrores(alumnoId: string, revisiones: RevisionPapel[]): { tipo: string; estado: EstadoError }[] {
+  const lista = erroresQueSeVan(alumnoId, revisiones);
+  if (lista?.length) return lista;
+  const ultima = masReciente(revisiones.filter((r) => r.alumnoId === alumnoId));
+  return [...new Set(ultima?.errores.map((e) => e.tipo) ?? [])].map((tipo) => ({ tipo, estado: "nuevo" as const }));
+}
 
 const Linea = () => <span className="block h-6 flex-1 border-b border-black" />;
 const fechaHoy = () => new Date().toLocaleDateString("es-MX", { dateStyle: "long" });
@@ -132,6 +163,7 @@ export default function FichasPage() {
         tipo === "boleto" &&
         ALUMNOS.map((a, i) => <BoletoSalida key={a.id} a={a} cortaPagina={i % 2 === 1} />)}
       {listo && tipo === "rondas" && ALUMNOS.map((a) => <HojaRondas key={a.id} a={a} />)}
+      {listo && tipo === "practica" && ALUMNOS.map((a) => <PracticaMedida key={a.id} a={a} revisiones={revisiones} />)}
     </div>
   );
 }
@@ -154,10 +186,7 @@ function FichaAlumno({
   const ultima = masReciente(propias);
   const temaAnterior = ultima?.tema ?? masReciente(sesiones)?.temas[0] ?? TEMA_ACTUAL;
   const reporte = analisis?.reportes.find((r) => r.alumnoId === a.id);
-  const lista = erroresQueSeVan(a.id, revisiones);
-  const filas: { tipo: string; estado: EstadoError }[] = lista?.length
-    ? lista
-    : [...new Set(ultima?.errores.map((e) => e.tipo) ?? [])].map((tipo) => ({ tipo, estado: "nuevo" as const }));
+  const filas = filasDeErrores(a.id, revisiones);
 
   return (
     <>
@@ -360,6 +389,69 @@ function HojaRondas({ a }: { a: Alumno }) {
 
       <footer className="mt-auto border-t border-black pt-2 text-xs">
         Tu maestra lo usa para ver cómo piensas, no es calificación.
+      </footer>
+    </section>
+  );
+}
+
+// Práctica a la medida: una carta por alumno con ejercicios de sus errores que se repiten o son nuevos.
+// Máximo 6 ejercicios, repartidos en round-robin entre sus tipos (3 por tipo en el banco).
+function PracticaMedida({ a, revisiones }: { a: Alumno; revisiones: RevisionPapel[] }) {
+  const tipos = filasDeErrores(a.id, revisiones)
+    .filter((f) => (f.estado === "persistente" || f.estado === "nuevo") && BANCO[f.tipo])
+    .map((f) => f.tipo);
+  const ejercicios: { enunciado: string; pista: string }[] = [];
+  for (let i = 0; i < 3 && ejercicios.length < 6; i++) {
+    for (const t of tipos) {
+      const e = BANCO[t][i];
+      if (e && ejercicios.length < 6) ejercicios.push(e);
+    }
+  }
+
+  return (
+    <section className={HOJA}>
+      <Encabezado titulo="Práctica a la medida" derecha={fechaHoy()} />
+      <p className="text-sm">Hecha con tus propios errores · {a.nombre}</p>
+
+      <div className="space-y-2">
+        <h2 className="font-semibold">Calentamiento (ya lo dominas)</h2>
+        <p className="text-sm">{CALENTAMIENTO.enunciado}</p>
+        <p className="text-xs italic">Pista: {CALENTAMIENTO.pista}</p>
+        <div className="flex items-end gap-2">
+          <span className="text-sm">Respuesta:</span>
+          <Linea />
+        </div>
+      </div>
+
+      {ejercicios.length ? (
+        <div className="space-y-4">
+          <h2 className="font-semibold">Practica</h2>
+          {ejercicios.map((e, i) => (
+            <div key={e.enunciado} className="space-y-2">
+              <p className="text-sm">
+                {i + 1}. {e.enunciado}
+              </p>
+              <p className="text-xs">Pista: {e.pista}</p>
+              <div className="h-20 rounded-lg border border-black" />
+              <p className="text-xs">¿Qué tan seguro estoy? □ Nada □ Un poco □ Mucho</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-sm">Esta semana no tienes errores que repetir: tu maestra te dará algo nuevo.</p>
+      )}
+
+      <div className="mt-auto space-y-2">
+        <p className="font-semibold">Si me equivoqué, yo creo que fue porque…</p>
+        <p className="text-xs italic">Escríbelo antes de revisar.</p>
+        <div className="flex items-end gap-2">
+          <Linea />
+          <span className="text-sm">□ No sé</span>
+        </div>
+      </div>
+
+      <footer className="border-t border-black pt-2 text-xs">
+        Es una práctica para ti, no es calificación. La hipótesis de tu error la confirma tu maestra.
       </footer>
     </section>
   );
