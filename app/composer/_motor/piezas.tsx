@@ -1,12 +1,21 @@
 "use client";
-// Piezas chicas del composer universitario: fechas, texto con formato mínimo, la barra con discos y el estado montado.
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DISCOS } from "@/lib/composer";
+// Piezas chicas del motor del composer: fechas, texto con formato mínimo, la barra con discos y el estado montado.
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+/** Discos en la barra de un ejercicio: cada pista quita uno (como en /rutina). */
+export const DISCOS = 4;
 
 /** "2026-11-16" → "16 nov" sin correr el día por la zona horaria. */
 export function fechaCorta(f: string) {
   const [y, m, d] = f.slice(0, 10).split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("es-MX", { day: "numeric", month: "short" }).replace(".", "");
+  return new Date(y, m - 1, d)
+    .toLocaleDateString("es-MX", { day: "numeric", month: "short" })
+    .replace(".", "");
 }
 
 const nada = () => () => {};
@@ -38,12 +47,16 @@ export function Texto({ texto }: { texto: string }) {
     <div className="space-y-3">
       {bloques.map((b, i) => {
         const lineas = b.split("\n").filter((l) => l.trim() !== "");
-        const lista = lineas.length > 0 && lineas.every((l) => /^\s*(-|\d+\.)\s+/.test(l));
+        const lista =
+          lineas.length > 0 && lineas.every((l) => /^\s*(-|\d+\.)\s+/.test(l));
         if (lista) {
           const ordenada = /^\s*\d+\./.test(lineas[0]);
           const Lista = ordenada ? "ol" : "ul";
           return (
-            <Lista key={i} className={`space-y-1 pl-5 ${ordenada ? "list-decimal" : "list-disc"} marker:text-[#8e9fec]`}>
+            <Lista
+              key={i}
+              className={`space-y-1 pl-5 ${ordenada ? "list-decimal" : "list-disc"} marker:text-[#8e9fec]`}
+            >
               {lineas.map((l, k) => (
                 <li key={k}>{enLinea(l.replace(/^\s*(-|\d+\.)\s+/, ""))}</li>
               ))}
@@ -87,10 +100,19 @@ export function Barra({ discos }: { discos: number }) {
   const disco = (k: number) => {
     const visible = k < discos || k === saliendo;
     if (!visible) return <span key={k} className="block h-9 w-2.5 opacity-0" />;
-    return <span key={k} className={`block w-2.5 rounded-[2px] bg-[#ffffff] ${k >= 2 ? "h-8" : "h-10"} ${k === saliendo ? "mv-disco-fuera" : ""}`} />;
+    return (
+      <span
+        key={k}
+        className={`block w-2.5 rounded-[2px] bg-[#ffffff] ${k >= 2 ? "h-8" : "h-10"} ${k === saliendo ? "mv-disco-fuera" : ""}`}
+      />
+    );
   };
   return (
-    <div className="flex items-center" role="img" aria-label={`${discos} de ${DISCOS} discos en la barra`}>
+    <div
+      className="flex items-center"
+      role="img"
+      aria-label={`${discos} de ${DISCOS} discos en la barra`}
+    >
       <span className="h-1.5 w-3 rounded-l bg-[#8e9fec] sm:w-4" />
       <span className="flex items-center gap-0.5">
         {disco(2)}

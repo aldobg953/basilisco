@@ -214,10 +214,10 @@ export type ItemPractica = z.infer<typeof ItemPracticaSchema> & { id: string };
 export const ITEMS_POR_SERIE = 5;
 export const MAX_PISTAS = 3;
 
-type Base = Omit<ItemPractica, "id" | "errorTipo" | "metodo">;
+export type Base = Omit<ItemPractica, "id" | "errorTipo" | "metodo">;
 // Banco de respaldo (sin modelo): dos reactivos por tipo de error del demo, uno de memoria y uno a medias.
 // Problemas distintos a los de las hojas y la clase para no regalar tareas.
-const BANCO: Record<string, { recuperacion: Base; desvanecido: Base }> = {
+export const BANCO: Record<string, { recuperacion: Base; desvanecido: Base }> = {
   "Regla de la cadena": {
     recuperacion: {
       enunciado: "Deriva f(x) = (3x − 1)⁴.",
