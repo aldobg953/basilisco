@@ -9,7 +9,7 @@ Decisiones de producto de Jorge (dueño de alcance según `AGENTS.md`). Si algo 
 | Tema | Decisión | Base |
 |---|---|---|
 | Niveles | **Primaria** (la base) y **universidad** (gimnasio + vocación). El sistema podría servir para todos los niveles, pero el demo y el pitch se enfocan en estos dos. | Jorge |
-| Modelo de referencia | El diseño se basa **principalmente en el sistema chino**: papel → datos → papel, maestro como nodo y escuela–industria. Se descarta su vigilancia: sin cámaras, sin biometría y sin rankings. | `investigacion/01`, `china-aula.md`, `05` (en curso) |
+| Modelo de referencia | El diseño se basa **principalmente en el sistema chino**: papel → datos → papel, maestro como nodo y escuela–industria. Se descarta su vigilancia: sin cámaras, sin biometría y sin rankings. | `investigacion/01`, `china-aula.md`, `05` |
 | Qué mide el gimnasio | **Materia + metacognición**: qué domina el alumno y si sabe explicar cómo lo resolvió. Se muestra el progreso en 2 o más sesiones. | EEF: metacognición +8 meses (`investigacion/chihuahua/02`) |
 | Pilar 2 en universidad | **Ruta de complemento + semáforo.** El alumno ve qué complementar con demanda local (certificación, programa dual, proyecto con empresa; modelo 订单班). La institución ve un semáforo de carreras (modelo 红黄牌). | `datos/rutas_profesiones.json`, `certificaciones.csv`, `programas_politicas.csv`, `brechas_carreras_chihuahua.csv` |
 | Pilar 2 en primaria | **Misiones de oficios**: algunas misiones conectan el tema con un oficio real de Chihuahua y un adulto del barrio o de la familia. No se habla de carreras ni de salarios (modelo 劳动教育). | `investigacion/01` §7–8 |
@@ -22,4 +22,4 @@ Decisiones de producto de Jorge (dueño de alcance según `AGENTS.md`). Si algo 
 
 ## Pendiente
 
-- **Ciclo fuera de la pantalla.** Cómo se cierra en primaria y en universidad, con base en China. Espera `investigacion/05-china-ciclo-completo-primaria-y-universidad.md`.
+- **Ciclo fuera de la pantalla.** Cómo se cierra en primaria y en universidad, con base en China. La investigación ya existe en `investigacion/05-china-ciclo-completo-primaria-y-universidad.md`; falta incorporarla a las decisiones de arriba.

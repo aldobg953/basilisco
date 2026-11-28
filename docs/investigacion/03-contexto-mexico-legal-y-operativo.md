@@ -150,7 +150,9 @@ Contenido **"Suma y resta, su relación como operaciones inversas"**, PDA de ter
 | Hogares con internet 2024, nacional | 73.6 %; personas de 6+ que usan internet: 83.1 % (urbano 86.9 %, rural 68.5 %); usan celular 81.7 % | [17] |
 | Hablantes de lengua indígena, Chihuahua 2020 | 3.09 % de la población; 10.70 % de ellos no habla español; tarahumara (rarámuri) 79.0 %, tepehuano del norte 8.9 % | [18] |
 
-Huecos: no hallé cifras estatales de multigrado ni de internet en escuelas [13][17], ni de cuántos maestros tienen celular propio (el 81.7 % es población general [17]).
+Multigrado de Chihuahua sí tiene cifra: 2,358 escuelas de básica, 44 % del total, ciclo 2021-2022 (V) [20]. No es la misma medida que el 49.6 % nacional de arriba (otro ámbito y otro año).
+
+Huecos: no hallé cifras estatales de internet en escuelas [13][17], ni de cuántos maestros tienen celular propio (el 81.7 % es población general [17]).
 
 **Implicaciones.**
 - Sólo la mitad de las escuelas de básica tiene internet [14]: la grabación debe poder hacerse sin red y procesarse después (en casa del maestro).
@@ -168,7 +170,9 @@ Huecos: no hallé cifras estatales de multigrado ni de internet en escuelas [13]
 
 **Documentos que la norma o la práctica piden** (verificado en el Acuerdo 10/09/23): boleta de evaluación oficial con registro y comunicación a familias en tres periodos fijados en el calendario [12]. Planeación didáctica y programa analítico dependen de la escuela y del Consejo Técnico Escolar [11]. Reportes de rezago y evidencias varían por zona (sin verificar fuente oficial de una lista cerrada).
 
-**Estudios.** TALIS 2013 (INEE) reporta para docentes de primaria en México unas 6 horas semanales de planeación, 4 de calificación y casi 3 de trabajo administrativo general; la cifra la tomé de un artículo de 2017 que cita el informe [19]. Es antigua; no verifiqué estudios recientes (p. ej. los de Mexicanos Primero sobre la NEM).
+**Estudios.** TALIS 2013 (INEE) reporta para docentes de primaria en México 6 horas semanales de planeación (V) y 4 de calificación (V), confirmado en doc 09 [1] (informe del INEE 2015, p. 134). "Casi 3 horas" de trabajo administrativo general es (B): solo viene de un artículo de 2017 que cita el informe [19]. Es antigua; no verifiqué estudios recientes (p. ej. los de Mexicanos Primero sobre la NEM).
+
+**Cuidado con el 78 %.** La cifra "78 % dedica más de 15 h/semana a tareas administrativas" no es de México. Viene de un estudio de 150 docentes con autores afiliados a Ecuador, de agosto de 2025 (doc 09 [8]; el país es inferencia por las afiliaciones, est.). Una iniciativa de ley de marzo de 2026 la cita (doc 09 [7]). No presentarla como dato mexicano.
 
 **Qué cambia en Sinapsis:** el valor para el maestro es reducir papeleo, no sumarlo; todo documento generado debe ser editable y llevar la marca "borrador para revisión y firma del maestro", y el Word del reporte no debe presentarse como evaluación oficial (la acreditación y la boleta son decisión del docente según el Acuerdo 10/09/23 [12]). Para el pitch, citar TALIS con su antigüedad.
 
@@ -190,7 +194,7 @@ Huecos: no hallé cifras estatales de multigrado ni de internet en escuelas [13]
 1. La cláusula de 18 años de la API de Gemini: aunque el usuario sea el maestro, el contenido incluye voces de niños; nadie en el equipo la había leído.
 2. El Acuerdo 09/09/26 entró en vigor hace semanas y su excepción es "pedagógica previamente programada": nuestra grabación en clase debe quedar programada en la planeación para no chocar con el director.
 3. Google no especifica el plazo de retención en el nivel de pago ("limited period"); sólo el de Anthropic (30 días) es cuantificable.
-4. No hay cifras públicas fáciles de multigrado ni de internet por escuela en Chihuahua; pedirlas a la SEyD.
+4. Multigrado en Chihuahua sí tiene cifra (2,358 escuelas, 44 %, ciclo 2021-22 [20]). Falta la de internet por escuela en Chihuahua: pedirla a la SEyD.
 5. La ley estatal de datos de Chihuahua que encontré es de 2017 y puede estar desfasada respecto a las leyes de 2025; el organismo garante estatal puede haber cambiado.
 6. El Plan 2022 desconfía abiertamente de plataformas que extraen datos de estudiantes [1][10]; el discurso del pitch debe responder a eso, no ignorarlo.
 
@@ -215,3 +219,4 @@ Huecos: no hallé cifras estatales de multigrado ni de internet en escuelas [13]
 [17] INEGI. "Comunicado de prensa 57/25: ENDUTIH 2024". 2025. https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/endutih/ENDUTIH_24.pdf (consultado 2026-11-28)
 [18] INEGI. "Panorama sociodemográfico de Chihuahua 2020 (versión preliminar)". https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825197810.pdf (consultado 2026-11-28)
 [19] Educación Futura (R. Alonso). "El trabajo invisible (y no remunerado) de los maestros mexicanos: planeación, evaluación y otras actividades" (cita TALIS 2013, INEE). 2017-09-25. https://www.educacionfutura.org/el-trabajo-invisible-y-no-remunerado-de-los-maestros-mexicanos-planeacion-evaluacion-y-otras-actividades/ (consultado 2026-11-28; fuente secundaria)
+[20] SEP. "Estrategia Estatal de Formación Continua Chihuahua 2023", p. 10 (cifra de escuelas multigrado de básica, ciclo 2021-2022; doc 05 cita pp. 9-10). 2023. https://formacioncontinua.sep.gob.mx/storage/recursos/ESTR_ESTAT_MAP_23/pIPT4AJypY-Estrategia%20Estatal%20Chihuahua%202023%20310823vf.pdf (V según `docs/pitch/cifras.md` fila 4)

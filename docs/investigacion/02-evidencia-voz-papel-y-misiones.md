@@ -68,7 +68,7 @@ La cifra famosa de Black y Wiliam (1998), efectos de 0.4 a 0.7 desviaciones est�
 
 ## 5. Enseñar al nivel correcto y tutoría de bajo costo
 
-- **TaRL (Pratham, J-PAL).** Seis evaluaciones aleatorias en siete estados de India muestran efectos de 0.07 a 0.70 DE; los alumnos más bajos ganan más. Funciona cuando se evalúa, se agrupa por nivel y no por grado, se reevalúa y se protege tiempo dedicado. Un modelo en la escuela que seguía el currículo regular tuvo efecto nulo. Reagrupar por nivel en Kenia costó 0.29 USD por cada 0.10 DE adicional; reducir el tamaño del grupo por sí solo no ayudó [18] (V).
+- **TaRL (Pratham, J-PAL).** Seis evaluaciones aleatorias en siete estados de India muestran efectos de 0.08 a 0.71 DE; los alumnos más bajos ganan más. Funciona cuando se evalúa, se agrupa por nivel y no por grado, se reevalúa y se protege tiempo dedicado. Un modelo en la escuela que seguía el currículo regular tuvo efecto nulo. Reagrupar por nivel en Kenia costó 0.29 USD por cada 0.10 DE adicional; reducir el tamaño del grupo por sí solo no ayudó [18] (V).
 - **Mindspark (Muralidharan, Singh y Ganimian).** Programa adaptativo después de clases en India: en 4.5 meses, 0.36 DE en matemáticas y 0.22 en hindi (efecto de la lotería); las ganancias absolutas fueron parecidas entre niveles y las relativas mucho mayores para los más rezagados, cuyo aprendizaje en el grupo control era casi cero [19] (V).
 - **Tutoría por teléfono (Angrist et al., Botsuana).** Ensayo con unos 4,500 hogares durante el cierre por COVID: llamadas y mensajes de texto para apoyar a los padres, de bajo costo y escalable [20] (B). Un trabajo posterior de los autores reporta 0.12 DE y réplicas con otros 16,000 alumnos en cinco países [20] (B).
 

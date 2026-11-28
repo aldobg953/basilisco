@@ -8,7 +8,7 @@ Fecha de corte: 2026-11-28. Investigación con 5 frentes: planes oficiales, mode
 |---|---|---|
 | PISA 2025 México: matemáticas / lectura / ciencias / resolución computacional | 388 / 408 / 414 / 453 (OCDE: 463 / 461 / 482 / 500) | OCDE Vol. I, Tabla I.1 → 05 |
 | Alumnos que llegan al Nivel 2 en matemáticas, PISA 2025 | 30% en México vs 65% en la OCDE | Nota país OCDE → 05 |
-| Uso semanal de chatbots de SI para estudiar / planifican cómo estudiar | 47% / 37% | PISA 2025 → 05 |
+| Uso semanal de chatbots de SI para estudiar / planifican cómo estudiar | 47% / 37% (el 37% es igual al promedio OCDE: no es brecha de Chihuahua) | PISA 2025 → 05 |
 | Pensamiento creativo, PISA 2022 | 29/60 (OCDE 33) | OCDE → 02, 05 |
 | Rezago educativo, Chihuahua 2024 | 16.6% (nacional 18.6%); subió mientras el nacional bajó | CONEVAL/INEGI → 05 |
 | Abandono en media superior, Chihuahua 2023-24 | 10.7% (nacional 11.3%) | SEP → 05 |
@@ -35,7 +35,7 @@ Fecha de corte: 2026-11-28. Investigación con 5 frentes: planes oficiales, mode
 - **Faltan (est.):** Contabilidad y fiscalización, Construcción e ingeniería civil, Ingeniería de procesos químicos, Electricidad y energía, Medicina, Enfermería, Desarrollo de software.
 - **Sobran (est.):** Terapia y rehabilitación, Criminología, Nutrición, Negocios y comercio, Psicología, Gastronomía.
 - **Advertencia:** Ingeniería industrial, Electrónica/automatización y Aeronáutica cambian de clasificación según el supuesto de stock estatal de profesionistas (3.18% del nacional). **No las presentes como "sobran" en el pitch.** Presenta el índice como prototipo de metodología, no como dato oficial.
-- **Industria (cifras de prensa):** el clúster aeroespacial tiene unos 17–19 mil empleos. Juárez perdió 11,309 empleos de maquila entre ene y oct de 2025. La cifra de "3,000 ingenieros/año vs 1,700 egresados" **no se pudo verificar: no usarla**.
+- **Industria (cifras de prensa):** el clúster aeroespacial reporta "más de 17 mil empleos" a octubre de 2025 (Alto Nivel; (V) (prensa)). Otras cifras de prensa, sin conciliar, dan 16 mil (jun-2025) y más de 19 mil sin fecha; no se usa un rango. Juárez perdió 11,309 empleos de maquila entre ene y oct de 2025. La cifra de "3,000 ingenieros/año vs 1,700 egresados" **no se pudo verificar: no usarla**.
 
 ## 4. Rutas por profesión y programas (→ informe 04)
 - **13 rutas** en [`datos/rutas_profesiones.json`](../../datos/rutas_profesiones.json), de primaria a primer empleo: mecatrónica, mantenimiento de aeronaves (AFAC), software/SI, soldadura/CNC, enfermería, energías renovables, calidad, electrónica/semiconductores, ciberseguridad, dispositivos médicos, agrotecnología, logística/comercio exterior e ingeniería aeroespacial. Todos los salarios son **estimaciones** con su ámbito (Chihuahua, Juárez o nacional) y URL. Por ejemplo, ingeniería aeroespacial en Chihuahua va de $18,000 de entrada a $22,500 con experiencia (est.), y calidad en Juárez de $17,720 a $29,000 (est.).
@@ -43,7 +43,7 @@ Fecha de corte: 2026-11-28. Investigación con 5 frentes: planes oficiales, mode
 - **Programas y becas:**
   - **Plan México:** meta de 150 mil profesionistas y técnicos al año.
   - **IMCO:** proyecta cerca de 300 mil técnicos menos a 2050.
-  - **Beca Rita Cetina:** primaria $2,500 anuales; media superior $1,900 bimestrales.
+  - **Beca Rita Cetina:** primaria, $2,500 anuales por niña o niño (uniformes y útiles); secundaria, $1,900 por familia más $700 por cada hijo inscrito en secundaria a partir del segundo (sin periodicidad en la página). Media superior: $1,900 bimestrales, pero es la Beca Universal Benito Juárez, no Rita Cetina.
   - **Jóvenes Construyendo el Futuro 2026:** $9,582.47.
   - **Formación dual en Chihuahua:** convenio CECyTECH–Coparmex 2025-2030.
   - **CENALTEC:** maquinado con certificación NIMS.
