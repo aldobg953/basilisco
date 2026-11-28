@@ -35,6 +35,9 @@ cp .env.example .env.local   # ANTHROPIC_API_KEY, GEMINI_API_KEY (optional: CLAU
 npm run dev                  # http://localhost:3000
 npm run build                # required before pushing code
 npm run lint
+npm run db:levantar && npm run db:esquema && npm run db:sembrar   # registro en Postgres (db/README.md)
+npm run db:probar            # prueba del esquema en una base desechable
+npm run motor:probar         # pruebas del motor (sin base)
 ```
 There are no tests. Verify by running `npm run build` and walking the flow: `/clase` → `/revision` → `/` → download the Word file.
 Without keys the panel (`/`) still works on demo data (`lib/demo.ts`); the `/api/*` routes fail.
@@ -54,6 +57,9 @@ Production (https://sinapsis-green.vercel.app) has both keys and runs live; it u
 | `lib/grupo.ts` / `lib/demo.ts` | Fictional groups (`ALUMNOS` primaria, `GRUPO_UNI` universidad) and seed data |
 | `lib/grupo-prompt.ts` | Picks the group for the prompts from `grupoId` (`primaria` default, `universidad`) |
 | `app/universidad/**`, `app/rutina/` | University client (example data) and the "Tu rutina de hoy" vision screen |
+| `db/` | Postgres schema (`esquema.sql`, source of truth), its tests, seed docs and client contracts (`db/README.md`) |
+| `lib/registro/**` + `app/api/registro/**` | Evidence registry: data layer and routes; `contrato.ts` is the Zod contract for the new clients. 503 without `DATABASE_URL` |
+| `lib/motor/**` | Pure TypeScript engine: fraction error simulators, exact estimation, next-problem designer (`node --test`) |
 | `docs/` | Research, data and scope. **Read-only for coding agents** |
 
 ## Ownership (do not step on each other in git)
