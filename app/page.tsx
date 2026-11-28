@@ -1,9 +1,11 @@
 "use client";
 // Panel del maestro: cruce voz × papel, "para mañana", misiones editables, impresión y Word para firmar.
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alCambiar, calcularMetricas, CUADRANTES, getRevisiones, getSesiones, reiniciarDemo, type Metricas } from "@/lib/almacen";
 import { ALUMNOS, CAMPO_FORMATIVO, ESCUELA, GRUPO, MAESTRA, nombreDe, TEMA_ACTUAL } from "@/lib/grupo";
 import type { Analisis, Cuadrante, RevisionPapel, SesionClase } from "@/lib/tipos";
+import { alCambiarVista, esAnalisisDemo, getAnalisis, guardarAnalisis, reiniciarVista } from "./_lib/vista";
 
 const COLORES: Record<string, string> = {
   emerald: "border-emerald-300 bg-emerald-50",
@@ -16,6 +18,22 @@ const ORDEN: Cuadrante[] = ["callado-bien", "domina", "rezago-oculto", "parece-q
 const MINUTOS_MISION = 15;
 
 type Reporte = Analisis["reportes"][number];
+
+// El cuadrante muestra cómo está el alumno AHORA: solo la evidencia de los últimos 7 días (contando desde el registro
+// más reciente). Así una hoja nueva pesa lo que debe y no se diluye con semanas viejas (docs/investigacion/04 §3).
+// El historial completo se usa en el diagnóstico y en el progreso por alumno.
+const DIAS_VENTANA = 7;
+function recientes(sesiones: SesionClase[], revisiones: RevisionPapel[]) {
+  const fechas = [...sesiones, ...revisiones].map((x) => Date.parse(x.fecha)).filter((n) => !Number.isNaN(n));
+  if (!fechas.length) return { sesiones, revisiones, desde: null as string | null };
+  const corte = Math.max(...fechas) - DIAS_VENTANA * 24 * 3600 * 1000;
+  const dentro = (x: { fecha: string }) => Date.parse(x.fecha) > corte;
+  return {
+    sesiones: sesiones.filter(dentro),
+    revisiones: revisiones.filter(dentro),
+    desde: new Date(corte).toLocaleDateString("es-MX", { day: "numeric", month: "long" }),
+  };
+}
 
 // La evidencia de una misión va en papel, nunca en foto del niño (AGENTS.md, invariantes de pedagogía).
 const evidenciaEnPapel = (texto: string) =>
@@ -30,6 +48,7 @@ export default function Panel() {
   const [sesiones, setSesiones] = useState<SesionClase[]>([]);
   const [revisiones, setRevisiones] = useState<RevisionPapel[]>([]);
   const [analisis, setAnalisis] = useState<Analisis | null>(null);
+  const [analisisDemo, setAnalisisDemo] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,15 +57,26 @@ export default function Panel() {
       setSesiones(getSesiones());
       setRevisiones(getRevisiones());
     };
+    const cargarVista = () => {
+      setAnalisis(getAnalisis());
+      setAnalisisDemo(esAnalisisDemo());
+    };
     cargar();
-    return alCambiar(cargar);
+    cargarVista();
+    const quitar = alCambiar(cargar);
+    const quitarVista = alCambiarVista(cargarVista);
+    return () => {
+      quitar();
+      quitarVista();
+    };
   }, []);
 
-  const metricas = calcularMetricas(sesiones, revisiones);
+  const ventana = recientes(sesiones, revisiones);
+  const metricas = calcularMetricas(ventana.sesiones, ventana.revisiones);
   // Sin hojas no hay cruce posible: se muestra aparte para no levantar una falsa alarma de "rezago oculto".
   const sinDatos = metricas.filter((m) => m.desempenoPapel === null);
   const conDatos = metricas.filter((m) => m.desempenoPapel !== null);
-  const dudas = sesiones.flatMap((s) => s.dudasGrupo);
+  const dudas = ventana.sesiones.flatMap((s) => s.dudasGrupo);
   const esDemo = [...sesiones, ...revisiones].some((x) => x.id.startsWith("demo-"));
 
   async function analizar() {
@@ -56,7 +86,7 @@ export default function Panel() {
       const r = await fetch("/api/analisis", { method: "POST", body: JSON.stringify({ sesiones, revisiones }) });
       const json = await r.json();
       if (!r.ok) throw new Error(json.error);
-      setAnalisis(json);
+      guardarAnalisis(json);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -65,7 +95,13 @@ export default function Panel() {
   }
 
   function editar(alumnoId: string, cambio: (r: Reporte) => Reporte) {
-    setAnalisis((a) => a && { ...a, reportes: a.reportes.map((r) => (r.alumnoId === alumnoId ? cambio(r) : r)) });
+    if (!analisis) return;
+    guardarAnalisis({ ...analisis, reportes: analisis.reportes.map((r) => (r.alumnoId === alumnoId ? cambio(r) : r)) });
+  }
+
+  function reiniciar() {
+    reiniciarDemo();
+    reiniciarVista();
   }
 
   async function descargarPapeleo() {
@@ -97,7 +133,7 @@ export default function Panel() {
             </p>
           </div>
           <div className="flex gap-2">
-            <button onClick={reiniciarDemo} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-white">
+            <button onClick={reiniciar} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-white">
               Reiniciar demo
             </button>
             <button
@@ -121,7 +157,8 @@ export default function Panel() {
         <section>
           <h2 className="mb-1 text-lg font-semibold">Voz × Papel</h2>
           <p className="mb-4 text-sm text-slate-500">
-            Cruce de lo que cada alumno dijo en clase con lo que hizo en papel. Es un espejo privado para ti, no un ranking.
+            Cruce de lo que cada alumno dijo en clase con lo que hizo en papel
+            {ventana.desde ? ` desde el ${ventana.desde} (última semana)` : ""}. Es un espejo privado para ti, no un ranking.
           </p>
           <div className="grid gap-4 md:grid-cols-2">
             {ORDEN.map((c) => (
@@ -131,9 +168,9 @@ export default function Panel() {
           {sinDatos.length > 0 && (
             <p className="mt-3 rounded-lg border border-dashed border-slate-300 p-3 text-sm text-slate-500">
               <b>Sin hojas todavía:</b> {sinDatos.map((m) => nombreDe(m.alumnoId)).join(", ")}. Fotografía su trabajo en{" "}
-              <a href="/revision" className="underline">
+              <Link href="/revision" className="underline">
                 Revisión
-              </a>{" "}
+              </Link>{" "}
               para ubicarlos.
             </p>
           )}
@@ -146,6 +183,11 @@ export default function Panel() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-semibold">Misiones fuera de la pantalla</h2>
+                {analisisDemo && (
+                  <p className="text-xs font-medium text-amber-700">
+                    Diagnóstico de ejemplo. Pulsa “Generar diagnóstico y misiones” para hacerlo con los datos de hoy.
+                  </p>
+                )}
                 <p className="text-sm text-slate-500">
                   Borrador: revisa y edita antes de imprimir o firmar. Cada misión dura unos {MINUTOS_MISION} min y la evidencia
                   regresa en papel.
@@ -215,7 +257,9 @@ function CuadranteCard({ c, alumnos }: { c: Cuadrante; alumnos: Metricas[] }) {
         {alumnos.map((m) => (
           <li key={m.alumnoId} className="flex justify-between text-sm">
             <span className="font-medium">
-              {nombreDe(m.alumnoId)}{" "}
+              <Link href={`/alumno/${m.alumnoId}`} className="hover:underline">
+                {nombreDe(m.alumnoId)}
+              </Link>{" "}
               <span className="text-xs font-normal text-slate-500">
                 ({ALUMNOS.find((a) => a.id === m.alumnoId)?.intereses.join(", ")})
               </span>
@@ -287,7 +331,11 @@ function MisionCard({ r, editar }: { r: Reporte; editar: (f: (r: Reporte) => Rep
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold">{nombreDe(r.alumnoId)}</h3>
+        <h3 className="font-semibold">
+          <Link href={`/alumno/${r.alumnoId}`} className="hover:underline">
+            {nombreDe(r.alumnoId)}
+          </Link>
+        </h3>
         <div className="flex gap-3 text-xs">
           <a
             href={`https://wa.me/?text=${encodeURIComponent(textoWhatsApp(r))}`}

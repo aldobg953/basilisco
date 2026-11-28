@@ -26,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">Panel</Link>
             <Link href="/clase" className="text-sm text-slate-600 hover:text-slate-900">🎙 Clase</Link>
             <Link href="/revision" className="text-sm text-slate-600 hover:text-slate-900">📄 Revisión</Link>
+            <Link href="/grupo" className="text-sm text-slate-600 hover:text-slate-900">👥 Grupo</Link>
             <span className="ml-auto text-xs text-slate-400">Un gimnasio para la mente</span>
           </nav>
         </header>
