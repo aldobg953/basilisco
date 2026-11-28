@@ -22,7 +22,7 @@ Los PDA son de la Fase 4 (3°–4°) y la Fase 5 (5°–6°) de los programas si
 | 2 | Soldadura y maquinado CNC | Juárez | Hay vacantes de maquinista CNC y herramentista (B [3]). Sin cifra de empleo del oficio: NO ENCONTRADO | Medir con tolerancias; leer planos; ángulos y coordenadas | Medición 3°.0; Figuras 3°.0; Perímetro y área 4°.0; Calor 4°.1 |
 | 3 | Costurera / confección | Juárez y estado (est.) | 28,941 trabajadores IMSS en confección en Chihuahua, jun 2026 (B, vía FashionNetwork; la página dio 403 [4]) | Escalar un molde; medir tela en medios y cuartos de metro | Medición 3°.0; Números 3°.3; Figuras 3°.0; Perímetro y área 4°.0 |
 | 4 | Tortillería y molino de nixtamal | Juárez, Cuauhtémoc, Delicias | Juárez: 55 negocios en un directorio comercial (B, no es censo [5]). Cuauhtémoc: 39 de nixtamal (B, directorio [6]). Total estatal DENUE: NO ENCONTRADO | Pesar masa por kilo; repartir en tortillas | Medición 3°.0; Mult. y div. 3°.1; Números 3°.3 |
-| 5 | Técnico aeroespacial | Capital y Juárez | Sector: 45 empresas certificadas; 16,000 o más de 17,000 empleos, cifras no conciliadas entre fuentes (CSV del repo [2]). Vacantes en GKN y otras (B [7]) | Leer planos; tolerancias; calendarios de mantenimiento | Medición 3°.0; Tiempo 3°.0; Cuerpos geométricos 3°.0; Fuerzas 3°.1 |
+| 5 | Técnico aeroespacial | Capital y Juárez | Sector: 45 empresas certificadas; 16,000 o más de 17,000 empleos (B, prensa), cifras no conciliadas entre fuentes (CSV del repo [2]). Vacantes en GKN y otras (B [7]) | Leer planos; tolerancias; calendarios de mantenimiento | Medición 3°.0; Tiempo 3°.0; Cuerpos geométricos 3°.0; Fuerzas 3°.1 |
 | 6 | Panadería | Capital (est.) | Panificación y tortillas juntas, nacional: 189,749 unidades en DENUE, mayo 2026 (V, Data México [8]). Chihuahua: NO ENCONTRADO | Escalar una receta; tiempo de horneado | Números 3°.3; Suma y resta 3°.3; Tiempo 3°.0; Mezclas 4°.0 |
 | 7 | Mecánico automotriz | Capital, Cuauhtémoc, Parral (directorios) | Sin conteo: NO ENCONTRADO. Solo directorios sin fecha confiable (B [9]) | Medir litros de aceite; presión de llantas | Medición 3°.0 (litro, medios y cuartos); Fuerzas 3°.1; Calor 4°.1 |
 | 8 | Enfermería | Capital y Juárez | IMSS Chihuahua: 5,856 profesionales de enfermería (B, sin URL exacta, sin verificar). Convocatoria: [10] (B) | Dosis y goteo; leer temperatura; horarios | Tiempo 3°.0; Medición 3°.0 (capacidad); Cuerpo humano 3°.0 |
@@ -64,7 +64,7 @@ Ciencias (Fase 4, 3° y 4°): Alimentación 3°.0 (Plato del Bien Comer); Herbí
 
 ## 2. Plantilla de misión de oficio
 
-Todas las misiones duran **15 minutos** y respetan la regla de tarea: nada escrito en casa en 1°–2°; en 3°–6°, el 双减 fija 60 minutos en promedio, del conjunto de tareas escritas (todas las materias); Sinapsis se queda muy por debajo, con una misión de 15 minutos; no se pide a los padres calificar (referencia 双减, `investigacion/01` §8).
+Todas las misiones duran **15 minutos** y respetan la regla de tarea: nada escrito en casa en 1°–2°; en 3°–6°, el 双减 fija un promedio de 60 minutos al día (todas las materias), del conjunto de tareas escritas (todas las materias); Sinapsis se queda muy por debajo, con una misión de 15 minutos; no se pide a los padres calificar (referencia 双减, `investigacion/01` §8).
 
 | Campo | Qué lleva |
 |---|---|

@@ -1,6 +1,6 @@
 # Tecnología dentro del aula en China: productos, casos y polémicas
 
-**Método:** búsqueda web y lectura de algunas páginas. SCMP respondió 403 y Nanjing se basa en resúmenes de búsqueda, así que está marcado. Lo que no pude leer en la fuente original aparece como **(sin verificar)**.
+**Método:** búsqueda web y lectura de algunas páginas. Las URL que contenían la sigla prohibida se omitieron (URL omitida por regla de nombres del proyecto); la cita da autor u organización, título y sitio. SCMP respondió 403 y Nanjing se basa en resúmenes de búsqueda, así que está marcado. Lo que no pude leer en la fuente original aparece como **(sin verificar)**.
 
 ## 1. Aprendizaje adaptativo (Squirrel / Yixue)
 
@@ -12,7 +12,7 @@
 
 ## 2. Revisión de tareas por foto
 
-- **Zuoyebang (作业帮):** foto de la tarea, respuesta y explicación. La app 作业帮图书 muestra la respuesta del alumno reconocida y la correcta. Fuente: Nikkei Asia (https://asia.nikkei.com/business/education/china-s-education-tech-startups-score-new-pupils-in-pandemic) y directorios de apps (https://mwm.ai/apps/zuo-ye-bang-zhong-xiao-xue-jia-chang-zuo-ye-jian-cha-he-fu-dao-gong-ju/803781859).
+- **Zuoyebang (作业帮):** foto de la tarea, respuesta y explicación. La app 作业帮图书 muestra la respuesta del alumno reconocida y la correcta. Fuente: Nikkei Asia (https://asia.nikkei.com/business/education/china-s-education-tech-startups-score-new-pupils-in-pandemic) y un directorio de apps de terceros, ficha "Zuoyebang: herramienta para que los padres revisen las tareas de primaria y secundaria" (título traducido; sin la sigla).
 - **Precisión:** **(sin verificar)**. Una reseña de usuario dice que la corrección "ya no es tan buena", pero es anecdótica. Las cifras de usuarios (97 millones al mes) tampoco se confirmaron.
 - **Xiaoyuan Souti:** escaneo de preguntas con la cámara. Un artículo de arXiv de 2025 lo describe como una forma de reducir la carga de los padres (https://arxiv.org/pdf/2510.20123). En diciembre de 2021, el regulador suspendió apps de búsqueda de respuestas de tareas (https://technode.com/2021/12/14/chinese-regulators-suspend-homework-answer-search-apps/). Que Xiaoyuan Souti estuviera en esa lista es **(sin verificar)** en la fuente directa.
 - **Lámpara con cámara:** Dali Smart Lamp de ByteDance (2020), con dos cámaras para que los padres vean al niño estudiar. Según un sitio de noticias, se vendieron 10,000 unidades en el primer mes (https://www.businessmediaguide.com/parents-in-china-are-snapping-up-a-120-smart-lamp-that-has-2-surveillance-cameras-to-keep-an-eye-on-their-kids-while-they-do-their-homework/). La empresa dice que no tiene "supervisión en tiempo real" (**(sin verificar)** en fuente de la empresa).

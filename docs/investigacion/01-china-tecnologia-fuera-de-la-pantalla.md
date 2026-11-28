@@ -132,7 +132,7 @@ Detalles replicables [11]: cuatro roles (maestro que da la clase, maestro de "co
 
 ## 8. Tareas con la familia tras la "doble reducción" (双减, 2021)
 
-**Reglas.** Primero y segundo: **sin tarea escrita en casa**; tercero a sexto: máximo 60 minutos promedio; prohibido pedir a los padres que revisen o corrijan [17]. Alumnos deben dedicar tiempo libre a "tareas del hogar a su alcance, ejercicio físico, lectura y actividades artísticas" (cláusula 8); el servicio extraescolar abarca ciencia, deporte, arte, **trabajo** y clubes (cláusula 10) [17]. No aparece "práctica social" como término; lo más cercano es el uso de centros comunitarios (cláusula 11) [17].
+**Reglas.** Primero y segundo: **sin tarea escrita en casa**; tercero a sexto: promedio máximo de 60 minutos al día (todas las materias); prohibido pedir a los padres que revisen o corrijan [17]. Alumnos deben dedicar tiempo libre a "tareas del hogar a su alcance, ejercicio físico, lectura y actividades artísticas" (cláusula 8); el servicio extraescolar abarca ciencia, deporte, arte, **trabajo** y clubes (cláusula 10) [17]. No aparece "práctica social" como término; lo más cercano es el uso de centros comunitarios (cláusula 11) [17].
 
 **Educación para el trabajo (劳动教育).** Desde otoño de 2022 es materia propia, mínimo 1 clase por semana, con 10 grupos de tareas: 4 de vida diaria (limpieza, orden, cocina, uso de aparatos), 4 de producción y 2 de servicio [18]. Ejemplos por grado: 1.º–2.º ayudar a escoger y lavar verduras; 3.º–4.º ensaladas y cocer al vapor; 5.º–6.º 2–3 platillos caseros y diseñar un menú nutritivo [18]. **Crítica:** una madre se queja de que todo se hace en casa y exige fotos o videos, "carga extra" [18].
 

@@ -49,7 +49,7 @@ China no saca la tecnología de la pantalla con aparatos, sino con **papel**. El
 
 ### 2b. Si el diseño se basa en China (primaria y universidad) [05]
 - **El cuadernillo de errores documentado es de preparatoria, no de primaria.** Se entrega semanal o quincenalmente, de 4 horas a un día después del examen. Cada hoja trae el error, la causa del error, la corrección y 3 ejercicios parecidos. En primaria no hay un caso verificado: hay que adaptarlo, no copiarlo.
-- **Respetar los límites del 双减 es buen diseño:** sin tarea escrita en 1.º–2.º, máximo 60 min promedio en 3.º–6.º, sin pedir a los padres que califiquen y con tarea por niveles. En Zhejiang, además, está prohibido publicar notas o rankings de primaria.
+- **Respetar los límites del 双减 es buen diseño:** sin tarea escrita en 1.º–2.º, promedio máximo de 60 min al día (todas las materias) en 3.º–6.º, sin pedir a los padres que califiquen y con tarea por niveles. En Zhejiang, además, está prohibido publicar notas o rankings de primaria.
 - **El avance se mide contra el propio alumno**, por semestre y sin ranking (expediente de crecimiento con confirmación del alumno y la familia).
 - **Metacognición:** el valor está en que **el alumno escriba la causa de su error** antes de ver la del modelo. Los sistemas chinos automatizan justo esa parte, y la evidencia es positiva pero modesta (d ≈ 0.5–0.6 en un estudio con 120 universitarios; g ≈ 0.14 en un metaanálisis de ejemplos con error).
 - **Universidad:** lo transferible es el botón anónimo de "no entendí" y las preguntas por bloque con resumen para el profesor (Rain Classroom), y los datos de empleo de egresados como retroalimentación anual obligatoria de las carreras.

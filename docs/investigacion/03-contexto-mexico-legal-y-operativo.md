@@ -210,7 +210,7 @@ Huecos: no hallé cifras estatales de internet en escuelas [13][17], ni de cuán
 
 [6] El Diario de Chihuahua. "Analizan lineamientos sobre uso de celulares en aulas". https://www.eldiariodechihuahua.mx/estado/2026/oct/22/analizan-lineamientos-sobre-uso-de-celulares-en-aulas-850625.html (consultado 2026-11-28; 2026-10-22; prensa)
 
-[7] Google. "Gemini API Additional Terms of Service". https://aistudio.google.com/docs/terms (consultado 2026-11-28; efectivo 2026-03-23; sitio de desarrolladores de Google, secciones "Age Requirements", "Unpaid Services: How Google Uses Your Data" y "Paid Services: How Google Uses Your Data"; URL canónica tras redirección; la URL original se omite por la regla del proyecto)
+[7] Google. "Gemini API Additional Terms of Service" (página de su estudio para desarrolladores de Google; consultado 2026-11-28; efectivo 2026-03-23; secciones "Age Requirements", "Unpaid Services: How Google Uses Your Data" y "Paid Services: How Google Uses Your Data"; URL omitida por regla de nombres del proyecto)
 
 [8] H. Congreso del Estado de Chihuahua. "Ley de Protección de Datos Personales del Estado de Chihuahua (última reforma P.O.E. 2017-11-11)". https://www.congresochihuahua2.gob.mx/biblioteca/leyes/archivosLeyes/1342.pdf (consultado 2026-11-28; 2017)
 

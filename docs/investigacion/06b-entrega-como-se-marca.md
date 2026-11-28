@@ -2,7 +2,7 @@
 
 Complemento de [`06-hackathon-reglas-y-rubrica.md`](06-hackathon-reglas-y-rubrica.md). Leído el 28-nov-2026 por la tarde (≈16:15 hora de Chihuahua). Solo lectura: no se creó cuenta, no se inició sesión, no se envió ningún formulario ni se hizo POST.
 
-Marcas: **(V)** leído abierto en la fuente · **(B)** solo salió en un resultado de búsqueda · **(sin verificar)** inferencia.
+Marcas: **(V)** leído abierto en la fuente · **(B)** solo salió en un resultado de búsqueda · **(sin verificar)** no confirmado · **(est.)** inferencia nuestra.
 
 ## Respuesta corta
 
@@ -17,7 +17,7 @@ Fuente de datos: `https://escuelitamaker.com/api/hackathons/super-intelligence-h
 
 - **`delivered` viene del servidor (V).** Cada elemento de `activity[]` trae `"delivered": false` (a las 22:15 UTC, los 39 equipos en `false`, incluido el nuestro). Ningún bundle de JavaScript contiene `delivered` como campo con lógica, ni `judge`, `score`, `rubric` o `pitch`. En el JSON de `/live` las claves son `hackathon`, `selection`, `challenges`, `counts`, `deadlines`, `phase`, `activity`, `version`; no hay claves de reglas de entrega, pitch, jueces ni finalistas.
 - **La página del equipo muestra un checklist calculado en el servidor (V).** En `/_next/static/chunks/app/hackathons/[slug]/equipo/page-a0332ac84c467faf.js` aparecen los textos "Entrega completa", "Te falta:" (con una lista `missing` de etiquetas), "Completar entrega" / "Editar entrega" (enlaza a `/dashboard/projects?edit=<id>`, que pide sesión) y "Las entregas ya cerraron." cuando la entrega está bloqueada. La condición exacta de `complete` y el contenido de `missing` **no están en el bundle**: viven en la API del servidor, detrás de sesión.
-- **Hipótesis (sin verificar):** `delivered` es el mismo `complete` de ese checklist, o lo marca un organizador. No hay evidencia pública que decida entre las dos.
+- **Hipótesis (est.):** `delivered` es el mismo `complete` de ese checklist, o lo marca un organizador. No hay evidencia pública que decida entre las dos.
 - **La página pública del evento** lee `/api/hackathons/public/list` y muestra `winners` (`place`, `prize`), `sponsorTracks` y un botón "Video Demo" ligado a `demoUrl` (V). Sugiere que existe un campo de URL de video por proyecto; que sea obligatorio o no, **no se sabe**.
 - **Rutas GET probadas (V):** `/api/hackathons/public/list` y `/api/hackathons/<slug>/live` dan 200. `/api/hackathons/<slug>`, `/projects`, `/judges`, `/schedule`, `/agenda`, `/tracks`, `/winners` dan 404. En el sitio, `/agenda`, `/schedule`, `/judges`, `/prizes`, `/faq` y `/rules` también dan 404 (V). `/team/challenge` es POST y no se llamó.
 

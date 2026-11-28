@@ -55,7 +55,7 @@ Notas: (1) PISA 2025 no incluye un dominio "Media & SI Literacy" (sin verificar;
 Fuente: WEF (2025), *Future of Jobs Report 2025*. https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf. Más de 1,000 empleadores, más de 14 millones de trabajadores, 22 industrias y 55 economías (pp. 5, 9).
 
 - **Empleos 2025-2030:** 170 millones creados (14% del actual), 92 millones desplazados (8%) y 78 millones netos (pp. 5, 18).
-- **Cambio de habilidades:** 39% de las habilidades centrales cambiarán a 2030, frente a 44% en 2023 y 57% en 2020 (pp. 6, 34). México: **40%** (p. 170).
+- **Cambio de habilidades:** 39% de las habilidades centrales cambiarán a 2030, frente a 44% en 2023 y 57% en 2020 (pp. 6, 34). México: **40%** (p. 34).
 - **Brecha y capacitación:** 63% de empleadores ve la brecha de habilidades como principal barrera; 85% planea capacitar (pp. 6, 49, 52). Por cada 100 trabajadores, 59 necesitarán capacitación; 11 difícilmente la recibirán (p. 6).
 - **Habilidades centrales más citadas (% de empleadores, p. 35):**
 
@@ -170,7 +170,7 @@ El detalle (definición, marco de origen con URL, instrumento de diagnóstico, i
 - **Cognitive Tutor Algebra I:** sin efecto el año 1 y ~0.20 SD el año 2 en bachillerato. Pane, Griffin, McCaffrey y Karam (2014), *EEPA* 36(2):127-144. https://www.rand.org/pubs/external_publications/EP50410.html. **WWC (2016) (V):** álgebra "efectos mixtos" (+4 percentiles; rango −7 a +19; 5 estudios y 12,182 alumnos); logro general "sin efectos discernibles" (+2). https://ies.ed.gov/ncee/wwc/Docs/InterventionReports/wwc_cognitivetutor_062116.pdf
 - **Teach to One / School of One:** sin efecto significativo ni en el RCT de Rockoff (2015) ni en la evaluación de CPRE (2019). https://www.edweek.org/policy-politics/teach-to-one-personalized-learning-model-has-no-effect-on-students-math-scores-federal-evaluation-finds/2019/02
 - **Plan Ceibal PAM (Uruguay):** +0.2 SD en matemática, mayor en alumnos de menor nivel socioeconómico; casi la mitad de los alumnos de 3º a 6º la usaba en 2016 (V; en la página institucional). Perera y Aboal (2019), CINVE WP 2019-007. https://cinve.org.uy/en/the-impact-of-a-mathematics-computer%E2%80%90assisted-learning-platform-on-students-mathematics-test-scores/
-- **Rori (Ghana, WhatsApp):** d=0.36 en matemáticas tras 8 meses (11 escuelas; 477 alumnos al cierre), ~USD 5 por estudiante (V; en el PDF; preprint de 2024). Henkel et al., arXiv:2402.09809.
+- **Rori (Ghana, WhatsApp):** d=0.36 en matemáticas tras 8 meses (3.º–8.º; 11 escuelas; 637 alumnos al inicio y 477 al cierre), ~USD 5 por estudiante (V; en el PDF; preprint de 2024). Henkel et al., arXiv:2402.09809.
 - **Khan Academy:**
   - Usarlo 30 min o más por semana se *asocia* con ~20% más de crecimiento en MAP; estudio del proveedor, solo ~9% alcanzó la dosis. https://blog.khanacademy.org/?p=18194
   - Diferencias en diferencias: 0.26 SD (EDM 2022).

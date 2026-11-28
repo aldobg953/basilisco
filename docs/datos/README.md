@@ -52,3 +52,15 @@ Tablas y estructuras que respaldan los informes de [`../investigacion/chihuahua/
 ```
 python3 -I docs/datos/scripts/build_mapa_brechas.py docs/datos/brechas_carreras_chihuahua.csv docs/investigacion/chihuahua/mapa_brechas_chihuahua.html
 ```
+
+## Excepciones conocidas a la regla de nombres
+
+La regla de nombres del proyecto (sin la sigla prohibida) se aplica al texto que escribimos. Algunos archivos de datos conservan identificadores externos tal cual aparecen en la fuente, como procedencia: URL, dominio, nombre oficial de un programa o nombre en inglés de un marco internacional. Esos fragmentos **no se reescriben**, porque cambiarlos rompería la trazabilidad con la fuente.
+
+| Archivo | Líneas aprox. | Qué se conserva |
+|---|---|---|
+| [`rutas_profesiones.json`](rutas_profesiones.json) | 506, 507, 519, 626, 627 | nombre oficial del programa federal de formación digital, dominio de ese programa y certificaciones asociadas |
+| [`programas_politicas.csv`](programas_politicas.csv) | 11 | nombre oficial del programa federal de formación digital en la columna `programa`, y su dominio en las notas |
+| [`taxonomia_habilidades.json`](taxonomia_habilidades.json) | 38, 39, 217 | claves con el nombre en inglés del marco de la UNESCO y URL de su guía (nombre del PDF en inglés) |
+
+Fuera de esta lista, con el mismo caso y sin cambios en este pase: `privacidad_etica.md` (línea 59, URL de la guía de la UNESCO) y `scripts/build_rutas.py` (líneas 84, 181, 183 y 196; genera `rutas_profesiones.json`, así que al regenerarlo se reproducen estos identificadores).

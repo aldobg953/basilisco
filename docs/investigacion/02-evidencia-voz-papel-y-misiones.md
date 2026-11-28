@@ -68,8 +68,8 @@ La cifra famosa de Black y Wiliam (1998), efectos de 0.4 a 0.7 desviaciones est�
 
 ## 5. Enseñar al nivel correcto y tutoría de bajo costo
 
-- **TaRL (Pratham, J-PAL).** Seis evaluaciones aleatorias en siete estados de India muestran efectos de 0.08 a 0.71 DE; los alumnos más bajos ganan más. Funciona cuando se evalúa, se agrupa por nivel y no por grado, se reevalúa y se protege tiempo dedicado. Un modelo en la escuela que seguía el currículo regular tuvo efecto nulo. Reagrupar por nivel en Kenia costó 0.29 USD por cada 0.10 DE adicional; reducir el tamaño del grupo por sí solo no ayudó [18] (V).
-- **Mindspark (Muralidharan, Singh y Ganimian).** Programa adaptativo después de clases en India: en 4.5 meses, 0.36 DE en matemáticas y 0.22 en hindi (efecto de la lotería); las ganancias absolutas fueron parecidas entre niveles y las relativas mucho mayores para los más rezagados, cuyo aprendizaje en el grupo control era casi cero [19] (V).
+- **TaRL (Pratham, J-PAL).** Seis RCT previos en India, Kenia y Ghana muestran efectos de 0.08 a 0.71 DE; los alumnos más bajos ganan más. Funciona cuando se evalúa, se agrupa por nivel y no por grado, se reevalúa y se protege tiempo dedicado. Un modelo en la escuela que seguía el currículo regular tuvo efecto nulo. Reagrupar por nivel en Kenia costó 0.29 USD por cada 0.10 DE adicional; reducir el tamaño del grupo por sí solo no ayudó [18] (V).
+- **Mindspark, estudio piloto con lotería (Muralidharan, Singh y Ganimian).** Programa adaptativo después de clases en India: en 4.5 meses, 0.36 DE en matemáticas y 0.22 en hindi (efecto de la lotería); las ganancias absolutas fueron parecidas entre niveles y las relativas mucho mayores para los más rezagados, cuyo aprendizaje en el grupo control era casi cero [19] (V).
 - **Tutoría por teléfono (Angrist et al., Botsuana).** Ensayo con unos 4,500 hogares durante el cierre por COVID: llamadas y mensajes de texto para apoyar a los padres, de bajo costo y escalable [20] (B). Un trabajo posterior de los autores reporta 0.12 DE y réplicas con otros 16,000 alumnos en cinco países [20] (B).
 
 **Implicación para Sinapsis:** Esto es lo mejor respaldado para nuestro diseño. Conservar el diagnóstico por niño y el agrupamiento por nivel: el "rezago oculto" es justo el niño que TaRL busca. Ajustar: agrupar según la evidencia de papel (que es más confiable que la de voz) y proteger una hora semanal para el grupo. Medir en piloto: cuántos niños cambian de grupo y si el maestro realmente reagrupa.
@@ -88,7 +88,7 @@ La cifra famosa de Black y Wiliam (1998), efectos de 0.4 a 0.7 desviaciones est�
 
 - **Turquía (Bastani et al., PNAS 2025).** Experimento de campo con casi mil alumnos de preparatoria. Con acceso a GPT-4 en la práctica las notas subieron 48% (versión estándar) y 127% (versión con guardas); al quitar el acceso, el grupo de la versión estándar rindió 17% peor que quienes nunca la usaron. Las guardas (pistas diseñadas por el maestro en vez de respuestas) mitigaron en gran parte el daño [24] (V).
 - **Nigeria (Banco Mundial, 2025).** Ensayo en nueve escuelas públicas de Edo, con 12 sesiones de 90 minutos en seis semanas, alumnos en parejas y con supervisión del maestro; efecto de 0.31 DE en la evaluación global y 0.238 en inglés (0.23 en el resumen) [25] (V). No separa el efecto del tutor del paquete maestro más sesiones.
-- **Ghana (Rori).** Tutor de matemáticas por WhatsApp, unos 500 alumnos, una hora semanal en el estudio; efecto de 0.36, costo marginal aproximado de 5 USD por alumno. Los autores lo llaman evaluación preliminar de un año [26] (V).
+- **Ghana (Rori).** Tutor de matemáticas por WhatsApp para 3.º–8.º; 11 escuelas, 637 alumnos al inicio y 477 al cierre; 2 sesiones de 30 min por semana durante 8 meses. Efecto de 0.36 DE y costo de unos 5 USD por alumno. El preprint se titula "evaluación preliminar" [26] (V).
 
 **Lección.** El mismo modelo ayuda o daña según el diseño: guiar sin dar respuestas, con el maestro en el ciclo.
 

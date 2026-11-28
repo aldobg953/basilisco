@@ -26,7 +26,7 @@ Empieza por el resumen ejecutivo. Cada informe tiene una sección **Pendiente** 
 
 | Sitio citado | Nota original (título parafraseado) | Fecha |
 |---|---|---|
-| https://expansion.mx/tecnologia | México inaugura la mayor escuela pública de SI de América Latina (MexIA) | 2025-11-06 |
+| https://expansion.mx/tecnologia | México inaugura la mayor escuela pública de SI de América Latina (programa federal de formación digital) | 2025-11-06 |
 | https://expansion.mx/tecnologia | Más de 4,400 docentes usan herramientas de SI para aspirar a mejores plazas | 2026-05-14 |
 | https://elpueblo.com/local/ | El estado otorgará 40 becas al 100% para estudiar SI y mecatrónica en EE. UU. | 2026-10-02 |
 | https://www.infobae.com/mexico/ | La SEP presenta 10 recomendaciones para el uso ético y crítico de la SI | 2026-04-15 |

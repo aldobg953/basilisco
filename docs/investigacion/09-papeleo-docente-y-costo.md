@@ -12,7 +12,7 @@ Contexto ya cubierto en otros docs (no se repite): formato NEM, Acuerdo 10/09/23
 2. **No uses el "78 % dedica más de 15 h/semana a tareas administrativas".** La iniciativa de ley de marzo de 2026 lo cita [7], pero viene de un estudio de 150 docentes con autores de Ecuador, de agosto de 2025 (V) [8]. No es un dato de México.
 3. **México no aparece en la lista de participantes de TALIS 2024 de la OCDE** (Tabla 1, V) [6]. La tabla del NCES de EE. UU. lo marca en 2024; la discrepancia no se resolvió [6].
 4. **La SEP prometió, otra vez, quitar las cargas administrativas.** Lo anunció el 27-feb-2026 para el ciclo 2026-27 (V) [18]. A hoy no hay lista oficial de formatos eliminados ni acuerdo en el DOF (sin verificar) [19][20].
-5. **Una hora de un maestro de primaria en Chihuahua vale entre $78 y $100 MXN (est.)**, con jornada de 40 h y el tabulador FONE del 3T 2026 [26].
+5. **Una hora de un maestro de primaria en Chihuahua vale entre $78 y $100 MXN (est.)**, cálculo propio con jornada de 40 h y el tabulador FONE del 3T 2026 [26]. Infobae publica **~$110 brutos por hora (sin verificar)**, estimación periodística [27]; ver §5 (línea 136 de este doc).
 6. **Sinapsis cubre 2 de unos 11 documentos** del maestro (planeación semanal y reporte de rezago). No toca boleta, programa analítico ni actas (est., tabla §2).
 
 ---
@@ -133,7 +133,7 @@ Tres advertencias para un juez:
 - La mediana nacional de zona III es $17,348 [26] (V).
 - La página aclara que el sueldo que los docentes dicen ganar en Chihuahua en la encuesta del INEGI ($14,650) no sirve para estimar el sueldo de nadie [26].
 - **Qué zona le toca a Chihuahua capital y Ciudad Juárez no lo pude confirmar** (sin verificar). Por eso se dan las dos.
-- Infobae (24-ago-2026): promedio de primaria $16,237 al mes, cerca de $17,700 tras la actualización, y ~$110 brutos por hora con 40 h/semana. Son estimaciones periodísticas: la SEP no ha publicado tabuladores por hora (V) [27]. Con $17,700 y 40 h sale $102 (est.), no $110, así que no usar el $110.
+- Infobae (24-ago-2026) [27]: promedio de primaria $16,237 al mes, cerca de $17,700 tras la actualización, y **~$110 brutos por hora con 40 h/semana (sin verificar; cifra de Infobae, estimación periodística)**. La SEP no ha publicado tabuladores por hora (V). Con $17,700 y 40 h, el cálculo propio da $102 (est.), no $110. Se muestran los dos valores: $78–$100 (est., cálculo propio con FONE [26], línea 15 y costo anual) y ~$110 (sin verificar, Infobae [27]). La cifra central del costo anual usa $78–$100.
 - Aumento de 2026: 9 % retroactivo a enero y ajuste a 10 % en septiembre (B). **Las cifras de arriba son del 3T 2026; no sé si ya lo incluyen.**
 - Docentes estatales (Sección 42): el tabulador de Hacienda de Chihuahua que abrí no incluye maestro de grupo [29]. En junio de 2026 Hacienda dijo que no había fecha para pagarles el aumento (B). Sin sueldo estatal confirmado (sin verificar).
 - No incluí aguinaldo ni prima vacacional: no hallé fuente oficial (sin verificar).
@@ -175,7 +175,7 @@ Ese valor es por maestro y por año. Para comparar con el costo de Sinapsis, ver
 
 1. "Un maestro de primaria en México dedica unas **6 h a la semana a planear clases y 4 h a calificar** (TALIS 2013, INEE, **V**), y casi 3 h más a trabajo administrativo general (**B**)." *Es de 2013; decirlo.*
 2. "Una hora de un maestro de primaria en Chihuahua vale entre **$78 y $100 pesos** (**est.**, tabulador FONE 3T 2026 con jornada de 40 h)."
-3. "Si Sinapsis le devuelve **1 hora por semana**, son unas **40 horas y entre $3,100 y $4,000 pesos al año por maestro** (**est.**, 40 semanas lectivas)." *Esta frase se cierra con el costo de Sinapsis: "…por $Y al mes por grupo", con $Y de doc 10.*
+3. "Si Sinapsis le devuelve **1 hora por semana**, son unas **40 horas y entre $3,100 y $4,000 pesos al año por maestro** (**est.**, 40 semanas lectivas; sale de 40 h × $78–$100 por hora, est. de la línea 15). Con el ~$110 de Infobae (sin verificar) sería ~$4,400 (est.)." *Esta frase se cierra con el costo de Sinapsis: "…por $Y al mes por grupo", con $Y de doc 10.*
 4. "En febrero de 2026 la SEP prometió eliminar las cargas administrativas del ciclo 2026-27 (**V**, Boletín 82); en 2019 y 2020 también hubo promesas y ninguna publicó horas liberadas (**V**)."
 5. "En EE. UU., docentes que usan herramientas de modelos cada semana dicen ahorrar 5.9 h por semana (**V**, Gallup 2025, **autorreporte**); en un ensayo en Inglaterra el ahorro registrado fue de unos 25 minutos de planeación por semana (**V**). Nuestra meta es **medirlo en el piloto**."
 
@@ -192,7 +192,7 @@ Ese valor es por maestro y por año. Para comparar con el costo de Sinapsis, ver
 - **Zona económica de Chihuahua capital y Ciudad Juárez** y el tabulador oficial: el catálogo de la SEP (dgsanef.sep.gob.mx) dio error de certificado. Falta el sueldo de los docentes estatales (Sección 42) y si el 10 % ya está en las cifras.
 - **Encuestas con horas de las secciones 8 y 42, del SNTE, de IMCO y de México Evalúa:** no encontré ninguna. Vale preguntar directamente en una escuela de Chihuahua y hacer una encuesta propia de 5 preguntas en el piloto (horas de planeación, calificación y formatos de la última semana).
 - **Lista de formatos eliminados en 2026-27** y fecha de la encuesta de la SEP: confirmar en el DOF y en gob.mx/sep.
-- **Doc 03 §6** dice que las 6 h y 4 h de TALIS 2013 vienen de un artículo (B). Ya están confirmadas en el informe del INEE (V, p. 134); quien sea dueño de ese doc puede actualizarlo. También conviene aclarar allí que el 78 % no es de México.
+- **Doc 03 §6** ya marca las 6 h y 4 h de TALIS 2013 como (V), confirmadas en el informe del INEE (p. 134), y el "casi 3 horas" como (B); esa parte está al día, pero quien sea dueño de ese doc puede revisarla. Sobre el 78 %: doc 03 §6 ya trae la advertencia "Cuidado con el 78 %" (no es dato de México), así que no hace falta más aclaración allí.
 - **Validar con un maestro real** qué documentos del §2 llena de verdad cada semana: la tabla mezcla norma y costumbre.
 
 ## Fuentes
@@ -226,5 +226,5 @@ Ese valor es por maestro y por año. Para comparar con el costo de Sinapsis, ver
 [27] Infobae, 2026-08-24. "Maestros de la SEP: cuánto ganarán por hora para el ciclo escolar 2026-2027". https://www.infobae.com/mexico/2026/08/24/maestros-de-la-sep-cuanto-ganaran-por-hora-para-el-ciclo-escolar-2026-2027/ (consultado 2026-11-28) (V; estimación periodística)
 [28] OCDE. "Education at a Glance 2026", nota país de México (760 h/año de enseñanza en primaria, dato 2025). https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/education-at-a-glance-2026-country-notes_4b77712b/mexico_f302635b/0c0d8b23-en.pdf (consultado 2026-11-28) (V, vía subagente)
 [29] Secretaría de Hacienda de Chihuahua. "Tabulador de sueldos del magisterio estatal (directivos y supervisión)", revisado al 22-oct-2026. https://ihacienda.chihuahua.gob.mx/tfiscal/indtfisc/sueldosalarios26/tabuladorsueldosmagest.pdf (consultado 2026-11-28) (V; no incluye maestro de grupo)
-[30] Para el doc 10: Anthropic, precios de modelos: https://platform.claude.com/docs/en/about-claude/pricing (V); Anthropic, visión y costo en tokens de imágenes: https://platform.claude.com/docs/en/build-with-claude/vision (V); Google, precios de Gemini API, dominio aistudio.google.com, ruta docs/pricing (V; la URL antigua redirige ahí); FIX del 27-nov-2026, Heraldo Binario: https://www.heraldobinario.com.mx/tendencias/2026/11/27/precio-dolar-peso-cierra-con-ligera-apreciacion-este-viernes-27-de-noviembre-43936.html (V; cita a Banxico).
+[30] Para el doc 10: Anthropic, precios de modelos: https://platform.claude.com/docs/en/about-claude/pricing (V); Anthropic, visión y costo en tokens de imágenes: https://platform.claude.com/docs/en/build-with-claude/vision (V); Google, página de su estudio para desarrolladores, precios de Gemini API (V; la URL antigua redirige ahí; URL omitida por regla de nombres del proyecto); FIX del 27-nov-2026, Heraldo Binario: https://www.heraldobinario.com.mx/tendencias/2026/11/27/precio-dolar-peso-cierra-con-ligera-apreciacion-este-viernes-27-de-noviembre-43936.html (V; cita a Banxico).
 [31] Ley General de Educación, art. 94, citado en la iniciativa [7] (V, de segunda mano; no abrí la ley).

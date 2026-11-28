@@ -1,6 +1,6 @@
 # Hackathon Super Intelligence Chihuahua 2026: reglas, entrega y rúbrica
 
-> Investigación del 28-nov-2026, de 15:50 a 16:20 hora de Chihuahua. Marcas: **(V)** página abierta, **(B)** solo por resultado de búsqueda, **(sin verificar)** no se pudo confirmar. **(est.)** es una conclusión nuestra, no un dato publicado.
+> Investigación del 28-nov-2026, de 15:50 a 16:20 hora de Chihuahua. Marcas: **(V)** página abierta, **(B)** solo por resultado de búsqueda, **(sin verificar)** no confirmado. **(est.)** inferencia nuestra, no un dato publicado.
 
 ## 1. Lo urgente
 

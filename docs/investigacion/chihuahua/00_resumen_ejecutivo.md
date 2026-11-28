@@ -30,8 +30,10 @@ Fecha de corte: 2026-11-28. Investigación con 5 frentes: planes oficiales, mode
 
 ## 3. Brechas de talento en Chihuahua (→ informe 03, `mapa_brechas_chihuahua.html`)
 - **Oferta:** 142,586 alumnos de licenciatura y TSU (ANUIES 2025-26, +5.8% anual), 36,813 de primer ingreso y 21,139 egresados. Juárez concentra el 44%.
+> **No usar en el pitch** (ver `docs/pitch/cifras.md` §3).
 - **Estructura:** la manufactura emplea al 28.6% de los ocupados (16.2% nacional, ENOE 3T2026, cálculo propio). Los ingenieros ganan una mediana de $20,000/mes, 25% más que a nivel nacional.
 - **Demanda formal:** el empleo en manufactura del IMSS cayó de 502,009 a 468,286 puestos (dic-2022 → dic-2025). En 2026 hay una recuperación leve, con 972,447 asegurados totales (oct-2026).
+> **No usar en el pitch** (ver `docs/pitch/cifras.md` §3).
 - **Faltan (est.):** Contabilidad y fiscalización, Construcción e ingeniería civil, Ingeniería de procesos químicos, Electricidad y energía, Medicina, Enfermería, Desarrollo de software.
 - **Sobran (est.):** Terapia y rehabilitación, Criminología, Nutrición, Negocios y comercio, Psicología, Gastronomía.
 - **Advertencia:** Ingeniería industrial, Electrónica/automatización y Aeronáutica cambian de clasificación según el supuesto de stock estatal de profesionistas (3.18% del nacional). **No las presentes como "sobran" en el pitch.** Presenta el índice como prototipo de metodología, no como dato oficial.

@@ -52,7 +52,7 @@
 
 ### 3. «¿Esto aguanta un grupo de 30 o más?»
 **Respuesta (2 líneas, para decir en voz alta):** No lo hemos probado con 30: el demo tiene 5 alumnos y un minuto de audio, y eso no expone los límites reales. Sabemos cuáles son: Gemini acepta 20 MB por petición y Vercel 4.5 MB; el plan es subir el audio por partes o con la Files API de Gemini, mandar las fotos en lotes chicos y probar con un piloto de 8 semanas.
-**Respaldo:** `docs/investigacion/04-que-tenemos-y-que-falta.md` §4 (límites técnicos, V) y §6 (plan de escala); en el mismo documento, el punto 3 de "Lo que se ve en el escenario" dice lo mismo.
+**Respaldo:** `docs/investigacion/04-que-tenemos-y-que-falta.md` §4 «Límites técnicos verificados que afectan el demo» (V) y §6 «Lo que no sabíamos que no sabíamos», punto 3 («Lo que se ve en el escenario…», con el plan para escalar: audio por partes y lotes de fotos).
 **Contesta:** Walter.
 **Ojo:** Admítelo antes de que lo pregunten. No digas "escala a 30" hasta que se pruebe. Hoy el audio sale a 128 kbps: la corrección a 16 kbps está pendiente (Aldo); por eso el clip en vivo es corto.
 
@@ -101,7 +101,7 @@
 
 ### 11. «¿Por qué no le dan la respuesta al niño? Otros tutores sí.»
 **Respuesta (2 líneas, para decir en voz alta):** En un estudio con casi mil alumnos de preparatoria en Turquía, el tutor que daba respuestas subió la práctica 48 %, pero en el examen sin ayuda los alumnos rindieron 17 % peor. Con pistas diseñadas por el maestro, ese daño casi desaparece, por eso Sinapsis da pistas y ejercicios parecidos, y el niño escribe primero la causa de su error.
-**Respaldo:** `docs/investigacion/02-evidencia-voz-papel-y-misiones.md`, sección de tutores (Turquía, ref. [24]) — (V, resumen del preprint). Ver también `docs/investigacion/05-china-ciclo-completo-primaria-y-universidad.md` §5, punto 5.
+**Respaldo:** `docs/investigacion/02-evidencia-voz-papel-y-misiones.md`, sección de tutores (Turquía, ref. [24]) — (V, resumen del preprint). Ver también `docs/investigacion/05-china-ciclo-completo-primaria-y-universidad.md` §3 «Metacognición: el alumno analiza su propio error», párrafo «Replicable en Chihuahua» (el alumno escribe primero su hipótesis de causa).
 **Contesta:** Jorge
 **Ojo:** Decir "casi desaparece", no "desaparece". No prometer que Sinapsis mejora calificaciones: del producto todavía no hay evidencia; se medirá en piloto con un examen corto sin ayuda.
 
@@ -125,7 +125,7 @@
 
 ### 15. «¿Cómo escala esto a una secretaría o a todo el estado?»
 **Respuesta (2 líneas, para decir en voz alta):** Técnicamente: el audio largo se sube por partes o con la Files API de Gemini, las fotos en lotes chicos, y los datos pasan de localStorage a una base por grupo. Legalmente, una secretaría debe hacer una evaluación de impacto (LGPDPPSO, arts. 68–69) y firmar contrato y aviso; en Chihuahua hay 2,358 escuelas multigrado, 44 % de las de básica (ciclo 2021-22).
-**Respaldo:** `docs/investigacion/04-que-tenemos-y-que-falta.md` (límites técnicos y lista de correcciones, punto 10 de persistencia); `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` (evaluación de impacto); `docs/investigacion/chihuahua/05_resultados_diagnostico_docentes.md` §2 (multigrado) — (V).
+**Respaldo:** `docs/investigacion/04-que-tenemos-y-que-falta.md` (§2 «Para un piloto real», punto 10: persistencia; §4 límites técnicos); `docs/investigacion/03-contexto-mexico-legal-y-operativo.md` (evaluación de impacto); `docs/investigacion/chihuahua/05_resultados_diagnostico_docentes.md` §2 (multigrado) — (V).
 **Contesta:** Walter
 **Ojo:** No dar cifras de efecto de tutorías al escalar. El dato de tamaño de efecto de `chihuahua/00` §5 no está en la sección 4 de este contexto. Decir solo que el efecto suele bajar al escalar y por eso se mide en cada escuela.
 

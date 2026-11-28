@@ -238,14 +238,14 @@ Sectores de la base (clasificación del subagente, no de la fuente): salud, manu
 Periódico Oficial núm. 43, 28-may-2022 (Folleto Anexo 43-2022). 68 páginas.
 PDF: https://educacion.chihuahua.gob.mx/sites/default/files/anexo_43-2022_4_seyd_programa_sectorial_de_educacion_programa_mediano_plazo_2022-2027.pdf · Página: https://educacion.chihuahua.gob.mx/planeacion-estrategica/marco-regulatorio-generales/programa-sectorial-educacin-pmp-2022-2027 · POE: https://chihuahua.gob.mx/periodicooficial/sabado-28-de-mayo-del-2022
 
-Metas (línea base 2021; páginas del PDF):
+Metas (línea base 2021; páginas del PDF). Para el pitch ganan las cifras SEP 2023/24 (ver chihuahua/05 y docs/pitch/cifras.md):
 
 | Indicador | Línea base | Meta | Pág. |
 |---|---|---|---|
-| Abandono, media superior | 13.8% = 20,228 alumnos | disminuir 50% = 10,114 | 48 |
+| Abandono, media superior (base 2021) | 13.8% = 20,228 alumnos | disminuir 50% = 10,114 | 48 |
 | Abandono, superior | 5.0% = 6,868 | disminuir 10% = 686 | 48–49 |
 | Abandono, secundaria | 1.6% = 3,667 | disminuir 50% | 48 |
-| Escolarización, media superior | 72.1% = 146,581 | +2.28% = 3,342 alumnos a 2027 | 46 |
+| Escolarización, media superior (base 2021) | 72.1% = 146,581 | +2.28% = 3,342 alumnos a 2027 | 46 |
 | Escolarización, superior | 39.6% = 137,363 | +30% = 41,208 alumnos a 2027 | 46 |
 | Eficiencia terminal, media superior | 64.8% | +2.4% = 2,280 alumnos | 50 |
 | Eficiencia terminal, secundaria | 90.6% | +5.4% = 9,360 | 50 |
