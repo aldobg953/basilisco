@@ -342,7 +342,7 @@ Las tarjetas 1 (escalera por tema), 6 (hoja revuelta de repaso acumulado) y 12 (
 
 ---
 
-# Top 3 para el demo de hoy
+## Top 3 para el demo de hoy
 
 Criterio: lo más vistoso, con hoja que se puede sostener en el escenario, y menos de 2 horas.
 
@@ -354,7 +354,7 @@ Criterio: lo más vistoso, con hoja que se puede sostener en el escenario, y men
 
 ---
 
-# Una idea loca pero posible
+## Una idea loca pero posible
 
 **La hoja acordeón.** Una sola hoja carta que se dobla en 4 paneles, y cada panel es un repaso espaciado de **los propios errores del alumno**. Es la caja de Leitner sin caja y sin pantalla.
 

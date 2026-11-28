@@ -166,50 +166,50 @@ Lección: **medir al sistema o al maestro, no al niño; sin consentimiento no ha
 
 ## Fuentes
 
-[1] Gobierno de China / Diario del Pueblo. "国家智慧教育平台注册用户超1.64亿". gov.cn, 2025. https://www.gov.cn/lianbo/bumen/202505/content_7023361.htm (consultado 2026-11-28)
+[1] Gobierno de China / Diario del Pueblo. "国家智慧教育平台注册用户超1.64亿". https://www.gov.cn/lianbo/bumen/202505/content_7023361.htm (consultado 2026-11-28; gov.cn, 2025)
 
-[2] ECNS (China News Service). "Chinese e-platform pushing education globally" (título abreviado). ecns.cn, 2026-01-05. http://www.ecns.cn/news/sci-tech/2026-01-05/detail-iheyrzrv3834542.shtml (consultado 2026-11-28)
+[2] ECNS (China News Service). "Chinese e-platform pushing education globally". http://www.ecns.cn/news/sci-tech/2026-01-05/detail-iheyrzrv3834542.shtml (consultado 2026-11-28; ecns.cn, 2026-01-05; título abreviado)
 
-[3] Ministerio de Educación de China. "基础教育数字化工作进展情况" (sesión informativa). moe.gov.cn, 2023-02-09. http://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2606/2023/cfh_0209/cailiao/202302/t20230209_1043117.html (consultado 2026-11-28)
+[3] Ministerio de Educación de China. "基础教育数字化工作进展情况". http://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2606/2023/cfh_0209/cailiao/202302/t20230209_1043117.html (consultado 2026-11-28; moe.gov.cn, 2023-02-09; sesión informativa)
 
-[4] Baidu Baike. "iFLYTEK Personalized Learning Handbook". Baidu, ficha editable (fecha no indicada). https://baike.baidu.com/en/item/iFLYTEK%20Personalized%20Learning%20Handbook/3369938 (consultado 2026-11-28)
+[4] Baidu Baike. "iFLYTEK Personalized Learning Handbook". https://baike.baidu.com/en/item/iFLYTEK%20Personalized%20Learning%20Handbook/3369938 (consultado 2026-11-28; ficha editable, fecha no indicada)
 
-[5] DoNews. "这些高考……黑科技背后，都有同一家公司的身影". DoNews, 2025-06-11 (nota patrocinada). https://www.donews.com/news/detail/4/5372431.html (consultado 2026-11-28)
+[5] DoNews. "这些高考……黑科技背后，都有同一家公司的身影". https://www.donews.com/news/detail/4/5372431.html (consultado 2026-11-28; 2025-06-11; nota patrocinada)
 
-[6] Lanjinger (蓝鲸财经). "教育智能硬件升级，智能手写笔或将规模化应用" (cita informe de iResearch). 2022-09-29. https://www.lanjinger.com/d/193353 (consultado 2026-11-28)
+[6] Lanjinger (蓝鲸财经). "教育智能硬件升级，智能手写笔或将规模化应用". https://www.lanjinger.com/d/193353 (consultado 2026-11-28; 2022-09-29; cita informe de iResearch)
 
-[7] People's Daily Shanghai / Jiefang Daily. "闵行教育部门回应“智慧笔”争议". people.com.cn, 2024-05-30. http://sh.people.com.cn/n2/2024/0530/c176737-40862730.html (consultado 2026-11-28)
+[7] People's Daily Shanghai / Jiefang Daily. "闵行教育部门回应“智慧笔”争议". http://sh.people.com.cn/n2/2024/0530/c176737-40862730.html (consultado 2026-11-28; people.com.cn, 2024-05-30)
 
-[8] Nandu (南方都市报). "智能笔：科技弄潮儿还是隐私刺客?". Nandu Digital, 2022-08-23. https://ipaper.oeeee.com/ipaper/G/html/2022-08/23/content_19406.htm (consultado 2026-11-28)
+[8] Nandu (南方都市报). "智能笔：科技弄潮儿还是隐私刺客?". https://ipaper.oeeee.com/ipaper/G/html/2022-08/23/content_19406.htm (consultado 2026-11-28; Nandu Digital, 2022-08-23)
 
-[9] Ministerio de Educación de China. "教育部关于加强“三个课堂”应用的指导意见 (教科技〔2020〕3号)". Gaceta del Consejo de Estado, 2020. https://www.gov.cn/gongbao/content/2020/content_5519953.htm (consultado 2026-11-28)
+[9] Ministerio de Educación de China. "教育部关于加强“三个课堂”应用的指导意见 (教科技〔2020〕3号)". https://www.gov.cn/gongbao/content/2020/content_5519953.htm (consultado 2026-11-28; Gaceta del Consejo de Estado, 2020)
 
-[10] Xinhua. "聚焦教育网络扶贫扶智 “双师教学”广受关注". Xinhuanet, 2020-12-21. http://www.xinhuanet.com/politics/2020-12/21/c_1126888260.htm (consultado 2026-11-28)
+[10] Xinhua. "聚焦教育网络扶贫扶智 “双师教学”广受关注". http://www.xinhuanet.com/politics/2020-12/21/c_1126888260.htm (consultado 2026-11-28; Xinhuanet, 2020-12-21)
 
-[11] Entrevista al director Yi Guodong, Red de Comunicación. "成都七中：“全日制直播教学”如何改变边远地区教育？". The Paper (澎湃), 2020-12-10. https://www.thepaper.cn/newsDetail_forward_10356728 (consultado 2026-11-28)
+[11] Yi Guodong (entrevista, Red de Comunicación). "成都七中：“全日制直播教学”如何改变边远地区教育？". https://www.thepaper.cn/newsDetail_forward_10356728 (consultado 2026-11-28; The Paper (澎湃), 2020-12-10)
 
-[12] Abbey, C. et al. (Stanford REAP / FSI). "EdTech for Equity in China: Can Technology Improve Teaching for Millions of Rural Students?". Working paper, oct 2019. https://fsi-live.s3.us-west-1.amazonaws.com/s3fs-public/edtech_for_equity_landscape_working_paper_oct2019_0.pdf (consultado 2026-11-28)
+[12] Abbey, C. et al. (Stanford REAP / FSI). "EdTech for Equity in China: Can Technology Improve Teaching for Millions of Rural Students?". https://fsi-live.s3.us-west-1.amazonaws.com/s3fs-public/edtech_for_equity_landscape_working_paper_oct2019_0.pdf (consultado 2026-11-28; working paper, oct 2019)
 
-[13] Ministerio de Educación de China. "2024职业教育改革与发展报告". China Education News (jyb.cn), 2024-12-31. http://www.jyb.cn/rmtzgjyb/202412/t20241231_2111290341.html (consultado 2026-11-28)
+[13] Ministerio de Educación de China. "2024职业教育改革与发展报告". http://www.jyb.cn/rmtzgjyb/202412/t20241231_2111290341.html (consultado 2026-11-28; China Education News (jyb.cn), 2024-12-31)
 
-[14] China News Service. "全国最缺工100个职业排行" (4T 2020). chinanews.com, 2021-01-26. https://www.chinanews.com/cj/2021/01-26/9396850.shtml (consultado 2026-11-28)
+[14] China News Service. "全国最缺工100个职业排行" (4T 2020). https://www.chinanews.com/cj/2021/01-26/9396850.shtml (consultado 2026-11-28; chinanews.com, 2021-01-26)
 
-[15] China Education Online / MyCOS. "2025年本科红牌专业公布". eol.cn, 2025-06-30. https://www.eol.cn/news/yaowen/202506/t20250630_2678129.shtml (consultado 2026-11-28)
+[15] China Education Online / MyCOS. "2025年本科红牌专业公布". https://www.eol.cn/news/yaowen/202506/t20250630_2678129.shtml (consultado 2026-11-28; eol.cn, 2025-06-30)
 
-[16] Consejo de Estado (Oficina General). "关于新时代推进普通高中育人方式改革的指导意见 (国办发〔2019〕29号)". moe.gov.cn, 2019-06. http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/201906/t20190619_386539.html (consultado 2026-11-28)
+[16] Consejo de Estado (Oficina General). "关于新时代推进普通高中育人方式改革的指导意见 (国办发〔2019〕29号)". http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/201906/t20190619_386539.html (consultado 2026-11-28; moe.gov.cn, 2019-06)
 
-[17] Oficina General del PCCh y del Consejo de Estado. "关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见" (双减). Ministerio de Educación, 2021-07 (reproducción). https://www.csdp.edu.cn/article/7676.html (consultado 2026-11-28)
+[17] Oficina General del PCCh y del Consejo de Estado. "关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见" (双减). https://www.csdp.edu.cn/article/7676.html (consultado 2026-11-28; reproducción del Ministerio de Educación, 2021-07)
 
-[18] Beijing Daily. "教育部发布义务教育劳动课程标准：家庭清洁、烹饪等纳入学段目标". bjd.com.cn, 2022-05-06. https://news.bjd.com.cn/2022/05/06/10082522.shtml (consultado 2026-11-28)
+[18] Beijing Daily. "教育部发布义务教育劳动课程标准：家庭清洁、烹饪等纳入学段目标". https://news.bjd.com.cn/2022/05/06/10082522.shtml (consultado 2026-11-28; bjd.com.cn, 2022-05-06)
 
-[19] Darling-Hammond, L. et al. "Empowered Educators: How High-Performing Systems Shape Teaching Quality Around the World" (cap. 4). Jossey-Bass/Wiley, 2017. https://hub.mlrc.wisc.edu/wp-content/uploads/2024/08/Empowered-Educators_How-High-Performing-Systems-Shape-Teaching-Quality-Around-the-World-Ch-4.pdf (consultado 2026-11-28)
+[19] Darling-Hammond, L. et al. "Empowered Educators: How High-Performing Systems Shape Teaching Quality Around the World". https://hub.mlrc.wisc.edu/wp-content/uploads/2024/08/Empowered-Educators_How-High-Performing-Systems-Shape-Teaching-Quality-Around-the-World-Ch-4.pdf (consultado 2026-11-28; cap. 4, Jossey-Bass/Wiley, 2017)
 
-[20] Sichuan Observer (川观新闻). "下课不到二十分钟，古蔺这位老师拿到一份《课堂分析报告》". 2025-05-20. https://cbgc.scol.com.cn/news/6328369 (consultado 2026-11-28)
+[20] Sichuan Observer (川观新闻). "下课不到二十分钟，古蔺这位老师拿到一份《课堂分析报告》". https://cbgc.scol.com.cn/news/6328369 (consultado 2026-11-28; 2025-05-20)
 
-[21] Yang, X., Liu, X., Wang, R. "中小学课堂教学时间分配与互动模式研究——基于1008节课堂视频的智能分析". 教育发展研究, 2024. https://pure.ecnu.edu.cn/en/publications/%E4%B8%AD%E5%B0%8F%E5%AD%A6%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%97%B6%E9%97%B4%E5%88%86%E9%85%8D%E4%B8%8E%E4%BA%92%E5%8A%A8%E6%A8%A1%E5%BC%8F%E7%A0%94%E7%A9%B6%E5%9F%BA%E4%BA%8E1008%E8%8A%82%E8%AF%BE%E5%A0%82%E8%A7%86%E9%A2%91%E7%9A%84%E6%99%BA%E8%83%BD%E5%88%86%E6%9E%90/ (consultado 2026-11-28)
+[21] Yang, X., Liu, X., Wang, R. "中小学课堂教学时间分配与互动模式研究——基于1008节课堂视频的智能分析". https://pure.ecnu.edu.cn/en/publications/%E4%B8%AD%E5%B0%8F%E5%AD%A6%E8%AF%BE%E5%A0%82%E6%95%99%E5%AD%A6%E6%97%B6%E9%97%B4%E5%88%86%E9%85%8D%E4%B8%8E%E4%BA%92%E5%8A%A8%E6%A8%A1%E5%BC%8F%E7%A0%94%E7%A9%B6%E5%9F%BA%E4%BA%8E1008%E8%8A%82%E8%AF%BE%E5%A0%82%E8%A7%86%E9%A2%91%E7%9A%84%E6%99%BA%E8%83%BD%E5%88%86%E6%9E%90/ (consultado 2026-11-28; 教育发展研究, 2024)
 
-[22] Reuters (vía VentureBeat). "Chinese school installs facial recognition cameras to monitor students". 2018-05-17. https://venturebeat.com/2018/05/17/chinese-school-installs-facial-recognition-cameras-to-monitor-students/ (consultado 2026-11-28)
+[22] Reuters (vía VentureBeat). "Chinese school installs facial recognition cameras to monitor students". https://venturebeat.com/2018/05/17/chinese-school-installs-facial-recognition-cameras-to-monitor-students/ (consultado 2026-11-28; 2018-05-17)
 
-[23] Liu Caiyu. "Chinese schools monitor students activities, targeting truancy with 'intelligent uniforms'". Global Times, 2018-12-20. https://www.globaltimes.cn/page/201812/1132856.shtml (consultado 2026-11-28)
+[23] Liu Caiyu. "Chinese schools monitor students activities, targeting truancy with 'intelligent uniforms'". https://www.globaltimes.cn/page/201812/1132856.shtml (consultado 2026-11-28; Global Times, 2018-12-20)
 
-[24] China Daily. "School stops using brain monitors for students". 2019-11-01. https://global.chinadaily.com.cn/a/201911/01/WS5dbb6df7a310cf3e35574c70.html (consultado 2026-11-28)
+[24] China Daily. "School stops using brain monitors for students". https://global.chinadaily.com.cn/a/201911/01/WS5dbb6df7a310cf3e35574c70.html (consultado 2026-11-28; 2019-11-01)

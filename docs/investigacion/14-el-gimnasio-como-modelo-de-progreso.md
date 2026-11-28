@@ -2,7 +2,7 @@
 
 Fecha de consulta de todas las fuentes: 2026-11-28. Hilo de investigación de Sinapsis. Responde a una pregunta de `docs/alcance.md` ("qué mide el gimnasio: el progreso en 2 o más sesiones") y completa la fila "Progreso en el tiempo" de `investigacion/07`, tabla D.
 
-**Marcas de las fuentes:** (V) abierta y leída. (B) solo resultado de búsqueda. (est.) estimación nuestra. (sin verificar) no confirmada. "No encontré" = se buscó y no apareció. (V-repo) = cifra ya verificada en otro archivo de `docs/`, con su ruta.
+**Marcas de las fuentes:** (V) abierta y leída. (B) solo resultado de búsqueda. (est.) estimación nuestra. (sin verificar) no confirmada. "No encontré" = se buscó y no apareció. (V; en el repo) = cifra ya verificada en otro archivo de `docs/`, con su ruta.
 
 **Aviso de uso (regla 3 de `AGENTS.md`):** ninguna cifra de este archivo va a la UI ni al pitch con la marca (B), (est.) o (sin verificar). Casi todas las páginas se leyeron con un lector automático que resume. Una cifra (V) debe releerse en la fuente antes de decirla en voz alta. Los umbrales de la §10.2 son (est.) y se calibran en el piloto.
 
@@ -15,7 +15,7 @@ Fecha de consulta de todas las fuentes: 2026-11-28. Hilo de investigación de Si
 1. Hoy Sinapsis **no mide progreso**: `calcularMetricas` (`lib/almacen.ts`) promedia todas las hojas y todas las clases sin mirar la fecha. Un alumno que sube de 3/10 a 7/10 sigue cayendo en el mismo cuadrante que uno que se queda en 5/10.
 2. El demo ya tiene dos fechas (20 y 27 de noviembre en `lib/demo.ts`) y `app/_lib/progreso.ts` ya arma la línea de tiempo por alumno. Lo que falta son **tres fórmulas con umbral** y **un papel** que cierre el ciclo.
 3. De los sistemas que funcionan (gimnasio, cinturones, música, ajedrez, scouts) se repite un patrón: **una marca propia, un adulto que mira el proceso, un reto que sube un escalón y una prueba de dominio**. Ninguno necesita un ranking para funcionar.
-4. La evidencia más firme para Sinapsis no viene del deporte. Viene de la **retroalimentación**: efecto medio d = 0.48 en 435 estudios (V-repo) y, a la vez, más de un tercio de las intervenciones **empeoran** el desempeño (Kluger y DeNisi, B). Diseñarla mal sí daña.
+4. La evidencia más firme para Sinapsis no viene del deporte. Viene de la **retroalimentación**: efecto medio d = 0.48 en 435 estudios (V; en el repo) y, a la vez, más de un tercio de las intervenciones **empeoran** el desempeño (Kluger y DeNisi, B). Diseñarla mal sí daña.
 5. La **comparación social** tiene un costo medido: el efecto "pez grande, estanque chico" promedia β = −0.28 sobre el autoconcepto (Fang et al., 2018: 33 estudios, N = 1,276,838) (V) [49]. Es el argumento más sólido de "sin ranking".
 6. La **mentalidad de crecimiento** se queda fuera del pitch como promesa: los efectos de las intervenciones son pequeños y, según Macnamara y Burgoyne (2023), dejan de ser significativos al corregir el sesgo de publicación (B, sin cifra confirmada).
 7. Lo que se descarta: ELO, tablas de posiciones, puntos visibles entre alumnos, rachas de días seguidos y cinturones visibles para el grupo.
@@ -148,7 +148,7 @@ Ninguna tarjeta muestra a un alumno junto a otro.
 ### 5.1 Método Suzuki
 - **Mecanismo.** Repertorio acumulativo: cada sesión se repasa lo anterior antes de lo nuevo. Aprendizaje por escucha y repetición. Los padres acompañan.
 - **Evidencia.** El artículo de The Conversation (McKenry, 2019) dice que la participación de los padres es central en Suzuki, que sus beneficios no son exclusivos del método y que no hay evidencia confiable de que el entrenamiento musical mejore el carácter (V) [15]. Una revisión sistemática de 2024 reporta resultados variables por edad (B) [16].
-- **Riesgo.** Exige tiempo y formación de los padres; excluye a familias con menos tiempo. **Sinapsis no pide a los padres que califiquen** (`AGENTS.md`; 双减, cláusula 4, V-repo `investigacion/05` l.69). Se toma el repaso acumulativo y se descarta el padre-maestro.
+- **Riesgo.** Exige tiempo y formación de los padres; excluye a familias con menos tiempo. **Sinapsis no pide a los padres que califiquen** (`AGENTS.md`; 双减, cláusula 4, V; en el repo `investigacion/05` l.69). Se toma el repaso acumulativo y se descarta el padre-maestro.
 - **Tarjeta M1 · "Repertorio que vuelve".**
   - Maestro ve: qué ejercicios de semanas anteriores volvieron al calentamiento y cuántos salieron bien.
   - Alumno recibe (papel): en el calentamiento, 1 ejercicio de hace 2 o 3 semanas con la marca "ya lo hice antes".
@@ -265,10 +265,10 @@ Ninguna tarjeta muestra a un alumno junto a otro.
 | **Mentalidad de crecimiento** | Sisk et al. (2018): meta-análisis con 273 estudios (N = 365,915) sobre la relación mentalidad-logro (relación pequeña, r ≈ .10) y 43 sobre intervenciones. Yeager et al. (2019, *Nature*): unos 12,490 alumnos de noveno grado; efecto pequeño, mayor en bajo rendimiento. Macnamara y Burgoyne (2023): el efecto pequeño desaparece al corregir el sesgo de publicación y no hay efecto significativo en los estudios de mejor calidad. | (B) [44][45][46] | **No hay cifra de efecto confirmada.** El d = 0.08 de las intervenciones que circula viene de otro meta-análisis (Burgoyne et al., 2020), no de Sisk. Las cifras de GPA de Yeager se contradicen entre fuentes (+0.03 en toda la muestra; +0.10 en bajo rendimiento); no se citan. Li y Bates (2019) no replicaron a Mueller y Dweck; Dweck y Yeager discuten el diseño. El elogio al proceso frente al elogio a la persona sigue en controversia. |
 | **Comentarios frente a calificación** | Butler (1988): alumnos de 5.º y 6.º en Israel, tres condiciones; las calificaciones redujeron el interés y el desempeño y los comentarios centrados en la tarea no. Ryan y Deci (1989) cuestionan la interpretación. | (B) [47] | No encontré tamaño de efecto estandarizado. |
 | **La retroalimentación puede dañar** | Kluger y DeNisi (1996): 131 estudios, 607 tamaños de efecto, d medio .41; **más de un tercio** de las intervenciones bajan el desempeño. | (B) [48] | Meta-análisis viejo; mezcla edades y tareas. |
-| **Retroalimentación en general** | Hattie y Timperley (2007): d = 0.79 en 196 estudios. Wisniewski, Zierer y Hattie (2020): d = 0.48, y "se usa 0.48". | (V-repo) `investigacion/chihuahua/02`, l.285 | Hay heterogeneidad grande; el blog crítico a Hattie no se verificó. |
+| **Retroalimentación en general** | Hattie y Timperley (2007): d = 0.79 en 196 estudios. Wisniewski, Zierer y Hattie (2020): d = 0.48, y "se usa 0.48". | (V; en el repo) `investigacion/chihuahua/02`, l.285 | Hay heterogeneidad grande; el blog crítico a Hattie no se verificó. |
 | **Comparación social** | Efecto "pez grande, estanque chico": Fang et al. (2018), 33 estudios, 56 tamaños de efecto, N = 1,276,838; β medio = −0.28 sobre el autoconcepto académico. | (V) [49] | β no es comparable con d. Moderadores: edad, lugar y dominio. |
-| **Metacognición** | EEF: +8 meses, 355 estudios (V-repo, copia archive.org, `investigacion/chihuahua/02` l.99). | (V-repo) [50] | Algunas fuentes dan +7; la cifra del EEF se actualiza. |
-| **Aprender de los errores** | Metcalfe (2017, *Annual Review of Psychology* 68): corregir un error ayuda, sobre todo si se tenía alta confianza en la respuesta equivocada ("hipercorrección"). | (B) [51] | Es revisión narrativa. La versión con universitarios de Wong (2023) está en `investigacion/05` l.185 (V-repo). |
+| **Metacognición** | EEF: +8 meses, 355 estudios (V; en el repo, copia archive.org, `investigacion/chihuahua/02` l.99). | (V; en el repo) [50] | Algunas fuentes dan +7; la cifra del EEF se actualiza. |
+| **Aprender de los errores** | Metcalfe (2017, *Annual Review of Psychology* 68): corregir un error ayuda, sobre todo si se tenía alta confianza en la respuesta equivocada ("hipercorrección"). | (B) [51] | Es revisión narrativa. La versión con universitarios de Wong (2023) está en `investigacion/05` l.185 (V; en el repo). |
 | **Tarea en primaria** | Cooper, Robinson y Patall (2006): el abstract reporta una influencia positiva de la tarea en el logro en los estudios de EE. UU. desde 1987. La relación casi nula en primaria (r ≈ .05, frente a ≈ .20 en secundaria) viene de resúmenes de búsqueda. | (B) [52]; las cifras de r (sin verificar) | Pocos estudios de primaria. No prueba que no sirva. No se usa en el pitch. |
 
 **Lectura para Sinapsis.** Tres decisiones salen de aquí: (1) la marca propia es una meta **de dominio**, no de desempeño; (2) la nota del maestro es **comentario**, no calificación; (3) el panel **no compara** alumnos, porque la comparación social tiene un costo medido y la mejor evidencia de efecto positivo (retroalimentación) también advierte que mal hecha daña.
@@ -279,7 +279,7 @@ Ninguna tarjeta muestra a un alumno junto a otro.
 
 ### 10.1 La ficha de entrenamiento (papel, semanal)
 
-**Qué es.** Una hoja carta, por alumno, impresa cada semana por el panel. Se llena en clase (para 1.° y 2.° nada se escribe en casa: 双减, V-repo `investigacion/05` §1.4). Es del alumno. Se llama **"Mi entrenamiento"**. Reutiliza el mecanismo de `HojasImprimibles` (`app/page.tsx`), que ya imprime las misiones. Diseño visual: Aldo.
+**Qué es.** Una hoja carta, por alumno, impresa cada semana por el panel. Se llena en clase (para 1.° y 2.° nada se escribe en casa: 双减, V; en el repo `investigacion/05` §1.4). Es del alumno. Se llama **"Mi entrenamiento"**. Reutiliza el mecanismo de `HojasImprimibles` (`app/page.tsx`), que ya imprime las misiones. Diseño visual: Aldo.
 
 **Cara 1 · Mi entrenamiento (escribe el alumno)**
 
@@ -434,12 +434,12 @@ Mateo · 3.° B                                  Fracciones (Semana 4)
 
 ---
 
-## 11. Qué sí y qué no decir en el pitch
+## Para el pitch
 
 **Sí (con la fuente a la mano):**
 - "Comparamos a cada alumno solo contra sí mismo." Respaldo: efecto "pez grande, estanque chico" β = −0.28 (Fang et al., 2018, 33 estudios) (V) [49]. Las tablas de posiciones [39] quedan como apoyo secundario (B).
-- "La retroalimentación funciona, pero mal hecha daña." Respaldo: d = 0.48 en 435 estudios (V-repo) y Kluger y DeNisi: más de un tercio de las intervenciones bajan el desempeño (B) [48].
-- "La metacognición suma +8 meses (EEF)." (V-repo, `docs/datos/evidencia_intervenciones.csv` l.36: copia archive.org; la página viva dio 403 y otra versión dice +7. Releer antes de decirlo.)
+- "La retroalimentación funciona, pero mal hecha daña." Respaldo: d = 0.48 en 435 estudios (V; en el repo) y Kluger y DeNisi: más de un tercio de las intervenciones bajan el desempeño (B) [48].
+- "La metacognición suma +8 meses (EEF)." (V; en el repo, `docs/datos/evidencia_intervenciones.csv` l.36: copia archive.org; la página viva dio 403 y otra versión dice +7. Releer antes de decirlo.)
 - "El ajedrez no prometió matemáticas: lo medimos con 4,009 alumnos y no hubo efecto" (V) [20]. Sirve para mostrar que no vendemos milagros.
 - "No hay XP ni rachas: usamos la marca propia y el 'jefe final' de recuerdo." Respaldo: Deci et al. (1999) (B) [32] y Roediger y Karpicke (2006) (B) [35].
 
@@ -452,7 +452,7 @@ Mateo · 3.° B                                  Fracciones (Semana 4)
 
 ---
 
-## 12. Pendientes y límites de este archivo
+## Pendiente
 
 - Fuentes sin abrir (todo lo (B)): ACSM 2009 y 2026, meta-análisis FIFA 11+ (PMC bloqueado), textos originales de Ames, Nicholls, Robertson, Kulik, Macnamara, Deci, Mekler, Hanus y Fox, el programa vigente de ABRSM, el Kodokan y los documentos de Scouts de México. Hay que abrirlos antes de usar una cifra en el pitch.
 - No busqué: Hamari 2014, Zainuddin 2020, Landers, flow, zona de desarrollo próximo ni Festinger (1954).
@@ -467,67 +467,67 @@ Mateo · 3.° B                                  Fracciones (Semana 4)
 Todas consultadas el 2026-11-28.
 
 **Gimnasio y deporte**
-- [1] ACSM 2009, progresión en entrenamiento de resistencia: https://acsm.org/wp-content/uploads/2025/01/Progression-Models-in-Resistance-Training-for-Healthy-Adults.pdf (B; 403)
-- [2] Resumen de IDEA: https://www.ideafit.com/progression-models-in-resistance-training-for-healthy-adults/ (B)
-- [3] Meta-análisis FIFA 11+ Kids, 2022: https://pubmed.ncbi.nlm.nih.gov/36231344/ (B)
-- [4] Revisión de periodización, 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC12999919/ (V)
-- [5] Harries et al., 2015: https://www.ovid.com/jnls/nsca-jscr/abstract/10.1519/jsc.0000000000000712~systematic-review-and-meta-analysis-of-linear-and-undulating?redirectionsource=fulltextview (B)
-- [6] Resumen del meta-análisis de automonitoreo, BJSM 2022: https://www.2minutemedicine.com/self-monitoring-of-physical-activity-may-be-enhanced-through-additional-interventions/ (V)
-- [7] Clima de maestría en fútbol juvenil: https://www.researchgate.net/publication/321742722_A_Conditional_Process_Analysis_of_the_Coach-Created_Mastery_Climate_Task_Goal_Orientation_and_Competence_Satisfaction_in_Youth_Soccer_The_Moderating_Role_of_Controlling_Coach_Behavior (B)
-- [8] Escala OMNI, caminar y correr: https://pubmed.ncbi.nlm.nih.gov/11782659/ (B)
+- [1] ACSM. "Progresión en entrenamiento de resistencia", 2009. https://acsm.org/wp-content/uploads/2025/01/Progression-Models-in-Resistance-Training-for-Healthy-Adults.pdf (consultado 2026-11-28) (B; 403)
+- [2] Resumen de IDEA: https://www.ideafit.com/progression-models-in-resistance-training-for-healthy-adults/ (consultado 2026-11-28) (B)
+- [3] Meta-análisis FIFA 11+ Kids, 2022: https://pubmed.ncbi.nlm.nih.gov/36231344/ (consultado 2026-11-28) (B)
+- [4] Revisión de periodización, 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC12999919/ (consultado 2026-11-28) (V)
+- [5] Harries et al., 2015: https://www.ovid.com/jnls/nsca-jscr/abstract/10.1519/jsc.0000000000000712~systematic-review-and-meta-analysis-of-linear-and-undulating?redirectionsource=fulltextview (consultado 2026-11-28) (B)
+- [6] Resumen del meta-análisis de automonitoreo, BJSM 2022: https://www.2minutemedicine.com/self-monitoring-of-physical-activity-may-be-enhanced-through-additional-interventions/ (consultado 2026-11-28) (V)
+- [7] Clima de maestría en fútbol juvenil: https://www.researchgate.net/publication/321742722_A_Conditional_Process_Analysis_of_the_Coach-Created_Mastery_Climate_Task_Goal_Orientation_and_Competence_Satisfaction_in_Youth_Soccer_The_Moderating_Role_of_Controlling_Coach_Behavior (consultado 2026-11-28) (B)
+- [8] Escala OMNI, caminar y correr: https://pubmed.ncbi.nlm.nih.gov/11782659/ (consultado 2026-11-28) (B)
 
 **Artes marciales y música**
-- [9] Lakes y Hoyt, 2004: https://www.researchgate.net/publication/222414629_Promoting_self-regulation_through_school-based_martial_arts_training (B)
-- [10] Revisión sistemática de artes marciales en primaria: https://sportpedagogy.org.ua/index.php/ppcs/article/view/3752 (B)
-- [11] Kulik, Kulik y Bangert-Drowns, 1990: https://www.uky.edu/~gmswan3/575/kulik_kulik_Bangert-Drowns_1990.pdf (B)
-- [12] Guskey, Slavin: https://files.eric.ed.gov/fulltext/ED382567.pdf (B)
-- [13] Bloom, 1984: https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science-fact/ (B)
-- [14] Requisitos de grado en judo: https://www.britishjudo.org.uk/wp-content/uploads/2025/07/Dan-Grade-Promotion-Syllabus-July-2025-V2.pdf ; https://www.usatkj.org/minimum-age--time-in-grade-standards.html (B)
-- [15] McKenry, The Conversation, 2019: https://theconversation.com/does-the-suzuki-method-work-for-kids-learning-an-instrument-parental-involvement-is-good-but-other-aspects-less-so-111995 (V)
-- [16] Revisión sistemática del método Suzuki, 2024: https://journals.sagepub.com/doi/10.1177/21582440241297265 (B)
-- [17] Guía de exámenes ABRSM (secundaria): https://www.newschool.ie/wp-content/uploads/2018/08/Your-Guide-to-ABRSM-Music-Exams.pdf (B)
-- [18] Macnamara, Hambrick y Oswald, 2014: https://gwern.net/doc/psychology/2014-macnamara.pdf (B)
-- [19] Cepeda et al., 2006: https://www.yorku.ca/ncepeda/publications/CPVWR2006.html (B)
+- [9] Lakes y Hoyt, 2004: https://www.researchgate.net/publication/222414629_Promoting_self-regulation_through_school-based_martial_arts_training (consultado 2026-11-28) (B)
+- [10] Revisión sistemática de artes marciales en primaria: https://sportpedagogy.org.ua/index.php/ppcs/article/view/3752 (consultado 2026-11-28) (B)
+- [11] Kulik, Kulik y Bangert-Drowns, 1990: https://www.uky.edu/~gmswan3/575/kulik_kulik_Bangert-Drowns_1990.pdf (consultado 2026-11-28) (B)
+- [12] Guskey, Slavin: https://files.eric.ed.gov/fulltext/ED382567.pdf (consultado 2026-11-28) (B)
+- [13] Bloom, 1984: https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science-fact/ (consultado 2026-11-28) (B)
+- [14] Requisitos de grado en judo: https://www.britishjudo.org.uk/wp-content/uploads/2025/07/Dan-Grade-Promotion-Syllabus-July-2025-V2.pdf (consultado 2026-11-28) ; https://www.usatkj.org/minimum-age--time-in-grade-standards.html (consultado 2026-11-28) (B)
+- [15] McKenry, The Conversation, 2019: https://theconversation.com/does-the-suzuki-method-work-for-kids-learning-an-instrument-parental-involvement-is-good-but-other-aspects-less-so-111995 (consultado 2026-11-28) (V)
+- [16] Revisión sistemática del método Suzuki, 2024: https://journals.sagepub.com/doi/10.1177/21582440241297265 (consultado 2026-11-28) (B)
+- [17] Guía de exámenes ABRSM (secundaria): https://www.newschool.ie/wp-content/uploads/2018/08/Your-Guide-to-ABRSM-Music-Exams.pdf (consultado 2026-11-28) (B)
+- [18] Macnamara, Hambrick y Oswald, 2014: https://gwern.net/doc/psychology/2014-macnamara.pdf (consultado 2026-11-28) (B)
+- [19] Cepeda et al., 2006: https://www.yorku.ca/ncepeda/publications/CPVWR2006.html (consultado 2026-11-28) (B)
 
 **Ajedrez y scouts**
-- [20] EEF, *Chess in Primary Schools* (registro ERIC): https://eric.ed.gov/?id=ED581100 (V)
-- [21] *The Woodpecker Method*: https://forwardchess.com/product/the-woodpecker-method (V)
-- [22] Charness et al., 2005: https://clinica.ispa.pt/sites/default/files/11_-_the_role_of_dp_in_chess_expertise.pdf (B)
-- [23] Gobet y Campitelli, 2007: https://bura.brunel.ac.uk/bitstream/2438/611/1/Gobet_DevPsyc_Final.pdf (B)
-- [24] Sala y Gobet, 2016: https://www.semanticscholar.org/paper/Do-the-benefits-of-chess-instruction-transfer-to-A-Sala-Gobet/4170854b9cca54f19950a98ac689874050ba509c (B)
-- [25] Sala y Gobet, 2017: https://link.springer.com/article/10.3758/s13420-017-0280-3 (B)
-- [26] Sistema de rating Elo: https://en.wikipedia.org/wiki/Elo_rating_system (B)
-- [27] Manual de uniforme ASMAC (fecha incierta): https://anasmac.org/wp-content/uploads/2021/12/FS_034-Manual-del-uniforme-ASMAC.pdf (B; 403)
-- [28] Guía de Scouting America: https://filestore.scouting.org/filestore/pdf/gta-section-7.pdf (B; PDF ilegible)
-- [29] Tesis sobre insignias, 2022: https://eric.ed.gov/?id=ED621491 (B)
-- [30] Abramovich, Schunn y Higashi: https://www.lrdc.pitt.edu/SCHUNN/papers/Abramovich-Schunn-Higashi.pdf (B)
+- [20] EEF. "Chess in Primary Schools" (registro ERIC). https://eric.ed.gov/?id=ED581100 (consultado 2026-11-28) (V)
+- [21] *The Woodpecker Method*: https://forwardchess.com/product/the-woodpecker-method (consultado 2026-11-28) (V)
+- [22] Charness et al., 2005: https://clinica.ispa.pt/sites/default/files/11_-_the_role_of_dp_in_chess_expertise.pdf (consultado 2026-11-28) (B)
+- [23] Gobet y Campitelli, 2007: https://bura.brunel.ac.uk/bitstream/2438/611/1/Gobet_DevPsyc_Final.pdf (consultado 2026-11-28) (B)
+- [24] Sala y Gobet, 2016: https://www.semanticscholar.org/paper/Do-the-benefits-of-chess-instruction-transfer-to-A-Sala-Gobet/4170854b9cca54f19950a98ac689874050ba509c (consultado 2026-11-28) (B)
+- [25] Sala y Gobet, 2017: https://link.springer.com/article/10.3758/s13420-017-0280-3 (consultado 2026-11-28) (B)
+- [26] Sistema de rating Elo: https://en.wikipedia.org/wiki/Elo_rating_system (consultado 2026-11-28) (B)
+- [27] ASMAC. "Manual de uniforme ASMAC" (fecha incierta). https://anasmac.org/wp-content/uploads/2021/12/FS_034-Manual-del-uniforme-ASMAC.pdf (consultado 2026-11-28) (B; 403)
+- [28] Scouting America. "Guía de Scouting America". https://filestore.scouting.org/filestore/pdf/gta-section-7.pdf (consultado 2026-11-28) (B; PDF ilegible)
+- [29] Tesis sobre insignias, 2022: https://eric.ed.gov/?id=ED621491 (consultado 2026-11-28) (B)
+- [30] Abramovich, Schunn y Higashi: https://www.lrdc.pitt.edu/SCHUNN/papers/Abramovich-Schunn-Higashi.pdf (consultado 2026-11-28) (B)
 
 **Gamificación**
-- [31a] Silverman y Barasch, 2023, *Journal of Consumer Research* 49(6), 1095–1117: https://academic.oup.com/jcr/article/49/6/1095/6623414 (V, abstract)
-- [31] Rachas: https://mobbin.com/blog/streaks-are-about-losing-a-study-of-859-streak-designs ; https://yukaichou.com/gamification-study/master-the-art-of-streak-design-for-short-term-engagement-and-long-term-success/ (B; blogs que citan el estudio)
-- [32] Deci, Koestner y Ryan, 1999: https://pubmed.ncbi.nlm.nih.gov/10589298 (B)
-- [33] Lepper, Greene y Nisbett, 1973: https://files.eric.ed.gov/fulltext/ED084210.pdf (B)
-- [34] Mekler et al., 2017: https://www.researchgate.net/publication/264310429_Do_points_levels_and_leaderboards_harm_intrinsic_motivation_An_empirical_analysis_of_common_gamification_elements (B)
-- [35] Roediger y Karpicke, 2006: https://journals.sagepub.com/doi/abs/10.1111/j.1745-6916.2006.00012.x (B)
-- [36] Bjork, dificultades deseables: https://researchschool.org.uk/durrington/news/bjorks-desirable-difficulties (B)
-- [37] Sailer y Homner, 2020: https://eric.ed.gov/?id=EJ1245270 (V)
-- [38] Bai, Hew y Huang, 2020: https://files.eric.ed.gov/fulltext/EJ1312894.pdf (B)
-- [39] Hanus y Fox, 2015, *Computers & Education* 80, 152–161: https://linkinghub.elsevier.com/retrieve/pii/S0360131514002000 (B; no abierto; DOI 10.1016/j.compedu.2014.08.019). Primero se leyó un trabajo de estudiantes de NTNU que lo resume (no es el original): https://www.ntnu.edu/documents/139799/1279149990/04+Article+Final_camildah_fors%C3%B8k_2017-12-06-13-53-55_TPD4505.Camilla.Dahlstr%C3%B8m.pdf
-- [40] UNESCO GEM 2023, página resumen: https://www.unesco.org/en/articles/2023-global-education-monitoring-report-technology-education-tool-whose-terms (V)
-- [41] UNESCO GEM 2023, resumen en PDF: https://www.unesco.at/fileadmin/Redaktion/Bildung/2023GE-Report_TechEd_Summary.pdf (B; cifras sin verificar)
+- [31a] Silverman y Barasch, 2023, *Journal of Consumer Research* 49(6), 1095–1117: https://academic.oup.com/jcr/article/49/6/1095/6623414 (consultado 2026-11-28) (V, abstract)
+- [31] Rachas: https://mobbin.com/blog/streaks-are-about-losing-a-study-of-859-streak-designs (consultado 2026-11-28) ; https://yukaichou.com/gamification-study/master-the-art-of-streak-design-for-short-term-engagement-and-long-term-success/ (consultado 2026-11-28) (B; blogs que citan el estudio)
+- [32] Deci, Koestner y Ryan, 1999: https://pubmed.ncbi.nlm.nih.gov/10589298 (consultado 2026-11-28) (B)
+- [33] Lepper, Greene y Nisbett, 1973: https://files.eric.ed.gov/fulltext/ED084210.pdf (consultado 2026-11-28) (B)
+- [34] Mekler et al., 2017: https://www.researchgate.net/publication/264310429_Do_points_levels_and_leaderboards_harm_intrinsic_motivation_An_empirical_analysis_of_common_gamification_elements (consultado 2026-11-28) (B)
+- [35] Roediger y Karpicke, 2006: https://journals.sagepub.com/doi/abs/10.1111/j.1745-6916.2006.00012.x (consultado 2026-11-28) (B)
+- [36] Bjork. "Dificultades deseables". https://researchschool.org.uk/durrington/news/bjorks-desirable-difficulties (consultado 2026-11-28) (B)
+- [37] Sailer y Homner, 2020: https://eric.ed.gov/?id=EJ1245270 (consultado 2026-11-28) (V)
+- [38] Bai, Hew y Huang, 2020: https://files.eric.ed.gov/fulltext/EJ1312894.pdf (consultado 2026-11-28) (B)
+- [39] Hanus y Fox, 2015, *Computers & Education* 80, 152–161: https://linkinghub.elsevier.com/retrieve/pii/S0360131514002000 (consultado 2026-11-28) (B; no abierto; DOI 10.1016/j.compedu.2014.08.019). Primero se leyó un trabajo de estudiantes de NTNU que lo resume (no es el original): https://www.ntnu.edu/documents/139799/1279149990/04+Article+Final_camildah_fors%C3%B8k_2017-12-06-13-53-55_TPD4505.Camilla.Dahlstr%C3%B8m.pdf (consultado 2026-11-28)
+- [40] UNESCO. "Informe GEM 2023, página resumen". https://www.unesco.org/en/articles/2023-global-education-monitoring-report-technology-education-tool-whose-terms (consultado 2026-11-28) (V)
+- [41] UNESCO. "Informe GEM 2023, resumen en PDF". https://www.unesco.at/fileadmin/Redaktion/Bildung/2023GE-Report_TechEd_Summary.pdf (consultado 2026-11-28) (B; cifras sin verificar)
 
 **Metas personales y comparación**
 - [42] Martin (2006), "Personal bests (PBs): A proposed multidimensional model and empirical analysis", *British Journal of Educational Psychology* 76(4), 803–825 (B; no encontré URL ni el texto). No confundir con Martin (2011), "Personal best (PB) approaches to academic development", *Educational Practice and Theory* 33(1), 93–99 (B).
-- [43] Martin y Elliot (2016), *Educational Psychology* 36(7), 1282–1299: https://eric.ed.gov/?id=EJ1106874 (V, abstract). Del mismo equipo, *Learning and Individual Differences* 45, 222–227: https://www.sciencedirect.com/science/article/abs/pii/S1041608015300376 (B).
-- [44] Sisk et al. (2018), *Psychological Science* 29(4), 549–571: https://doi.org/10.1177/0956797617739704 (B; 403). Cifras de estudios y de N desde Semantic Scholar (B).
-- [45] Yeager et al. (2019), *Nature* 573, 364–369: https://doi.org/10.1038/s41586-019-1466-y (B; no abierto).
-- [46] Macnamara y Burgoyne (2023), *Psychological Bulletin* 149(3–4), 133–173: https://doi.org/10.1037/bul0000352 (B; no abierto). Las cifras de estudios y de d no se confirmaron en una segunda búsqueda; no se citan.
-- [47] Butler (1988), *British Journal of Educational Psychology* 58, 1–14: https://eric.ed.gov/?id=EJ380489 (B) ; https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8279.1988.tb00874.x (B; 403)
-- [48] Kluger y DeNisi (1996), *Psychological Bulletin* 119(2), 254–284: https://doi.apa.org/doi/10.1037/0033-2909.119.2.254 (B; fragmento de abstract)
-- [49] Fang et al. (2018), *Frontiers in Psychology*: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01569/full (V, abstract: 33 estudios, 56 tamaños de efecto, N = 1,276,838, β medio = −0.28)
-- [50] EEF, metacognición y autorregulación: https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation (B; 403). La cifra de +8 meses y 355 estudios es (V-repo): `docs/datos/evidencia_intervenciones.csv` l.36.
-- [51] Metcalfe (2017), *Annual Review of Psychology* 68, 465–489: https://doi.org/10.1146/annurev-psych-010416-044022 (B; 403)
-- [52] Cooper, Robinson y Patall (2006), *Review of Educational Research* 76(1), 1–62: https://eric.ed.gov/?id=EJ751143 (B)
+- [43] Martin y Elliot (2016), *Educational Psychology* 36(7), 1282–1299: https://eric.ed.gov/?id=EJ1106874 (consultado 2026-11-28) (V, abstract). Del mismo equipo, *Learning and Individual Differences* 45, 222–227: https://www.sciencedirect.com/science/article/abs/pii/S1041608015300376 (consultado 2026-11-28) (B).
+- [44] Sisk et al. (2018), *Psychological Science* 29(4), 549–571: https://doi.org/10.1177/0956797617739704 (consultado 2026-11-28) (B; 403). Cifras de estudios y de N desde Semantic Scholar (B).
+- [45] Yeager et al. (2019), *Nature* 573, 364–369: https://doi.org/10.1038/s41586-019-1466-y (consultado 2026-11-28) (B; no abierto).
+- [46] Macnamara y Burgoyne (2023), *Psychological Bulletin* 149(3–4), 133–173: https://doi.org/10.1037/bul0000352 (consultado 2026-11-28) (B; no abierto). Las cifras de estudios y de d no se confirmaron en una segunda búsqueda; no se citan.
+- [47] Butler (1988), *British Journal of Educational Psychology* 58, 1–14: https://eric.ed.gov/?id=EJ380489 (consultado 2026-11-28) (B) ; https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8279.1988.tb00874.x (consultado 2026-11-28) (B; 403)
+- [48] Kluger y DeNisi (1996), *Psychological Bulletin* 119(2), 254–284: https://doi.apa.org/doi/10.1037/0033-2909.119.2.254 (consultado 2026-11-28) (B; fragmento de abstract)
+- [49] Fang et al. (2018), *Frontiers in Psychology*: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01569/full (consultado 2026-11-28) (V, abstract: 33 estudios, 56 tamaños de efecto, N = 1,276,838, β medio = −0.28)
+- [50] EEF. "Metacognición y autorregulación". https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation (consultado 2026-11-28) (B; 403). La cifra de +8 meses y 355 estudios es (V; en el repo): `docs/datos/evidencia_intervenciones.csv` l.36.
+- [51] Metcalfe (2017), *Annual Review of Psychology* 68, 465–489: https://doi.org/10.1146/annurev-psych-010416-044022 (consultado 2026-11-28) (B; 403)
+- [52] Cooper, Robinson y Patall (2006), *Review of Educational Research* 76(1), 1–62: https://eric.ed.gov/?id=EJ751143 (consultado 2026-11-28) (B)
 
 **Archivos del repo usados**
 - `docs/investigacion/05-china-ciclo-completo-primaria-y-universidad.md` l.69 (双减, cláusulas 4 y 5) y l.185 (Wong, 2023).

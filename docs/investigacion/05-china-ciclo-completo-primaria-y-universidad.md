@@ -244,66 +244,66 @@ Detalle útil de [13]: el certificado **se funde con el plan de estudios**; la c
 
 ## Fuentes
 
-[1] People's Daily Weekly (人民日报). "科大讯飞的……错题本" (título abreviado; el original incluye la sigla prohibida). paper.people.com.cn, 2019-05-05. http://paper.people.com.cn/rmzk/html/2019-05/05/content_1922961.htm (consultado 2026-11-28) (V)
+[1] People's Daily Weekly (人民日报), 2019-05-05. "科大讯飞的……错题本". http://paper.people.com.cn/rmzk/html/2019-05/05/content_1922961.htm (consultado 2026-11-28) (V; título abreviado; el original incluye la sigla prohibida)
 
-[2] Chutian Metropolis Daily (楚天都市报). "考完4小时，电子错题本就做好了". m.cnhubei.com, 2025-03-04. http://m.cnhubei.com/content/2025-03/04/content_18992793.html (consultado 2026-11-28) (V)
+[2] Chutian Metropolis Daily (楚天都市报), 2025-03-04. "考完4小时，电子错题本就做好了". http://m.cnhubei.com/content/2025-03/04/content_18992793.html (consultado 2026-11-28) (V)
 
-[3] Oficina de Educación de Changchun. "分层作业落实“双减”，数据驱动精准教学" (Escuela No. 17). jyj.changchun.gov.cn, 2021-11-16. http://jyj.changchun.gov.cn/gzdt/xyxw/202111/t20211116_2937417.html (consultado 2026-11-28) (V)
+[3] Oficina de Educación de Changchun, 2021-11-16. "分层作业落实“双减”，数据驱动精准教学". http://jyj.changchun.gov.cn/gzdt/xyxw/202111/t20211116_2937417.html (consultado 2026-11-28) (V; Escuela No. 17)
 
-[4] Oficina General del PCCh y del Consejo de Estado / Ministerio de Educación. "关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见" (双减). csdp.edu.cn, 2021-07-26. https://www.csdp.edu.cn/article/7676.html (consultado 2026-11-28) (V)
+[4] Oficina General del PCCh y del Consejo de Estado / Ministerio de Educación, 2021-07-26. "关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见". https://www.csdp.edu.cn/article/7676.html (consultado 2026-11-28) (V; alias 双减)
 
-[5] Departamento de Educación de Zhejiang. "关于小学生综合评价改革的指导意见". zjjcmspublic (PDF), 2022-07. https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2242/site/attach/0/08ebec1e0fb141e98841dc94ccf0ceee.pdf (consultado 2026-11-28) (V)
+[5] Departamento de Educación de Zhejiang, 2022-07. "关于小学生综合评价改革的指导意见". https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2242/site/attach/0/08ebec1e0fb141e98841dc94ccf0ceee.pdf (consultado 2026-11-28) (V; PDF)
 
-[6] Bandao Metropolitan Daily (半岛都市报), vía Sohu. "学生全过程学习成长档案贯通12年，我省推进义务教育学生综合素质评价" (guía del Departamento de Educación de Shandong). sohu.com, 2023-04-27. https://www.sohu.com/a/670876606_355158 (consultado 2026-11-28) (V)
+[6] Bandao Metropolitan Daily (半岛都市报), vía Sohu, 2023-04-27. "学生全过程学习成长档案贯通12年，我省推进义务教育学生综合素质评价". https://www.sohu.com/a/670876606_355158 (consultado 2026-11-28) (V; guía del Departamento de Educación de Shandong)
 
-[7] Universidad de Tsinghua. "上线两周年，雨课堂如何引领课堂革命？". tsinghua.edu.cn, 2018-04-04. https://www.tsinghua.edu.cn/info/1176/27244.htm (consultado 2026-11-28) (V)
+[7] Universidad de Tsinghua, 2018-04-04. "上线两周年，雨课堂如何引领课堂革命？". https://www.tsinghua.edu.cn/info/1176/27244.htm (consultado 2026-11-28) (V)
 
-[8] Universidad de Tsinghua. "零延时接入学生视频语音——雨课堂4.4版正式上线". tsinghua.edu.cn, 2020-12. https://www.tsinghua.edu.cn/info/1177/26285.htm (consultado 2026-11-28) (V)
+[8] Universidad de Tsinghua, 2020-12. "零延时接入学生视频语音——雨课堂4.4版正式上线". https://www.tsinghua.edu.cn/info/1177/26285.htm (consultado 2026-11-28) (V)
 
-[9] Universidad de Tsinghua / Weiyan Jiaoyu. "这个平台，太酷了！". tsinghua.edu.cn, 2025. https://www.tsinghua.edu.cn/info/1182/116650.htm (consultado 2026-11-28) (V)
+[9] Universidad de Tsinghua / Weiyan Jiaoyu, 2025. "这个平台，太酷了！". https://www.tsinghua.edu.cn/info/1182/116650.htm (consultado 2026-11-28) (V)
 
-[10] Ministerio de Educación (Oficina General). "关于编制发布高校毕业生就业质量年度报告的通知" (教学厅函〔2013〕25号), copia de la Universidad Médica de Ningxia. nxmu.edu.cn, 2013-11. http://www.nxmu.edu.cn/jyxxw/info/1006/1853.htm (consultado 2026-11-28) (V)
+[10] Ministerio de Educación (Oficina General), 2013-11. "关于编制发布高校毕业生就业质量年度报告的通知" (教学厅函〔2013〕25号). http://www.nxmu.edu.cn/jyxxw/info/1006/1853.htm (consultado 2026-11-28) (V; copia de la Universidad Médica de Ningxia)
 
-[11] Universidad de Wuhu (Anhui). "2024年毕业生就业质量报告". uwh.edu.cn, 2024-12. https://www.uwh.edu.cn/jyw/uploads/article/20250103/976def7ed6d24a46e4fce182f961e735.pdf (consultado 2026-11-28) (V)
+[11] Universidad de Wuhu (Anhui), 2024-12. "2024年毕业生就业质量报告". https://www.uwh.edu.cn/jyw/uploads/article/20250103/976def7ed6d24a46e4fce182f961e735.pdf (consultado 2026-11-28) (V)
 
-[12] Ministerio de Educación. "关于政协第十三届全国委员会第四次会议第2853号（教育类140号）提案答复的函". moe.gov.cn, 2022-05-20. http://www.moe.gov.cn/jyb_xxgk/xxgk_jyta/jyta_zcs/202205/t20220520_629110.html (consultado 2026-11-28) (V)
+[12] Ministerio de Educación, 2022-05-20. "关于政协第十三届全国委员会第四次会议第2853号（教育类140号）提案答复的函". http://www.moe.gov.cn/jyb_xxgk/xxgk_jyta/jyta_zcs/202205/t20220520_629110.html (consultado 2026-11-28) (V)
 
-[13] Instituto del Centro de Educación Técnica del Ministerio. "1+X证书制度试点工作推进情况介绍" (rueda de prensa, mayo de 2019), copia de China Education Online. gaokao.eol.cn, 2019-05-10. https://gaokao.eol.cn/gaozhi/gzkx/201905/t20190510_1658141.shtml (consultado 2026-11-28) (V)
+[13] Instituto del Centro de Educación Técnica del Ministerio, 2019-05-10. "1+X证书制度试点工作推进情况介绍". https://gaokao.eol.cn/gaozhi/gzkx/201905/t20190510_1658141.shtml (consultado 2026-11-28) (V; rueda de prensa, mayo de 2019; copia de China Education Online)
 
-[14] Ministerio de Educación (Oficina General). "关于印发《大学生职业发展与就业指导课程教学要求》的通知" (教高厅〔2007〕7号), copia del Instituto Shanxi de Ingeniería. sxie.edu.cn, 2007-12. https://www.sxie.edu.cn/zsyjygzc/info/1003/1054.htm (consultado 2026-11-28) (V)
+[14] Ministerio de Educación (Oficina General), 2007-12. "关于印发《大学生职业发展与就业指导课程教学要求》的通知" (教高厅〔2007〕7号). https://www.sxie.edu.cn/zsyjygzc/info/1003/1054.htm (consultado 2026-11-28) (V; copia del Instituto Shanxi de Ingeniería)
 
-[15] Science Net (科学网). "多所高校放宽转专业限制：政策灵活度更高、可选择次数更多". news.sciencenet.cn, 2024-06. https://news.sciencenet.cn/htmlnews/2024/6/524237.shtm (consultado 2026-11-28) (V)
+[15] Science Net (科学网), 2024-06. "多所高校放宽转专业限制：政策灵活度更高、可选择次数更多". https://news.sciencenet.cn/htmlnews/2024/6/524237.shtm (consultado 2026-11-28) (V)
 
-[16] Wong, S. S. H. "Deliberate Erring Improves Far Transfer of Learning More Than Errorless Elaboration and Spotting and Correcting Others' Errors". Educational Psychology Review, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC9902256/ (consultado 2026-11-28) (V)
+[16] Wong, S. S. H. (Educational Psychology Review), 2023. "Deliberate Erring Improves Far Transfer of Learning More Than Errorless Elaboration and Spotting and Correcting Others' Errors". https://pmc.ncbi.nlm.nih.gov/articles/PMC9902256/ (consultado 2026-11-28) (V)
 
-[17] "Learning from errors? The impact of erroneous example elaboration on learning outcomes of medical statistics in Chinese medical students". 2022 (revista sin verificar). https://pmc.ncbi.nlm.nih.gov/articles/PMC9203230/ (consultado 2026-11-28; leí el resumen vía la interfaz de Europe PMC porque la página pidió verificación de navegador) (V, solo resumen)
+[17] Autor no indicado (revista sin verificar), 2022. "Learning from errors? The impact of erroneous example elaboration on learning outcomes of medical statistics in Chinese medical students". https://pmc.ncbi.nlm.nih.gov/articles/PMC9203230/ (consultado 2026-11-28) (V, solo resumen; leí el resumen vía la interfaz de Europe PMC porque la página pidió verificación de navegador)
 
-[18] Alemdag, E., Eichelmann, A., Narciss, S. "A Framework for Learning From Erroneous Examples and Meta-Analysis of Empirical Research". SAGE, 2025. https://journals.sagepub.com/doi/abs/10.3102/00346543251390901 (consultado 2026-11-28; la página dio error 403, cifras de resumen de buscador) (B)
+[18] Alemdag, E., Eichelmann, A., Narciss, S. (SAGE), 2025. "A Framework for Learning From Erroneous Examples and Meta-Analysis of Empirical Research". https://journals.sagepub.com/doi/abs/10.3102/00346543251390901 (consultado 2026-11-28) (B; la página dio error 403, cifras de resumen de buscador)
 
-[19] Primaria Afiliada a la Universidad del Noroeste. "典型错题资源库的应用研" (Huang Yan). fx.nwu.edu.cn, sin fecha. https://fx.nwu.edu.cn/info/1014/6771.htm (consultado 2026-11-28) (V)
+[19] Primaria Afiliada a la Universidad del Noroeste (Huang Yan), sin fecha. "典型错题资源库的应用研". https://fx.nwu.edu.cn/info/1014/6771.htm (consultado 2026-11-28) (V)
 
-[20] Shanxi Daily (山西日报). "小学数学教学中“错题本”使用的有效性分析". epaper.sxrb.com, 2025-05-08. http://epaper.sxrb.com/wap/sxscdb/20250508/1078768.shtml (consultado 2026-11-28; la página dio error 403) (B)
+[20] Shanxi Daily (山西日报), 2025-05-08. "小学数学教学中“错题本”使用的有效性分析". http://epaper.sxrb.com/wap/sxscdb/20250508/1078768.shtml (consultado 2026-11-28) (B; la página dio error 403)
 
-[21] Sohu / MyCOS (麦可思). "2025本科黄牌专业发布，艺术专业连续多年上榜！". sohu.com, 2025. https://www.sohu.com/a/990218522_121124023 (consultado 2026-11-28); la afirmación sobre provincias viene de Baidu Baike: https://baike.baidu.com/item/%E7%BA%A2%E7%89%8C%E4%B8%93%E4%B8%9A/5830558 (B)
+[21] Sohu / MyCOS (麦可思), 2025. "2025本科黄牌专业发布，艺术专业连续多年上榜！". https://www.sohu.com/a/990218522_121124023 (consultado 2026-11-28) (B; la afirmación sobre provincias viene de Baidu Baike: https://baike.baidu.com/item/%E7%BA%A2%E7%89%8C%E4%B8%93%E4%B8%9A/5830558)
 
-[22] Dunlosky, J. et al. "Improving Students' Learning With Effective Learning Techniques". Psychological Science in the Public Interest, 2013 (copia en whz.de). https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf (consultado 2026-11-28; PDF sin texto extraíble) (B)
+[22] Dunlosky, J. et al. (Psychological Science in the Public Interest), 2013. "Improving Students' Learning With Effective Learning Techniques". https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf (consultado 2026-11-28) (B; copia en whz.de; PDF sin texto extraíble)
 
-[23] Henderson, J. y Harper, K. "Learning from mistakes: The effect of students' written self-diagnoses on subsequent problem solving". The Physics Teacher 54(2), 2016. https://arxiv.org/abs/1602.07253 (consultado 2026-11-28) (V, solo resumen)
+[23] Henderson, J. y Harper, K. (The Physics Teacher 54(2)), 2016. "Learning from mistakes: The effect of students' written self-diagnoses on subsequent problem solving". https://arxiv.org/abs/1602.07253 (consultado 2026-11-28) (V, solo resumen)
 
-[24] NetEase News (网易新闻). "教育部最新通知！这门课，必修！". c.m.163.com. https://c.m.163.com/news/a/JHA3VGGI05218435.html (consultado 2026-11-28; el 91.9% viene del resumen del buscador) (B)
+[24] NetEase News (网易新闻). "教育部最新通知！这门课，必修！". https://c.m.163.com/news/a/JHA3VGGI05218435.html (consultado 2026-11-28) (B; el 91.9% viene del resumen del buscador)
 
-[25] Beijing News (新京报). "多所高校放松转专业限制，准大学生们填报高考志愿会更容易吗？". m.bjnews.com.cn, 2025. https://m.bjnews.com.cn/detail/1748942136168432.html (consultado 2026-11-28; solo resumen del buscador) (B)
+[25] Beijing News (新京报), 2025. "多所高校放松转专业限制，准大学生们填报高考志愿会更容易吗？". https://m.bjnews.com.cn/detail/1748942136168432.html (consultado 2026-11-28) (B; solo resumen del buscador)
 
-[26] China Education News (中国教育新闻网). "学堂在线平台：以创新推动高等教育数字化升级". jyb.cn, 2023-02-23. http://www.jyb.cn/rmtzcg/xwy/wzxw/202302/t20230223_2111003316.html (consultado 2026-11-28; la página no cargó, cifras de resumen del buscador) (B)
+[26] China Education News (中国教育新闻网), 2023-02-23. "学堂在线平台：以创新推动高等教育数字化升级". http://www.jyb.cn/rmtzcg/xwy/wzxw/202302/t20230223_2111003316.html (consultado 2026-11-28) (B; la página no cargó, cifras de resumen del buscador)
 
-[27] Jiemodui (芥末堆). "【GET2023】学堂在线总裁王帅国：基础教育有着更广的人群和更基础性的需要". jiemodui.com, 2023-10. https://www.jiemodui.com/N/137662.html (consultado 2026-11-28; solo resumen del buscador) (B)
+[27] Jiemodui (芥末堆), 2023-10. "【GET2023】学堂在线总裁王帅国：基础教育有着更广的人群和更基础性的需要". https://www.jiemodui.com/N/137662.html (consultado 2026-11-28) (B; solo resumen del buscador)
 
-[28] Banyu. "小学生错题本怎么整理才有效？错因分析、模板与复习流程". banyu.com (blog comercial). https://www.banyu.com/blog/english/149005/ (consultado 2026-11-28; solo resumen del buscador; incluye también las notas sobre evaluación quincenal de una primaria, sin fuente primaria) (B)
+[28] Banyu (blog comercial). "小学生错题本怎么整理才有效？错因分析、模板与复习流程". https://www.banyu.com/blog/english/149005/ (consultado 2026-11-28) (B; solo resumen del buscador; incluye también las notas sobre evaluación quincenal de una primaria, sin fuente primaria)
 
-[29] Universidad de Shihezi. Dos tesis de maestría sobre manejo de errores (secundaria y primaria). lwtj.shzu.edu.cn. https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=7c013efbe51e474f8b1c2369d49793db&objid=51_51_56_50_50 y https://lwtj.shzu.edu.cn/docinfo.action?id1=d93f97038f56274de9a9069c2c6b769f&id2=yQqpCSAXIfk%3D (consultado 2026-11-28; solo resumen del buscador) (B, sin verificar)
+[29] Universidad de Shihezi. "Dos tesis de maestría sobre manejo de errores (secundaria y primaria)". https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=7c013efbe51e474f8b1c2369d49793db&objid=51_51_56_50_50 y https://lwtj.shzu.edu.cn/docinfo.action?id1=d93f97038f56274de9a9069c2c6b769f&id2=yQqpCSAXIfk%3D (consultado 2026-11-28) (B, sin verificar; solo resumen del buscador)
 
-[30] Hans Publishers. "数据赋能:智慧作业平台支持下小学数学精准教学的探索与实践". pdf.hanspub.org, 2025. https://pdf.hanspub.org/ae2025151_821168395.pdf (consultado 2026-11-28; el sitio bloqueó la descarga) (B)
+[30] Hans Publishers, 2025. "数据赋能:智慧作业平台支持下小学数学精准教学的探索与实践". https://pdf.hanspub.org/ae2025151_821168395.pdf (consultado 2026-11-28) (B; el sitio bloqueó la descarga)
 
-[31] The Paper (澎湃新闻). "职教1+X证书试点进展：已参与学生总规模累计20多万人". m.thepaper.cn, 2019-05. https://m.thepaper.cn/kuaibao_detail.jsp?contid=3427993&from=kuaibao (consultado 2026-11-28; solo resumen del buscador) (B)
+[31] The Paper (澎湃新闻), 2019-05. "职教1+X证书试点进展：已参与学生总规模累计20多万人". https://m.thepaper.cn/kuaibao_detail.jsp?contid=3427993&from=kuaibao (consultado 2026-11-28) (B; solo resumen del buscador)
 
-[32] Tencent News. "清华大学在线教学调查：直播平台多样，教师与学生喜好存在差异". news.qq.com, 2020-07-01. https://news.qq.com/rain/a/20200701A06LKO00 (consultado 2026-11-28; solo resumen del buscador) (B)
+[32] Tencent News, 2020-07-01. "清华大学在线教学调查：直播平台多样，教师与学生喜好存在差异". https://news.qq.com/rain/a/20200701A06LKO00 (consultado 2026-11-28) (B; solo resumen del buscador)

@@ -279,7 +279,7 @@ Lectura honesta:
 
 ---
 
-## 8. Para el pitch
+## Para el pitch
 
 1. **"Con el modelo de hoy, un grupo de 30 alumnos cuesta unos 700 pesos al mes con todo y copias, unos 24 pesos por alumno; optimizado, unos 8 pesos por alumno, menos que una libreta de 100 hojas, que cuesta de 20 a 35 pesos (Profeco, agosto de 2026)."** (est.; costos de modelos y copias, sin celular ni maestro).
 2. **"Todo el ciclo escolar de un alumno cuesta unos 201 pesos hoy y 67 optimizado (est.). El tutor con SI de Nigeria costó 48 dólares por alumno, unos 944 pesos, en solo 6 semanas."** (Nigeria: Banco Mundial; no son programas iguales, dilo antes de que pregunten).
@@ -289,7 +289,7 @@ No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X hor
 
 ---
 
-## 9. Pendiente
+## Pendiente
 
 1. **Medir de verdad.** Correr 1 clase de 50 min (ficticia) y 30 hojas, y leer `usage` de cada respuesta (Claude: `input_tokens`, `output_tokens`; Gemini: `usageMetadata`). Reemplaza todos los (est.) de §2.2. Walter debe registrar los tokens por llamada en `lib/claude.ts` y `lib/gemini.ts` sin guardar el contenido.
 2. **Medir calidad antes de bajar de modelo.** Comparar Opus 5.5, Sonnet 5.5 y Haiku 5.5 en lectura de letra de niño; Gemini 3.8 Flash contra 2.5 Flash-Lite en atribución por nombre. Sin eso, la versión optimizada y la mínima son hipótesis.
@@ -307,9 +307,9 @@ No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X hor
 
 ## Fuentes
 
-[1] Anthropic. "Pricing", documentación de la plataforma Claude. https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-11-28) (V). Precios de Opus 5.5, Sonnet 5.5, Haiku 5.5, lote, caché y tokenizador.
+[1] Anthropic (documentación de la plataforma Claude). "Pricing". https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-11-28) (V). Precios de Opus 5.5, Sonnet 5.5, Haiku 5.5, lote, caché y tokenizador.
 
-[2] Anthropic. "Vision", sección "Resolution and token cost". https://platform.claude.com/docs/en/build-with-claude/vision (consultado 2026-11-28) (V). Fórmula ⌈ancho/28⌉ × ⌈alto/28⌉, tope de 4,784 tokens y 2,576 px para los modelos 4.7 en adelante.
+[2] Anthropic. "Vision". https://platform.claude.com/docs/en/build-with-claude/vision (consultado 2026-11-28) (V; sección "Resolution and token cost"). Fórmula ⌈ancho/28⌉ × ⌈alto/28⌉, tope de 4,784 tokens y 2,576 px para los modelos 4.7 en adelante.
 
 [3] Google. Página de precios de Gemini API, en el sitio de desarrolladores de Google. Se omite la URL por la regla de nombres del proyecto; se encuentra buscando "Gemini API pricing" (consultado 2026-11-28) (V, lectura parcial de los primeros 100,000 de 118,365 caracteres, con apoyo de un modelo que resume).
 
@@ -317,7 +317,7 @@ No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X hor
 
 [5] `docs/investigacion/04-que-tenemos-y-que-falta.md`, §4 y fuente [2] (audio de Gemini: 32 tokens por segundo, 16 kbps, 20 MB en línea) y fuente [5] (visión de Claude).
 
-[6] Banxico. Serie CF373, tipo de cambio FIX: 25-nov 19.7040; 26-nov 19.7203; **27-nov-2026 19.6598**. https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CF373&sector=6&locale=es (consultado 2026-11-28) (V, leído por un subagente). El DOF no se pudo abrir; no se confirmó el valor publicado el 28-nov.
+[6] Banxico. "Serie CF373, tipo de cambio FIX". https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CF373&sector=6&locale=es (consultado 2026-11-28) (V, leído por un subagente; valores: 25-nov 19.7040; 26-nov 19.7203; **27-nov-2026 19.6598**). El DOF no se pudo abrir; no se confirmó el valor publicado el 28-nov.
 
 [7] SEGOB/DOF. Acuerdo 07/07/26, publicado el 15-jul-2026: 185 días de clase; inicio el 31-ago-2026 y fin el 9-jul-2027 en educación básica. Dominio dof.gob.mx, nota 5793645 (consultado 2026-11-28) (V, leído por un subagente). El calendario propio de Chihuahua no se revisó (sin verificar).
 
@@ -331,19 +331,19 @@ No decir: "más barato que Nigeria" sin la aclaración de alcance; "ahorra X hor
 
 [12] Universidad Autónoma de Chihuahua. "Tabulador de sueldos y salarios 2026" (hora-clase serie J: MXN 123 y 140; serie C: 111 y 128). Dominio transparencia.uach.mx, sección de transparencia proactiva (consultado 2026-11-28) (B; el PDF no se pudo leer y la moneda no se confirmó).
 
-[13] Copimax. "Precios de copias por volumen CDMX" (actualizado el 3-oct-2026): MXN 0.40 por copia a una cara y 0.35 a doble cara. https://copimax.store/blog/copias-por-volumen-precio-cdmx (consultado 2026-11-28) (V, leído por un subagente).
+[13] Copimax. "Precios de copias por volumen CDMX". https://copimax.store/blog/copias-por-volumen-precio-cdmx (consultado 2026-11-28) (V, leído por un subagente; actualizado el 3-oct-2026: MXN 0.40 por copia a una cara y 0.35 a doble cara).
 
 [14] Copias Low Cost. MXN 0.38 por página en blanco y negro. https://copiaslowcost.mx/ (consultado 2026-11-28) (V, leído por un subagente).
 
-[15] Profeco. "Quién es quién en los útiles escolares" (boletín del 20-ago-2026): cuaderno Scribe espiral de 100 hojas de MXN 20.44 a 35.00. https://www.gob.mx/profeco/prensa/quien-es-quien-en-los-utiles-escolares-profeco-informa-precios-minimos-y-maximos (consultado 2026-11-28) (V, leído por un subagente).
+[15] Profeco (boletín del 20-ago-2026). "Quién es quién en los útiles escolares". https://www.gob.mx/profeco/prensa/quien-es-quien-en-los-utiles-escolares-profeco-informa-precios-minimos-y-maximos (consultado 2026-11-28) (V, leído por un subagente; cuaderno Scribe espiral de 100 hojas de MXN 20.44 a 35.00).
 
-[16] Selectra. "Planes prepago de Telcel" (actualizado el 23-nov-2026): MXN 500 por 8 GB. https://selectra.mx/companias/telcel/prepago (consultado 2026-11-28) (V, leído por un subagente; es un tercero, no Telcel). Semestre de 16 semanas en la UACH: Reglamento General Académico, fragmento de búsqueda (B); el PDF no se pudo leer (sin verificar).
+[16] Selectra. "Planes prepago de Telcel". https://selectra.mx/companias/telcel/prepago (consultado 2026-11-28) (V, leído por un subagente; actualizado el 23-nov-2026: MXN 500 por 8 GB; es un tercero, no Telcel). Semestre de 16 semanas en la UACH: Reglamento General Académico, fragmento de búsqueda (B); el PDF no se pudo leer (sin verificar).
 
 [17] Precio del paquete de 500 hojas carta: Office Depot (SKU 6891) MXN 139; Mercado Libre de MXN 95 a 160. Se busca en officedepot.com.mx y mercadolibre.com.mx por "papel bond carta 500 hojas" (consultados 2026-11-28) (B).
 
-[18] De Simone et al. (2025), Banco Mundial, documento de trabajo WPS 11125 (Nigeria). https://documents.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf (consultado 2026-11-28). La cifra de ~USD 48 por alumno viene de `docs/investigacion/chihuahua/00_resumen_ejecutivo.md` y `02` (marcada VERIFICADO allí); el PDF se leyó en la p. 19 (V, `docs/pitch/cifras.md` §2 #10); la moneda no está escrita en el texto.
+[18] De Simone et al. (2025), Banco Mundial, documento de trabajo WPS 11125 (Nigeria). https://documents.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf (consultado 2026-11-28). La cifra de ~USD 48 por alumno viene de `docs/investigacion/chihuahua/00_resumen_ejecutivo.md` y `02` (allí figura como (V)); el PDF se leyó en la p. 19 (V, `docs/pitch/cifras.md` §2 #10); la moneda no está escrita en el texto.
 
-[19] J-PAL. "Teaching at the Right Level": costo "a menudo menos de USD 10 por niño". https://www.povertyactionlab.org/evidence-effect/teaching-at-the-right-level (consultado 2026-11-28) (V, leído por un subagente; sin año ni país).
+[19] J-PAL. "Teaching at the Right Level". https://www.povertyactionlab.org/evidence-effect/teaching-at-the-right-level (consultado 2026-11-28) (V, leído por un subagente; costo "a menudo menos de USD 10 por niño"; sin año ni país).
 
 [20] Education Endowment Foundation (Reino Unido). "One to one tuition": GBP 167 a 180 por alumno. Dominio educationendowmentfoundation.org.uk (consultado 2026-11-28) (B; la página dio error 403).
 

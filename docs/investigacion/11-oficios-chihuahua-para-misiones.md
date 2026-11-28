@@ -213,7 +213,7 @@ Dos cambios relacionados, en archivos compartidos o de otros, para que decida el
 
 ---
 
-## 6. Qué no se pudo confirmar
+## Pendiente
 
 - Cifras de Chihuahua para panadería, carnicería, mecánico, carpintería y electricista. DENUE es dinámico y no se pudo filtrar por giro. Pista: INEGI, DENUE, con el código SCIAN de cada oficio.
 - Nuez: 105,294 t y 59.7% no aparecen en la nota de Norte Digital. Se usan 60% (CSV del repo) y la proyección.
@@ -229,31 +229,31 @@ Dos cambios relacionados, en archivos compartidos o de otros, para que decida el
 
 ## Fuentes
 
-[1] El Bordo. Reportaje sobre la contracción de la industria de arneses en Juárez, 7-ago-2026. https://elbordo.com.mx/reportajes/enfrenta-juarez-fuerte-contraccion-en-la-industria-de-arneses-20260807-118935.html (consultado 2026-11-28) (V)
-[2] `docs/datos/sectores_empleadores_chihuahua.csv` del repo: CIES con datos IMSS e INEGI; SIAP vía Diario de Chihuahua, 17-sep-2026. https://diario.mx/estado/2026/sep/17/alcanza-397-mil-mdp-produccion-agricola-1138735.html (consultado 2026-11-28) (V en el repo)
-[3] Empleo Nuevo. Vacantes de técnicos en Juárez. https://www.empleonuevo.com/empleos/en-la-ciudad-de-ciudad-juarez/empleos-de-tecnicos (consultado 2026-11-28) (B)
-[4] FashionNetwork México. Industria textil y de la confección, empleos formales. https://mx.fashionnetwork.com/news/La-industria-textil-y-de-la-confeccion-de-mexico-acumula-109-665-empleos-formales-perdidos-desde-2020,1887917.html (consultado 2026-11-28) (B; 403)
-[5] Zona Comercial. Tortillerías en Ciudad Juárez. https://www.zonacomercial.com.mx/ciudad-juarez/categoria/tortillerias/ (consultado 2026-11-28) (B)
-[6] Guialis. Nixtamal en Cuauhtémoc. https://cuauhtemoc-chihuahua.guialis.com.mx/nixtamal (consultado 2026-11-28) (B)
-[7] Indeed. Vacantes aeroespaciales en Chihuahua. https://mx.indeed.com/q-aeroespacial-l-chihuahua-empleos.html (consultado 2026-11-28) (B)
-[8] Secretaría de Economía. Data México, panificación y tortillas. https://www.economia.gob.mx/datamexico/es/profile/industry/bakeries-and-tortilla-manufacturing (consultado 2026-11-28) (V)
-[9] Infoisinfo. Talleres mecánicos en Chihuahua. https://chihuahua.infoisinfo.com.mx/busqueda/taller_mecanico (consultado 2026-11-28) (B)
-[10] Diario de Chihuahua. IMSS busca personal de enfermería, 2-oct-2025. https://diario.mx/estado/2025/oct/02/busca-imss-personal-de-enfermeria-por-contratacion-temporal-1087529.html (consultado 2026-11-28) (B)
+[1] El Bordo. "Reportaje sobre la contracción de la industria de arneses en Juárez", 7-ago-2026. https://elbordo.com.mx/reportajes/enfrenta-juarez-fuerte-contraccion-en-la-industria-de-arneses-20260807-118935.html (consultado 2026-11-28) (V)
+[2] CIES con datos IMSS e INEGI; SIAP vía Diario de Chihuahua. "docs/datos/sectores_empleadores_chihuahua.csv" (archivo del repo), 17-sep-2026. https://diario.mx/estado/2026/sep/17/alcanza-397-mil-mdp-produccion-agricola-1138735.html (consultado 2026-11-28) (V en el repo)
+[3] Empleo Nuevo. "Vacantes de técnicos en Juárez". https://www.empleonuevo.com/empleos/en-la-ciudad-de-ciudad-juarez/empleos-de-tecnicos (consultado 2026-11-28) (B)
+[4] FashionNetwork México. "Industria textil y de la confección, empleos formales". https://mx.fashionnetwork.com/news/La-industria-textil-y-de-la-confeccion-de-mexico-acumula-109-665-empleos-formales-perdidos-desde-2020,1887917.html (consultado 2026-11-28) (B; 403)
+[5] Zona Comercial. "Tortillerías en Ciudad Juárez". https://www.zonacomercial.com.mx/ciudad-juarez/categoria/tortillerias/ (consultado 2026-11-28) (B)
+[6] Guialis. "Nixtamal en Cuauhtémoc". https://cuauhtemoc-chihuahua.guialis.com.mx/nixtamal (consultado 2026-11-28) (B)
+[7] Indeed. "Vacantes aeroespaciales en Chihuahua". https://mx.indeed.com/q-aeroespacial-l-chihuahua-empleos.html (consultado 2026-11-28) (B)
+[8] Secretaría de Economía. "Data México, panificación y tortillas". https://www.economia.gob.mx/datamexico/es/profile/industry/bakeries-and-tortilla-manufacturing (consultado 2026-11-28) (V)
+[9] Infoisinfo. "Talleres mecánicos en Chihuahua". https://chihuahua.infoisinfo.com.mx/busqueda/taller_mecanico (consultado 2026-11-28) (B)
+[10] Diario de Chihuahua. "IMSS busca personal de enfermería", 2-oct-2025. https://diario.mx/estado/2025/oct/02/busca-imss-personal-de-enfermeria-por-contratacion-temporal-1087529.html (consultado 2026-11-28) (B)
 [11] SciELO México. "La repercusión económica, social y cultural de la comunidad menonita en Chihuahua", 2025. https://www.scielo.org.mx/scielo.php?pid=S1870-39252025000100107&script=sci_arttext (consultado 2026-11-28) (V)
 [12] El Diario de Chihuahua. "Esperan una cosecha de 25 millones de cajas de manzana", 8-may-2025. https://www.eldiariodechihuahua.mx/economia/2025/may/08/esperan-una-cosecha-de-25-millones-de-cajas-de-manzana-698618.html (consultado 2026-11-28) (V)
-[13] Expansión. Talleres de carpintería, 29-jun-2026. https://expansion.mx/empresas/2026/06/29/talleres-de-carpinteria-cambian-sierra-por-maquinas (consultado 2026-11-28) (B)
+[13] Expansión. "Talleres de carpintería", 29-jun-2026. https://expansion.mx/empresas/2026/06/29/talleres-de-carpinteria-cambian-sierra-por-maquinas (consultado 2026-11-28) (B)
 [14] Norte Digital. "Chihuahua consolida su corona: primer lugar nacional en nuez pecana". https://nortedigital.mx/chihuahua-consolida-su-corona-primer-lugar-nacional-en-nuez-pecana/ (consultado 2026-11-28) (V; no contiene 105,294 t ni 59.7%)
 [15] Tiempo. "Chihuahua, líder en producción de cebolla, manzana y sandía", ago-2026. https://www.tiempo.com.mx/local/chihuahua-lider-en-produccion-de-cebolla-manzana-y-sandia/ (consultado 2026-11-28) (V)
 [16] Chihuahua Digital. "Chihuahua, estado clave en la producción de leche en México", 25-sep-2025. https://chihuahuadigital.mx/2025/09/25/chihuahua-estado-clave-en-la-produccion-de-leche-en-mexico-aporta-el-9-del-volumen-nacional/ (consultado 2026-11-28) (V)
-[17] Gobierno municipal de Hidalgo del Parral. Feria del Empleo 2025. https://hidalgodelparral.chihuahua.gob.mx/?p=7844 (consultado 2026-11-28) (V)
-[18] INEGI. ENOE Chihuahua 3T 2025. https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enoe/enoe2025_11_Chih.pdf (consultado 2026-11-28) (B; PDF no legible)
-[19] INEGI. Estadísticas a propósito: electricistas, 2015. https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2015/electricista0.pdf (consultado 2026-11-28) (B)
-[20] Computrabajo. Electricista en Chihuahua. https://mx.computrabajo.com/trabajo-de-electricista-en-chihuahua (consultado 2026-11-28) (B)
+[17] Gobierno municipal de Hidalgo del Parral. "Feria del Empleo 2025". https://hidalgodelparral.chihuahua.gob.mx/?p=7844 (consultado 2026-11-28) (V)
+[18] INEGI. "ENOE Chihuahua 3T 2025". https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enoe/enoe2025_11_Chih.pdf (consultado 2026-11-28) (B; PDF no legible)
+[19] INEGI. "Estadísticas a propósito: electricistas", 2015. https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2015/electricista0.pdf (consultado 2026-11-28) (B)
+[20] Computrabajo. "Electricista en Chihuahua". https://mx.computrabajo.com/trabajo-de-electricista-en-chihuahua (consultado 2026-11-28) (B)
 [21] En Blanco y Negro. "Chihuahua busca recuperar exportaciones de ganado hacia Estados Unidos", 4-sep-2026. https://enblancoynegro.com.mx/2026/09/04/chihuahua-busca-recuperar-exportaciones-de-ganado-hacia-estados-unidos/ (consultado 2026-11-28) (V)
-[22] Grupo Marmor. México exporta más de 108 mil cabezas de ganado, 22-nov-2026. https://grupomarmor.com.mx/2026/11/22/mexico-exporta-mas-de-108-mil-cabezas-de-ganado-a-estados-unidos-a-tres-meses-de-reactivar-cruces-en-sonora-y-chihuahua/ (consultado 2026-11-28) (V)
+[22] Grupo Marmor. "México exporta más de 108 mil cabezas de ganado", 22-nov-2026. https://grupomarmor.com.mx/2026/11/22/mexico-exporta-mas-de-108-mil-cabezas-de-ganado-a-estados-unidos-a-tres-meses-de-reactivar-cruces-en-sonora-y-chihuahua/ (consultado 2026-11-28) (V)
 [23] N+. "Chihuahua reanuda oficialmente la exportación de ganado". https://www.nmas.com.mx/chihuahua/economia/chihuahua-reanuda-oficialmente-la-exportacion-de-ganado/ (consultado 2026-11-28) (B)
-[24] Secretaría de Cultura. Cestería de palmilla y sotol, Panorámica de arte popular. https://sic.cultura.gob.mx/ficha.php?table=artepmex&table_id=98 (consultado 2026-11-28) (V)
+[24] Secretaría de Cultura. "Cestería de palmilla y sotol, Panorámica de arte popular". https://sic.cultura.gob.mx/ficha.php?table=artepmex&table_id=98 (consultado 2026-11-28) (V)
 [25] Redalyc. "Territorio y artesanías ralámuri: un estudio de caso San Rafael". https://www.redalyc.org/journal/141/14182489005/14182489005.pdf (consultado 2026-11-28) (B; 404)
-[26] Ley Federal del Trabajo, art. 22 Bis y 23 (texto en leyes-mx.com; el sitio oficial es diputados.gob.mx). https://leyes-mx.com/ley_federal_del_trabajo/22%20Bis.htm (consultado 2026-11-28) (V, primera frase; resto B)
+[26] Ley Federal del Trabajo. "art. 22 Bis y 23 (texto en leyes-mx.com; el sitio oficial es diputados.gob.mx)". https://leyes-mx.com/ley_federal_del_trabajo/22%20Bis.htm (consultado 2026-11-28) (V, primera frase; resto B)
 [27] STPS. Boletín 019/2024, "Presenta Secretaría del Trabajo protocolos en materia de inspección con perspectiva de género y protección infantil", 8-mar-2024. https://www.gob.mx/stps/prensa/presenta-secretaria-del-trabajo-protocolos-en-materia-de-inspeccion-con-perspectiva-de-genero-y-proteccion-infantil (consultado 2026-11-28) (V)
-[28] INEGI. Panorama sociodemográfico de Chihuahua 2020. https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825197810.pdf (consultado 2026-11-28) (cifras tomadas de `investigacion/03`; PDF no abierto en este hilo)
+[28] INEGI. "Panorama sociodemográfico de Chihuahua 2020". https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825197810.pdf (consultado 2026-11-28) (cifras tomadas de `investigacion/03`; PDF no abierto en este hilo)

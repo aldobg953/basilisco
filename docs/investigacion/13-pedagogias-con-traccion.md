@@ -301,7 +301,7 @@ Si sobra tiempo: **Tarjeta del tutor** (§10), porque tiene la evidencia externa
 
 ---
 
-## 13. Cómo lo diríamos en el pitch
+## Para el pitch
 
 1. "Sinapsis no inventó el papel: lo toma de lo que ya se hace sin pantalla en aulas multigrado y de lo que la evidencia respalda, como la tutoría entre compañeros y corregir el propio error, y le suma lo que al maestro no le alcanza el día para hacer, que es ver el patrón de cada alumno."
 2. "Cada hoja le pide al niño, antes de ver nada, que escriba por qué cree que se equivocó, y esa línea escrita a mano es lo que le da al maestro un diagnóstico de cómo piensa y no solo de qué respondió."
@@ -311,7 +311,7 @@ Si sobra tiempo: **Tarjeta del tutor** (§10), porque tiene la evidencia externa
 
 ---
 
-## 14. Pendientes y avisos a otros archivos
+## Pendiente
 
 - **TaRL:** `02` §5, `chihuahua/02` y CSV coinciden en 0.08–0.71 DE. Discrepancia unificada.
 - **`03-contexto-mexico-legal-y-operativo.md`** (l. ~153 y ~193) dice que no hay cifras estatales de multigrado; el dato sí existe (44 %, SEP 2021-22). Está viejo (Jorge).
@@ -328,56 +328,56 @@ Si sobra tiempo: **Tarjeta del tutor** (§10), porque tiene la evidencia externa
 Todas consultadas el 2026-11-28.
 
 **Redes de Tutoría**
-1. Gabriel Cámara, "La práctica tutora en escuelas multigrado cuestiona el concepto común de evaluación educativa", 3-oct-2020. https://redesdetutoria.com/la-practica-tutora-en-escuelas-multigrado-cuestiona-el-concepto-comun-de-evaluacion-educativa/ (V; autor promotor)
-2. Redes de Tutoría (México): síntesis, mapa de casos. https://mapa.summaedu.org/casos/redes-de-tutoria/ (V; hecha por la organización)
-3. CREFAL, *Decisio* 56, "Redes de tutoría: reflexiones y prácticas", ene-abr 2022. https://www.gob.mx/cms/uploads/attachment/file/738450/decisio_56_completo.pdf (B; PDF no leído)
-4. BID, informe sobre Redes de Tutoría en México (PDF). https://publications.iadb.org/publications/spanish/document/Mexico-redes-de-tutorias.pdf (B; no abierto)
-5. Rincón-Gallardo, *Liberating Learning*, capítulo sobre México. https://books.openbookpublishers.com/10.11647/obp.0256/ch8.xhtml (B; error 405 al abrir) y https://liberatinglearning.com/ (B)
-6. Redes de Tutoría S.C., "Tutoría y comunidad de aprendizaje en escuelas públicas" (2025). https://redesdetutoria.com/wp-content/uploads/2025/03/Tutoria-y-comunidad-de-aprendizajeV6.pdf (B; PDF no legible) y "Pedagogía que aprende de su práctica": https://redesdetutoria.com/wp-content/uploads/2025/03/Pedagogia-que-aprende-de-su-practica-V5.pdf (B)
-7. SEP/CTE, material "Comunidades de Aprendizaje" ciclo 2025-26. https://gestion.cte.sep.gob.mx/insumos/docs/2526_s1_comunidades_de_aprendizaje.pdf (B)
+1. Gabriel Cámara, "La práctica tutora en escuelas multigrado cuestiona el concepto común de evaluación educativa", 3-oct-2020. https://redesdetutoria.com/la-practica-tutora-en-escuelas-multigrado-cuestiona-el-concepto-comun-de-evaluacion-educativa/ (consultado 2026-11-28) (V; autor promotor)
+2. Redes de Tutoría (México). "Síntesis, mapa de casos". https://mapa.summaedu.org/casos/redes-de-tutoria/ (consultado 2026-11-28) (V; hecha por la organización)
+3. CREFAL. *Decisio* 56, "Redes de tutoría: reflexiones y prácticas", ene-abr 2022. https://www.gob.mx/cms/uploads/attachment/file/738450/decisio_56_completo.pdf (consultado 2026-11-28) (B; PDF no leído)
+4. BID. "Informe sobre Redes de Tutoría en México (PDF)". https://publications.iadb.org/publications/spanish/document/Mexico-redes-de-tutorias.pdf (consultado 2026-11-28) (B; no abierto)
+5. Rincón-Gallardo. "Liberating Learning", capítulo sobre México. https://books.openbookpublishers.com/10.11647/obp.0256/ch8.xhtml (consultado 2026-11-28) (B; error 405 al abrir) y https://liberatinglearning.com/ (consultado 2026-11-28) (B)
+6. Redes de Tutoría S.C., "Tutoría y comunidad de aprendizaje en escuelas públicas" (2025). https://redesdetutoria.com/wp-content/uploads/2025/03/Tutoria-y-comunidad-de-aprendizajeV6.pdf (consultado 2026-11-28) (B; PDF no legible) y "Pedagogía que aprende de su práctica": https://redesdetutoria.com/wp-content/uploads/2025/03/Pedagogia-que-aprende-de-su-practica-V5.pdf (consultado 2026-11-28) (B)
+7. SEP/CTE. "Comunidades de Aprendizaje", material del ciclo 2025-26. https://gestion.cte.sep.gob.mx/insumos/docs/2526_s1_comunidades_de_aprendizaje.pdf (consultado 2026-11-28) (B)
 
 **Escuela Nueva**
-8. Wikipedia, "Escuela Nueva". https://en.wikipedia.org/wiki/Escuela_Nueva (V; fuente débil)
-9. McEwan (2001), "The politics of rural school reform: Escuela Nueva in Colombia". https://www.researchgate.net/publication/261693925_The_politics_of_rural_school_reform_Escuela_Nueva_in_Colombia (B)
-10. Banco Mundial, IEG, evaluación de proyectos educativos de Vietnam (preparación escolar y Escuela Nueva). https://ieg.worldbankgroup.org/reports/vietnam-education-projects-school-readiness-and-escuela-nueva (B)
-11. SEP, educación multigrado. https://educacionmultigrado.sep.gob.mx/ (B)
+8. Wikipedia. "Escuela Nueva". https://en.wikipedia.org/wiki/Escuela_Nueva (consultado 2026-11-28) (V; fuente débil)
+9. McEwan (2001), "The politics of rural school reform: Escuela Nueva in Colombia". https://www.researchgate.net/publication/261693925_The_politics_of_rural_school_reform_Escuela_Nueva_in_Colombia (consultado 2026-11-28) (B)
+10. Banco Mundial, IEG. "Evaluación de proyectos educativos de Vietnam (preparación escolar y Escuela Nueva)". https://ieg.worldbankgroup.org/reports/vietnam-education-projects-school-readiness-and-escuela-nueva (consultado 2026-11-28) (B)
+11. SEP. "Educación multigrado". https://educacionmultigrado.sep.gob.mx/ (consultado 2026-11-28) (B)
 
 **TaRL**
-12. J-PAL, "Teaching at the Right Level to improve learning". https://www.povertyactionlab.org/case-study/teaching-right-level-improve-learning y https://www.povertyactionlab.org/evidence-effect/teaching-at-the-right-level (V)
-13. TaRL Africa, evidencia en India. https://teachingattherightlevel.org/impact-and-learning/tarl-evidence/history-of-tarls-evidence-in-india/ (B)
-14. Banerjee et al. (2017), "From Proof of Concept to Scalable Policies", *Journal of Economic Perspectives* 31(4): 73–102. https://www.aeaweb.org/articles?id=10.1257%2Fjep.31.4.73 (B)
+12. J-PAL, "Teaching at the Right Level to improve learning". https://www.povertyactionlab.org/case-study/teaching-right-level-improve-learning (consultado 2026-11-28) y https://www.povertyactionlab.org/evidence-effect/teaching-at-the-right-level (consultado 2026-11-28) (V)
+13. TaRL Africa. "Evidencia en India". https://teachingattherightlevel.org/impact-and-learning/tarl-evidence/history-of-tarls-evidence-in-india/ (consultado 2026-11-28) (B)
+14. Banerjee et al. (2017), "From Proof of Concept to Scalable Policies", *Journal of Economic Perspectives* 31(4): 73–102. https://www.aeaweb.org/articles?id=10.1257%2Fjep.31.4.73 (consultado 2026-11-28) (B)
 
 **Lesson Study y Peer Instruction**
-15. EEF, evaluación de Lesson Study, nov 2017. https://files.eric.ed.gov/fulltext/ED581145.pdf (B; fragmentos)
-16. Cheung y Wong (2014), *International Journal for Lesson and Learning Studies* 3(2). https://hub.hku.hk/handle/10722/203464 y https://www.ingentaconnect.com/content/mcb/ijlls/2014/00000003/00000002/art00001 (B; resumen)
-17. Smith et al. (2009), *Science* 323(5910): 122–124, DOI 10.1126/science.1165919. Resumen: https://serc.carleton.edu/resources/40584.html; cifras vía https://derekbruff.org/2009/01/08/article-smith-et-al-2009/ (B)
-18. Freeman et al. (2014), *PNAS*, DOI 10.1073/pnas.1319030111. https://www.pnas.org/doi/10.1073/pnas.1319030111 (no abierta, 403); cifras vía https://cen.acs.org/articles/92/i22/Active-Learning-Beats-Lectures.html (B)
+15. EEF. "Evaluación de Lesson Study", nov 2017. https://files.eric.ed.gov/fulltext/ED581145.pdf (consultado 2026-11-28) (B; fragmentos)
+16. Cheung y Wong (2014), *International Journal for Lesson and Learning Studies* 3(2). https://hub.hku.hk/handle/10722/203464 (consultado 2026-11-28) y https://www.ingentaconnect.com/content/mcb/ijlls/2014/00000003/00000002/art00001 (consultado 2026-11-28) (B; resumen)
+17. Smith et al. (2009), *Science* 323(5910): 122–124, DOI 10.1126/science.1165919. Resumen: https://serc.carleton.edu/resources/40584.html; (consultado 2026-11-28) cifras vía https://derekbruff.org/2009/01/08/article-smith-et-al-2009/ (consultado 2026-11-28) (B)
+18. Freeman et al. (2014), *PNAS*, DOI 10.1073/pnas.1319030111. https://www.pnas.org/doi/10.1073/pnas.1319030111 (consultado 2026-11-28) (no abierta, 403); cifras vía https://cen.acs.org/articles/92/i22/Active-Learning-Beats-Lectures.html (consultado 2026-11-28) (B)
 
 **Plickers y papel que lee el celular**
-19. Plickers, FAQ. https://help.plickers.com/hc/en-us/articles/1260804428269-E-Learning-FAQs (B)
-20. JALT, "ZipGrade: scan response forms with your phone". https://jalt-publications.org/articles/24969-zipgrade-scan-response-forms-your-phone (B)
-21. Universidad de Pittsburgh, papel y lápiz con Gradescope. https://teaching.pitt.edu/resources/back-to-the-future-combining-paper-and-pencil-testing-with-gradescope/ (B)
-22. Hunsu, Adesope y Bayly (2016), *Computers & Education*, meta-análisis de sistemas de respuesta. https://www.researchgate.net/publication/285043957_A_meta-analysis_of_the_effects_of_audience_response_systems_clicker-based_technologies_on_cognition_and_affect (B; cifras de citas secundarias)
-23. Chou (2022), *SAGE Open*, Plickers en escuelas rurales. https://journals.sagepub.com/doi/10.1177/21582440221116109 (B)
-24. Universidad de Southern Mississippi, tesis sobre Plickers (2017). https://aquila.usm.edu/masters_theses/300/ (B)
-25. Common Sense Privacy, reporte de Plickers. https://privacy.commonsense.org/privacy-report/plickers (B; desactualizado)
+19. Plickers. "FAQ". https://help.plickers.com/hc/en-us/articles/1260804428269-E-Learning-FAQs (consultado 2026-11-28) (B)
+20. JALT. "ZipGrade: scan response forms with your phone". https://jalt-publications.org/articles/24969-zipgrade-scan-response-forms-your-phone (consultado 2026-11-28) (B)
+21. Universidad de Pittsburgh. "Papel y lápiz con Gradescope". https://teaching.pitt.edu/resources/back-to-the-future-combining-paper-and-pencil-testing-with-gradescope/ (consultado 2026-11-28) (B)
+22. Hunsu, Adesope y Bayly (2016), *Computers & Education*, meta-análisis de sistemas de respuesta. https://www.researchgate.net/publication/285043957_A_meta-analysis_of_the_effects_of_audience_response_systems_clicker-based_technologies_on_cognition_and_affect (consultado 2026-11-28) (B; cifras de citas secundarias)
+23. Chou (2022), *SAGE Open*, "Plickers en escuelas rurales". https://journals.sagepub.com/doi/10.1177/21582440221116109 (consultado 2026-11-28) (B)
+24. Universidad de Southern Mississippi. "Tesis sobre Plickers" (2017). https://aquila.usm.edu/masters_theses/300/ (consultado 2026-11-28) (B)
+25. Common Sense Privacy. "Reporte de Plickers". https://privacy.commonsense.org/privacy-report/plickers (consultado 2026-11-28) (B; desactualizado)
 
 **Montessori, Reggio, fenómenos**
-26. Lillard y Else-Quest (2006), *Science*. https://files.eric.ed.gov/fulltext/ED622858.pdf (B; PDF no legible)
-27. Lillard et al. (2017), *Frontiers in Psychology*, DOI 10.3389/fpsyg.2017.01783. https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01783/full (B)
-28. Marshall (2017), *npj Science of Learning*. https://pubmed.ncbi.nlm.nih.gov/30631457/ (B)
-29. Riley Institute, Montessori en escuelas públicas de Carolina del Sur. https://www.furman.edu/wp-content/uploads/sites/195/rileypdfFiles/MontessoriFullReportforprint.pdf (B)
-30. Revisión integradora sobre Reggio, *Early Years* 41(4), 2019. https://www.tandfonline.com/doi/full/10.1080/09575146.2019.1591350 (B)
-31. Biroli et al., evaluación del enfoque Reggio. https://www.carloalberto.org/wp-content/uploads/2018/11/no.500.pdf (B)
-32. Project Zero, "See Think Wonder". https://pz.harvard.edu/resources/see-think-wonder (B)
-33. *Canadian Teacher Magazine*, "Phenomenon-based learning: a look at how Finland teaches skills for the future", 2020. https://canadianteachermagazine.com/2020/10/01/phenomenon-based-learning-a-look-at-how-finland-teaches-skills-for-the-future/ (V; artículo promocional)
+26. Lillard y Else-Quest (2006), *Science*. https://files.eric.ed.gov/fulltext/ED622858.pdf (consultado 2026-11-28) (B; PDF no legible)
+27. Lillard et al. (2017), *Frontiers in Psychology*, DOI 10.3389/fpsyg.2017.01783. https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01783/full (consultado 2026-11-28) (B)
+28. Marshall (2017), *npj Science of Learning*. https://pubmed.ncbi.nlm.nih.gov/30631457/ (consultado 2026-11-28) (B)
+29. Riley Institute. "Montessori en escuelas públicas de Carolina del Sur". https://www.furman.edu/wp-content/uploads/sites/195/rileypdfFiles/MontessoriFullReportforprint.pdf (consultado 2026-11-28) (B)
+30. Revisión integradora sobre Reggio, *Early Years* 41(4), 2019. https://www.tandfonline.com/doi/full/10.1080/09575146.2019.1591350 (consultado 2026-11-28) (B)
+31. Biroli et al. "Evaluación del enfoque Reggio". https://www.carloalberto.org/wp-content/uploads/2018/11/no.500.pdf (consultado 2026-11-28) (B)
+32. Project Zero. "See Think Wonder". https://pz.harvard.edu/resources/see-think-wonder (consultado 2026-11-28) (B)
+33. Canadian Teacher Magazine. "Phenomenon-based learning: a look at how Finland teaches skills for the future", 2020. https://canadianteachermagazine.com/2020/10/01/phenomenon-based-learning-a-look-at-how-finland-teaches-skills-for-the-future/ (consultado 2026-11-28) (V; artículo promocional)
 
 **Tutoría entre pares y protégé**
-34. Education Next sobre Cohen, Kulik y Kulik (1982). https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science-fact/ (B)
-35. EEF, *Teaching and Learning Toolkit*, "Peer tutoring". https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring (B; 403 al abrir)
-36. EEF, blog "Peer tutoring: interpreting new evidence". https://educationendowmentfoundation.org.uk/news/blog-peer-tutoring-interpreting-new-evidence (B)
-37. Hattie, lista de influencias. https://visible-learning.org/hattie-ranking-influences-effect-sizes-learning-achievement/ (B)
-38. IDEE, nota 4 sobre tutoría entre pares (2024). https://www.idee-education.fr/wp-content/uploads/2024/04/Peer-tutoring-note%C2%B04.pdf (B)
-39. Chase et al. (2009), *Journal of Science Education and Technology* 18(4): 334–352. https://eric.ed.gov/?id=EJ855299 (B)
+34. Education Next sobre Cohen, Kulik y Kulik (1982). https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science-fact/ (consultado 2026-11-28) (B)
+35. EEF. "Peer tutoring", *Teaching and Learning Toolkit*. https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring (consultado 2026-11-28) (B; 403 al abrir)
+36. EEF. "Peer tutoring: interpreting new evidence", blog. https://educationendowmentfoundation.org.uk/news/blog-peer-tutoring-interpreting-new-evidence (consultado 2026-11-28) (B)
+37. Hattie. "Lista de influencias". https://visible-learning.org/hattie-ranking-influences-effect-sizes-learning-achievement/ (consultado 2026-11-28) (B)
+38. IDEE. "Nota 4 sobre tutoría entre pares" (2024). https://www.idee-education.fr/wp-content/uploads/2024/04/Peer-tutoring-note%C2%B04.pdf (consultado 2026-11-28) (B)
+39. Chase et al. (2009), *Journal of Science Education and Technology* 18(4): 334–352. https://eric.ed.gov/?id=EJ855299 (consultado 2026-11-28) (B)
 40. Fiorella y Mayer (2013), *Contemporary Educational Psychology* 38(4): 281–288, DOI 10.1016/j.cedpsych.2013.06.001 (B)
-41. What Works Clearinghouse, informe de PALS. https://ies.ed.gov/ncee/wwc/docs/interventionReports/wwc_pals_013112.pdf (B)
+41. What Works Clearinghouse. "Informe de PALS". https://ies.ed.gov/ncee/wwc/docs/interventionReports/wwc_pals_013112.pdf (consultado 2026-11-28) (B)

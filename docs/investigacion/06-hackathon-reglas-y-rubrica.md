@@ -1,6 +1,6 @@
 # Hackathon Super Intelligence Chihuahua 2026: reglas, entrega y rúbrica
 
-> Investigación del 28-nov-2026, de 15:50 a 16:20 hora de Chihuahua. Marcas: **(V)** página abierta, **(B)** solo por resultado de búsqueda, **(sin verificar)** no se pudo confirmar. **(inferencia)** es una conclusión nuestra, no un dato publicado.
+> Investigación del 28-nov-2026, de 15:50 a 16:20 hora de Chihuahua. Marcas: **(V)** página abierta, **(B)** solo por resultado de búsqueda, **(sin verificar)** no se pudo confirmar. **(est.)** es una conclusión nuestra, no un dato publicado.
 
 ## 1. Lo urgente
 
@@ -29,7 +29,7 @@
 - La frase corta dice "Sistema educativo para entrenar la mente". El problema dice "Sistema educativo obsoleto al momento de publciarse" (con errata). La solución dice "Super intelligence para todos los niveles". Los tres textos son genéricos y no explican qué hace el producto.
 - En la copia local hay 2 commits sin subir (`0c67ba2`, `19171c7`) y cambios sin commit. Lo que no esté en GitHub a las 19:00 probablemente no cuente.
 
-**Pitch.** Su duración **no está publicada**, y tampoco las preguntas ni las rondas. El único antecedente es la edición anterior de la misma comunidad (SHDHACKATHON, abril de 2026): "A las 8:00 PM freeze a tu proyecto. **Los mejores presentan en 2-3 minutos** frente a la comunidad" (V) [5]. Si se repite, habrá una selección de finalistas y pitches de 2 a 3 minutos (inferencia).
+**Pitch.** Su duración **no está publicada**, y tampoco las preguntas ni las rondas. El único antecedente es la edición anterior de la misma comunidad (SHDHACKATHON, abril de 2026): "A las 8:00 PM freeze a tu proyecto. **Los mejores presentan en 2-3 minutos** frente a la comunidad" (V) [5]. Si se repite, habrá una selección de finalistas y pitches de 2 a 3 minutos (est.).
 
 ---
 
@@ -39,7 +39,7 @@
 
 Lo que sí está publicado y sirve como rúbrica de facto:
 
-| Señal | Fuente | Qué premia (inferencia) |
+| Señal | Fuente | Qué premia (est.) |
 |---|---|---|
 | Descripción del track: "Casi todo lo que hace Super Intelligence se queda en la pantalla. Úsala para entender o mejorar lo que pasa afuera: calles, negocios, casas, campo. No hace falta hardware propio." | (V) [1] | Que el producto **salga de la pantalla** y toque el mundo físico. |
 | Meta del organizador: "10 horas, 70 builders y una meta: salir con algo funcionando". | (B) [6] | Que haya un **demo que funcione**, no solo diapositivas. |
@@ -80,7 +80,7 @@ Cada track tiene un patrocinador y un cupo de 9 equipos (V) [1].
 |---|---|---|
 | Tamaño del equipo | Máximo **3** (`maxTeamSize: 3`). | (V) [1] |
 | Selección de equipos y track | Cerró a las 15:03 (`selection.state: closed`). | (V) [1] |
-| Código previo | No publicado. La plataforma mide los commits hechos durante el hack, así que conviene que todo el código sea de hoy. En Sinapsis lo es: el primer commit es de las 15:18. | (V) [1], inferencia |
+| Código previo | No publicado. La plataforma mide los commits hechos durante el hack, así que conviene que todo el código sea de hoy. En Sinapsis lo es: el primer commit es de las 15:18. | (V) [1], (est.) |
 | APIs y herramientas | No hay restricción publicada. Recomiendan Lovable; las herramientas aliadas son Lovable, ElevenLabs y Clerk. | (V) [2] |
 | Datos ficticios | No publicado. | — |
 | Propiedad intelectual | No publicado. | — |
@@ -102,7 +102,7 @@ Cada track tiene un patrocinador y un cupo de 9 equipos (V) [1].
   - Mejor proyecto con ElevenLabs: 3 meses de ElevenLabs Scale por integrante.
   - Mejor proyecto con Clerk: caja de swag de Clerk.
 
-**No está publicado cómo se reparte el efectivo.** Cada premio en efectivo viene de un patrocinador que también patrocina un track (Equity Link → Paperwork, Bambú Code → Teams, Sin Azúcar → PyMEs). Si cada uno premia a su track, **Real World (de Escuelita Maker) no tendría premio en efectivo propio** (inferencia). **Hay que preguntarlo a los organizadores.**
+**No está publicado cómo se reparte el efectivo.** Cada premio en efectivo viene de un patrocinador que también patrocina un track (Equity Link → Paperwork, Bambú Code → Teams, Sin Azúcar → PyMEs). Si cada uno premia a su track, **Real World (de Escuelita Maker) no tendría premio en efectivo propio** (est.). **Hay que preguntarlo a los organizadores.**
 
 **Quiénes son:**
 
@@ -123,7 +123,7 @@ Cada track tiene un patrocinador y un cupo de 9 equipos (V) [1].
 
 - **No están publicados los jueces ni los mentores.** Luma solo promete "mentoría durante todo el evento" (V) [2].
 - Los "invitados destacados" de Luma son asistentes, no jueces (V) [2].
-- El host es **Magio Bustillos** (`magiobus` en Instagram, X, TikTok y LinkedIn), CEO de Escuelita Maker (V) [2], (B) [6]. Como Escuelita Maker patrocina Real World, es probable que su gente juzgue este track (inferencia).
+- El host es **Magio Bustillos** (`magiobus` en Instagram, X, TikTok y LinkedIn), CEO de Escuelita Maker (V) [2], (B) [6]. Como Escuelita Maker patrocina Real World, es probable que su gente juzgue este track (est.).
 - Lo que le importa, según sus publicaciones (B) [6]: salir con algo funcionando, problemas reales y específicos de Chihuahua y el trabajo en persona ("IRL").
 - No se encontraron entrevistas de los jueces.
 
@@ -188,22 +188,22 @@ Cotejo con el código actual (`app/`, `lib/`) y con `04-que-tenemos-y-que-falta.
 
 Todas consultadas el 2026-11-28.
 
-[1] Escuelita Maker. Estado del hackathon (equipos, retos, fechas límite, actividad), endpoint público de la plataforma: https://escuelitamaker.com/api/hackathons/super-intelligence-hackathon-chihuahua-2026/live (V). Leído a las 15:53. Los datos cambian en vivo.
+[1] Escuelita Maker. "Estado del hackathon (equipos, retos, fechas límite, actividad), endpoint público de la plataforma". https://escuelitamaker.com/api/hackathons/super-intelligence-hackathon-chihuahua-2026/live (consultado 2026-11-28) (V; leído a las 15:53; los datos cambian en vivo)
 
-[2] Luma. "Super Intelligence Hackathon · Chihuahua 2026": https://luma.com/4kcmnyg7 (V). La descripción y los horarios se leyeron de los datos de la página.
+[2] Luma. "Super Intelligence Hackathon · Chihuahua 2026". https://luma.com/4kcmnyg7 (consultado 2026-11-28) (V; la descripción y los horarios se leyeron de los datos de la página)
 
-[3] Escuelita Maker. Lista pública de hackathons y proyectos: https://escuelitamaker.com/api/hackathons/public/list (V). Página del evento: https://escuelitamaker.com/hackathons/super-intelligence-hackathon-chihuahua-2026 (V; carga con JavaScript, así que se leyó su código).
+[3] Escuelita Maker. "Lista pública de hackathons y proyectos". https://escuelitamaker.com/api/hackathons/public/list (consultado 2026-11-28) (V). Página del evento: https://escuelitamaker.com/hackathons/super-intelligence-hackathon-chihuahua-2026 (V; carga con JavaScript, así que se leyó su código)
 
-[4] Escuelita Maker. Inicio: https://escuelitamaker.com/ (V). Hackathons: https://escuelitamaker.com/hackathons (V; contenido dinámico).
+[4] Escuelita Maker. "Inicio". https://escuelitamaker.com/ (consultado 2026-11-28) (V). Hackathons: https://escuelitamaker.com/hackathons (V; contenido dinámico)
 
-[5] Luma. "SHDHACKATHON", edición 035, Living Lab Chihuahua, 11-abr-2026: https://luma.com/m4z1p1sa (V).
+[5] Luma. "SHDHACKATHON", edición 035, Living Lab Chihuahua, 11-abr-2026. https://luma.com/m4z1p1sa (consultado 2026-11-28) (V)
 
 [6] Publicaciones de Magio Bustillos en LinkedIn sobre el hackathon (perfil: https://www.linkedin.com/in/magiobus). Se conocen por resultados de búsqueda; no se abrió la publicación (B).
 
-[7] Equity Link: entrevista a Mario Antúnez en BBVA Spark, https://www.bbvaspark.com/en/news/interview-mario-antunez-equity-link/ ; LinkedIn, https://mx.linkedin.com/company/equity-link-sofom/ (B).
+[7] Equity Link. "Entrevista a Mario Antúnez en BBVA Spark". https://www.bbvaspark.com/en/news/interview-mario-antunez-equity-link/ (consultado 2026-11-28) (B); LinkedIn: https://mx.linkedin.com/company/equity-link-sofom/ (B)
 
-[8] Reu.mx. "MakeX México 2026": https://reu.mx/eventos/makex-mexico-2026 (B). Aviso desactualizado.
+[8] Reu.mx. "MakeX México 2026". https://reu.mx/eventos/makex-mexico-2026 (consultado 2026-11-28) (B; aviso desactualizado)
 
 [9] Municipio de Chihuahua. "Presentan emprendimientos tecnológicos e innovadores en programa Escuelita Maker" (sala de prensa de municipiochihuahua.gob.mx; se encuentra buscando ese título) (B).
 
-[10] Escuelita Maker. Blog: https://escuelitamaker.com/blog (V). Sin publicaciones.
+[10] Escuelita Maker. "Blog". https://escuelitamaker.com/blog (consultado 2026-11-28) (V; sin publicaciones)

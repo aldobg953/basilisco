@@ -140,60 +140,60 @@ Con un solo grupo de 25 a 30 niños el piloto sirve para viabilidad y calidad de
 
 ## Fuentes
 
-[1] Demszky, D., Liu, J., Hill, H., Jurafsky, D., Piech, C. "Can Automated Feedback Improve Teachers' Uptake of Student Ideas? Evidence From a Randomized Controlled Trial in a Large-Scale Online Course". Educational Evaluation and Policy Analysis, 2024. https://doi.org/10.3102/01623737231169270 (consultado 2026-11-28) (V, resumen)
+[1] Demszky, D., Liu, J., Hill, H., Jurafsky, D., Piech, C. "Can Automated Feedback Improve Teachers' Uptake of Student Ideas? Evidence From a Randomized Controlled Trial in a Large-Scale Online Course". https://doi.org/10.3102/01623737231169270 (consultado 2026-11-28; Educational Evaluation and Policy Analysis, 2024) (V, resumen)
 
-[2] Demszky, D., Liu, J. "M-Powering Teachers: Natural Language Processing Powered Feedback Improves 1:1 Instruction and Student Outcomes". ACM Learning at Scale (L@S), 2023. https://doi.org/10.1145/3573051.3593379 (consultado 2026-11-28) (V)
+[2] Demszky, D., Liu, J. "M-Powering Teachers: Natural Language Processing Powered Feedback Improves 1:1 Instruction and Student Outcomes". https://doi.org/10.1145/3573051.3593379 (consultado 2026-11-28; ACM Learning at Scale (L@S), 2023) (V)
 
-[3] Demszky, D., Wang, R., Geraghty, S., Yu, C. "Does Feedback on Talk Time Increase Student Engagement? Evidence from a Randomized Controlled Trial on a Math Tutoring Platform". LAK 2024. https://doi.org/10.1145/3636555.3636924 (consultado 2026-11-28) (B)
+[3] Demszky, D., Wang, R., Geraghty, S., Yu, C. "Does Feedback on Talk Time Increase Student Engagement? Evidence from a Randomized Controlled Trial on a Math Tutoring Platform". https://doi.org/10.1145/3636555.3636924 (consultado 2026-11-28; LAK 2024) (B)
 
-[4] Suresh, A., Jacobs, J., Harty, C., Perkoff, M., Martin, J., Sumner, T. "The TalkMoves Dataset: K-12 Mathematics Lesson Transcripts Annotated for Teacher and Student Discursive Moves". LREC, 2022. https://arxiv.org/abs/2204.09652 (consultado 2026-11-28) (B)
+[4] Suresh, A., Jacobs, J., Harty, C., Perkoff, M., Martin, J., Sumner, T. "The TalkMoves Dataset: K-12 Mathematics Lesson Transcripts Annotated for Teacher and Student Discursive Moves". https://arxiv.org/abs/2204.09652 (consultado 2026-11-28; LREC, 2022) (B)
 
-[5] Autores varios. "Automated Analysis of Naturalistic Recordings in Early Childhood: Applications, Challenges, and Opportunities" (revisión). arXiv, 2025. https://arxiv.org/abs/2509.18235 (consultado 2026-11-28) (B)
+[5] Autores varios. "Automated Analysis of Naturalistic Recordings in Early Childhood: Applications, Challenges, and Opportunities". https://arxiv.org/abs/2509.18235 (consultado 2026-11-28; arXiv, 2025; revisión) (B)
 
-[6] "Optimizing Speaker Diarization for the Classroom: Applications in Timing Student Speech and Distinguishing Teachers from Children". Journal of Educational Data Mining. https://zenodo.org/records/14871875 (consultado 2026-11-28) (B)
+[6] (autor no indicado). "Optimizing Speaker Diarization for the Classroom: Applications in Timing Student Speech and Distinguishing Teachers from Children". https://zenodo.org/records/14871875 (consultado 2026-11-28; Journal of Educational Data Mining) (B)
 
-[7] "Multi-Stage Speaker Diarization for Noisy Classrooms". EDM, 2025. https://arxiv.org/abs/2505.10879 (consultado 2026-11-28) (B)
+[7] (autor no indicado). "Multi-Stage Speaker Diarization for Noisy Classrooms". https://arxiv.org/abs/2505.10879 (consultado 2026-11-28; EDM, 2025) (B)
 
-[8] Fan, R., Balaji Shankar, N., Alwan, A. "Benchmarking Children's ASR with Supervised and Self-supervised Speech Foundation Models". Interspeech, 2024. https://arxiv.org/abs/2406.10507 (consultado 2026-11-28) (B)
+[8] Fan, R., Balaji Shankar, N., Alwan, A. "Benchmarking Children's ASR with Supervised and Self-supervised Speech Foundation Models". https://arxiv.org/abs/2406.10507 (consultado 2026-11-28; Interspeech, 2024) (B)
 
-[9] "Seeing the Big Picture: Evaluating Multimodal LLMs' Ability to Interpret and Grade Handwritten Student Work". arXiv. https://arxiv.org/abs/2510.05538 (consultado 2026-11-28) (B)
+[9] arXiv. "Seeing the Big Picture: Evaluating Multimodal LLMs' Ability to Interpret and Grade Handwritten Student Work". https://arxiv.org/abs/2510.05538 (consultado 2026-11-28) (B)
 
-[10] "Automated Grading of Handwritten Mathematics Using Vision-Capable LLMs". arXiv. https://arxiv.org/abs/2605.19043 (consultado 2026-11-28) (B)
+[10] arXiv. "Automated Grading of Handwritten Mathematics Using Vision-Capable LLMs". https://arxiv.org/abs/2605.19043 (consultado 2026-11-28) (B)
 
-[11] "EDU-CIRCUIT-HW: Evaluating Multimodal Large Language Models on Real-World University-Level STEM Student Handwritten Solutions". arXiv. https://arxiv.org/abs/2602.00095 (consultado 2026-11-28) (B)
+[11] arXiv. "EDU-CIRCUIT-HW: Evaluating Multimodal Large Language Models on Real-World University-Level STEM Student Handwritten Solutions". https://arxiv.org/abs/2602.00095 (consultado 2026-11-28) (B)
 
-[12] "Can MLLMs Read Students' Minds? Unpacking Multimodal Error Analysis in Handwritten Math". arXiv. https://arxiv.org/abs/2603.24961 (consultado 2026-11-28) (B)
+[12] arXiv. "Can MLLMs Read Students' Minds? Unpacking Multimodal Error Analysis in Handwritten Math". https://arxiv.org/abs/2603.24961 (consultado 2026-11-28) (B)
 
-[13] Turnitin. "Gradescope: calificación con agrupamiento de respuestas" (página de producto; ahorros de tiempo citados provienen de reseñas, no de estudios). https://in.turnitin.com/products/gradescope/ (consultado 2026-11-28) (B)
+[13] Turnitin. "Gradescope: calificación con agrupamiento de respuestas". https://in.turnitin.com/products/gradescope/ (consultado 2026-11-28; página de producto; ahorros de tiempo citados provienen de reseñas, no de estudios) (B)
 
-[14] Braithwaite, D., Siegler, R. "Developmental changes in whole number bias". Developmental Science, 2018. https://siegler.tc.columbia.edu/wp-content/uploads/2019/02/2018-BraithwaiteSiegler-DevChanges-fac.pdf (consultado 2026-11-28) (B)
+[14] Braithwaite, D., Siegler, R. "Developmental changes in whole number bias". https://siegler.tc.columbia.edu/wp-content/uploads/2019/02/2018-BraithwaiteSiegler-DevChanges-fac.pdf (consultado 2026-11-28; Developmental Science, 2018) (B)
 
-[15] Black, P., Wiliam, D. "Inside the Black Box: Raising Standards Through Classroom Assessment". Phi Delta Kappan, 1998. https://www.michigan.gov/-/media/Project/Websites/mde/Year/2017/09/18/Inside_The_Black_Box_-_Black_and_William.pdf (consultado 2026-11-28) (B)
+[15] Black, P., Wiliam, D. "Inside the Black Box: Raising Standards Through Classroom Assessment". https://www.michigan.gov/-/media/Project/Websites/mde/Year/2017/09/18/Inside_The_Black_Box_-_Black_and_William.pdf (consultado 2026-11-28; Phi Delta Kappan, 1998) (B)
 
-[16] Kingston, N., Nash, B. "Formative Assessment: A Meta-Analysis and a Call for Research". Educational Measurement: Issues and Practice, 2011. https://eric.ed.gov/?id=EJ951173 (consultado 2026-11-28) (B)
+[16] Kingston, N., Nash, B. "Formative Assessment: A Meta-Analysis and a Call for Research". https://eric.ed.gov/?id=EJ951173 (consultado 2026-11-28; Educational Measurement: Issues and Practice, 2011) (B)
 
-[17] Education Endowment Foundation. "Teaching and Learning Toolkit: Feedback". 2025. https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback (consultado 2026-11-28) (B; la página no abrió, cifra por búsqueda)
+[17] Education Endowment Foundation. "Teaching and Learning Toolkit: Feedback". https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback (consultado 2026-11-28; 2025; la página no abrió, cifra por búsqueda) (B)
 
-[18] J-PAL. "Tailoring instruction to students' learning levels to increase learning". Policy Insight. https://www.povertyactionlab.org/policy-insight/tailoring-instruction-students-learning-levels-increase-learning (consultado 2026-11-28) (V)
+[18] J-PAL. "Tailoring instruction to students' learning levels to increase learning". https://www.povertyactionlab.org/policy-insight/tailoring-instruction-students-learning-levels-increase-learning (consultado 2026-11-28; Policy Insight) (V)
 
-[19] Muralidharan, K., Singh, A., Ganimian, A. "Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India". NBER WP 22923 / American Economic Review, 2019. https://www.nber.org/papers/w22923 (consultado 2026-11-28) (V)
+[19] Muralidharan, K., Singh, A., Ganimian, A. "Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India". https://www.nber.org/papers/w22923 (consultado 2026-11-28; NBER WP 22923 / American Economic Review, 2019) (V)
 
-[20] Angrist, N., Bergman, P., Matsheng, M. "Experimental evidence on learning using low-tech when school is out". Nature Human Behaviour, 2022. https://doi.org/10.1038/s41562-022-01381-z (consultado 2026-11-28) (B; la cifra de 0.12 DE y las réplicas vienen de un resumen de búsqueda)
+[20] Angrist, N., Bergman, P., Matsheng, M. "Experimental evidence on learning using low-tech when school is out". https://doi.org/10.1038/s41562-022-01381-z (consultado 2026-11-28; Nature Human Behaviour, 2022) (B; la cifra de 0.12 DE y las réplicas vienen de un resumen de búsqueda)
 
-[21] Berkowitz, T., Schaeffer, M., Maloney, E., Peterson, L., Gregor, C., Levine, S., Beilock, S. "Math at home adds up to achievement in school". Science, 2015. https://doi.org/10.1126/science.aac7427 (consultado 2026-11-28) (B)
+[21] Berkowitz, T., Schaeffer, M., Maloney, E., Peterson, L., Gregor, C., Levine, S., Beilock, S. "Math at home adds up to achievement in school". https://doi.org/10.1126/science.aac7427 (consultado 2026-11-28; Science, 2015) (B)
 
-[22] Walkington, C. "Using learning technologies to personalize instruction to student interests: The impact of relevant contexts on performance and learning outcomes". Journal of Educational Psychology, 2013. Citado en: Walkington, C., Bernacki, M. "Personalizing Algebra to Students' Individual Interests in an Intelligent Tutoring System: Moderators of Impact". https://doi.org/10.1007/s40593-018-0168-1 (consultado 2026-11-28) (B; cifra d sin verificar en el original)
+[22] Walkington, C. "Using learning technologies to personalize instruction to student interests: The impact of relevant contexts on performance and learning outcomes". https://doi.org/10.1007/s40593-018-0168-1 (consultado 2026-11-28; Journal of Educational Psychology, 2013. Citado en: Walkington, C., Bernacki, M. "Personalizing Algebra to Students' Individual Interests in an Intelligent Tutoring System: Moderators of Impact") (B; cifra d sin verificar en el original)
 
-[23] Cooper, H., Robinson, J., Patall, E. "Does Homework Improve Academic Achievement? A Synthesis of Research, 1987-2003". Review of Educational Research, 2006. https://doi.org/10.3102/00346543076001001 (consultado 2026-11-28) (B)
+[23] Cooper, H., Robinson, J., Patall, E. "Does Homework Improve Academic Achievement? A Synthesis of Research, 1987-2003". https://doi.org/10.3102/00346543076001001 (consultado 2026-11-28; Review of Educational Research, 2006) (B)
 
-[24] Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., Mariman, R. Estudio de campo sobre tutores generativos sin guardas y aprendizaje en matemáticas de preparatoria (Turquía). PNAS, 2025. https://doi.org/10.1073/pnas.2422633122 (consultado 2026-11-28) (V, resumen del preprint de los autores)
+[24] Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., Mariman, R. "Estudio de campo sobre tutores generativos sin guardas y aprendizaje en matemáticas de preparatoria (Turquía)". https://doi.org/10.1073/pnas.2422633122 (consultado 2026-11-28; PNAS, 2025) (V, resumen del preprint de los autores)
 
-[25] De Simone, M., Tiberti, F., Barron Rodriguez, M., Manolio, F., Mosuro, W., Dikoru, E. Evaluación de un tutor generativo en Edo, Nigeria. Banco Mundial, Policy Research Working Paper 11125, 2025. https://openknowledge.worldbank.org/entities/publication/15e1ff08-15ae-4f7a-b2a8-d146e6c113ee/full (consultado 2026-11-28) (B)
+[25] De Simone, M., Tiberti, F., Barron Rodriguez, M., Manolio, F., Mosuro, W., Dikoru, E. "Evaluación de un tutor generativo en Edo, Nigeria". https://openknowledge.worldbank.org/entities/publication/15e1ff08-15ae-4f7a-b2a8-d146e6c113ee/full (consultado 2026-11-28; Banco Mundial, Policy Research Working Paper 11125, 2025) (B)
 
-[26] Henkel, O., Horne-Robinson, H., Kozhakhmetova, N., Lee, A. Evaluación preliminar de Rori, tutor de matemáticas por WhatsApp, Ghana. arXiv, 2024. https://arxiv.org/abs/2402.09809 (consultado 2026-11-28) (V, resumen)
+[26] Henkel, O., Horne-Robinson, H., Kozhakhmetova, N., Lee, A. "Evaluación preliminar de Rori, tutor de matemáticas por WhatsApp, Ghana". https://arxiv.org/abs/2402.09809 (consultado 2026-11-28; arXiv, 2024) (V, resumen)
 
 [27] OCDE. "TALIS 2018: Education GPS, México, Teachers and teaching conditions". https://gpseducation.oecd.org/CountryProfile?primaryCountry=MEX&treshold=10&topic=TA (consultado 2026-11-28) (B)
 
-[28] "El trabajo invisible (y no remunerado) de los maestros mexicanos: planeación, evaluación y otras actividades". Educación Futura. https://www.educacionfutura.org/el-trabajo-invisible-y-no-remunerado-de-los-maestros-mexicanos-planeacion-evaluacion-y-otras-actividades/ (consultado 2026-11-28) (B, fuente secundaria; sin verificar contra INEE)
+[28] Educación Futura. "El trabajo invisible (y no remunerado) de los maestros mexicanos: planeación, evaluación y otras actividades". https://www.educacionfutura.org/el-trabajo-invisible-y-no-remunerado-de-los-maestros-mexicanos-planeacion-evaluacion-y-otras-actividades/ (consultado 2026-11-28; fuente secundaria) (B; sin verificar contra INEE)
 
 [29] Mexicanos Primero. "Voces desde el aula: la Nueva Escuela Mexicana en la experiencia docente". https://mexicanosprimero.org/pdf/investigaciones/VocesEnElAula-MP.pdf (consultado 2026-11-28) (B)

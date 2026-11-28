@@ -113,12 +113,12 @@ El pitch original (que también se está investigando en otro hilo) tenía tres 
 
 ## Fuentes
 
-[1] Asociación de Internet MX. "Estudio de Hábitos de los Usuarios de Internet en México 2026", reportado por gnr.lat, 2026. https://gnr.lat/tecnologia/presenta-aimx-su-estudio-de-habitos-de-los-usuarios-de-internet-en-mexico-2026/ (consultado 2026-11-28). Edición 2024 (WhatsApp 96 %): https://marketing4ecommerce.mx/perfil-de-internautas-en-mexico-poblacion-ingresa-a-internet-aimx/ (consultado 2026-11-28).
+[1] Asociación de Internet MX. "Estudio de Hábitos de los Usuarios de Internet en México 2026". https://gnr.lat/tecnologia/presenta-aimx-su-estudio-de-habitos-de-los-usuarios-de-internet-en-mexico-2026/ (consultado 2026-11-28; reportado por gnr.lat, 2026). Edición 2024 (WhatsApp 96 %): https://marketing4ecommerce.mx/perfil-de-internautas-en-mexico-poblacion-ingresa-a-internet-aimx/ (consultado 2026-11-28).
 
 [2] Google. "Audio understanding", documentación de Gemini API (sitio de desarrolladores de Google, sección *Audio*). Se omite la URL por la regla de nombres del proyecto; se encuentra buscando "Gemini API audio understanding" (consultado 2026-11-28).
 
 [3] Reportes de desarrolladores sobre el bitrate por defecto de `MediaRecorder` en Chrome (no es un dato oficial): https://github.com/apron-chat/apron-web/pull/96 y https://github.com/marcocrotti69/Diariz/pull/6 ; opción `audioBitsPerSecond` en MDN: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/MediaRecorder (consultado 2026-11-28).
 
-[4] Vercel. "Vercel Functions Limits", actualizado el 24-ago-2026. https://vercel.com/docs/functions/limitations (consultado 2026-11-28).
+[4] Vercel. "Vercel Functions Limits". https://vercel.com/docs/functions/limitations (consultado 2026-11-28; actualizado el 24-ago-2026).
 
-[5] Anthropic. "Vision", documentación de la plataforma Claude. https://platform.claude.com/docs/en/build-with-claude/vision (consultado 2026-11-28).
+[5] Anthropic. "Vision". https://platform.claude.com/docs/en/build-with-claude/vision (consultado 2026-11-28; documentación de la plataforma Claude).

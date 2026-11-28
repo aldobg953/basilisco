@@ -168,7 +168,7 @@ Huecos: no hallé cifras estatales de internet en escuelas [13][17], ni de cuán
 
 ## 6. Carga administrativa docente
 
-**Documentos que la norma o la práctica piden** (verificado en el Acuerdo 10/09/23): boleta de evaluación oficial con registro y comunicación a familias en tres periodos fijados en el calendario [12]. Planeación didáctica y programa analítico dependen de la escuela y del Consejo Técnico Escolar [11]. Reportes de rezago y evidencias varían por zona (sin verificar fuente oficial de una lista cerrada).
+**Documentos que la norma o la práctica piden** (V; leído en el Acuerdo 10/09/23): boleta de evaluación oficial con registro y comunicación a familias en tres periodos fijados en el calendario [12]. Planeación didáctica y programa analítico dependen de la escuela y del Consejo Técnico Escolar [11]. Reportes de rezago y evidencias varían por zona (sin verificar fuente oficial de una lista cerrada).
 
 **Estudios.** TALIS 2013 (INEE) reporta para docentes de primaria en México 6 horas semanales de planeación (V) y 4 de calificación (V), confirmado en doc 09 [1] (informe del INEE 2015, p. 134). "Casi 3 horas" de trabajo administrativo general es (B): solo viene de un artículo de 2017 que cita el informe [19]. Es antigua; no verifiqué estudios recientes (p. ej. los de Mexicanos Primero sobre la NEM).
 
@@ -202,21 +202,38 @@ Huecos: no hallé cifras estatales de internet en escuelas [13][17], ni de cuán
 
 [1] Equipo Sinapsis (investigación interna). "Investigación de planes y privacidad": [`../datos/privacidad_etica.md`](../datos/privacidad_etica.md), [`chihuahua/01_planes_oficiales.md`](chihuahua/01_planes_oficiales.md) y [`chihuahua/05_resultados_diagnostico_docentes.md`](chihuahua/05_resultados_diagnostico_docentes.md). 2026 (consultado 2026-11-28; datos reutilizados reverificados en [3][4][8][10][11][12])
 [2] Equipo Sinapsis. "Estructura del currículo SEP": [`../datos/curriculo_sep_estructura.json`](../datos/curriculo_sep_estructura.json). 2026 (consultado 2026-11-28)
-[3] Cámara de Diputados. "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (nueva ley DOF 20-mar-2025; última reforma DOF 14-11-2025)". 2025. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf (consultado 2026-11-28)
-[4] Cámara de Diputados. "Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (última reforma DOF 14-11-2025)". 2025. https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf (consultado 2026-11-28)
-[5] SEP / DOF. "Acuerdo 09/09/26 por el que se establecen condiciones para el uso de dispositivos digitales personales en escuelas (DOF 22-sep-2026)". 2026. https://dof.gob.mx/nota_detalle.php?codigo=5799247&fecha=22/09/2026 (consultado 2026-11-28; lectura vía resumen de herramienta de extracción, artículos citados abreviados)
-[6] El Diario de Chihuahua. "Analizan lineamientos sobre uso de celulares en aulas". 2026-10-22. https://www.eldiariodechihuahua.mx/estado/2026/oct/22/analizan-lineamientos-sobre-uso-de-celulares-en-aulas-850625.html (consultado 2026-11-28; prensa)
-[7] Google. "Gemini API Additional Terms of Service" (efectivo 2026-03-23), sitio de desarrolladores de Google, secciones "Age Requirements", "Unpaid Services: How Google Uses Your Data" y "Paid Services: How Google Uses Your Data". 2026. https://aistudio.google.com/docs/terms (URL canónica tras redirección; la URL original se omite por la regla del proyecto) (consultado 2026-11-28)
-[8] H. Congreso del Estado de Chihuahua. "Ley de Protección de Datos Personales del Estado de Chihuahua (última reforma P.O.E. 2017-11-11)". 2017. https://www.congresochihuahua2.gob.mx/biblioteca/leyes/archivosLeyes/1342.pdf (consultado 2026-11-28)
+[3] Cámara de Diputados. "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (nueva ley DOF 20-mar-2025; última reforma DOF 14-11-2025)". https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf (consultado 2026-11-28; 2025)
+
+[4] Cámara de Diputados. "Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (última reforma DOF 14-11-2025)". https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf (consultado 2026-11-28; 2025)
+
+[5] SEP / DOF. "Acuerdo 09/09/26 por el que se establecen condiciones para el uso de dispositivos digitales personales en escuelas (DOF 22-sep-2026)". https://dof.gob.mx/nota_detalle.php?codigo=5799247&fecha=22/09/2026 (consultado 2026-11-28; 2026; lectura vía resumen de herramienta de extracción, artículos citados abreviados)
+
+[6] El Diario de Chihuahua. "Analizan lineamientos sobre uso de celulares en aulas". https://www.eldiariodechihuahua.mx/estado/2026/oct/22/analizan-lineamientos-sobre-uso-de-celulares-en-aulas-850625.html (consultado 2026-11-28; 2026-10-22; prensa)
+
+[7] Google. "Gemini API Additional Terms of Service". https://aistudio.google.com/docs/terms (consultado 2026-11-28; efectivo 2026-03-23; sitio de desarrolladores de Google, secciones "Age Requirements", "Unpaid Services: How Google Uses Your Data" y "Paid Services: How Google Uses Your Data"; URL canónica tras redirección; la URL original se omite por la regla del proyecto)
+
+[8] H. Congreso del Estado de Chihuahua. "Ley de Protección de Datos Personales del Estado de Chihuahua (última reforma P.O.E. 2017-11-11)". https://www.congresochihuahua2.gob.mx/biblioteca/leyes/archivosLeyes/1342.pdf (consultado 2026-11-28; 2017)
+
 [9] Cámara de Diputados. "Ley General de los Derechos de Niñas, Niños y Adolescentes, arts. 76-77". https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDNNA.pdf (consultado 2026-11-28)
-[10] SEP. "Plan de Estudio para la Educación Preescolar, Primaria y Secundaria 2022, 2ª edición (2025)". 2025. https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/Plan%20de%20Estudio%202025%20-WEB-.pdf (consultado 2026-11-28)
-[11] SEP. "Programa de Estudio para la Educación Primaria: Programa Sintético de la Fase 4". 2025. https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%204-2025.pdf (consultado 2026-11-28)
-[12] SEP / DOF. "Acuerdo número 10/09/23 por el que se establecen las normas generales para la evaluación del aprendizaje, acreditación, promoción, regularización y certificación...". 2023-09-27. https://educacionbasica.sep.gob.mx/wp-content/uploads/2023/09/DOF_Diario_Oficial_de_la_Federacion_ACUERDO_numero_100923.pdf (consultado 2026-11-28)
-[13] SEP, DGPPyEE. "Estadística educativa Chihuahua, ciclo escolar 2024-2025". 2025. https://planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/EstIndEntFed2024/08_CHIH.pdf (consultado 2026-11-28)
-[14] SEP, DGPPyEE. "Principales cifras del sistema educativo nacional 2024-2025". 2025. https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025_bolsillo.pdf (consultado 2026-11-28; el año de la tabla de internet es el del documento, no confirmado en su pie)
-[15] Anthropic. "Commercial Terms of Service" (efectivo 17-jun-2025 según el encabezado). https://www.anthropic.com/legal/commercial-terms (consultado 2026-11-28)
-[16] Anthropic. "How long do you store my organization's data?" (actualizado 1-jul-2026), centro de privacidad. https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (consultado 2026-11-28)
-[17] INEGI. "Comunicado de prensa 57/25: ENDUTIH 2024". 2025. https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/endutih/ENDUTIH_24.pdf (consultado 2026-11-28)
+
+[10] SEP. "Plan de Estudio para la Educación Preescolar, Primaria y Secundaria 2022, 2ª edición (2025)". https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/Plan%20de%20Estudio%202025%20-WEB-.pdf (consultado 2026-11-28; 2025)
+
+[11] SEP. "Programa de Estudio para la Educación Primaria: Programa Sintético de la Fase 4". https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%204-2025.pdf (consultado 2026-11-28; 2025)
+
+[12] SEP / DOF. "Acuerdo número 10/09/23 por el que se establecen las normas generales para la evaluación del aprendizaje, acreditación, promoción, regularización y certificación...". https://educacionbasica.sep.gob.mx/wp-content/uploads/2023/09/DOF_Diario_Oficial_de_la_Federacion_ACUERDO_numero_100923.pdf (consultado 2026-11-28; 2023-09-27)
+
+[13] SEP, DGPPyEE. "Estadística educativa Chihuahua, ciclo escolar 2024-2025". https://planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/EstIndEntFed2024/08_CHIH.pdf (consultado 2026-11-28; 2025)
+
+[14] SEP, DGPPyEE. "Principales cifras del sistema educativo nacional 2024-2025". https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025_bolsillo.pdf (consultado 2026-11-28; 2025; el año de la tabla de internet es el del documento, no confirmado en su pie)
+
+[15] Anthropic. "Commercial Terms of Service". https://www.anthropic.com/legal/commercial-terms (consultado 2026-11-28; efectivo 17-jun-2025 según el encabezado)
+
+[16] Anthropic. "How long do you store my organization's data?". https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (consultado 2026-11-28; centro de privacidad, actualizado 1-jul-2026)
+
+[17] INEGI. "Comunicado de prensa 57/25: ENDUTIH 2024". https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/endutih/ENDUTIH_24.pdf (consultado 2026-11-28; 2025)
+
 [18] INEGI. "Panorama sociodemográfico de Chihuahua 2020 (versión preliminar)". https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825197810.pdf (consultado 2026-11-28)
-[19] Educación Futura (R. Alonso). "El trabajo invisible (y no remunerado) de los maestros mexicanos: planeación, evaluación y otras actividades" (cita TALIS 2013, INEE). 2017-09-25. https://www.educacionfutura.org/el-trabajo-invisible-y-no-remunerado-de-los-maestros-mexicanos-planeacion-evaluacion-y-otras-actividades/ (consultado 2026-11-28; fuente secundaria)
-[20] SEP. "Estrategia Estatal de Formación Continua Chihuahua 2023", p. 10 (cifra de escuelas multigrado de básica, ciclo 2021-2022; doc 05 cita pp. 9-10). 2023. https://formacioncontinua.sep.gob.mx/storage/recursos/ESTR_ESTAT_MAP_23/pIPT4AJypY-Estrategia%20Estatal%20Chihuahua%202023%20310823vf.pdf (V según `docs/pitch/cifras.md` fila 4)
+
+[19] Educación Futura (R. Alonso). "El trabajo invisible (y no remunerado) de los maestros mexicanos: planeación, evaluación y otras actividades". https://www.educacionfutura.org/el-trabajo-invisible-y-no-remunerado-de-los-maestros-mexicanos-planeacion-evaluacion-y-otras-actividades/ (consultado 2026-11-28; 2017-09-25; cita TALIS 2013, INEE; fuente secundaria)
+
+[20] SEP. "Estrategia Estatal de Formación Continua Chihuahua 2023". https://formacioncontinua.sep.gob.mx/storage/recursos/ESTR_ESTAT_MAP_23/pIPT4AJypY-Estrategia%20Estatal%20Chihuahua%202023%20310823vf.pdf (consultado 2026-11-28; p. 10, cifra de escuelas multigrado de básica, ciclo 2021-2022; doc 05 cita pp. 9-10; 2023) (V según `docs/pitch/cifras.md` fila 4)

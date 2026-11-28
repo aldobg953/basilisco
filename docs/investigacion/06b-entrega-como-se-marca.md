@@ -56,7 +56,7 @@ Cuidado: puede que `commitsDuringHack` solo cuente lo que ya está en `origin`. 
 
 No hay agenda publicada (V). Lo que sí se sabe: evento 12:00–21:00; sede Mediateca Municipal de Chihuahua (B); cierre de código y entrega a las 19:00 (V). Entre 19:00 y 21:00 se asume pitch y premiación, pero **no está escrito en ninguna fuente pública** (sin verificar).
 
-## Lo que sigue sin saberse
+## Pendiente
 
 - Qué condición exacta pone `delivered` en true y quién lo marca (botón del equipo, checklist completo, organizador).
 - Si el video / `demoUrl` es obligatorio o solo opcional.
