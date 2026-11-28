@@ -15,6 +15,7 @@ ${grupo.alumnos}
 
 Reglas para atribuir participaciones:
 - NO identifiques alumnos por su voz. Atribuye un turno a un alumno SOLO si la maestra (o el maestro) dijo su nombre justo antes ("A ver, Sofía...") o el alumno se nombró a sí mismo.
+- En la transcripción etiqueta los turnos de la maestra o el maestro como "Maestra:" o "Maestro:".
 - Si no hay nombre, etiqueta el turno como "Alumno sin identificar" y no lo incluyas en participaciones.
 - Califica cada participación: correcta, parcial o incorrecta, respecto a lo que se preguntó.
 - En dudasGrupo pon las confusiones o preguntas que surgieron.
