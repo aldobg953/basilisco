@@ -52,7 +52,13 @@ function Grupo({ titulo, enlaces }: { titulo?: string; enlaces: typeof PRINCIPAL
   );
 }
 
+/** El composer ocupa toda la pantalla y trae su propia barra: el cascarón se apaga por ruta, no por CSS. */
+function enComposer(ruta: string) {
+  return ruta === "/composer" || ruta.startsWith("/composer/");
+}
+
 export function Navegacion() {
+  if (enComposer(usePathname())) return null;
   return (
     <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-hueso-300 bg-hueso-50 px-3 py-4 md:flex print:hidden">
       <Link href="/" className="mb-5 px-2.5" aria-label="Sinapsis">
@@ -71,6 +77,7 @@ export function Navegacion() {
 
 /** Barra superior compacta para celular (la lateral se oculta bajo md). */
 export function NavegacionMovil() {
+  if (enComposer(usePathname())) return null;
   return (
     <nav className="flex items-center gap-1 overflow-x-auto border-b border-hueso-300 bg-white px-3 py-2 md:hidden print:hidden">
       <Link href="/" className="mr-2 shrink-0" aria-label="Sinapsis">

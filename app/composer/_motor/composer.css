@@ -64,12 +64,6 @@
 .cp-fichas::-webkit-scrollbar {
   display: none;
 }
-/* El composer ocupa toda la pantalla: se apaga el cascarón de la app (barra lateral y barra superior) en sus rutas. */
-body:has(.cp-shell) > div > aside,
-body:has(.cp-shell) > div > div > nav,
-body:has(.cp-shell) > div > div > div.sticky {
-  display: none;
-}
 /* Foto de marca (Barrancas del Cobre) desenfocada: el color vive en la imagen, no en cajas pastel. */
 .cp-fondo-foto {
   background-image: url("/composer/barrancas.jpg");
