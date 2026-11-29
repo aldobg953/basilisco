@@ -113,18 +113,17 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
   const [estado, setEstado] = useState<"reposo" | "cargando" | "error">("reposo");
   const [lento, setLento] = useState(false);
   const [error, setError] = useState("");
-  const [respuesta, setRespuesta] = useState("");
   const [borrador, setBorrador] = useState<Borrador | null>(null);
-  const [guardados, setGuardados] = useState<Borrador[]>([]);
+  // Los guardados solo se ven dentro del panel de chat (tras una interacción): leerlos al montar no causa desajuste de hidratación.
+  const [guardados, setGuardados] = useState<Borrador[]>(leerBorradores);
   const [aviso, setAviso] = useState("");
   const [abierto, setAbierto] = useState(false);
   const [verGuardados, setVerGuardados] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const finRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setGuardados(leerBorradores()), []);
   useEffect(() => {
-    if (estado !== "cargando") return setLento(false);
+    if (estado !== "cargando") return;
     const t = setTimeout(() => setLento(true), 12000);
     return () => clearTimeout(t);
   }, [estado]);
@@ -166,10 +165,10 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
     setMensajes((m) => [...m, { id: nuevoId(), rol: "maestra", texto: instruccion }]);
     setTexto("");
     setUltima(instruccion);
+    setLento(false);
     setEstado("cargando");
     setError("");
     setBorrador(null);
-    setRespuesta("");
     try {
       const r = await fetch("/api/componer", {
         method: "POST",
@@ -189,7 +188,6 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
 
   function mostrar(m: BorradorModelo, instruccion: string) {
     const b = m.bloques.length || m.tipo !== "respuesta" ? { ...m, id: nuevoId(), instruccion, creado: new Date().toISOString() } : null;
-    setRespuesta(m.respuesta);
     setBorrador(b);
     setMensajes((x) => [...x, { id: nuevoId(), rol: "si", texto: m.respuesta, borradorId: b?.id }]);
   }

@@ -9,9 +9,10 @@ export function Rutina({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Sin IntersectionObserver (navegadores muy viejos) se marca como visto en el siguiente cuadro.
     if (!("IntersectionObserver" in window)) {
-      setVisto(true);
-      return;
+      const id = requestAnimationFrame(() => setVisto(true));
+      return () => cancelAnimationFrame(id);
     }
     const obs = new IntersectionObserver(
       ([e]) => {
