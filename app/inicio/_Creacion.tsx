@@ -5,7 +5,7 @@
 // Funciona en todos los navegadores (progreso por scroll con rAF). Con "reducir movimiento" o ?unida se ve el final.
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./creacion.css";
 
 const tramo = (a: number, b: number, x: number) => {
@@ -179,16 +179,16 @@ export function HeroeCreacion() {
   );
 }
 
-/** Cierre: fondo azul con grano y la Sierra Tarahumara en puntillismo hueso subiendo desde abajo. */
-export function CierreSierra() {
+/** Cierre: fondo azul con grano y la Sierra Tarahumara en puntillismo; el pie de página vive sobre la misma imagen. */
+export function CierreSierra({ pie }: { pie?: ReactNode }) {
   return (
     <section id="cierre" className="relative overflow-hidden bg-rey-600 text-[#f4ecdc]">
-      <div className="absolute inset-x-0 bottom-0 h-[78%]">
-        <Image src="/inicio/sierra-punto.jpg" alt="" fill sizes="100vw" quality={80} className="object-cover object-bottom" />
-        <span className="absolute inset-0 bg-gradient-to-b from-rey-600 via-rey-600/40 to-transparent" />
+      <div className="absolute inset-x-0 top-[10%] bottom-0">
+        <Image src="/inicio/sierra-punto.jpg" alt="" fill sizes="100vw" quality={80} className="object-cover object-top" />
+        <span className="absolute inset-0 bg-gradient-to-b from-rey-600 via-rey-600/10 to-rey-700/60" />
       </div>
       <span aria-hidden className="cre-grano cre-grano-azul pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto flex min-h-[46rem] max-w-6xl flex-col items-center px-6 pt-28 pb-64 text-center md:px-10">
+      <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pt-28 pb-[22rem] text-center md:px-10">
         <Destello className="size-6 text-[#f4ecdc]" />
         <h2 className="mt-6 max-w-[16ch] text-[2.75rem] leading-[1.02] font-medium tracking-[-0.045em] sm:text-[4.25rem]">
           Cada alumno, un tramo más cerca de la cumbre.
@@ -202,7 +202,8 @@ export function CierreSierra() {
           </Link>
         </div>
       </div>
-      <p className="absolute right-6 bottom-5 text-[0.6875rem] text-[#f4ecdc]/80 md:right-10">Barrancas del Cobre, Sierra Tarahumara</p>
+      {pie}
+      <p className="absolute right-6 bottom-16 text-[0.6875rem] text-[#f4ecdc]/70 md:right-10">Barrancas del Cobre, Sierra Tarahumara</p>
     </section>
   );
 }

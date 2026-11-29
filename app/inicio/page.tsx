@@ -558,13 +558,13 @@ function Preguntas() {
 /* ───────── Pie ───────── */
 function Pie() {
   const col = "space-y-2.5 text-chico";
-  const enlace = "text-granito-600 transition-colors hover:text-rey-600";
+  const enlace = "text-[#f4ecdc]/75 transition-colors hover:text-white";
   return (
-    <footer className="border-t border-hueso-300 bg-hueso-50">
+    <footer className="relative text-[#f4ecdc]">
       <div className={cx(contenedor, "grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]")}>
         <div>
-          <Logo className="text-[1.5rem]" />
-          <p className="mt-3 max-w-xs text-chico text-granito-600">Un gimnasio para la mente. Hecho en Chihuahua, México.</p>
+          <Logo claro className="text-[1.5rem]" />
+          <p className="mt-3 max-w-xs text-chico text-[#f4ecdc]/75">Un gimnasio para la mente. Hecho en Chihuahua, México.</p>
         </div>
         <ul className={col}>
           <li className="font-semibold">Producto</li>
@@ -594,8 +594,8 @@ function Pie() {
           </li>
         </ul>
       </div>
-      <div className="border-t border-hueso-300">
-        <p className={cx(contenedor, "py-5 text-xs text-granito-500")}>Super Intelligence Hackathon Chihuahua 2026. Todos los datos de alumnos son ficticios.</p>
+      <div className="border-t border-[#f4ecdc]/20">
+        <p className={cx(contenedor, "py-5 text-xs text-[#f4ecdc]/65")}>Super Intelligence Hackathon Chihuahua 2026. Todos los datos de alumnos son ficticios.</p>
       </div>
     </footer>
   );
@@ -618,9 +618,8 @@ export default function Inicio() {
         <Niveles />
         <Problema />
         <Preguntas />
-        <CierreSierra />
+        <CierreSierra pie={<Pie />} />
       </main>
-      <Pie />
     </div>
   );
 }
