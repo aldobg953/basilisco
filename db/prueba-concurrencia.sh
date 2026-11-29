@@ -19,7 +19,7 @@ declare esc uuid; g uuid; doc uuid; m uuid; ej uuid; ev uuid; p1 uuid; p2 uuid; 
 begin
   insert into escuela(nombre,nivel) values ('E','primaria') returning id into esc;
   insert into grupo(escuela_id,ciclo,grado,nombre) values (esc,'2026-2027','3','B') returning id into g;
-  insert into docente(nombre) values ('Laura') returning id into doc;
+  insert into docente(nombre) values ('Carolina') returning id into doc;
   insert into persona(nombre_pila) values ('Mateo') returning id into m;
   insert into inscripcion(persona_id,grupo_id,desde) values (m,g,'2019-08-25');
   insert into consentimiento(persona_id,alcance,otorgado_en,version_aviso,comprobante,registrado_por) values (m,'trabajo_escrito','2019-08-25','v1','f',doc);

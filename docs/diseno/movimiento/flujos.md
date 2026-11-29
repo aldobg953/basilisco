@@ -16,7 +16,7 @@ Cambio de pantalla: `document.startViewTransition?.(() => setStep(n))`.
 - [Wolt · nivel](https://mobbin.com/screens/08bb18ff-6ff5-47cd-8c5d-5f1e78cf1e2a): progreso de nivel y vacío amable.
 - [WHOOP · resultados del plan](https://mobbin.com/screens/2f82e79e-543d-43c6-b74c-14248de208b0): copy de coach pegado al dato.
 
-**Flujo:** Hola, Laura → **Hoy en la escuela** → **Dónde necesita ayuda** → **Misión en casa** (CTA "Subir foto de la misión") → **La montaña de Mateo**.
+**Flujo:** Hola, Carolina → **Hoy en la escuela** → **Dónde necesita ayuda** → **Misión en casa** (CTA "Subir foto de la misión") → **La montaña de Mateo**.
 
 | Estado | Qué se ve |
 |---|---|

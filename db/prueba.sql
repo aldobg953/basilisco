@@ -48,7 +48,7 @@ begin
   ------------------------------------------------------------------ organización
   insert into escuela(nombre,nivel) values ('Primaria Ignacio Allende','primaria') returning id into esc;
   insert into grupo(escuela_id,ciclo,grado,nombre) values (esc,'2026-2027','3','B') returning id into g;
-  insert into docente(nombre) values ('Laura') returning id into doc;
+  insert into docente(nombre) values ('Carolina') returning id into doc;
   insert into grupo_docente values (g, doc);
   insert into persona(nombre_pila) values ('Mateo') returning id into mateo;
   insert into persona(nombre_pila) values ('Camila') returning id into camila;

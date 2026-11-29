@@ -3,7 +3,7 @@ import type { Alumno } from "./tipos";
 
 export const ESCUELA = "Primaria \"Ignacio Allende\" · Chihuahua, Chih.";
 export const GRUPO = "3° B";
-export const MAESTRA = "Mtra. Laura Domínguez";
+export const MAESTRA = "Mtra. Carolina Domínguez";
 export const TEMA_ACTUAL = "Fracciones: medios, cuartos y octavos";
 export const CAMPO_FORMATIVO = "Saberes y pensamiento científico";
 

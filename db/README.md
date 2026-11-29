@@ -34,7 +34,7 @@ ese rol en `DATABASE_URL`.
 `npm run db:sembrar` entra con `DATABASE_URL` (el rol de la aplicación: si la siembra pasa, los permisos
 alcanzan) y pasa por el ciclo real del esquema. Todo es ficticio y determinista. Lo que deja en **3.º B**:
 
-- **Grupo y maestra**: la escuela, el grupo y la Mtra. Laura Domínguez ligada al grupo (la ruta del grupo la
+- **Grupo y maestra**: la escuela, el grupo y la Mtra. Carolina Domínguez ligada al grupo (la ruta del grupo la
   devuelve en `docente`); los 5 alumnos de `lib/grupo.ts` con consentimiento de trabajo escrito y de audio de clase.
 - **Cuatro semanas de hojas** (6, 13, 20 y 27 de noviembre), 10 ejercicios concretos cada una (comparar, ordenar,
   sumar, representar y escribir fracciones). Las del 20 y 27 dan los mismos aciertos que `lib/demo.ts`.
