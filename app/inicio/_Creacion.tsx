@@ -1,6 +1,6 @@
 "use client";
 // Héroe de la portada: La creación de Adán en puntillismo azul sobre papel, a pantalla completa.
-// Coreografía por scroll (sticky): los dos antebrazos (capas enmascaradas de la misma imagen) se estiran
+// Coreografía por scroll (sticky): Adán y el Creador (dos recortes con fondo transparente) se acercan
 // hasta tocarse; salta la chispa con ondas y un remolino puntillista que gira.
 // Funciona en todos los navegadores (progreso por scroll con rAF). Con "reducir movimiento" o ?unida se ve el final.
 import Image from "next/image";
@@ -51,9 +51,6 @@ function Remolino() {
 // Posiciones en la lámina (2600x1210), en % del ancho y del alto
 const CONTACTO = { x: 37.9, y: 45 };
 const FONDO = "#f4ecdc";
-const IMG = "/inicio/creacion-punto.jpg";
-
-const mascara = (m: string): CSSProperties => ({ maskImage: m, WebkitMaskImage: m });
 
 export function HeroeCreacion() {
   const ref = useRef<HTMLElement>(null);
@@ -66,17 +63,26 @@ export function HeroeCreacion() {
       const id = requestAnimationFrame(() => setP(1));
       return () => cancelAnimationFrame(id);
     }
+    // Progreso con inercia: el valor mostrado persigue al del scroll, así el movimiento se siente suave.
     let raf = 0;
-    const medir = () => {
-      raf = 0;
+    let actual = 0;
+    const objetivo = () => {
       const r = el.getBoundingClientRect();
       const recorrido = r.height - window.innerHeight;
-      setP(recorrido > 0 ? Math.min(1, Math.max(0, -r.top / recorrido)) : 1);
+      return recorrido > 0 ? Math.min(1, Math.max(0, -r.top / recorrido)) : 1;
+    };
+    const medir = () => {
+      const meta = objetivo();
+      actual += (meta - actual) * 0.09;
+      if (Math.abs(meta - actual) < 0.0005) actual = meta;
+      setP(actual);
+      raf = actual === meta ? 0 : requestAnimationFrame(medir);
     };
     const pedir = () => {
       if (!raf) raf = requestAnimationFrame(medir);
     };
-    medir();
+    actual = objetivo();
+    setP(actual);
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
     return () => {
@@ -86,18 +92,21 @@ export function HeroeCreacion() {
     };
   }, []);
 
-  const junta = tramo(0, 0.62, p); // los brazos se estiran hasta tocarse
-  const chispa = tramo(0.58, 0.74, p); // destello, ondas y remolino
+  const junta = tramo(0, 0.6, p); // las figuras se acercan hasta tocarse
+  const chispa = tramo(0.56, 0.72, p); // destello, ondas y remolino
   const lejos = 1 - junta;
-  const camara = 1.06 + junta * 0.1 - tramo(0.74, 1, p) * 0.12; // la cámara se acerca y luego respira
+  const camara = 1 + junta * 0.14 - tramo(0.75, 1, p) * 0.08; // se acerca al contacto y luego respira
 
-  const capa = "absolute inset-0 will-change-transform";
-  const imagen = <Image src={IMG} alt="" fill priority sizes="(min-width: 1400px) 2600px, 180vw" quality={85} className="object-cover" />;
+  const figura = (src: string, estilo: CSSProperties) => (
+    <div className="absolute inset-0 will-change-transform" style={estilo}>
+      <Image src={src} alt="" fill priority unoptimized className="object-cover [image-rendering:pixelated]" />
+    </div>
+  );
 
   return (
     <section ref={ref} className="cre relative h-[300vh]" aria-label="Prende la chispa en cada alumno" style={{ background: FONDO }}>
       <div className="sticky top-0 h-screen overflow-hidden">
-        {/* Escenario: la lámina cubre toda la pantalla, centrada en el punto de contacto */}
+        {/* Escenario: el fresco cubre toda la pantalla; Adán y el Creador son dos recortes sobre el papel */}
         <div
           className="absolute top-1/2 left-1/2 aspect-[2600/1210]"
           style={{
@@ -106,30 +115,14 @@ export function HeroeCreacion() {
             transformOrigin: `${CONTACTO.x}% ${CONTACTO.y}%`,
           }}
         >
-          {/* Fresco sin los antebrazos */}
-          <div className={capa} style={mascara(`radial-gradient(12% 7% at ${CONTACTO.x}% ${CONTACTO.y}%, transparent 60%, black 100%)`)}>
-            {imagen}
-          </div>
-          {/* Brazo de Adán: se estira desde la izquierda */}
-          <div
-            className={capa}
-            style={{
-              ...mascara("radial-gradient(9% 6.5% at 31% 46%, black 60%, transparent 100%)"),
-              transform: `translate(${-lejos * 2}%, ${lejos * 0.5}%)`,
-            }}
-          >
-            {imagen}
-          </div>
-          {/* Brazo del Creador: baja desde la derecha */}
-          <div
-            className={capa}
-            style={{
-              ...mascara("radial-gradient(8% 6% at 44.5% 45%, black 60%, transparent 100%)"),
-              transform: `translate(${lejos * 2}%, ${-lejos * 0.9}%)`,
-            }}
-          >
-            {imagen}
-          </div>
+          {figura("/inicio/creacion-adan.png", {
+            transform: `translate(${-lejos * 9}%, ${lejos * 3}%) rotate(${-lejos * 4}deg)`,
+            transformOrigin: "12% 75%",
+          })}
+          {figura("/inicio/creacion-dios.png", {
+            transform: `translate(${lejos * 9}%, ${-lejos * 4}%) rotate(${lejos * 3}deg)`,
+            transformOrigin: "80% 45%",
+          })}
 
           {/* Remolino puntillista alrededor del contacto */}
           <div
