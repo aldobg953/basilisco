@@ -2,7 +2,7 @@
 // Práctica guiada de primaria: el motor del composer (Shell + Conversacion) con un guion de chips.
 // No hay campo de texto ni red: la conversación la arma el guion en el navegador.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Icono } from "@/components/ui";
+import { Icono, Logo } from "@/components/ui";
 import "@/app/composer/_motor/composer.css";
 import "../primaria.css";
 import { Shell } from "@/app/composer/_motor/Shell";
@@ -15,13 +15,8 @@ type Alumno = { id: string; nombre: string; intereses: string[] };
 const aTurno = (rol: Turno["rol"], bloques: Bloque[]): Turno => ({ id: nuevoId(), rol, bloques });
 const txt = (texto: string): Bloque => ({ tipo: "texto", texto });
 
-function Logo() {
-  return (
-    <span className="text-[20px] tracking-[-0.03em] text-[#2340c8]" aria-label="Sinapsis">
-      <span className="font-extrabold">SI</span>
-      <span className="font-normal">napsis</span>
-    </span>
-  );
+function LogoComposer() {
+  return <Logo className="text-[20px]" />;
 }
 
 function Tarjeta({ icono, etiqueta, blanca, children }: { icono: string; etiqueta: string; blanca?: boolean; children: ReactNode }) {
@@ -132,7 +127,7 @@ export function Guia({ alumno, tipo, grado }: { alumno: Alumno; tipo: string; gr
 
   return (
     <Shell
-      marca={<Logo />}
+      marca={<LogoComposer />}
       menu={[
         { href: `/composer/primaria/${alumno.id}`, etiqueta: "Mi práctica", icono: "fitness_center", activo: true },
         { href: "/composer/primaria", etiqueta: "Elegir otro nombre", icono: "person_search", activo: false },

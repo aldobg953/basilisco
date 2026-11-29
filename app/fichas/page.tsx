@@ -3,7 +3,7 @@
 // Cara 1: la escribe el alumno. Cara 2: la escribe la maestra. Solo papel: nunca compara a un alumno con otro.
 import { EncabezadoPagina } from "@/components/ui/EncabezadoPagina";
 import { useEffect, useState, type ReactNode } from "react";
-import { Boton, Icono, TabsPill, cx } from "@/components/ui";
+import { Boton, Icono, Logo, TabsPill, cx } from "@/components/ui";
 import { alCambiar, getRevisiones, getSesiones } from "@/lib/almacen";
 import { ALUMNOS, ESCUELA, GRUPO, MAESTRA, TEMA_ACTUAL } from "@/lib/grupo";
 import { erroresQueSeVan, type EstadoError } from "@/app/_lib/progreso";
@@ -137,12 +137,7 @@ function CurvasSierra({ className }: { className?: string }) {
   );
 }
 
-const Logo = () => (
-  <span className="text-[1.25rem] leading-none tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
-    <span className="font-extrabold">SI</span>
-    <span className="font-light">napsis</span>
-  </span>
-);
+const LogoFicha = () => <Logo className="text-[1.25rem]" />;
 
 // Encabezado común de todas las hojas: logo, título grande en peso ligero y datos de la escuela en gris.
 function Encabezado({ antetitulo, titulo, derecha }: { antetitulo?: string; titulo: string; derecha: string }) {
@@ -154,7 +149,7 @@ function Encabezado({ antetitulo, titulo, derecha }: { antetitulo?: string; titu
           <h1 className="text-[2.25rem] font-light leading-[1.05] tracking-[-0.03em]">{titulo}</h1>
         </div>
         <div className="flex flex-col items-end gap-1.5 text-right text-xs leading-[1.1rem] text-granito-600">
-          <Logo />
+          <LogoFicha />
           <div>
             <p>{ESCUELA}</p>
             <p>Grupo {GRUPO}</p>

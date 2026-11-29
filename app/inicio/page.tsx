@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Boton, CUADRANTES, GlifoCuadrante, Icono, cx } from "@/components/ui";
+import { Boton, CUADRANTES, GlifoCuadrante, Icono, Logo, cx } from "@/components/ui";
 import type { Cuadrante } from "@/lib/tipos";
 import { Rutina } from "./_Rutina";
 import { CierreSierra, HeroeCreacion } from "./_Creacion";
@@ -13,15 +13,6 @@ export const metadata: Metadata = {
     "El maestro graba la clase y fotografía las hojas; Sinapsis le dice quién entiende y quién solo lo parece. Hecho en Chihuahua.",
 };
 
-/** Logo propio de la portada: el de Marca.tsx pone aria-label en un span sin rol. */
-function Logo({ className = "" }: { className?: string }) {
-  return (
-    <span className={cx("tracking-[-0.03em] text-rey-600", className)}>
-      <span className="font-extrabold">SI</span>
-      <span className="font-normal">napsis</span>
-    </span>
-  );
-}
 
 const REPO = "https://github.com/aldobg953/basilisco";
 const contenedor = "mx-auto w-full max-w-6xl px-6 md:px-10";

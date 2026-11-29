@@ -3,7 +3,7 @@
 // Contrato en app/_lib/compositor.ts; la ruta es POST /api/componer. Sin conexión ofrece un ejemplo con lo que ya hay en el panel.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { Boton, Cargando, Icono, SkeletonTexto } from "@/components/ui";
+import { Boton, Cargando, Icono, Simbolo, SkeletonTexto } from "@/components/ui";
 import { ALUMNOS, ESCUELA, GRUPO, GRUPO_UNI, nombreDe, nombreDeUni } from "@/lib/grupo";
 import type { Analisis, RevisionPapel, SesionClase } from "@/lib/tipos";
 import {
@@ -322,7 +322,7 @@ export function Compositor({ grupoId, sesiones, revisiones, analisis, alumnoId, 
             >
               <header className="flex h-14 shrink-0 items-center justify-between border-b border-hueso-300 px-5">
                 <p className="flex items-center gap-2 text-[0.9375rem] font-medium text-rey-950">
-                  <span className="grid size-7 place-items-center rounded-full bg-rey-600 text-[0.6875rem] font-bold text-white">SI</span>
+                  <span className="grid size-7 place-items-center rounded-full bg-rey-600 text-white"><Simbolo className="size-[18px]" /></span>
                   Sinapsis
                 </p>
                 <div className="flex items-center gap-1">

@@ -3,6 +3,7 @@
 // Progreso contra su propio punto de partida. Sin ranking ni promedio del grupo.
 import { Icono } from "@/components/ui/Icono";
 import { Boton } from "@/components/ui/Boton";
+import { Logo } from "@/components/ui/Logo";
 import type { ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -87,17 +88,8 @@ function hechosDe(id: string, sesiones: SesionClase[], revisiones: RevisionPapel
   return hechos.slice(0, 5);
 }
 
-function Logo() {
-  return (
-    <span className="text-[1.375rem] leading-none tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
-      <span className="font-extrabold" aria-hidden>
-        SI
-      </span>
-      <span className="font-light" aria-hidden>
-        napsis
-      </span>
-    </span>
-  );
+function LogoExpediente() {
+  return <Logo className="text-[1.375rem]" />;
 }
 
 function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
@@ -198,7 +190,7 @@ function ExpedienteAlumno() {
       <article className="mx-auto flex min-h-[11in] max-w-[8.5in] flex-col gap-8 rounded-[4px] bg-white px-14 py-12 text-[13px] leading-relaxed text-rey-950 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_rgb(0_0_0/0.04)] print:min-h-0 print:max-w-none print:gap-6 print:rounded-none print:p-0 print:shadow-none">
         <header className="flex items-start justify-between gap-6">
           <div>
-            <Logo />
+            <LogoExpediente />
             <p className="mt-6 text-[0.8125rem] text-granito-500">{ESCUELA.replace(" · ", ", ")}</p>
             <h1 className="mt-1 text-[2rem] leading-tight font-light tracking-[-0.035em]">Expediente de progreso</h1>
           </div>
@@ -335,10 +327,7 @@ function ExpedienteAlumno() {
             <p className="max-w-[34rem]">
               Generado con Sinapsis.
             </p>
-            <span className="shrink-0 text-[0.8125rem] tracking-[-0.03em] text-rey-600" aria-hidden>
-              <span className="font-extrabold">SI</span>
-              <span className="font-light">napsis</span>
-            </span>
+            <Logo className="shrink-0 text-[0.8125rem]" />
           </div>
         </footer>
       </article>

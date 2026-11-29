@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icono } from "@/components/ui/Icono";
+import { Logo } from "@/components/ui/Logo";
 
 const CHAT = [
   { href: "/composer/universidad/paola", nombre: "Chat universidad", icono: "forum" },
@@ -54,9 +55,8 @@ function Grupo({ titulo, enlaces }: { titulo?: string; enlaces: typeof PRINCIPAL
 export function Navegacion() {
   return (
     <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-hueso-300 bg-hueso-50 px-3 py-4 md:flex print:hidden">
-      <Link href="/" className="mb-5 px-2.5 text-[1.375rem] tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
-        <span className="font-extrabold">SI</span>
-        <span className="font-light">napsis</span>
+      <Link href="/" className="mb-5 px-2.5" aria-label="Sinapsis">
+        <Logo className="text-[1.375rem]" />
       </Link>
       <Grupo titulo="Sinapsis para el alumno" enlaces={CHAT} />
       <Grupo titulo="Maestra" enlaces={PRINCIPAL} />
@@ -73,9 +73,8 @@ export function Navegacion() {
 export function NavegacionMovil() {
   return (
     <nav className="flex items-center gap-1 overflow-x-auto border-b border-hueso-300 bg-white px-3 py-2 md:hidden print:hidden">
-      <Link href="/" className="mr-2 text-lg tracking-[-0.03em] text-rey-600" aria-label="Sinapsis">
-        <span className="font-extrabold">SI</span>
-        <span className="font-light">napsis</span>
+      <Link href="/" className="mr-2 shrink-0" aria-label="Sinapsis">
+        <Logo className="text-lg" />
       </Link>
       {[...CHAT, ...PRINCIPAL, ...ALUMNO].map((e) => (
         <Link key={e.href} href={e.href} className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-sm text-granito-600 hover:bg-hueso-200">

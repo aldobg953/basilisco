@@ -1,17 +1,6 @@
 // Piezas de marca locales (las vistas del alumno no dependen de components/ui, que sigue en construcción).
 
-export function Logo({ className = "", claro = false }: { className?: string; claro?: boolean }) {
-  return (
-    <span className={`tracking-[-0.03em] ${claro ? "text-[#ffffff]" : "text-[#2340c8]"} ${className}`} aria-label="Sinapsis">
-      <span className="font-extrabold" aria-hidden>
-        SI
-      </span>
-      <span className="font-light" aria-hidden>
-        napsis
-      </span>
-    </span>
-  );
-}
+export { Logo } from "@/components/ui/Logo";
 
 /** La chispa de la marca: estrella de 4 puntas verde lago. Decorativa salvo que lleve título. */
 export function Chispa({ tamano = 16, className = "", titulo }: { tamano?: number; className?: string; titulo?: string }) {

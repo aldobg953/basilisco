@@ -2,6 +2,7 @@
 // Composer universitario: une el motor (conversaciones, stream, marco) con los datos del alumno y el registro de componentes.
 // Vive en el layout, así la conversación sigue viva al pasar de un menú a otro.
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
@@ -61,15 +62,10 @@ const ICONOS: Record<string, string> = {
 };
 
 // Vuelve al panel: el composer ocupa la pantalla y el menú global no se ve aquí.
-function Logo() {
+function LogoComposer() {
   return (
-    <Link
-      href="/"
-      className="text-[20px] tracking-[-0.03em] text-[#2340c8]"
-      aria-label="Sinapsis, ir al panel"
-    >
-      <span className="font-extrabold">SI</span>
-      <span className="font-normal">napsis</span>
+    <Link href="/" aria-label="Sinapsis, ir al panel">
+      <Logo className="text-[20px]" />
     </Link>
   );
 }
@@ -286,7 +282,7 @@ export function Proveedor({
   return (
     <Contexto.Provider value={ctx}>
       <Shell
-        marca={<Logo />}
+        marca={<LogoComposer />}
         titulo={tituloMovil}
         menu={menu}
         conversaciones={motor.conversaciones.map((c) => ({

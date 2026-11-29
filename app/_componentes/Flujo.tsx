@@ -3,6 +3,7 @@
 // La maestra ve de un vistazo dónde va y qué sigue; el paso siguiente es el único con botón azul.
 import Link from "next/link";
 import { Icono } from "@/components/ui/Icono";
+import { Simbolo } from "@/components/ui/Logo";
 
 export type Paso = {
   id: string;
@@ -109,7 +110,7 @@ export function VistaFamilia({
   return (
     <div className="rounded-[2rem] bg-[#e9e4dc] p-3 ring-1 ring-black/[0.06]">
       <div className="flex items-center gap-2 rounded-t-[1.5rem] bg-white/70 px-4 py-2.5">
-        <span className="grid size-8 place-items-center rounded-full bg-rey-600 text-[0.75rem] font-bold text-white">SI</span>
+        <span className="grid size-8 place-items-center rounded-full bg-rey-600 text-white"><Simbolo className="size-5" /></span>
         <div className="leading-tight">
           <p className="text-chico font-medium text-rey-950">{maestra}</p>
           <p className="text-[0.6875rem] text-granito-500">Familia de {nombre}</p>
