@@ -457,7 +457,7 @@ function Niveles() {
             <div className="p-6">
               <h3 className="text-[1.25rem] font-semibold tracking-[-0.02em]">Primaria</h3>
               <p className="mt-2 text-chico text-granito-600">Un grupo de 3° con fracciones: panel del maestro, misiones por alumno y hojas para imprimir.</p>
-              <Boton href="/" variante="fantasma" tamano="chico" className="-ml-3 mt-4">
+              <Boton href="/panel" variante="fantasma" tamano="chico" className="-ml-3 mt-4">
                 Ver el panel
               </Boton>
             </div>
@@ -578,7 +578,7 @@ function Pie() {
         </ul>
         <ul className={col}>
           <li className="font-semibold">Demo</li>
-          <li><Link href="/" className={enlace}>Panel del maestro</Link></li>
+          <li><Link href="/panel" className={enlace}>Panel del maestro</Link></li>
           <li><Link href="/clase" className={enlace}>Escuchar la clase</Link></li>
           <li><Link href="/revision" className={enlace}>Revisar hojas</Link></li>
           <li><Link href="/universidad" className={enlace}>Universidad</Link></li>

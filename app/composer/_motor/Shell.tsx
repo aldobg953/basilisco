@@ -50,7 +50,7 @@ export function Shell({
 
   const barra = (
     <nav aria-label="Menú" className="flex h-full flex-col px-3 py-4">
-      <Link href="/" className="mb-5 px-2.5" aria-label="Sinapsis, ir al panel">
+      <Link href="/panel" className="mb-5 px-2.5" aria-label="Sinapsis, ir al panel">
         <Logo className="text-[1.375rem]" />
       </Link>
       <button

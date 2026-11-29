@@ -154,7 +154,7 @@ function ExpedienteAlumno() {
         <p className="text-chico text-granito-600">
           «{id}» no está en el grupo {GRUPO}.
         </p>
-        <Boton variante="secundario" href="/" icono={<Icono nombre="arrow_back" />}>
+        <Boton variante="secundario" href="/panel" icono={<Icono nombre="arrow_back" />}>
           Volver al panel
         </Boton>
       </div>

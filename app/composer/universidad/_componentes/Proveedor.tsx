@@ -64,7 +64,7 @@ const ICONOS: Record<string, string> = {
 // Vuelve al panel: el composer ocupa la pantalla y el menú global no se ve aquí.
 function LogoComposer() {
   return (
-    <Link href="/" aria-label="Sinapsis, ir al panel">
+    <Link href="/panel" aria-label="Sinapsis, ir al panel">
       <Logo className="text-[20px]" />
     </Link>
   );

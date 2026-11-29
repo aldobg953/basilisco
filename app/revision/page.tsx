@@ -345,7 +345,7 @@ export default function Revision() {
                   <Icono nombre="check" />
                   Guardado en el panel
                 </p>
-                <Boton variante="secundario" href="/">Ver el panel</Boton>
+                <Boton variante="secundario" href="/panel">Ver el panel</Boton>
               </>
             ) : sinNombre > 0 ? (
               <p className="inline-flex h-10 items-center gap-2 text-chico text-ambar-800">

@@ -265,7 +265,7 @@ function ResultadoClase({ resultado, onOtra }: { resultado: Resultado; onOtra: (
           {resultado.resumen}
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
-          <Boton href="/" variante="secundario" tamano="chico">
+          <Boton href="/panel" variante="secundario" tamano="chico">
             Ver en el panel
           </Boton>
           <Boton variante="fantasma" tamano="chico" icono={<Icono nombre="mic" />} onClick={onOtra}>

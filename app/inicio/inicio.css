@@ -209,12 +209,7 @@ html:has(.ini) {
 }
 
 /* Pantalla completa: el cascarón de la app (barra lateral y contenedor) se aparta solo en esta ruta. */
-body:has(.ini) > div > aside,
-body:has(.ini) > div > div.w-60,
-body:has(.ini) > div > div > nav {
-  display: none;
-}
-body:has(.ini) > div > div > main {
+body:has(.ini:not([style*="none"])) > div > div > main {
   max-width: none;
   padding: 0;
 }

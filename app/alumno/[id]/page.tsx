@@ -74,7 +74,7 @@ function Ficha() {
       <Tarjeta as="section" relleno="amplio">
         <h1 className="text-2xl font-light tracking-[-0.03em]">No encontramos a este alumno</h1>
         <p className="mt-2 text-sm text-granito-600">Revisa el enlace o vuelve al panel del grupo {GRUPO}.</p>
-        <Boton href="/" variante="secundario" tamano="chico" className="mt-5" icono={<Icono nombre="arrow_back" />}>
+        <Boton href="/panel" variante="secundario" tamano="chico" className="mt-5" icono={<Icono nombre="arrow_back" />}>
           Panel
         </Boton>
       </Tarjeta>
@@ -98,7 +98,7 @@ function Ficha() {
   return (
     <div className="space-y-8">
       <Link
-        href="/"
+        href="/panel"
         className="inline-flex items-center gap-1 text-sm text-granito-500 transition-colors hover:text-rey-950"
       >
         <Icono nombre="arrow_back" tamano={18} />

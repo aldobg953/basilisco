@@ -18,10 +18,10 @@ const IMAGEN = [
 ];
 
 const PASOS: { titulo: string; dice: string; ruta: string; clic: string }[] = [
-  { titulo: "Panel", dice: "Quién entiende y quién solo lo parece, cruzando voz y papel.", ruta: "/", clic: "Muestra los cuatro cuadrantes." },
+  { titulo: "Panel", dice: "Quién entiende y quién solo lo parece, cruzando voz y papel.", ruta: "/panel", clic: "Muestra los cuatro cuadrantes." },
   { titulo: "Clase", dice: "La maestra da clase; el audio se procesa y se descarta.", ruta: "/clase", clic: "\"Usar una clase de ejemplo\"." },
   { titulo: "Revisión de hojas", dice: "El modelo lee las hojas y propone el tipo de error.", ruta: "/revision", clic: "\"Usar hojas de ejemplo\" → \"Confirmar y guardar\"." },
-  { titulo: "Panel: para mañana y papeleo", dice: "Qué explicar mañana, una misión por alumno y el papeleo.", ruta: "/", clic: "Para mañana → Misiones → \"Imprimir misiones\" → descargar el Word." },
+  { titulo: "Panel: para mañana y papeleo", dice: "Qué explicar mañana, una misión por alumno y el papeleo.", ruta: "/panel", clic: "Para mañana → Misiones → \"Imprimir misiones\" → descargar el Word." },
   { titulo: "Fichas en papel", dice: "Hojas para el alumno: primero escribe por qué se equivocó.", ruta: "/fichas", clic: "Recorre los 5 tipos de hoja." },
   { titulo: "Ficha de Mateo", dice: "Su marca, sus errores y su plan.", ruta: "/alumno/mateo", clic: "Baja hasta el plan → \"Expediente para firmar\"." },
   { titulo: "Grupo y Dirección", dice: "El grupo y, para el CTE, datos agregados.", ruta: "/grupo", clic: "\"Ver como Dirección / CTE\"." },

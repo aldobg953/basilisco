@@ -16,7 +16,7 @@ export default function Familias() {
       <div className="mv-telefono">
         <header className="mv-trama-clara relative bg-[#2340c8] px-5 pb-12 pt-5 text-[#ffffff]">
           <div className="flex items-center justify-between">
-            <Link href="/" className="mv-enlace rounded-full text-[22px]" aria-label="Sinapsis, ir al panel de la maestra">
+            <Link href="/panel" className="mv-enlace rounded-full text-[22px]" aria-label="Sinapsis, ir al panel de la maestra">
               <Logo claro />
             </Link>
             <span className="rounded-full border border-[#ffffff]/40 px-3 py-1 text-xs font-semibold">{GRUPO}</span>

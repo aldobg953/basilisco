@@ -21,10 +21,11 @@ const NOMBRES: Record<string, string> = {
 
 function migas(ruta: string): { href: string; nombre: string }[] {
   const partes = ruta.split("/").filter(Boolean);
-  const out = [{ href: "/", nombre: "Panel" }];
+  const out = [{ href: "/panel", nombre: "Panel" }];
   let href = "";
   partes.forEach((p, i) => {
     href += `/${p}`;
+    if (p === "panel") return;
     if (p === "alumno") return; // /alumno/<id> se muestra como el nombre del alumno
     const anterior = partes[i - 1];
     const nombre =
@@ -38,7 +39,7 @@ function migas(ruta: string): { href: string; nombre: string }[] {
 
 export function BarraSuperior() {
   const ruta = usePathname();
-  if (ruta.startsWith("/papas") || ruta.startsWith("/rutina") || ruta.startsWith("/inicio") || ruta.startsWith("/composer")) return null;
+  if (ruta === "/" || ruta.startsWith("/papas") || ruta.startsWith("/rutina") || ruta.startsWith("/inicio") || ruta.startsWith("/composer")) return null;
   const uni = ruta.startsWith("/universidad");
   const lista = migas(ruta);
   const grupo = uni ? `${GRUPO_UNI.materia}, ${GRUPO_UNI.grupo}` : `${GRUPO}, primaria`;

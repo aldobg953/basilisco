@@ -165,7 +165,7 @@ export function HeroeCreacion() {
             Graba tu clase y tómale foto a las hojas. Sinapsis te dice quién necesita un empujón.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/" className="boton-plastico inline-flex h-11 items-center rounded-full px-5 text-[0.9375rem] font-medium">
+            <Link href="/panel" className="boton-plastico inline-flex h-11 items-center rounded-full px-5 text-[0.9375rem] font-medium">
               Entrar al panel
             </Link>
             <Link href="/demo" className="inline-flex h-11 items-center rounded-full bg-[#fbf8f1] px-5 text-[0.9375rem] font-medium text-rey-700 ring-1 ring-rey-600/30 transition-colors hover:bg-white">
@@ -194,7 +194,7 @@ export function CierreSierra() {
           Cada alumno, un tramo más cerca de la cumbre.
         </h2>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="inline-flex h-12 items-center rounded-full bg-[#f4ecdc] px-6 text-[1rem] font-medium text-rey-700 transition-colors hover:bg-white">
+          <Link href="/panel" className="inline-flex h-12 items-center rounded-full bg-[#f4ecdc] px-6 text-[1rem] font-medium text-rey-700 transition-colors hover:bg-white">
             Entrar al panel
           </Link>
           <Link href="/demo" className="inline-flex h-12 items-center rounded-full px-6 text-[1rem] font-medium text-[#f4ecdc] ring-1 ring-[#f4ecdc]/50 transition-colors hover:bg-white/10">

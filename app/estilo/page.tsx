@@ -241,7 +241,7 @@ export default function Estilo() {
               <Boton tamano="chico" variante="secundario" disabled>
                 Deshabilitado
               </Boton>
-              <Boton tamano="chico" variante="fantasma" href="/">
+              <Boton tamano="chico" variante="fantasma" href="/panel">
                 Enlace al panel
               </Boton>
             </div>

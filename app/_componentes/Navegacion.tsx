@@ -10,7 +10,7 @@ const CHAT = [
   { href: "/composer/primaria/sofia", nombre: "Chat primaria", icono: "chat" },
 ];
 const PRINCIPAL = [
-  { href: "/", nombre: "Panel", icono: "home" },
+  { href: "/panel", nombre: "Panel", icono: "home" },
   { href: "/clase", nombre: "Clase", icono: "mic" },
   { href: "/revision", nombre: "Revisión", icono: "document_scanner" },
   { href: "/grupo", nombre: "Grupo", icono: "group" },
@@ -22,7 +22,7 @@ const ALUMNO = [
   { href: "/universidad", nombre: "Universidad", icono: "school" },
 ];
 
-const OTROS = [{ href: "/inicio", nombre: "Inicio", icono: "landscape" }];
+const OTROS = [{ href: "/", nombre: "Inicio", icono: "landscape" }];
 
 function Enlace({ href, nombre, icono }: { href: string; nombre: string; icono: string }) {
   const ruta = usePathname();
@@ -54,14 +54,14 @@ function Grupo({ titulo, enlaces }: { titulo?: string; enlaces: typeof PRINCIPAL
 
 /** El composer ocupa toda la pantalla y trae su propia barra: el cascarón se apaga por ruta, no por CSS. */
 function enComposer(ruta: string) {
-  return ruta === "/composer" || ruta.startsWith("/composer/");
+  return ruta === "/" || ruta.startsWith("/inicio") || ruta === "/composer" || ruta.startsWith("/composer/");
 }
 
 export function Navegacion() {
   if (enComposer(usePathname())) return null;
   return (
     <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-hueso-300 bg-hueso-50 px-3 py-4 md:flex print:hidden">
-      <Link href="/" className="mb-5 px-2.5" aria-label="Sinapsis">
+      <Link href="/panel" className="mb-5 px-2.5" aria-label="Sinapsis">
         <Logo className="text-[1.375rem]" />
       </Link>
       <Grupo titulo="Sinapsis para el alumno" enlaces={CHAT} />
@@ -80,7 +80,7 @@ export function NavegacionMovil() {
   if (enComposer(usePathname())) return null;
   return (
     <nav className="flex items-center gap-1 overflow-x-auto border-b border-hueso-300 bg-white px-3 py-2 md:hidden print:hidden">
-      <Link href="/" className="mr-2 shrink-0" aria-label="Sinapsis">
+      <Link href="/panel" className="mr-2 shrink-0" aria-label="Sinapsis">
         <Logo className="text-lg" />
       </Link>
       {[...CHAT, ...PRINCIPAL, ...ALUMNO].map((e) => (
