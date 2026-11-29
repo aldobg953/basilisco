@@ -29,7 +29,7 @@ export function componenteTareas(c: Contexto): ResultadoHerramienta {
             (t) =>
               `- ${CLASE_TEXTO[t.clase]} "${t.titulo}" (aplicacionId ${t.aplicacionId}, ${t.devuelta ? "devuelta" : "pendiente"})` +
               (t.problemas.length ? `\n${t.problemas.map((p) => `  · itemId ${p.itemId}: ${leerEnunciado(p.enunciado).texto}`).join("\n")}` : "") +
-              (t.clase === "defensa" ? " · la defensa oral aún no tiene ruta: es pendiente visible, no la simules" : ""),
+              (t.clase === "defensa" ? " · defensa oral pendiente: dile que todavía no se puede grabar aquí y que la agenda su profesor; no la simules" : ""),
           )
           .join("\n")
       : "Hoy no hay tareas asignadas.",
