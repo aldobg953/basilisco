@@ -121,6 +121,7 @@ export function Shell({
         )}
       </div>
       {pie && <div className="border-t border-[#e6e6e9] px-4 py-3">{pie}</div>}
+      <p className="px-4 pt-1 pb-3 text-[12px] text-[#8a93a3]">Datos ficticios para el demo</p>
     </nav>
   );
 
