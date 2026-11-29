@@ -251,6 +251,11 @@ function Contenido({ alumno, datos, estadoDebug }: { alumno: Alumno; datos: Dato
         </p>
       </section>
 
+      <Link href={`/composer/primaria/${alumno.id}`} className="mv-enlace flex items-center justify-center gap-2 rounded py-2 text-[15px] font-medium text-[#2340c8] hover:underline">
+        <Icono nombre="fitness_center" tamano={20} />
+        Entrenar con Sinapsis
+      </Link>
+
       {celebrando && reporte && (
         <Celebracion
           nombre={alumno.nombre}
