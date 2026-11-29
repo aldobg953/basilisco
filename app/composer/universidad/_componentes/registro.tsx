@@ -266,7 +266,7 @@ export function Materia({
         <div className="relative flex items-end justify-between gap-3">
           <div>
             <p className="text-[13px] text-[#dde3fb]">
-              Grupo {materia.grupo} · {materia.profesor}
+              Grupo {materia.grupo} · {materia.profesor.replace(/\s*\(ficticio\)/i, "")}
             </p>
             <h3 className="mt-1 text-[24px] font-medium tracking-[-0.02em]">
               {materia.nombre}

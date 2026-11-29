@@ -113,7 +113,7 @@ export function Inicio() {
             <span className="font-semibold">Práctica de hoy</span>
             <span className="text-[#dde3fb]">
               {errores
-                ? `${errores} errores en entrenamiento`
+                ? `${errores} ${errores === 1 ? "error" : "errores"} en entrenamiento`
                 : "Con tus propios errores"}
             </span>
             <Icono nombre="arrow_forward" tamano={16} />

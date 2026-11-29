@@ -69,9 +69,19 @@ export function VistaMenu({ vista }: { vista: Vista }) {
               />
               Práctica libre
             </h3>
-            <span className="text-[13px] tabular-nums text-[#4d586b]">
-              {errores.length} {errores.length === 1 ? "tema" : "temas"}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-[13px] tabular-nums text-[#4d586b]">
+                {errores.length} {errores.length === 1 ? "tema" : "temas"}
+              </span>
+              <BotonPreguntar
+                recurso={{
+                  tipo: "ejercicio",
+                  id: "practica",
+                  titulo: "Práctica libre",
+                }}
+                acciones={acciones}
+              />
+            </div>
           </div>
           <ul className="p-1.5">
             {errores.length === 0 && (
