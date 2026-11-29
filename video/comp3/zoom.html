@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sinapsis · del estado al alumno</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rey-50:#eef1fd;--rey-100:#dde3fb;--rey-200:#bcc7f5;--rey-300:#8e9fec;--rey-600:#2340c8;--rey-900:#172661;--rey-950:#0e1740;
+  --granito-400:#8792a4;--granito-600:#4d586b;--lago-100:#c6efe6;--lago-400:#25bda2;--lago-700:#0b6b5c;--hueso-50:#fbf8f1;--hueso-300:#dccca9;--ambar-100:#f8dcb0;--ambar-700:#8a4706;--rojo:#c43d3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"Inter",sans-serif;color:var(--rey-950);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+#escenario{position:absolute;inset:0;perspective:2400px;overflow:hidden}
+#inclina{position:absolute;inset:0}
+#raiz{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.nivel{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;overflow:visible}
+.portal{position:absolute;width:480px;height:270px;border-radius:12px;overflow:hidden;
+  box-shadow:0 0 0 1px #e3dfd6,0 1px 2px rgba(14,23,64,.06),0 14px 30px -10px rgba(14,23,64,.22)}
+
+.h1{font-weight:400;letter-spacing:-.05em;line-height:1.02}
+.az{color:var(--rey-600)}
+.lbl{font-size:22px;font-weight:500;color:var(--granito-600)}
+.src{font-size:16px;color:var(--granito-400)}
+.card{position:absolute;background:#fff;border:1px solid #e6e3dc;border-radius:14px;box-shadow:0 1px 2px rgba(14,23,64,.05),0 20px 40px -20px rgba(14,23,64,.2)}
+.fila{display:grid;grid-template-columns:1fr 150px 130px;align-items:center;height:62px;border-top:1px solid #efece6;font-size:22px}
+.punto{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px}
+.grupo{position:absolute;width:480px;height:270px;border-radius:12px;background:#fff;border:1px solid #e3dfd6;padding:26px 28px;box-shadow:0 14px 30px -10px rgba(14,23,64,.15)}
+.grupo b{font-size:34px;font-weight:600;letter-spacing:-.03em}
+.barra4{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:999px;font-size:24px;font-weight:500;background:#fff;border:1px solid #e6e3dc}
+.mano{font-family:"Caveat",cursive;color:#1c2a7a;position:absolute;white-space:nowrap}
+.sel{position:absolute;left:0;top:0;pointer-events:none;z-index:60}
+.sel .marco{position:absolute;inset:0;border:2.5px solid var(--rey-600);border-radius:12px}
+.sel .h{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2.6px solid var(--rey-600)}
+#grano{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:100;pointer-events:none;opacity:.06;mix-blend-mode:multiply}
+#vineta{position:absolute;inset:0;z-index:99;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(14,23,64,.10) 100%)}
+.sobre{position:absolute;z-index:80;left:0;right:0;text-align:center}
+</style>
+</head>
+<body>
+<div id="escenario" style="perspective:none"><div id="inclina"><div id="raiz">
+
+<!-- N0 · ESTADO -->
+<div class="nivel" id="n0">
+  <svg id="sierra" style="position:absolute;left:0;bottom:0" width="1920" height="420"></svg>
+  <div style="position:absolute;left:130px;top:120px;width:820px">
+    <div class="lbl">Estado de Chihuahua</div>
+    <div class="h1" style="font-size:132px;margin-top:20px" id="n0-num">645,100</div>
+    <div class="h1 az" style="font-size:62px;margin-top:10px">personas con rezago educativo.</div>
+    <div class="src" style="margin-top:18px">INEGI, pobreza multidimensional 2024</div>
+  </div>
+  <div class="lbl" style="position:absolute;left:130px;top:612px">Primaria «Ignacio Allende», una de miles</div>
+  <div class="portal" id="p0" style="left:130px;top:660px"></div>
+  <div class="card" style="left:1040px;top:120px;width:760px;padding:30px 34px 22px">
+    <div style="font-size:30px;font-weight:600;letter-spacing:-.02em">Carreras: lo que pide la región</div>
+    <div class="src" style="margin:6px 0 16px">Semáforo de carreras · IMCO 2026 y ANUIES 2025-26</div>
+    <div class="fila" style="color:var(--granito-600);font-size:17px;height:40px"><span>Campo</span><span>Señal</span><span style="text-align:right">Matrícula</span></div>
+    <div class="fila"><span>Electricidad y energía</span><span><i class="punto" style="background:#1f9d55"></i>Pide más</span><span style="text-align:right">922</span></div>
+    <div class="fila"><span>Procesos químicos</span><span><i class="punto" style="background:#1f9d55"></i>Pide más</span><span style="text-align:right">973</span></div>
+    <div class="fila"><span>Ingeniería civil</span><span><i class="punto" style="background:#1f9d55"></i>Pide más</span><span style="text-align:right">1,775</span></div>
+    <div class="fila"><span>Psicología</span><span><i class="punto" style="background:var(--rojo)"></i>Sobra</span><span style="text-align:right">6,814</span></div>
+    <div class="fila"><span>Negocios y comercio</span><span><i class="punto" style="background:var(--rojo)"></i>Sobra</span><span style="text-align:right">8,330</span></div>
+  </div>
+
+  <!-- N1 · ESCUELA -->
+  <div class="nivel" id="n1" style="background:var(--hueso-50)">
+    <div style="position:absolute;left:130px;top:110px">
+      <div class="lbl">Primaria «Ignacio Allende» · vista de Dirección</div>
+      <div class="h1" style="font-size:96px;margin-top:16px">Cada grupo, <span class="az">sin nombres.</span></div>
+    </div>
+    <div class="grupo" style="left:130px;top:380px"><b>1.º A</b><div class="lbl" style="font-size:20px;margin-top:6px">Papel del grupo 71 %</div><div class="barra4"><i style="flex:5;background:#2340c8"></i><i style="flex:3;background:#c6efe6"></i><i style="flex:2;background:#e6e3dc"></i><i style="flex:1;background:#f8dcb0"></i></div></div>
+    <div class="grupo" style="left:720px;top:380px"><b>2.º A</b><div class="lbl" style="font-size:20px;margin-top:6px">Papel del grupo 66 %</div><div class="barra4"><i style="flex:4;background:#2340c8"></i><i style="flex:3;background:#c6efe6"></i><i style="flex:3;background:#e6e3dc"></i><i style="flex:2;background:#f8dcb0"></i></div></div>
+    <div class="portal" id="p1" style="left:1310px;top:380px"></div>
+    <div class="lbl" style="position:absolute;left:1310px;top:336px;color:var(--rey-600)">3.º B · 2 en rezago oculto</div>
+    <div class="grupo" style="left:130px;top:700px"><b>4.º A</b><div class="lbl" style="font-size:20px;margin-top:6px">Papel del grupo 63 %</div><div class="barra4"><i style="flex:4;background:#2340c8"></i><i style="flex:2;background:#c6efe6"></i><i style="flex:3;background:#e6e3dc"></i><i style="flex:2;background:#f8dcb0"></i></div></div>
+    <div class="grupo" style="left:720px;top:700px"><b>5.º B</b><div class="lbl" style="font-size:20px;margin-top:6px">Papel del grupo 69 %</div><div class="barra4"><i style="flex:5;background:#2340c8"></i><i style="flex:2;background:#c6efe6"></i><i style="flex:2;background:#e6e3dc"></i><i style="flex:1;background:#f8dcb0"></i></div></div>
+    <div class="grupo" style="left:1310px;top:700px"><b>6.º A</b><div class="lbl" style="font-size:20px;margin-top:6px">Papel del grupo 74 %</div><div class="barra4"><i style="flex:6;background:#2340c8"></i><i style="flex:2;background:#c6efe6"></i><i style="flex:2;background:#e6e3dc"></i><i style="flex:1;background:#f8dcb0"></i></div></div>
+    <div class="src" style="position:absolute;right:130px;top:1010px">Ilustración: solo 3.º B lleva datos de ejemplo</div>
+
+    <!-- N2 · GRUPO -->
+    <div class="nivel" id="n2">
+      <div style="position:absolute;left:130px;top:130px;width:640px">
+        <div class="lbl">3.º B · Fracciones · Mtra. Laura Domínguez</div>
+        <div class="h1" style="font-size:104px;margin-top:16px">Voz y papel,<br><span class="az">cruzados.</span></div>
+        <div class="sub" style="font-size:26px;line-height:1.5;color:var(--granito-600);margin-top:28px">Lo que cada niño dice en clase, contra lo que escribe en su hoja.</div>
+      </div>
+      <img src="t_domina.png" style="position:absolute;left:840px;top:110px;width:230px">
+      <img src="t_callado.png" style="position:absolute;left:1090px;top:110px;width:230px">
+      <img src="t_habla.png" style="position:absolute;left:1340px;top:110px;width:230px">
+      <img src="t_rezago.png" style="position:absolute;left:1590px;top:110px;width:230px">
+      <div class="lbl" style="position:absolute;left:1340px;top:520px;color:var(--ambar-700)">Rezago oculto: Diego y Camila</div>
+      <div class="portal" id="p2" style="left:1340px;top:570px"></div>
+
+      <!-- N3 · ALUMNO -->
+      <div class="nivel" id="n3">
+        <div style="position:absolute;left:0;top:0;width:900px;height:1080px;overflow:hidden">
+          <img src="rezago-oculto.jpg" style="position:absolute;width:100%;height:100%;object-fit:cover">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,23,64,.75))"></div>
+          <div style="position:absolute;left:50px;bottom:50px;color:#fff;font-size:22px;opacity:.85">Durero, Melencolia I · 1514</div>
+          <div style="position:absolute;right:40px;top:40px;background:var(--ambar-700);color:#fff;font-size:20px;font-weight:700;letter-spacing:.1em;padding:10px 18px;border-radius:999px">EMPEZAR AQUÍ</div>
+        </div>
+        <div style="position:absolute;left:1000px;top:120px;width:820px">
+          <div class="lbl">Diego · 3.º B · le gusta cocinar</div>
+          <div class="h1" style="font-size:104px;margin-top:16px">Casi no habla.<br><span class="az">En papel, atorado.</span></div>
+          <div style="display:flex;gap:14px;margin-top:34px"><span class="pill">1 vez en voz</span><span class="pill">50 % en papel</span></div>
+        </div>
+        <div class="lbl" style="position:absolute;left:1000px;top:652px">Su misión de esta semana</div>
+        <div class="portal" id="p3" style="left:1000px;top:700px"></div>
+
+        <!-- N4 · MISIÓN EN PAPEL -->
+        <div class="nivel" id="n4" style="background:#fdfcf8;background-image:linear-gradient(rgba(35,64,200,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(35,64,200,.09) 1px,transparent 1px);background-size:48px 48px">
+          <div style="position:absolute;right:120px;top:70px;font-size:22px;color:var(--granito-600)"><b style="color:var(--rey-600);font-weight:800">SI</b>napsis · misión impresa · 15 min</div>
+          <div class="mano" style="left:140px;top:60px;font-size:72px;font-weight:700">Diego · Partes iguales,</div>
+          <div class="mano" style="left:140px;top:150px;font-size:72px;font-weight:700">como en la tortillería</div>
+          <div class="mano" style="left:140px;top:270px;font-size:42px;color:#4d586b">Divide tres tortillas en 2, 4 y 8 partes iguales. Pinta 1/2, 2/4 y 4/8.</div>
+          <svg id="circulos" style="position:absolute;left:140px;top:360px" width="1300" height="400"></svg>
+          <div class="mano" style="left:140px;top:780px;font-size:46px">Estas partes son iguales porque…</div>
+          <div style="position:absolute;right:160px;bottom:90px;width:520px;border-top:2px solid #0e1740;padding-top:10px;font-size:22px;color:#4d586b">Revisó y firmó: el maestro
+            <svg id="firma" width="460" height="130" style="position:absolute;left:20px;top:-125px"><path d="M10 100 C40 20 60 20 70 80 S100 120 120 55 S160 10 170 80 S210 110 230 45 C240 20 260 30 255 80 S290 105 320 60 S370 45 440 70" fill="none" stroke="#1c2a7a" stroke-width="4.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></div></div>
+<div class="sobre h1" id="cierre1" style="top:420px;font-size:110px;opacity:0;color:var(--rey-950);text-shadow:0 0 40px #fff,0 0 80px #fff">Del estado al alumno,<br><span class="az">y de vuelta.</span></div>
+<div class="sobre" id="cierre2" style="top:880px;font-size:30px;opacity:0;color:var(--granito-600)">Sin cámaras · Sin biometría · Sin rankings</div>
+<div id="fin" style="position:absolute;inset:0;background:#fff;z-index:90;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div style="font-size:210px;letter-spacing:-.04em;color:var(--rey-600)"><b style="font-weight:800">SI</b>napsis</div>
+  <div style="font-size:44px;letter-spacing:-.03em;margin-top:10px">Un gimnasio para la mente.</div>
+  <div class="src" style="margin-top:44px;font-size:22px">sinapsis-green.vercel.app · Equipo Basilisco · Datos de ejemplo</div>
+</div>
+<canvas id="grano" width="960" height="540"></canvas><div id="vineta"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C01=x=>x<0?0:x>1?1:x, P=(t,a,b)=>C01((t-a)/(b-a)), lerp=(a,b,p)=>a+(b-a)*p;
+function bezier(x1,y1,x2,y2){ return x=>{ if(x<=0)return 0; if(x>=1)return 1; let lo=0,hi=1,t=x; for(let i=0;i<28;i++){t=(lo+hi)/2; const cx=3*x1*t*(1-t)**2+3*x2*t*t*(1-t)+t**3; if(cx<x)lo=t; else hi=t;} return 3*y1*t*(1-t)**2+3*y2*t*t*(1-t)+t**3; }; }
+const tinta=bezier(.65,0,.35,1), sube=bezier(.2,.7,.2,1), outBack=(x,s=1.7)=>{ const y=C01(x)-1; return 1+y*y*((s+1)*y+s); };
+
+// --- anidar niveles dentro de su portal ---
+const F=.25, NIV=['n0','n1','n2','n3','n4'], POR=['p0','p1','p2','p3'];
+NIV.slice(1).forEach(id=>{ $('raiz').appendChild($(id)); }); NIV.forEach((id,k)=>{ const e=$(id); e.style.transformOrigin='0 0'; e.style.zIndex=k; e.style.overflow='hidden'; });
+// centro de cada portal en coords de su nivel
+const C=POR.map(pid=>{ const e=$(pid); return {x:e.offsetLeft+240, y:e.offsetTop+135}; });
+// afines p -> s*p + t
+const comp=(A,B)=>({s:A.s*B.s, x:A.s*B.x+A.x, y:A.s*B.y+A.y});
+const N=j=>({s:F, x:C[j].x-960*F, y:C[j].y-540*F});
+function raiz(u){ const b=Math.min(Math.floor(u),NIV.length-1), fr=u-b; let R={s:1,x:0,y:0}; const Rk=[R]; for(let j=0;j<NIV.length-1;j++){ R=comp(R,N(j)); Rk.push(R); }
+  let Zb={s:1,x:0,y:0}; if(b<C.length){ const qx=(C[b].x-960*F)/(1-F), qy=(C[b].y-540*F)/(1-F), Z=Math.pow(F,-fr); Zb={s:Z,x:qx*(1-Z),y:qy*(1-Z)}; }
+  const Rb=Rk[b], Ri={s:1/Rb.s, x:-Rb.x/Rb.s, y:-Rb.y/Rb.s}; const T=comp(Zb,Ri);
+  NIV.forEach((id,k)=>{ const M=comp(T,Rk[k]); const e=$(id); const vis=M.s>.02 && M.s<60; e.style.display=vis?'block':'none'; if(!vis) return;
+    e.style.transform=`matrix(${M.s},0,0,${M.s},${M.x},${M.y})`; e.style.borderRadius = k? (12/M.s*C01((1-M.s)/(1-F)))+'px' : '0'; });
+  return b; }
+// sierra en curvas de nivel (fondo del estado)
+{ const svg=$('sierra'); let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647; const pk=[]; for(let i=0;i<8;i++) pk.push({x:r()*1920,h:.35+r()*.65,w:90+r()*280});
+  const f=x=>{ let v=0; for(const p of pk) v=Math.max(v,p.h*Math.exp(-(((x-p.x)/p.w)**2))); return v+.06*Math.sin(x/37); }; let h='';
+  for(let k=0;k<11;k++){ let d=`M0 420`; for(let x=0;x<=1920;x+=10){ d+=` L${x} ${(420-f(x)*(1-k/12)*380-k*5).toFixed(1)}`; } h+=`<path d="${d} L1920 420 Z" fill="${k===0?'#eef1fd':'none'}" stroke="#bcc7f5" stroke-width="1.3" stroke-opacity="${.4+.04*k}"/>`; } svg.innerHTML=h; }
+// círculos de la misión
+{ const svg=$('circulos'); let h=''; [[2,200],[4,640],[8,1080]].forEach(([n,cx])=>{ h+=`<circle cx="${cx}" cy="200" r="170" fill="none" stroke="#1c2a7a" stroke-width="4" class="tr"/>`;
+   for(let k=0;k<n;k++){ const a=k*2*Math.PI/n-Math.PI/2; h+=`<line x1="${cx}" y1="200" x2="${cx+170*Math.cos(a)}" y2="${200+170*Math.sin(a)}" stroke="#1c2a7a" stroke-width="3.5" class="tr"/>`; }
+   let d=`M${cx} 200 L${cx} ${200-166} A166 166 0 0 1 ${cx} ${200+166}`; h+=`<path d="${d} Z" fill="rgba(37,189,162,.35)" class="relleno" data-n="${n}"/>`; });
+  svg.innerHTML=h; svg.querySelectorAll('.tr').forEach(e=>{ const L=e.getTotalLength(); e.style.strokeDasharray=L; e.style.strokeDashoffset=L; e.dataset.L=L; }); }
+// caja de selección sobre el portal que sigue
+const sel=document.createElement('div'); sel.className='sel'; sel.innerHTML='<div class="marco"></div>'+'<div class="h"></div>'.repeat(8); document.body.appendChild(sel);
+function setSel(r,t){ const A=C01(t*3); sel.style.opacity=A; if(!A) return; const pad=12; const x=r.left-pad,y=r.top-pad,w=r.width+2*pad,h=r.height+2*pad; sel.style.transform=`translate(${x}px,${y}px)`; sel.style.width=w+'px'; sel.style.height=h+'px';
+  const sz=Math.max(.01,outBack(t,2.2)); const pts=[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]]; [...sel.querySelectorAll('.h')].forEach((hd,i)=>{ hd.style.left=pts[i][0]*w+'px'; hd.style.top=pts[i][1]*h+'px'; hd.style.transform=`scale(${sz})`; }); }
+// grano
+const GR=[]; { let s=4321; const r=()=>(s=(s*16807)%2147483647)/2147483647; for(let k=0;k<6;k++){ const cv=document.createElement('canvas'); cv.width=960; cv.height=540; const c=cv.getContext('2d'); const d=c.createImageData(960,540); for(let i=0;i<d.data.length;i+=4){ const v=r()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255;} c.putImageData(d,0,0); GR.push(cv);} }
+
+// ---- guion de cámara: [t, u] (u = nivel; entre llaves, curva tinta) ----
+const K=[[0,0],[11.3,0],[12.9,1],[16.4,1],[18.0,2],[23.0,2],[24.6,3],[29.8,3],[31.4,4],[38.4,4],[41.6,0],[60,0]];
+function uDe(T){ for(let i=0;i<K.length-1;i++){ const [t0,u0]=K[i],[t1,u1]=K[i+1]; if(T<=t1){ const p=t1>t0?tinta(P(T,t0,t1)):1; return lerp(u0,u1,p); } } return 0; }
+const ZOOMS=[[11.3,'p0'],[16.4,'p1'],[23.0,'p2'],[29.8,'p3']];
+window.TOTAL=50.6;
+window.VOZ=[['n1',.6],['n2',12.7],['n3',17.8],['n4',24.4],['n5',31.2],['n6',38.7],['n7',45.8]];
+window.CUES=[[.3,'golpe',-8],[1.2,'tic',-14],[1.6,'tic',-14],[2.0,'tic',-14],[2.4,'pop',-10],[10.5,'select',-6],[11.3,'whoosh',-4],[15.6,'select',-6],[16.4,'whoosh',-4],[22.2,'select',-6],[23.0,'whoosh',-4],
+  [29.0,'select',-6],[29.8,'whoosh',-4],[31.6,'papel',-4],[33.2,'teclas',-14],[36.2,'firma',-4],[38.4,'whoosh',-2],[40.8,'golpe',-6],[45.2,'chispa',-6]];
+
+window.renderAt=function(T){
+  const u=uDe(T); const b=raiz(u);
+  // inclinación 3D suave: más fuerte en los zooms
+  const zoomando=Math.abs(u-Math.round(u))>.01; 
+  // número del estado
+  const n=Math.round(645100*sube(P(T,.8,2.6))); $('n0-num').textContent=n.toLocaleString('en-US');
+  // caja de selección antes de cada zoom
+  let shown=false; for(const [tz,pid] of ZOOMS){ if(T>tz-.9 && T<tz+.15){ setSel($(pid).getBoundingClientRect(),P(T,tz-.9,tz-.4)); shown=true; } } if(!shown) sel.style.opacity=0;
+  // misión: se dibujan los círculos y la firma
+  const L4=T-31.4; document.querySelectorAll('#circulos .tr').forEach((e,i)=>{ e.style.strokeDashoffset=e.dataset.L*(1-tinta(P(L4,.4+i*.06,1.2+i*.06))); });
+  document.querySelectorAll('#circulos .relleno').forEach((e,i)=>{ e.style.opacity=P(L4,2.2+i*.4,2.6+i*.4); });
+  const fp=$('firma').querySelector('path'); const FL=fp.getTotalLength(); fp.style.strokeDasharray=FL; fp.style.strokeDashoffset=FL*(1-tinta(P(L4,4.8,6.2)));
+  // cierre
+  $('cierre1').style.opacity=sube(P(T,41.2,42.2))*(1-P(T,44.6,45.1)); $('cierre1').style.transform=`translateY(${(1-sube(P(T,41.2,42.2)))*30}px)`;
+  $('cierre2').style.opacity=sube(P(T,42.4,43.2))*(1-P(T,44.6,45.1));
+  $('fin').style.opacity=sube(P(T,44.9,45.6));
+  $('grano').getContext('2d').drawImage(GR[Math.floor(T*24)%6],0,0);
+};
+window.listo=document.fonts.ready.then(()=>{ renderAt(0); return true; });
+</script>
+</body>
+</html>

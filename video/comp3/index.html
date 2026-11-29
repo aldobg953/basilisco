@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sinapsis · video</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rey-50:#eef1fd;--rey-100:#dde3fb;--rey-200:#bcc7f5;--rey-300:#8e9fec;--rey-600:#2340c8;--rey-700:#1c33a3;--rey-900:#172661;--rey-950:#0e1740;
+  --granito-400:#8792a4;--granito-600:#4d586b;--lago-100:#c6efe6;--lago-400:#25bda2;--lago-700:#0b6b5c;
+  --hueso-50:#fbf8f1;--hueso-100:#f4ecdc;--hueso-200:#ebdfc6;--hueso-300:#dccca9;--ambar-100:#f8dcb0;--ambar-700:#8a4706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"Inter",sans-serif;color:var(--rey-950);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.esc{position:absolute;inset:0;overflow:hidden;opacity:0;background:#fff}
+.escenario{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 45%}
+.mundo{position:absolute;inset:0;transform-style:preserve-3d}
+.capa{position:absolute;transform-style:preserve-3d;will-change:transform}
+.h1{font-weight:400;letter-spacing:-.05em;line-height:1.02;color:var(--rey-950)}
+.h1 .az{color:var(--rey-600)}
+.lin{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.lin>span{display:inline-block}
+.sub{font-size:26px;line-height:1.5;color:var(--granito-600);letter-spacing:-.01em}
+.tarjeta{border-radius:14px;background:#fff;border:1px solid #e6e3dc;overflow:hidden;
+  box-shadow:0 1px 2px rgba(14,23,64,.05),0 12px 24px -8px rgba(14,23,64,.12),0 50px 90px -30px rgba(14,23,64,.30)}
+.tarjeta img.cap{position:absolute;left:0;top:0}
+.luz{position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);pointer-events:none;mix-blend-mode:soft-light}
+.pill{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 8px;border-radius:999px;font-size:24px;font-weight:500;background:#fff;border:1px solid #e6e3dc;
+  box-shadow:0 10px 30px -10px rgba(14,23,64,.25);white-space:nowrap}
+.pill i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--rey-600);color:#fff;font-style:normal;font-size:18px;font-weight:700}
+.etq{font-size:22px;color:var(--granito-600);font-weight:500}
+.hoja{position:absolute;background:#fdfcf8;border-radius:6px;
+  background-image:linear-gradient(rgba(35,64,200,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(35,64,200,.10) 1px,transparent 1px);background-size:40px 40px;
+  box-shadow:0 2px 3px rgba(14,23,64,.08),0 60px 100px -40px rgba(14,23,64,.45)}
+.mano{font-family:"Caveat",cursive;color:#1c2a7a;position:absolute;white-space:nowrap}
+.sel{position:absolute;left:0;top:0;pointer-events:none;z-index:40}
+.sel .marco{position:absolute;inset:0;border:2.5px solid var(--rey-600);border-radius:4px}
+.sel .h{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2.6px solid var(--rey-600)}
+#grano{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:multiply}
+#vineta{position:absolute;inset:0;z-index:99;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(14,23,64,.10) 100%)}
+#flash{position:absolute;inset:0;z-index:98;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- 1 · HOOK: voz y papel -->
+<section class="esc" id="s1"><div class="escenario"><div class="mundo" id="s1-m">
+  <div class="capa" id="s1-t" style="left:150px;top:300px;width:900px">
+    <div class="h1" style="font-size:92px"><span class="lin"><span>En clase oye</span></span><span class="lin"><span>a los que hablan.</span></span><span class="lin az"><span>En papel ve lo que</span></span><span class="lin az"><span>escribieron.</span></span></div>
+  </div>
+  <div class="capa" id="s1-hoja" style="left:1130px;top:150px;width:640px;height:800px">
+    <div class="hoja" style="inset:0">
+      <div class="mano" style="left:56px;top:40px;font-size:60px;font-weight:700">Mateo · 3° B</div>
+      <div class="mano" style="left:56px;top:130px;font-size:42px;color:#4d586b">Compara 3/4 y 3/8</div>
+      <div class="mano" id="s1-err" style="left:56px;top:230px;font-size:84px">3/8 &gt; 3/4</div>
+      <div class="mano" style="left:56px;top:370px;font-size:44px">"el 8 es más grande"</div>
+      <div class="mano" style="left:56px;top:470px;font-size:40px;color:#4d586b">Yo creo que me equivoqué porque…</div>
+    </div>
+  </div>
+  <div class="capa" id="s1-voz" style="left:880px;top:760px;width:420px;height:120px;display:flex;gap:9px;align-items:center"></div>
+</div></div></section>
+
+<!-- 2 · NO LE DA TIEMPO -->
+<section class="esc" id="s2" style="background:var(--hueso-50)"><div class="escenario"><div class="mundo" id="s2-m"></div></div>
+  <div style="position:absolute;left:150px;top:150px;width:1100px;z-index:20" id="s2-t">
+    <div class="h1" style="font-size:96px"><span class="lin"><span>Cruzarlo para cada alumno</span></span><span class="lin az"><span>no le da tiempo.</span></span></div>
+  </div>
+  <div style="position:absolute;left:150px;bottom:110px;z-index:20;display:flex;align-items:flex-end;gap:36px" id="s2-dato">
+    <canvas id="s2-odo" width="760" height="230"></canvas>
+    <div style="padding-bottom:40px;width:640px"><div style="font-size:30px;line-height:1.3;color:var(--rey-950)">de los niños de sexto en Chihuahua, con dominio insuficiente en matemáticas.</div>
+    <div class="etq" style="margin-top:12px;font-size:19px;color:var(--granito-400)">PLANEA 2018</div></div>
+  </div>
+</section>
+
+<!-- 3 · HÉROE -->
+<section class="esc" id="s3"><div class="escenario"><div class="mundo" id="s3-m">
+  <div class="capa" id="s3-t" style="left:150px;top:330px;width:900px">
+    <div class="logo" style="font-size:44px;letter-spacing:-.03em;color:var(--rey-600);margin-bottom:40px" id="s3-logo"><b style="font-weight:800">SI</b>napsis</div>
+    <div class="h1" style="font-size:150px"><span class="lin"><span>Un gimnasio</span></span><span class="lin az"><span>para la mente.</span></span></div>
+  </div>
+  <div class="capa" id="s3-card" style="left:1060px;top:200px;width:756px;height:572px"><img src="hero_card.png" style="width:100%;display:block;filter:drop-shadow(0 50px 60px rgba(14,23,64,.25))"></div>
+</div></div></section>
+
+<!-- 4 · CLASE -->
+<section class="esc" id="s4" style="background:var(--hueso-50)"><div class="escenario"><div class="mundo" id="s4-m">
+  <div class="capa tarjeta" id="s4-lam" style="left:520px;top:110px;width:1300px;height:860px"><img class="cap" id="s4-img" src="clase.png"><div class="luz" id="s4-luz"></div></div>
+  <div class="capa" id="s4-voz" style="left:150px;top:640px;width:460px;height:140px;display:flex;gap:9px;align-items:center"></div>
+  <div class="capa" id="s4-t" style="left:150px;top:300px;width:520px"><div class="h1" style="font-size:84px"><span class="lin"><span>Graba</span></span><span class="lin az"><span>la clase.</span></span></div></div>
+</div></div></section>
+
+<!-- 5 · HOJAS -->
+<section class="esc" id="s5" style="background:var(--hueso-50)"><div class="escenario"><div class="mundo" id="s5-m">
+  <div class="capa tarjeta" id="s5-lam" style="left:520px;top:110px;width:1300px;height:860px"><img class="cap" id="s5-img" src="revision.png"><div id="s5-scan" style="position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(35,64,200,.10) 70%,rgba(35,64,200,.28));border-bottom:2px solid var(--rey-600)"></div></div>
+  <div class="capa" id="s5-t" style="left:150px;top:300px;width:520px"><div class="h1" style="font-size:84px"><span class="lin"><span>Fotografía</span></span><span class="lin az"><span>las hojas.</span></span></div></div>
+</div></div></section>
+
+<!-- 6 · VOZ Y PAPEL -->
+<section class="esc" id="s6"><div class="escenario"><div class="mundo" id="s6-m">
+  <div class="capa" id="s6-t" style="left:150px;top:110px;width:1600px"><div class="h1" style="font-size:84px"><span class="lin"><span>Quién entiende,</span></span><span class="lin az"><span>y quién solo lo parece.</span></span></div></div>
+  <div class="capa tile" id="tl-0" style="left:150px;top:400px;width:375px;height:586px"><img src="t_domina.png" style="width:100%"></div>
+  <div class="capa tile" id="tl-1" style="left:563px;top:400px;width:375px;height:586px"><img src="t_callado.png" style="width:100%"></div>
+  <div class="capa tile" id="tl-2" style="left:976px;top:400px;width:375px;height:586px"><img src="t_habla.png" style="width:100%"></div>
+  <div class="capa tile" id="tl-3" style="left:1389px;top:400px;width:375px;height:586px"><img src="t_rezago.png" style="width:100%"></div>
+</div></div></section>
+
+<!-- 7 · REZAGO OCULTO -->
+<section class="esc" id="s7" style="background:#fff"><div class="escenario"><div class="mundo" id="s7-m">
+  <div class="capa" id="s7-arte" style="left:960px;top:90px;width:820px;height:900px;border-radius:14px;overflow:hidden;box-shadow:0 60px 100px -40px rgba(14,23,64,.45)">
+    <img src="rezago-oculto.jpg" id="s7-img" style="position:absolute;width:120%;height:120%;object-fit:cover;left:-10%;top:-10%">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,23,64,.78))"></div>
+    <div style="position:absolute;left:44px;bottom:44px;color:#fff"><div style="font-size:22px;opacity:.85">Durero, Melencolia I · 1514</div><div style="font-size:54px;font-weight:600;letter-spacing:-.03em;margin-top:6px">Rezago oculto</div></div>
+    <div style="position:absolute;right:30px;top:30px;background:var(--ambar-700);color:#fff;font-size:18px;font-weight:700;letter-spacing:.1em;padding:9px 16px;border-radius:999px" id="s7-emp">EMPEZAR AQUÍ</div>
+  </div>
+  <div class="capa" id="s7-diego" style="left:820px;top:560px"><span class="pill"><i>D</i>Diego · 1 vez en voz · 50 % en papel</span></div>
+  <div class="capa" id="s7-camila" style="left:860px;top:660px"><span class="pill"><i>C</i>Camila · 1 vez en voz · 30 % en papel</span></div>
+  <div class="capa" id="s7-t" style="left:150px;top:300px;width:700px"><div class="h1" style="font-size:96px"><span class="lin"><span>Nadie</span></span><span class="lin"><span>lo notaba.</span></span><span class="lin az"><span>Hoy sí.</span></span></div></div>
+</div></div></section>
+
+<!-- 8 · MISIONES -->
+<section class="esc" id="s8" style="background:var(--hueso-50)"><div class="escenario" style="perspective:1800px"><div class="mundo" id="s8-m">
+  <div class="capa" id="s8-t" style="left:150px;top:100px;width:1600px"><div class="h1" style="font-size:80px"><span class="lin"><span>Una misión a la vez,</span></span><span class="lin az"><span>en papel y fuera de la pantalla.</span></span></div></div>
+  <div class="capa" id="s8-aro" style="left:1000px;top:660px;width:0;height:0"></div>
+</div></div></section>
+
+<!-- 9 · WORD -->
+<section class="esc" id="s9" style="background:var(--hueso-50)"><div class="escenario"><div class="mundo" id="s9-m">
+  <div class="capa" id="s9-t" style="left:150px;top:330px;width:700px"><div class="h1" style="font-size:96px"><span class="lin"><span>El maestro</span></span><span class="lin az"><span>decide y firma.</span></span></div></div>
+  <div class="capa tarjeta" id="s9-doc" style="left:980px;top:60px;width:780px;height:1103px;border-radius:6px"><img src="reporte-1.png" style="width:100%;display:block">
+    <div style="position:absolute;left:70px;right:70px;bottom:150px;height:150px;border-top:1.5px solid #0e1740;padding-top:10px;font-size:20px;color:#4d586b;background:#fff" id="s9-firma-caja">Firma del maestro
+      <svg width="420" height="120" style="position:absolute;left:30px;top:-110px" id="s9-firma"><path d="M10 90 C40 20 60 20 70 70 S100 110 120 50 S160 10 170 70 S210 100 230 40 C240 20 260 30 255 70 S290 95 320 55 S370 40 400 60" fill="none" stroke="#1c2a7a" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- 10 · PRIVACIDAD -->
+<section class="esc" id="s10" style="background:var(--rey-900)"><div class="escenario"><div class="mundo" id="s10-m">
+  <div class="capa" id="s10-a" style="left:150px;top:230px;width:1700px">
+    <div class="h1" style="font-size:120px;color:#fff"><span class="lin"><span>Sin cámaras.</span></span><span class="lin"><span>Sin biometría.</span></span><span class="lin"><span>Sin rankings.</span></span></div>
+  </div>
+  <div class="capa" id="s10-b" style="left:150px;top:760px;width:1700px"><div class="h1" style="font-size:64px;color:var(--lago-400)"><span class="lin"><span>Entrena a pensar, no a copiar.</span></span></div></div>
+</div></div></section>
+
+<!-- 11 · FIN -->
+<section class="esc" id="s11"><div class="escenario"><div class="mundo" id="s11-m">
+  <div class="capa" id="s11-l" style="left:0;top:330px;width:1920px;text-align:center">
+    <div style="font-size:200px;letter-spacing:-.04em;color:var(--rey-600);font-weight:400"><b style="font-weight:800">SI</b>napsis</div>
+    <div style="font-size:40px;letter-spacing:-.03em;color:var(--rey-950);margin-top:20px">Un gimnasio para la mente.</div>
+    <div class="etq" style="margin-top:40px;font-size:22px;color:var(--granito-400)">sinapsis-green.vercel.app · Equipo Basilisco · Datos de ejemplo</div>
+  </div>
+</div></div></section>
+
+<canvas id="grano" width="960" height="540"></canvas>
+<div id="vineta"></div>
+<div id="flash"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C01=x=>x<0?0:x>1?1:x, P=(t,a,b)=>C01((t-a)/(b-a)), lerp=(a,b,p)=>a+(b-a)*p;
+function bezier(x1,y1,x2,y2){ return x=>{ if(x<=0)return 0; if(x>=1)return 1; let lo=0,hi=1,t=x; for(let i=0;i<28;i++){t=(lo+hi)/2; const cx=3*x1*t*(1-t)**2+3*x2*t*t*(1-t)+t**3; if(cx<x)lo=t; else hi=t;} return 3*y1*t*(1-t)**2+3*y2*t*t*(1-t)+t**3; }; }
+const sube=bezier(.2,.7,.2,1), tinta=bezier(.65,0,.35,1), suave=bezier(.45,0,.2,1);
+const outBack=(x,s=1.7)=>{ const y=C01(x)-1; return 1+y*y*((s+1)*y+s); };
+const sstep=x=>(x=C01(x),x*x*(3-2*x));
+// cámara: el mundo gira y avanza (profundidad real con perspective)
+const cam=(m,{rx=0,ry=0,z=0,x=0,y=0})=>{ m.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`; };
+const capa=(el,{x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1,o=1,blur=0})=>{ el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`; el.style.opacity=o; el.style.filter=blur>.2?`blur(${blur.toFixed(1)}px)`:'none'; };
+// líneas que suben (ini-linea de Aldo)
+const lineas=(el,p,stg=.18)=>{ const L=[...el.querySelectorAll('.lin>span')]; L.forEach((s,i)=>{ const k=sube(C01((p-i*stg)/(1-stg*(L.length-1)||1))); s.style.transform=`translateY(${(1-k)*108}%)`; }); };
+// barras de voz
+function barras(cont,n,color){ for(let i=0;i<n;i++){ const b=document.createElement('span'); b.style.cssText=`width:10px;border-radius:6px;background:${color};height:100%;flex:none`; cont.appendChild(b);} }
+const vozAnim=(cont,t,amp=1)=>[...cont.children].forEach((b,i)=>{ const v=.12+.88*Math.abs(Math.sin(t*4.6+i*.83)*Math.cos(t*1.9+i*.31))*amp; b.style.transform=`scaleY(${v})`; });
+// caja de selección
+function makeSel(p){ const s=document.createElement('div'); s.className='sel'; s.innerHTML='<div class="marco"></div>'+'<div class="h"></div>'.repeat(8); p.appendChild(s); return s; }
+function setSel(s,{x,y,w,h,t}){ const A=C01(t*3); s.style.opacity=A; if(!A) return; s.style.transform=`translate(${x}px,${y}px)`; s.style.width=w+'px'; s.style.height=h+'px'; const sz=Math.max(.01,outBack(t,2.2));
+  const pts=[[0,0],[.5,0],[1,0],[0,.5],[1,.5],[0,1],[.5,1],[1,1]]; [...s.querySelectorAll('.h')].forEach((hd,i)=>{ hd.style.left=pts[i][0]*w+'px'; hd.style.top=pts[i][1]*h+'px'; hd.style.transform=`scale(${sz})`; }); }
+function camara2d(img,lam,{x,y,s}){ const W=lam.clientWidth,H=lam.clientHeight; img.style.width=(1920*s)+'px'; img.style.left=(W/2-x*s)+'px'; img.style.top=(H/2-y*s)+'px'; return {W,H,x,y,s}; }
+const mez=(a,b,p)=>({x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p),s:lerp(a.s,b.s,p)});
+// odómetro
+function odometro(cv,value,{size=200,ink='#2340c8'}={}){ const c=cv.getContext('2d'); c.clearRect(0,0,cv.width,cv.height); c.font=`500 ${size}px Inter`; c.fillStyle=ink; c.textBaseline='middle';
+  const cw=Math.max(...'0123456789'.split('').map(d=>c.measureText(d).width))*.93; const sc=Math.round(value*10*1000)/1000, base=Math.floor(sc), roll=sstep((sc-base-.62)/.38), y=cv.height/2, x=0;
+  for(let i=0;i<3;i++){ let carry=roll; for(let k=0;k<i;k++) if(Math.floor(base/10**k)%10!==9) carry=0; const pos=Math.floor(base/10**i)%10+carry; const cx=x+(2-i)*cw+(i<1?cw*.4:0);
+    c.save(); c.beginPath(); c.rect(cx-cw*.1,y-size*.62,cw*1.2,size*1.24); c.clip(); for(let d=0;d<=10;d++){ let off=d-pos; off-=Math.round(off/10)*10; if(Math.abs(off)>1.05) continue; c.globalAlpha=1-sstep((Math.abs(off)-.25)/.6); c.fillText(String(d%10),cx,y+off*size*.74);} c.restore(); }
+  c.globalAlpha=1; c.fillText('.',x+2*cw-cw*.12,y); c.fillText('%',x+3*cw+cw*.5,y); }
+// grano: 6 cuadros de ruido con semilla, uno por frame
+const GR=[]; { let s=1234; const r=()=>(s=(s*16807)%2147483647)/2147483647; for(let k=0;k<6;k++){ const cv=document.createElement('canvas'); cv.width=960; cv.height=540; const c=cv.getContext('2d'); const d=c.createImageData(960,540); for(let i=0;i<d.data.length;i+=4){ const v=r()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255;} c.putImageData(d,0,0); GR.push(cv);} }
+
+// ---- preparación ----
+barras($('s1-voz'),30,'#2340c8'); barras($('s4-voz'),34,'#2340c8');
+const SEL={s4:makeSel($('s4')),s5:makeSel($('s5'))};
+// alumnos que pasan en profundidad (escena 2)
+{ const m=$('s2-m'); const nombres=['Sofía','Mateo','Valentina','Diego','Camila','Alumno 6','Alumno 7','Alumno 8','Alumno 9','Alumno 10','Alumno 11','Alumno 12','Alumno 13','Alumno 14','Alumno 15','Alumno 16','Alumno 17','Alumno 18','Alumno 19','Alumno 20','Alumno 21','Alumno 22','Alumno 23','Alumno 24','Alumno 25','Alumno 26','Alumno 27','Alumno 28'];
+  let s=99; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  nombres.forEach((n,i)=>{ const d=document.createElement('div'); d.className='capa'; d.innerHTML=`<span class="pill"><i>${n[0]}</i>${n}</span>`; d.dataset.x=200+r()*1500; d.dataset.y=300+r()*420; d.dataset.z=-2600+r()*2400; m.appendChild(d); }); }
+// carrusel de misiones (escena 8)
+const MIS=[['sofia','Sofía','La cola más larga'],['mateo','Mateo','¿Qué pedazo es más grande?'],['valentina','Valentina','Medidas de precisión'],['diego','Diego','Partes iguales, como en la tortillería'],['camila','Camila','El corral repartido']];
+{ const aro=$('s8-aro'); MIS.forEach(([f,n,t],i)=>{ const d=document.createElement('div'); d.className='capa'; d.style.cssText='left:-220px;top:-300px;width:440px;height:600px;border-radius:14px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(14,23,64,.5)';
+  d.innerHTML=`<img src="${f}.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(14,23,64,.85))"></div><div style="position:absolute;left:26px;right:26px;bottom:26px;color:#fff"><div style="font-size:20px;opacity:.85">${n} · 15 min</div><div style="font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:6px">${t}</div></div>`;
+  aro.appendChild(d); }); }
+
+// ---- línea de tiempo ----
+const DUR=window.DUR||[6.2,6.0,5.0,4.2,4.2,5.0,6.0,6.2,5.4,6.6,3.0];
+const IDS=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+const START=[]; { let a=0; for(const d of DUR){ START.push(a); a+=d; } window.TOTAL=a; }
+window.START=START;
+const XF=.4;
+// efectos de sonido: [escena, segundo local, efecto, ganancia dB]
+window.CUES=[
+ ['s1',.2,'papel',-6],['s1',1.0,'whoosh',-10],
+ ['s2',.1,'whoosh',-6],['s2',2.4,'tic',-12],['s2',2.8,'tic',-12],['s2',3.2,'tic',-12],['s2',3.7,'pop',-8],
+ ['s3',0,'golpe',-4],['s3',.9,'chispa',-8],['s3',1.6,'pop',-10],
+ ['s4',.1,'whoosh',-10],['s4',2.0,'select',-6],
+ ['s5',.05,'camara',-4],['s5',.5,'scan',-10],['s5',2.4,'select',-6],
+ ['s6',.1,'whoosh',-8],['s6',.5,'pop',-12],['s6',.7,'pop',-12],['s6',.9,'pop',-12],['s6',1.1,'pop',-12],
+ ['s7',.1,'whoosh',-8],['s7',1.2,'select',-6],['s7',2.0,'pop',-8],['s7',2.4,'pop',-8],['s7',4.4,'chispa',-8],
+ ['s8',.1,'whoosh',-6],['s8',1.6,'tira',-8],['s8',3.4,'select',-8],
+ ['s9',.2,'papel',-6],['s9',2.2,'firma',-4],
+ ['s10',0,'golpe',-5],['s10',4.2,'chispa',-8],
+ ['s11',.2,'chispa',-6]
+];
+
+const ESC={
+ s1(t,d){ cam($('s1-m'),{ry:lerp(-6,4,suave(P(t,0,d))),rx:lerp(4,1,P(t,0,d)),z:lerp(-200,60,suave(P(t,0,d)))});
+   lineas($('s1-t'),P(t,.3,2.6),.22);
+   const a=sube(P(t,0,1.3)); capa($('s1-hoja'),{z:lerp(-900,-120,a),ry:lerp(-38,-18,a)-4*P(t,0,d),rx:8,rz:lerp(-10,-4,a),o:a});
+   capa($('s1-voz'),{z:220,ry:-10,o:P(t,.6,1.2)}); vozAnim($('s1-voz'),t,1-P(t,3.2,4.4)*.7);
+   $('s1-err').style.color= t>3.6?'#c2410c':'#1c2a7a'; },
+ s2(t,d){ cam($('s2-m'),{z:lerp(0,900,P(t,0,d))});
+   [...$('s2-m').children].forEach((el,i)=>{ const z=+el.dataset.z+ (t*520); const near=C01((z+2600)/2600); capa(el,{x:+el.dataset.x,y:+el.dataset.y,z,o:Math.min(near*1.4,1-C01((z-500)/400))*(1-P(t,1.6,2.3)),blur:Math.abs(z)/260}); });
+   lineas($('s2-t'),P(t,.2,1.6)); $('s2-dato').style.opacity=P(t,2.0,2.5); odometro($('s2-odo'),63.7*tinta(P(t,2.2,3.8))); },
+ s3(t,d){ cam($('s3-m'),{ry:lerp(5,-3,suave(P(t,0,d))),z:lerp(-120,40,suave(P(t,0,d)))});
+   $('s3-logo').style.opacity=P(t,.1,.6); lineas($('s3-t'),P(t,.2,1.5),.25);
+   const a=sube(P(t,.5,1.8)); capa($('s3-card'),{z:lerp(-700,0,a),ry:lerp(-30,-12,a)-3*P(t,0,d),rx:lerp(18,6,a),o:a}); },
+ s4(t,d){ cam($('s4-m'),{ry:lerp(-10,-4,suave(P(t,0,d))),rx:3,z:lerp(-150,80,suave(P(t,0,d)))});
+   const a=sube(P(t,0,1.0)); const lam=$('s4-lam'); capa(lam,{z:lerp(-600,0,a),ry:-14,o:a});
+   const c=camara2d($('s4-img'),lam,mez({x:1080,y:500,s:1.0},{x:840,y:860,s:1.25},tinta(P(t,.8,2.6)))); $('s4-luz').style.transform=`translateX(${lerp(-60,60,P(t,0,d))}%)`;
+   capa($('s4-voz'),{z:260,ry:8,o:P(t,.3,.8)}); vozAnim($('s4-voz'),t); lineas($('s4-t'),P(t,.1,1.2));
+   const r=lam.getBoundingClientRect(); setSel(SEL.s4,{x:r.left+(lam.clientWidth/2+(540-c.x)*c.s)*r.width/lam.clientWidth,y:r.top+(lam.clientHeight/2+(752-c.y)*c.s)*r.height/lam.clientHeight,w:530*c.s*r.width/lam.clientWidth,h:100*c.s*r.height/lam.clientHeight,t:P(t,2.0,2.7)}); },
+ s5(t,d){ cam($('s5-m'),{ry:lerp(-4,-10,suave(P(t,0,d))),rx:3,z:lerp(80,-60,suave(P(t,0,d)))});
+   const lam=$('s5-lam'); capa(lam,{z:0,ry:-14,o:1}); $('flash').style.opacity=Math.max(0,.9-P(t,0,.35)*.9)*(t<.4?1:0);
+   const c=camara2d($('s5-img'),lam,mez({x:1080,y:560,s:1.0},{x:1060,y:780,s:1.3},tinta(P(t,.6,2.2))));
+   $('s5-scan').style.top=lerp(-30,100,P(t,.4,1.8))+'%'; $('s5-scan').style.opacity=t<1.9?1:0; lineas($('s5-t'),P(t,.1,1.2));
+   const r=lam.getBoundingClientRect(); setSel(SEL.s5,{x:r.left+(lam.clientWidth/2+(718-c.x)*c.s)*r.width/lam.clientWidth,y:r.top+(lam.clientHeight/2+(762-c.y)*c.s)*r.height/lam.clientHeight,w:540*c.s*r.width/lam.clientWidth,h:70*c.s*r.height/lam.clientHeight,t:P(t,2.4,3.0)}); },
+ s6(t,d){ cam($('s6-m'),{ry:lerp(8,-6,suave(P(t,0,d))),rx:lerp(6,2,P(t,0,d)),z:lerp(-200,0,suave(P(t,0,d)))}); lineas($('s6-t'),P(t,.1,1.6),.3);
+   [0,1,2,3].forEach(i=>{ const a=sube(P(t,.4+i*.18,1.4+i*.18)); capa($('tl-'+i),{z:lerp(-800,i===3?120*P(t,3.4,d):0,a),rx:lerp(40,0,a),y:lerp(120,0,a),o:a}); }); },
+ s7(t,d){ cam($('s7-m'),{ry:lerp(-8,4,suave(P(t,0,d))),z:lerp(-100,60,suave(P(t,0,d)))});
+   const a=sube(P(t,0,1.1)); capa($('s7-arte'),{z:lerp(-500,0,a),ry:lerp(-25,-10,a),o:a}); $('s7-img').style.transform=`translate(${lerp(-3,3,P(t,0,d))}%,${lerp(2,-2,P(t,0,d))}%) scale(${1+.06*P(t,0,d)})`;
+   $('s7-emp').style.transform=`scale(${outBack(P(t,1.2,1.7),2)})`;
+   [['s7-diego',2.0],['s7-camila',2.4]].forEach(([id,at])=>{ const k=outBack(P(t,at,at+.6),1.4); capa($(id),{z:lerp(500,180,k),y:lerp(-60,0,k),o:P(t,at,at+.15)}); });
+   lineas($('s7-t'),P(t,2.9,4.4),.3); },
+ s8(t,d){ cam($('s8-m'),{rx:lerp(6,2,P(t,0,d)),z:lerp(-100,60,suave(P(t,0,d)))}); lineas($('s8-t'),P(t,.1,1.6),.3);
+   const giro=lerp(-200,-288,suave(P(t,.4,3.6))); [...$('s8-aro').children].forEach((el,i)=>{ const ang=(i*36+giro+180)*Math.PI/180; const R=820; const x=Math.sin(ang)*R, z=Math.cos(ang)*R-R;
+     const front=C01(1+z/1300); const diego=i===3; capa(el,{x,z:z+(diego?220*P(t,3.4,4.4):0),ry:-(i*36+giro+180)+0,o:P(t,.2+i*.1,.6+i*.1)*Math.max(.2,front),blur:(1-front)*5,s:diego?1+.12*P(t,3.4,4.4):1}); }); },
+ s9(t,d){ cam($('s9-m'),{ry:lerp(-6,2,suave(P(t,0,d))),rx:lerp(10,4,P(t,0,d)),z:lerp(-120,40,suave(P(t,0,d)))}); lineas($('s9-t'),P(t,.2,1.5));
+   const a=sube(P(t,0,1.1)); capa($('s9-doc'),{z:lerp(-700,-40,a),y:lerp(200,40,a)-150*tinta(P(t,1.0,2.2)),rx:lerp(30,12,a),ry:-14,rz:2,o:a});
+   const pth=$('s9-firma').querySelector('path'); const L=pth.getTotalLength(); pth.style.strokeDasharray=L; pth.style.strokeDashoffset=L*(1-tinta(P(t,2.2,3.4))); },
+ s10(t,d){ cam($('s10-m'),{z:lerp(-80,60,P(t,0,d)),ry:lerp(-3,3,P(t,0,d))}); lineas($('s10-a'),P(t,.1,3.4),.38); lineas($('s10-b'),P(t,3.9,4.8)); },
+ s11(t,d){ cam($('s11-m'),{z:lerp(-60,0,sube(P(t,0,1.4)))}); $('s11-l').style.opacity=sube(P(t,.1,.9)); }
+};
+
+let frame=0;
+window.renderAt=function(T){
+  IDS.forEach((id,i)=>{ const a=START[i], d=DUR[i], el=$(id); const vis=T>=a && T<a+d+XF; el.style.zIndex=i; if(!vis){ el.style.opacity=0; return; }
+    el.style.opacity= i===0?1:sube(P(T,a,a+XF)); ESC[id](T-a,d); });
+  const g=$('grano').getContext('2d'); g.drawImage(GR[Math.floor(T*24)%6],0,0);
+};
+window.listo=document.fonts.ready.then(()=>{ renderAt(0); return true; });
+</script>
+</body>
+</html>

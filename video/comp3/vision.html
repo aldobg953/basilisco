@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Sinapsis · visión</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:Inter,sans-serif;color:#0e1740;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.a{position:absolute}
+.h1{font-weight:400;letter-spacing:-.05em;line-height:1.0}
+.az{color:#2340c8}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.w>span{display:inline-block}
+#forma{position:absolute;left:0;top:0;overflow:hidden;box-shadow:0 30px 70px -25px rgba(14,23,64,.35)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:14px;height:68px;padding:0 30px;border-radius:999px;font-size:28px;font-weight:500;background:#fff;white-space:nowrap;
+  box-shadow:0 0 0 1px #e6e3dc,0 16px 34px -14px rgba(14,23,64,.35)}
+.chip i{width:14px;height:14px;border-radius:50%;background:#2340c8;display:inline-block}
+.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #e6e3dc,0 24px 60px -24px rgba(14,23,64,.35);overflow:hidden}
+.lbl{font-size:24px;color:#4d586b;font-weight:500}
+.bub{position:absolute;max-width:640px;padding:20px 26px;border-radius:22px;font-size:27px;line-height:1.35}
+.cell{position:absolute;width:560px;height:250px;border-radius:18px;padding:28px 30px}
+.cell b{font-size:22px;font-weight:600;letter-spacing:.02em;display:block;margin-bottom:12px}
+.cell div{font-size:34px;letter-spacing:-.025em;line-height:1.15}
+#grano{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:100;opacity:.055;mix-blend-mode:multiply}
+#vin{position:absolute;inset:0;z-index:99;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(14,23,64,.11) 100%)}
+</style></head><body>
+<div id="cam">
+ <!-- 1 obsoleto -->
+ <div class="a h1 kin" id="k1" style="left:140px;top:300px;font-size:120px;width:1200px">El sistema educativo lleva mucho tiempo <span class="az">obsoleto.</span></div>
+ <div class="a" id="anio" style="right:140px;top:120px;font-size:30px;color:#8792a4;font-variant-numeric:tabular-nums">SEP · 1921</div>
+ <div class="a h1 kin" id="k1b" style="left:140px;top:300px;font-size:96px;width:1500px;color:#fff">Y la superinteligencia amenaza, <span style="color:#8e9fec">en silencio,</span> a escuelas y alumnos.</div>
+ <!-- 2 alineación / contexto -->
+ <div class="a h1 kin" id="k2a" style="left:0;width:1920px;text-align:center;top:300px;font-size:220px">Alineación.</div>
+ <div class="a h1 kin" id="k2b" style="left:0;width:1920px;text-align:center;top:580px;font-size:220px;color:#2340c8">Contexto.</div>
+ <!-- 3 sinapsis motor -->
+ <div class="a" id="logo3" style="left:140px;top:140px;font-size:64px;letter-spacing:-.04em;color:#2340c8"><b style="font-weight:800">SI</b>napsis</div>
+ <div class="a h1 kin" id="k3" style="left:140px;top:250px;font-size:72px;width:820px">Educación pública con un <span class="az">motor superinteligente.</span></div>
+ <!-- 4 entradas y plan -->
+ <div class="chip" id="e0"><i></i>Actualidad</div>
+ <div class="chip" id="e1"><i></i>Noticias</div>
+ <div class="chip" id="e2"><i></i>Necesidades del estado</div>
+ <div class="chip" id="e3"><i></i>Oferta laboral</div>
+ <div class="card" id="plan" style="left:1260px;top:300px;width:540px;height:480px;padding:34px">
+   <div class="lbl">Plan de estudio · v2027</div>
+   <div style="font-size:40px;font-weight:600;letter-spacing:-.03em;margin:10px 0 26px">Al día con el estado</div>
+   <div class="pl" style="height:16px;border-radius:8px;background:#2340c8;margin:18px 0"></div>
+   <div class="pl" style="height:16px;border-radius:8px;background:#8e9fec;margin:18px 0"></div>
+   <div class="pl" style="height:16px;border-radius:8px;background:#c6efe6;margin:18px 0"></div>
+   <div class="pl" style="height:16px;border-radius:8px;background:#dde3fb;margin:18px 0"></div>
+   <div class="lbl" style="font-size:19px;margin-top:30px">Ilustración</div>
+ </div>
+ <!-- 5 aulas: primaria / universidad -->
+ <div class="a h1 kin" id="k5" style="left:140px;top:110px;font-size:80px;width:1700px">Hasta el aula, <span class="az">a la medida de cada alumno.</span></div>
+ <div class="card" id="prim" style="left:140px;top:330px;width:780px;height:620px">
+   <div class="lbl" style="position:absolute;left:36px;top:30px">Primaria · el mismo ejercicio, otro formato</div>
+   <div class="a h1" id="fmt0" style="left:0;width:780px;text-align:center;top:200px;font-size:150px">3/8 <span class="az">vs</span> 3/4</div>
+   <svg class="a" id="fmt1" style="left:90px;top:160px" width="600" height="320"></svg>
+   <div class="a" id="fmt2" style="left:90px;top:200px;width:600px"></div>
+ </div>
+ <div class="card" id="uni" style="left:1000px;top:330px;width:780px;height:620px">
+   <div class="lbl" style="position:absolute;left:36px;top:30px">Universidad · método socrático</div>
+   <div class="bub" id="b0" style="left:36px;top:100px;background:#f3f5f8">La derivada es cero en x = 0, así que ahí hay un máximo.</div>
+   <div class="bub" id="b1" style="right:36px;top:270px;background:#2340c8;color:#fff">¿Siempre? Mira x³ en cero. ¿Qué cambia?</div>
+   <div class="bub" id="b2" style="left:36px;top:440px;background:#f3f5f8">…no cambia de signo. No es máximo.</div>
+ </div>
+ <!-- 6 FODA del alumno -->
+ <div class="a h1 kin" id="k6" style="left:140px;top:110px;font-size:76px;width:1700px">El profesor entiende, <span class="az">por primera vez,</span> a cada alumno.</div>
+ <div class="cell" id="f0" style="left:400px;top:330px;background:#2340c8;color:#fff"><b>HABILIDADES</b><div>Explica con objetos de su casa</div></div>
+ <div class="cell" id="f1" style="left:990px;top:330px;background:#c6efe6;color:#0b6b5c"><b>FORTALEZAS</b><div>Constancia en papel</div></div>
+ <div class="cell" id="f2" style="left:400px;top:610px;background:#f3f5f8;color:#3c4555;box-shadow:inset 0 0 0 2px #aeb7c5"><b>DEBILIDADES</b><div>Partes iguales en fracciones</div></div>
+ <div class="cell" id="f3" style="left:990px;top:610px;background:#f8dcb0;color:#8a4706;background-image:repeating-linear-gradient(135deg,rgba(138,71,6,.15) 0 2px,transparent 2px 12px)"><b>AMENAZAS</b><div>Casi no habla en clase</div></div>
+ <div class="a lbl" id="fnom" style="left:400px;top:880px;font-size:22px;color:#8792a4">Diego, 3.º B · datos de ejemplo</div>
+ <!-- 7 fuentes -->
+ <div class="chip" id="s0"><i></i>Audio de la clase</div>
+ <div class="chip" id="s1"><i></i>Ensayos escritos</div>
+ <div class="chip" id="s2"><i></i>Entrevistas</div>
+ <div class="chip" id="s3"><i></i>Chats</div>
+ <div class="chip" id="s4"><i></i>Resultados de ejercicios</div>
+ <!-- 8 casas de estudio -->
+ <div class="a" id="adan" style="left:0;top:0;width:1920px;height:1080px;overflow:hidden">
+   <img src="creacion-de-adan.jpg" id="adanimg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#duotono);transform-origin:38% 45%">
+   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.2) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.85) 100%)"></div>
+ </div>
+ <div class="a h1 kin" id="k8" style="left:0;width:1920px;text-align:center;top:110px;font-size:92px">Volver a nuestras <span class="az">casas de estudio.</span></div>
+ <div class="a h1 kin" id="k9" style="left:0;width:1920px;text-align:center;top:800px;font-size:100px">Los <span class="az">superhumanos</span> que necesita la historia.</div>
+ <!-- fin -->
+ <div class="a" id="fin" style="left:0;width:1920px;text-align:center;top:360px">
+   <div style="font-size:220px;letter-spacing:-.045em;color:#2340c8"><b style="font-weight:800">SI</b>napsis</div>
+   <div style="font-size:46px;letter-spacing:-.03em;margin-top:6px">Un gimnasio para la mente.</div>
+   <div style="font-size:22px;color:#8792a4;margin-top:36px">Una propuesta · Equipo Basilisco · Super Intelligence Hackathon Chihuahua 2026</div>
+ </div>
+ <!-- LA FORMA -->
+ <div id="forma"><div id="fcol" style="position:absolute;inset:0;background:#2340c8"></div><div id="flin" style="position:absolute;inset:0"></div></div>
+ <div id="anillos"></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="duotono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>
+ <feFuncR type="table" tableValues="0.090 0.137 0.369 0.922 0.957 0.984"/><feFuncG type="table" tableValues="0.149 0.251 0.463 0.875 0.925 0.973"/><feFuncB type="table" tableValues="0.380 0.784 0.878 0.776 0.863 0.945"/></feComponentTransfer></filter></svg>
+<canvas id="grano" width="960" height="540"></canvas><div id="vin"></div>
+<script>
+const $=id=>document.getElementById(id), C01=x=>x<0?0:x>1?1:x, lerp=(a,b,p)=>a+(b-a)*p;
+const PRE={ui:[22,.72],def:[13,.82],heavy:[9,1],play:[16,.5]};
+function resp(dt,[w,z]){ if(dt<=0) return 0; if(z>=1) return 1-Math.exp(-w*dt)*(1+w*dt); const wd=w*Math.sqrt(1-z*z); return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+z*w/wd*Math.sin(wd*dt)); }
+function track(keys,t,pre='def'){ let v=keys[0][1]; for(let i=1;i<keys.length;i++) v+=(keys[i][1]-keys[i-1][1])*resp(t-keys[i][0],PRE[pre]); return v; }
+const io=(t,a,b,pre='def')=>track([[0,0],[a,1],[b,0]],t,pre);
+function kinInit(el){ const ws=[]; const walk=n=>[...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const fr=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(' '));return;} const o=document.createElement('span'); o.className='w'; const i=document.createElement('span'); i.textContent=w; o.appendChild(i); fr.appendChild(o); ws.push(i); }); c.replaceWith(fr);} else walk(c); }); walk(el); el._w=ws; }
+function kin(el,t,a,b,step=.08){ let any=false; el._w.forEach((s,i)=>{ const k=track([[0,0],[a+i*step,1],[b+i*.02,0]],t,'heavy'); s.style.transform=`translateY(${(1-k)*112}%)`; if(k>.01) any=true; }); el.style.visibility=any?'visible':'hidden'; }
+document.querySelectorAll('.kin').forEach(kinInit);
+const show=(el,v,dy=40,sc=0)=>{ el.style.opacity=C01(v*1.3); el.style.transform=`translateY(${(1-v)*dy}px) scale(${1-sc*(1-v)})`; el.style.visibility=v>.003?'visible':'hidden'; };
+
+// forma: [t, cx, cy, w, h, r]
+const S=[[0,1500,620,0,0,0],[0.6,1500,620,520,300,22],[5.6,960,540,1920,1080,0],[10.6,960,470,1100,14,7],[12.4,960,750,1000,14,7],
+ [14.2,1400,640,300,300,150],[20.6,840,600,300,300,150],[28.4,960,980,120,12,6],[41.0,960,620,40,40,20],[49.0,960,620,180,180,90],[59.3,960,540,30,30,15],[70.1,960,770,560,8,4]];
+const col=i=>S.map(s=>[s[0],s[i]]);
+// fondo de la forma: gris (viejo) → noche → azul
+const FC=[[0,'#c9ced8'],[5.6,'#172661'],[10.6,'#2340c8']];
+// anillos del motor
+for(let i=0;i<3;i++){ const r=document.createElement('div'); r.className='a'; r.style.cssText='width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:3px solid #2340c8'; $('anillos').appendChild(r); }
+// formatos de primaria
+{ let h=''; [[170,'3/8',3,8],[430,'3/4',3,4]].forEach(([cx,l,n,d])=>{ for(let k=0;k<d;k++){ const a0=k*2*Math.PI/d-Math.PI/2, a1=(k+1)*2*Math.PI/d-Math.PI/2; const x0=cx+130*Math.cos(a0),y0=160+130*Math.sin(a0),x1=cx+130*Math.cos(a1),y1=160+130*Math.sin(a1);
+  h+=`<path d="M${cx} 160 L${x0.toFixed(1)} ${y0.toFixed(1)} A130 130 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${k<n?'#25bda2':'#fff'}" stroke="#1c2a7a" stroke-width="3"/>`; } }); $('fmt1').innerHTML=h;
+  $('fmt2').innerHTML=[[3,8],[3,4]].map(([n,d])=>`<div style="display:flex;gap:6px;height:90px;margin:24px 0">${Array.from({length:d},(_,k)=>`<i style="flex:1;border-radius:6px;background:${k<n?'#2340c8':'#dde3fb'}"></i>`).join('')}</div>`).join(''); }
+const GR=[]; { let s=4321; const r=()=>(s=(s*16807)%2147483647)/2147483647; for(let k=0;k<6;k++){ const cv=document.createElement('canvas'); cv.width=960; cv.height=540; const c=cv.getContext('2d'); const d=c.createImageData(960,540); for(let i=0;i<d.data.length;i+=4){ const v=r()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255;} c.putImageData(d,0,0); GR.push(cv);} }
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+window.TOTAL=74.0;
+
+window.renderAt=function(t){
+  // forma
+  const cx=track(col(1),t), cy=track(col(2),t), w=Math.max(0,track(col(3),t)), h=Math.max(0,track(col(4),t)), r=Math.max(0,track(col(5),t,'ui'));
+  const F=$('forma'); F.style.width=w+'px'; F.style.height=h+'px'; F.style.borderRadius=Math.min(r,w/2,h/2)+'px'; F.style.transform=`translate(${cx-w/2}px,${cy-h/2}px)`;
+  let c=hex(FC[0][1]); for(let i=1;i<FC.length;i++){ const k=C01(resp(t-FC[i][0],PRE.def)); const n=hex(FC[i][1]); c=c.map((v,j)=>lerp(v,n[j],k)); } $('fcol').style.background=`rgb(${c.map(Math.round)})`;
+  F.style.opacity = t>69.6 && t<70.1 ? 0 : 1; F.style.zIndex = (t>5.6&&t<10.6)?0:30;
+  // líneas "viejas" dentro de la forma gris
+  $('flin').style.opacity=C01(1-resp(t-5.0,PRE.def)); $('flin').style.background='repeating-linear-gradient(180deg,transparent 0 40px,rgba(255,255,255,.55) 40px 52px)';
+  // 1
+  kin($('k1'),t,.5,5.4); $('k1').style.zIndex=31; kin($('k1b'),t,5.9,10.3,.06); $('k1b').style.zIndex=31;
+  const yr=Math.round(lerp(1921,2026,C01(track([[0,0],[1.0,1]],t,'heavy')))); $('anio').textContent='SEP · '+yr; show($('anio'),io(t,.6,5.4),10);
+  // 2
+  kin($('k2a'),t,10.9,14.0); kin($('k2b'),t,12.3,14.0);
+  // 3 motor
+  show($('logo3'),io(t,14.3,20.6),20); kin($('k3'),t,14.6,20.6,.06);
+  [...$('anillos').children].forEach((el,i)=>{ const on=t>14.4&&t<28.6; const ph=((t-14.4+i*.8)%2.4)/2.4; el.style.left=cx+'px'; el.style.top=cy+'px'; el.style.transform=`scale(${1+ph*.9})`; el.style.opacity=on?(1-ph)*.5:0; });
+  // 4 entradas → motor → plan
+  const ent=[[21.4,280],[22.6,420],[24.0,560],[26.3,700]];
+  ent.forEach(([a,y],i)=>{ const e=$('e'+i); const go=track([[0,0],[a,1],[a+1.6,2],[28.4,3]],t,'def'); // 0 fuera,1 en fila,2 absorbido,3 fuera
+    const x= go<1? lerp(-500,140,go) : go<2? lerp(140,cx-150,go-1) : cx-150; const yy= go<1? y : lerp(y,cy-34,Math.min(1,go-1));
+    e.style.transform=`translate(${x}px,${yy}px) scale(${go<2?1:Math.max(0,1-(go-2)*3)})`; e.style.opacity=C01(go*1.5)*(go<2.2?1:0); });
+  show($('plan'),io(t,23.2,28.4,'play'),60,.1); [...document.querySelectorAll('.pl')].forEach((p,i)=>{ p.style.width=(100*C01(track([[0,0],[23.8+i*.5,1]],t,'heavy')))+'%'; });
+  // 5 aulas
+  kin($('k5'),t,28.6,40.7,.05); show($('prim'),io(t,29.4,40.8,'play'),80,.08); show($('uni'),io(t,29.7,40.8,'play'),80,.08);
+  const fA=io(t,29.8,33.9,'ui'), fB=io(t,34.0,36.4,'ui'), fC=track([[0,0],[36.5,1],[40.6,0]],t,'ui');
+  $('fmt0').style.opacity=C01(fA); $('fmt0').style.transform=`scale(${.9+.1*fA})`; $('fmt1').style.opacity=C01(fB); $('fmt1').style.transform=`scale(${.85+.15*fB})`; $('fmt2').style.opacity=C01(fC); $('fmt2').style.transform=`translateY(${(1-fC)*30}px)`;
+  [['b0',35.0],['b1',36.6],['b2',38.6]].forEach(([id,a])=>show($(id),io(t,a,40.7,'play'),30,.1));
+  // 6 FODA
+  kin($('k6'),t,41.4,58.8,.06); [0,1,2,3].forEach(i=>show($('f'+i),io(t,42.6+i*1.1,58.9,'play'),60,.12)); show($('fnom'),io(t,43.0,58.9),10);
+  // 7 fuentes que entran al centro (forma redonda)
+  const src=[[49.8,240,170],[51.4,1500,190],[53.0,180,980],[54.1,1600,960],[55.3,820,1000]];
+  src.forEach(([a,x0,y0],i)=>{ const e=$('s'+i); const go=track([[0,0],[a,1],[a+1.5,2]],t,'def'); const out=C01(resp(t-59.0,PRE.def));
+    const x= go<1? lerp(x0+(x0<960?-600:600),x0,go) : lerp(x0,cx-140,Math.min(1,go-1)); const y= go<1? y0 : lerp(y0,cy-34,Math.min(1,go-1));
+    e.style.transform=`translate(${x}px,${y-34}px) scale(${go<1.6?1:Math.max(0,1-(go-1.6)*2.5)})`; e.style.opacity=C01(go*1.5)*(1-out); e.style.zIndex=40; });
+  // 8 casas de estudio
+  const ad=io(t,59.4,70.0,'heavy'); $('adan').style.opacity=C01(ad); $('adanimg').style.transform=`scale(${1.25-.15*C01((t-59.4)/10)})`; $('adan').style.visibility=ad>.003?'visible':'hidden';
+  kin($('k8'),t,59.8,69.8,.07); kin($('k9'),t,66.3,69.9,.08);
+  // fin
+  show($('fin'),track([[0,0],[70.2,1]],t,'heavy'),40);
+  // cámara
+  const emp=S.slice(1).reduce((a,s)=>a+.03*(resp(t-s[0],PRE.heavy)-resp(t-s[0]-.45,PRE.heavy)),0);
+  $('cam').style.transform=`scale(${1+emp+.012*Math.sin(t*.5)}) rotate(${.2*Math.sin(t*.3)}deg)`;
+  $('grano').getContext('2d').drawImage(GR[Math.floor(t*24)%6],0,0);
+};
+window.listo=document.fonts.ready.then(()=>{ renderAt(0); return true; });
+</script></body></html>

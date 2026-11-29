@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Sinapsis · morph</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:Inter,sans-serif;color:#0e1740;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.abs{position:absolute}
+#forma{position:absolute;left:0;top:0;overflow:hidden;box-shadow:0 2px 4px rgba(14,23,64,.08),0 30px 70px -25px rgba(14,23,64,.35)}
+#forma .c{position:absolute;inset:0}
+.g{position:absolute;left:50%;top:50%}
+.h1{font-weight:400;letter-spacing:-.05em;line-height:1.02}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.w>span{display:inline-block}
+.card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e6e3dc,0 18px 40px -18px rgba(14,23,64,.25)}
+.fila{position:absolute;left:1040px;width:780px;height:84px;display:grid;grid-template-columns:1fr 180px 140px;align-items:center;padding:0 28px;font-size:27px}
+.pt{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px}
+.pill{display:inline-flex;align-items:center;height:60px;padding:0 28px;border-radius:999px;font-size:26px;font-weight:500;background:#fff;box-shadow:0 0 0 1px #e6e3dc,0 14px 30px -12px rgba(14,23,64,.3);white-space:nowrap}
+.mano{font-family:Caveat,cursive;color:#1c2a7a;position:absolute;white-space:nowrap}
+#cursor{position:absolute;left:0;top:0;z-index:70;width:44px;height:44px}
+#onda{position:absolute;z-index:69;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:3px solid #2340c8}
+#grano{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:100;opacity:.055;mix-blend-mode:multiply}
+#vin{position:absolute;inset:0;z-index:99;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(14,23,64,.10) 100%)}
+</style></head><body>
+<div id="cam">
+  <!-- fila del semáforo -->
+  <div class="abs" id="semtit" style="left:1068px;top:150px;font-size:34px;font-weight:600;letter-spacing:-.02em">Lo que pide la región</div>
+  <div class="abs" id="semsrc" style="left:1068px;top:198px;font-size:19px;color:#8792a4">Semáforo de carreras · IMCO 2026, ANUIES 2025-26</div>
+  <div class="fila card" id="r0" style="top:250px"><span>Electricidad y energía</span><span><i class="pt" style="background:#1f9d55"></i>Pide más</span><span style="text-align:right">922</span></div>
+  <div class="fila card" id="r1" style="top:350px"><span>Procesos químicos</span><span><i class="pt" style="background:#1f9d55"></i>Pide más</span><span style="text-align:right">973</span></div>
+  <div class="fila card" id="r2" style="top:450px"><span>Ingeniería civil</span><span><i class="pt" style="background:#1f9d55"></i>Pide más</span><span style="text-align:right">1,775</span></div>
+  <div class="fila card" id="r3" style="top:550px"><span>Psicología</span><span><i class="pt" style="background:#c43d3d"></i>Sobra</span><span style="text-align:right">6,814</span></div>
+  <div class="fila card" id="r4" style="top:650px"><span>Negocios y comercio</span><span><i class="pt" style="background:#c43d3d"></i>Sobra</span><span style="text-align:right">8,330</span></div>
+  <div class="abs" id="esc-et" style="left:130px;top:860px;font-size:24px;color:#4d586b;font-weight:500">Primaria «Ignacio Allende», una de miles</div>
+  <!-- grupos de la escuela -->
+  <div id="tiles"></div>
+  <!-- cuadrantes -->
+  <div class="card" id="q0" style="left:150px;top:330px;width:620px;height:330px;overflow:hidden"><img src="t_domina.png" style="position:absolute;width:100%;top:-40px"><div class="abs" style="left:0;right:0;bottom:0;height:110px;background:#fff;padding:22px 26px;font-size:28px;font-weight:600">▲ Participa y domina</div></div>
+  <div class="card" id="q1" style="left:800px;top:330px;width:620px;height:330px;overflow:hidden"><img src="t_callado.png" style="position:absolute;width:100%;top:-40px"><div class="abs" style="left:0;right:0;bottom:0;height:110px;background:#fff;padding:22px 26px;font-size:28px;font-weight:600">◐ Callado, pero bien en papel</div></div>
+  <div class="card" id="q2" style="left:150px;top:690px;width:620px;height:330px;overflow:hidden"><img src="t_habla.png" style="position:absolute;width:100%;top:-40px"><div class="abs" style="left:0;right:0;bottom:0;height:110px;background:#fff;padding:22px 26px;font-size:28px;font-weight:600">◇ Habla, pero falla en papel</div></div>
+  <!-- títulos cinéticos -->
+  <div class="abs h1 kin" id="t1" style="left:130px;top:120px;font-size:96px">Cada grupo, <span style="color:#2340c8">sin nombres.</span></div>
+  <div class="abs h1 kin" id="t2" style="left:150px;top:120px;font-size:110px">Voz y papel, <span style="color:#2340c8">cruzados.</span></div>
+  <div class="abs" id="t2b" style="left:150px;top:252px;font-size:28px;color:#4d586b">Lo que cada niño dice en clase, contra lo que escribe en su hoja.</div>
+  <div class="abs" id="dtxt" style="left:130px;top:200px;width:640px">
+    <div style="font-size:26px;color:#4d586b;font-weight:500">Diego · 3.º B · le gusta cocinar</div>
+    <div class="h1 kin" id="t3" style="font-size:104px;margin-top:18px">Casi no habla. <span style="color:#2340c8">En papel, atorado.</span></div>
+  </div>
+  <div class="abs" id="dp0" style="left:130px;top:640px"><span class="pill">1 vez en voz</span></div>
+  <div class="abs" id="dp1" style="left:400px;top:640px"><span class="pill">50 % en papel</span></div>
+  <div class="abs" id="dp2" style="left:130px;top:740px"><span class="pill" style="background:#2340c8;color:#fff;box-shadow:none">Su misión de esta semana →</span></div>
+  <div class="abs h1 kin" id="t5" style="left:0;width:1920px;text-align:center;top:600px;font-size:110px">Del estado al alumno, <span style="color:#2340c8">y de vuelta.</span></div>
+  <div class="abs" id="t5b" style="left:0;width:1920px;text-align:center;top:860px;font-size:30px;color:#4d586b">Sin cámaras · Sin biometría · Sin rankings</div>
+  <div class="abs" id="logo" style="left:0;width:1920px;text-align:center;top:380px;font-size:220px;letter-spacing:-.045em;color:#2340c8"><span class="w"><span><b style="font-weight:800">SI</b>napsis</span></span></div>
+  <div class="abs" id="logo2" style="left:0;width:1920px;text-align:center;top:700px;font-size:46px;letter-spacing:-.03em">Un gimnasio para la mente.</div>
+  <div class="abs" id="logo3" style="left:0;width:1920px;text-align:center;top:790px;font-size:22px;color:#8792a4">sinapsis-green.vercel.app · Equipo Basilisco · Datos de ejemplo</div>
+
+  <!-- LA FORMA -->
+  <div id="forma">
+    <div class="c" id="c-azul" style="background:#2340c8"></div>
+    <div class="c" id="c-ambar" style="background:#f8dcb0;background-image:repeating-linear-gradient(135deg,rgba(138,71,6,.18) 0 2px,transparent 2px 12px)"></div>
+    <div class="c" id="c-arte"><img src="rezago-oculto.jpg" id="durero" style="position:absolute;left:50%;top:50%;width:1300px;height:1300px;object-fit:cover;transform:translate(-50%,-50%)"><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(14,23,64,.8))"></div></div>
+    <div class="c" id="c-papel" style="background:#fdfcf8;background-image:linear-gradient(rgba(35,64,200,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(35,64,200,.09) 1px,transparent 1px);background-size:46px 46px"></div>
+    <div class="g" id="g-chi" style="transform:translate(-50%,-50%);color:#fff;font-size:44px;font-weight:500;white-space:nowrap">Chihuahua</div>
+    <div class="g" id="g-num" style="width:1200px;margin-left:-600px;margin-top:-220px;color:#fff">
+      <div style="font-size:28px;color:#bcc7f5;font-weight:500">Estado de Chihuahua</div>
+      <div class="h1" id="num" style="font-size:190px;margin-top:10px">645,100</div>
+      <div class="h1" style="font-size:64px;color:#dde3fb">personas con rezago educativo.</div>
+      <div style="font-size:20px;color:#8e9fec;margin-top:20px">INEGI, pobreza multidimensional 2024</div>
+    </div>
+    <div class="g" id="g-tile" style="width:420px;margin-left:-210px;margin-top:-110px;color:#fff"><div style="font-size:54px;font-weight:600;letter-spacing:-.03em">3.º B</div><div style="font-size:24px;color:#dde3fb;margin-top:8px">Fracciones · 2 en rezago oculto</div><div style="display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:24px"><i style="flex:2;background:#fff"></i><i style="flex:1;background:#c6efe6"></i><i style="flex:1;background:#8e9fec"></i><i style="flex:2;background:#f8dcb0"></i></div></div>
+    <div class="g" id="g-q" style="width:560px;margin-left:-280px;margin-top:40px;color:#fff"><div style="font-size:20px;opacity:.85">Durero, Melencolia I · 1514</div><div style="font-size:44px;font-weight:600;letter-spacing:-.03em">■ Rezago oculto</div></div>
+    <div class="g" id="g-emp" style="margin-left:120px;margin-top:-130px;background:#8a4706;color:#fff;font-size:18px;font-weight:700;letter-spacing:.1em;padding:9px 16px;border-radius:999px;white-space:nowrap">EMPEZAR AQUÍ</div>
+    <div class="g" id="g-mis" style="width:1400px;height:820px;margin-left:-700px;margin-top:-410px">
+      <div class="abs" style="right:50px;top:40px;font-size:22px;color:#4d586b"><b style="color:#2340c8;font-weight:800">SI</b>napsis · misión impresa · 15 min</div>
+      <div class="mano" style="left:70px;top:40px;font-size:76px;font-weight:700">Diego · Partes iguales,</div>
+      <div class="mano" style="left:70px;top:128px;font-size:76px;font-weight:700">como en la tortillería</div>
+      <div class="mano" style="left:70px;top:240px;font-size:42px;color:#4d586b">Divide tres tortillas en 2, 4 y 8 partes iguales. Pinta la mitad de cada una.</div>
+      <svg id="circ" class="abs" style="left:70px;top:320px" width="1300" height="340"></svg>
+      <div class="mano" style="left:70px;top:690px;font-size:46px">Estas partes son iguales porque…</div>
+      <div class="abs" style="right:70px;bottom:40px;width:460px;border-top:2px solid #0e1740;padding-top:8px;font-size:21px;color:#4d586b">Revisó y firmó: el maestro
+        <svg id="firma" width="440" height="120" class="abs" style="left:10px;top:-118px"><path d="M10 95 C40 20 60 20 70 75 S100 115 120 52 S160 10 170 75 S210 105 230 42 C240 20 260 30 255 75 S290 100 320 58 S370 42 430 66" fill="none" stroke="#1c2a7a" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+  <div id="onda"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14.2 L18.5 14 Z" fill="#0e1740" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+<canvas id="grano" width="960" height="540"></canvas><div id="vin"></div>
+<script>
+const $=id=>document.getElementById(id), C01=x=>x<0?0:x>1?1:x, P=(t,a,b)=>C01((t-a)/(b-a)), lerp=(a,b,p)=>a+(b-a)*p;
+// --- resortes de forma cerrada: función pura del tiempo ---
+const PRE={ui:[22,.72], def:[13,.82], heavy:[9,1], play:[16,.5]};
+function resp(dt,[w,z]){ if(dt<=0) return 0; if(z>=1) return 1-Math.exp(-w*dt)*(1+w*dt); const wd=w*Math.sqrt(1-z*z); return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+z*w/wd*Math.sin(wd*dt)); }
+// track: un resorte por cada cambio de objetivo (continuo, sin reiniciar)
+function track(keys,t,pre='def'){ let v=keys[0][1]; for(let i=1;i<keys.length;i++) v+=(keys[i][1]-keys[i-1][1])*resp(t-keys[i][0],PRE[pre]); return v; }
+// pulso 0→1→0 con resortes
+const pulso=(t,a,b,pre='def')=>track([[0,0],[a,1],[b,0]],t,pre);
+// palabras que suben con resorte
+function kinInit(el){ const ws=[]; const walk=n=>[...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const fr=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w) return; if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(' '));return;} const o=document.createElement('span'); o.className='w'; const i=document.createElement('span'); i.textContent=w; o.appendChild(i); fr.appendChild(o); ws.push(i); }); c.replaceWith(fr);} else walk(c); }); walk(el); el._w=ws; }
+function kin(el,t,a,b){ el._w.forEach((s,i)=>{ const k=track([[0,0],[a+i*.07,1],[b+i*.03,0]],t,'heavy'); s.style.transform=`translateY(${(1-k)*110}%)`; }); }
+document.querySelectorAll('.kin').forEach(kinInit); kinInit($('logo'));
+
+// --- estados de la forma: [t, cx, cy, w, h, r, rot] ---
+const S=[[0,960,540,0,0,0,0],[0.25,960,540,40,40,20,0],[0.8,960,540,440,110,55,0],[1.7,960,540,1320,540,30,0],[4.2,540,470,860,560,28,0],
+ [11.3,1440,435,480,270,18,0],[16.4,1110,855,620,330,16,0],[23.0,1340,540,1000,900,22,0],[29.8,960,555,1420,860,6,-1.2],
+ [38.4,1340,540,1000,900,22,0],[38.9,1110,855,620,330,16,0],[39.4,1440,435,480,270,18,0],[39.9,540,470,860,560,28,0],[40.5,960,430,44,44,22,0],[45.0,960,700,520,8,4,0]];
+const col=i=>S.map(s=>[s[0],s[i]]);
+// capas de color por estado
+const capa=(id,on)=>track(on,0,'def');
+const COLS={ 'c-azul':[[0,1],[16.4,0],[38.9,0],[39.4,1]], 'c-ambar':[[0,0],[16.4,1],[23.0,0],[38.9,1],[39.4,0]], 'c-arte':[[0,0],[16.8,1],[29.8,0],[38.4,1],[38.9,0]], 'c-papel':[[0,0],[29.8,1],[38.4,0]] };
+const GRP={ 'g-chi':[[0,0],[.9,1],[1.6,0]], 'g-num':[[0,0],[2.0,1],[11.0,0]], 'g-tile':[[0,0],[11.6,1],[16.2,0]], 'g-q':[[0,0],[16.9,1],[22.9,0]], 'g-emp':[[0,0],[17.4,1],[22.9,0]], 'g-mis':[[0,0],[30.3,1],[38.2,0]] };
+// cursor: [t,x,y] y clics
+const CUR=[[0,2100,1200],[9.4,1100,760],[10.3,560,520],[14.6,1700,560],[15.4,1460,470],[21.0,1500,1100],[21.9,1130,880],[27.8,700,900],[28.8,330,768],[30.4,2100,1250]];
+const CLICS=[10.5,15.6,22.2,29.0];
+// grupos de la escuela (otros 5)
+const TPOS=[[130,300,'1.º A','71 %'],[665,300,'2.º A','66 %'],[130,630,'4.º A','63 %'],[665,630,'5.º B','69 %'],[1200,630,'6.º A','74 %']];
+TPOS.forEach(([x,y,n,p],i)=>{ const d=document.createElement('div'); d.className='card'; d.id='tl'+i; d.style.cssText+=`left:${x}px;top:${y}px;width:480px;height:270px;padding:28px 30px`; d.innerHTML=`<div style="font-size:50px;font-weight:600;letter-spacing:-.03em">${n}</div><div style="font-size:23px;color:#4d586b;margin-top:8px">Papel del grupo ${p}</div><div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:28px"><i style="flex:5;background:#2340c8"></i><i style="flex:2;background:#c6efe6"></i><i style="flex:2;background:#e6e3dc"></i><i style="flex:1;background:#f8dcb0"></i></div>`; $('tiles').appendChild(d); });
+{ const n=document.createElement('div'); n.className='abs'; n.id='tlnota'; n.style.cssText='left:1250px;top:930px;font-size:19px;color:#8792a4'; n.textContent='Ilustración: solo 3.º B lleva datos de ejemplo'; $('tiles').appendChild(n); }
+// círculos de la misión
+{ let h=''; [[2,170],[4,620],[8,1070]].forEach(([n,cx])=>{ h+=`<path class="rl" d="M${cx} 170 L${cx} 14 A156 156 0 0 1 ${cx} 326 Z" fill="rgba(37,189,162,.38)"/><circle class="tr" cx="${cx}" cy="170" r="156" fill="none" stroke="#1c2a7a" stroke-width="4"/>`; for(let k=0;k<n;k++){ const a=k*2*Math.PI/n-Math.PI/2; h+=`<line class="tr" x1="${cx}" y1="170" x2="${(cx+156*Math.cos(a)).toFixed(1)}" y2="${(170+156*Math.sin(a)).toFixed(1)}" stroke="#1c2a7a" stroke-width="3.5"/>`; } }); $('circ').innerHTML=h;
+  $('circ').querySelectorAll('.tr').forEach(e=>{ const L=e.getTotalLength(); e.style.strokeDasharray=L; e.dataset.L=L; }); }
+const GR=[]; { let s=4321; const r=()=>(s=(s*16807)%2147483647)/2147483647; for(let k=0;k<6;k++){ const cv=document.createElement('canvas'); cv.width=960; cv.height=540; const c=cv.getContext('2d'); const d=c.createImageData(960,540); for(let i=0;i<d.data.length;i+=4){ const v=r()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255;} c.putImageData(d,0,0); GR.push(cv);} }
+window.TOTAL=50.6;
+
+window.renderAt=function(t){
+  // forma
+  const cx=track(col(1),t), cy=track(col(2),t), w=Math.max(0,track(col(3),t)), h=Math.max(0,track(col(4),t)), r=track(col(5),t,'ui'), rot=track(col(6),t);
+  const F=$('forma'); F.style.width=w+'px'; F.style.height=h+'px'; F.style.borderRadius=Math.max(0,Math.min(r,w/2,h/2))+'px'; F.style.transform=`translate(${cx-w/2}px,${cy-h/2}px) rotate(${rot}deg)`;
+  for(const [id,k] of Object.entries(COLS)) $(id).style.opacity=C01(track(k,t,'def'));
+  for(const [id,k] of Object.entries(GRP)){ const v=C01(track(k,t,'def')); $(id).style.opacity=v; } $('g-num').style.transform=`scale(${Math.min(1,w/1320)})`; $('g-num').style.transformOrigin='50% 50%';
+  $('durero').style.transform=`translate(-50%,-50%) scale(${1.05+.04*Math.sin(t*.4)})`;
+  $('num').textContent=Math.round(645100*C01(track([[0,0],[2.2,1]],t,'heavy'))).toLocaleString('en-US');
+  // semáforo
+  const semOn=i=>track([[0,0],[4.5+i*.14,1],[10.9+i*.04,0]],t,'ui');
+  ['semtit','semsrc'].forEach(id=>{ const v=semOn(0); $(id).style.opacity=C01(v); $(id).style.transform=`translateX(${(1-v)*60}px)`; });
+  for(let i=0;i<5;i++){ const v=semOn(i+1); $('r'+i).style.opacity=C01(v); $('r'+i).style.transform=`translateX(${(1-v)*90}px) scale(${.96+.04*v})`; }
+  $('esc-et').style.opacity=C01(track([[0,0],[6.0,1],[11.0,0]],t)); $('esc-et').style.transform=`translateY(${(1-C01(track([[0,0],[6.0,1]],t)))*20}px)`;
+  // grupos
+  for(let i=0;i<5;i++){ const v=track([[0,0],[11.6+i*.07,1],[16.1,0],[39.3,1],[39.8,0]],t,'play'); const e=$('tl'+i); e.style.opacity=C01(v*1.5); e.style.transform=`scale(${Math.max(0,.6+.4*v)})`; }
+  $('tlnota').style.opacity=C01(track([[0,0],[12.2,1],[16.1,0]],t));
+  kin($('t1'),t,11.7,16.1);
+  // cuadrantes
+  for(let i=0;i<3;i++){ const v=track([[0,0],[16.8+i*.1,1],[22.8,0],[38.8,1],[39.3,0]],t,'play'); const e=$('q'+i); e.style.opacity=C01(v*1.4); e.style.transform=`translateY(${(1-v)*60}px) scale(${.85+.15*v})`; }
+  $('q0').style.left='800px'; $('q1').style.left='1430px'; $('q1').style.top='690px'; $('q2').style.left='1430px'; $('q2').style.top='330px';
+  kin($('t2'),t,16.9,22.7); $('t2b').style.opacity=C01(track([[0,0],[17.6,1],[22.7,0]],t));
+  // Diego
+  kin($('t3'),t,23.5,29.5); const dIn=k=>track([[0,0],[k,1],[29.6,0]],t,'play');
+  [['dp0',25.4],['dp1',25.6],['dp2',27.2]].forEach(([id,a])=>{ const v=dIn(a); $(id).style.opacity=C01(v*1.4); $(id).style.transform=`translateY(${(1-v)*40}px)`; });
+  $('dtxt').querySelector('div').style.opacity=C01(track([[0,0],[23.3,1],[29.5,0]],t));
+  // misión: se dibuja
+  $('circ').querySelectorAll('.tr').forEach((e,i)=>{ e.style.strokeDashoffset=e.dataset.L*(1-C01(track([[0,0],[31.0+i*.07,1]],t,'heavy'))); });
+  $('circ').querySelectorAll('.rl').forEach((e,i)=>{ e.style.opacity=C01(track([[0,0],[33.4+i*.45,1]],t,'ui')); });
+  const fp=$('firma').querySelector('path'), FL=fp.getTotalLength(); fp.style.strokeDasharray=FL; fp.style.strokeDashoffset=FL*(1-C01(track([[0,0],[36.2,1]],t,'heavy')));
+  // regreso y cierre
+  kin($('t5'),t,40.6,44.6); $('t5b').style.opacity=C01(track([[0,0],[41.8,1],[44.6,0]],t));
+  const lg=track([[0,0],[45.2,1]],t,'heavy'); $('logo')._w.forEach((x,i)=>{ const k=track([[0,0],[45.2+i*.08,1]],t,'heavy'); x.style.transform=`translateY(${(1-k)*110}%)`; }); $('logo').style.opacity=t>45?1:0;
+  $('logo2').style.opacity=C01(track([[0,0],[45.8,1]],t)); $('logo2').style.transform=`translateY(${(1-C01(track([[0,0],[45.8,1]],t)))*30}px)`; $('logo3').style.opacity=C01(track([[0,0],[46.4,1]],t));
+  // cursor + clic
+  const ux=track(CUR.map(c=>[c[0],c[1]]),t,'def'), uy=track(CUR.map(c=>[c[0],c[2]]),t,'def');
+  let press=0, ring=-1; for(const c of CLICS){ press=Math.max(press,pulso(t,c,c+.12,'ui')); if(t>=c&&t<c+.7) ring=t-c; }
+  $('cursor').style.transform=`translate(${ux}px,${uy}px) scale(${1-.18*C01(press)})`;
+  if(ring>=0){ const k=resp(ring,PRE.def); $('onda').style.display='block'; $('onda').style.left=ux+'px'; $('onda').style.top=uy+'px'; $('onda').style.transform=`scale(${.3+1.4*k})`; $('onda').style.opacity=1-C01(ring/.7); } else $('onda').style.display='none';
+  // cámara: empuje con resorte en cada cambio de estado + deriva
+  const empuje=S.slice(1).reduce((a,s)=>a+.035*(resp(t-s[0],PRE.heavy)-resp(t-s[0]-.5,PRE.heavy)),0);
+  $('cam').style.transform=`scale(${1.0+empuje+.012*Math.sin(t*.5)}) rotate(${.25*Math.sin(t*.3)}deg)`;
+  $('grano').getContext('2d').drawImage(GR[Math.floor(t*24)%6],0,0);
+};
+window.listo=document.fonts.ready.then(()=>{ renderAt(0); return true; });
+</script></body></html>
