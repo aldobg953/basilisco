@@ -6,7 +6,7 @@ Textos listos para copiar y pegar en escuelitamaker.com → Hackathons → Super
 
 **Demo público:** https://sinapsis-green.vercel.app (corre en vivo con Claude y Gemini; hay datos de ejemplo de respaldo).
 
-**Regla de honestidad.** Los textos describen lo que el código hace hoy (`app/`, `lib/`). Lo que es visión se dice como visión. Lo que corre en vivo con modelos (voz, papel, diagnóstico y Word) se dice así, y lo que usa datos de ejemplo (la universidad y el respaldo) también se dice así. Si una función nueva llega a `main` antes de las 19:00, se puede mover a "hoy". Si no llega, no se menciona como hecha.
+**Regla de honestidad.** Los textos describen lo que el código hace hoy (`app/`, `lib/`). Lo que es visión se dice como visión. Lo que corre en vivo con modelos (voz, papel, diagnóstico y Word) se dice así, y lo que usa datos de ejemplo o un guion sin modelo (la universidad, la práctica de primaria y el respaldo) también se dice así. Si una función nueva llega a `main` antes de las 19:00, se puede mover a "hoy". Si no llega, no se menciona como hecha.
 
 ---
 
@@ -50,7 +50,8 @@ Sinapsis es un gimnasio para la mente. El maestro graba su clase con el celular 
 Sinapsis es un gimnasio para la mente que empieza y termina en el aula física.
 
 Qué hay hoy en la app (demo con un grupo ficticio de 3° de primaria, tema fracciones):
-- Panel del maestro (/panel): cuadrantes voz × papel (domina, callado pero bien, parece que entiende, rezago oculto), "para mañana", misiones fuera de la pantalla, impresión y Word para firmar.
+- Portada (/): presentación de Sinapsis, con accesos al panel y al demo.
+- Panel del maestro (/panel): cuadrantes voz × papel (domina, callado pero bien, parece que entiende, rezago oculto), "para mañana", misiones fuera de la pantalla, un chat para pedir borradores (ficha, mensaje a la familia, planeación) que se editan antes de usarse, impresión y Word para firmar.
 - Escuchar la clase (/clase): grabación en el navegador, transcripción, resumen, participaciones y dudas del grupo. Un turno se le atribuye a un alumno solo si el maestro dijo su nombre; si no, queda como "Alumno sin identificar". El audio no se guarda.
 - Revisar hojas (/revision): fotos de hojas escritas a mano. El modelo propone aciertos y el tipo de error como hipótesis; el maestro confirma antes de guardar.
 - Fichas en papel (/fichas): Ficha semanal, Boleto de salida, Dos rondas, Práctica a la medida y Hoja para la familia, listas para imprimir.
@@ -62,13 +63,16 @@ Qué hay hoy en la app (demo con un grupo ficticio de 3° de primaria, tema frac
 - Recorrido guiado del demo (/demo).
 
 Qué corre en vivo y qué no:
-- En vivo en el demo público (verificado en producción): el audio de la clase va a Gemini (`/clase`); las fotos de las hojas van a Claude (`/revision`); "Generar diagnóstico y misiones" llama a Claude (`/api/analisis`); el Word se genera en el servidor (`/api/papeleo`).
-- Respaldo: "Usar una clase de ejemplo" y "Usar hojas de ejemplo" cargan datos guardados sin llamar a ningún modelo, por si falla la red o el modelo (Gemini puede saturarse). Los datos de ejemplo están en `lib/demo.ts`, incluidos el diagnóstico y las misiones de ejemplo.
-- Universidad (`/universidad`): corre con datos de ejemplo fijos; su captura en vivo no está integrada todavía.
+- En vivo en el demo público (verificado en producción): el audio de la clase va a Gemini (`/clase`); las fotos de las hojas van a Claude (`/revision`); "Generar misiones" (y "Actualizar" cuando ya hay misiones) llama a Claude (`/api/analisis`); el Word se genera en el servidor (`/api/papeleo`).
+- En vivo con Claude, según el código del repo (`/api/componer` y `/api/composer/universidad`; el chat de universidad responde en streaming): el chat de la maestra en `/panel` y el chat del alumno de universidad (`/composer/universidad/[alumnoId]`). Sin llave de modelo, el chat de universidad usa un guion fijo.
+- Respaldo: "Usar clase de ejemplo" y "Usar hojas de ejemplo" cargan datos guardados sin llamar a ningún modelo, por si falla la red o el modelo (Gemini puede saturarse). "Ver un ejemplo" en el chat de la maestra arma un borrador sin conexión, solo cuando la llamada falla. Los datos de ejemplo están en `lib/demo.ts`, incluidos el diagnóstico y las misiones de ejemplo.
+- Datos de ejemplo fijos, sin modelo: `/universidad` (con su tutoría, su semáforo y la ficha de alumno), `/rutina` (visión) y la práctica guiada de primaria (`/composer/primaria/[alumnoId]`), que corre con un guion en el navegador.
 
 El maestro revisa y firma; el modelo nunca pone la calificación final. No hay rankings ni marcadores públicos. El audio se procesa en memoria y no se guarda.
 
 Visión (no está en el demo): medir el avance de cada alumno en varias sesiones con un método validado, y llevar las misiones de oficios con adultos del barrio a la práctica real. Hoy hay misiones de oficios en los datos de ejemplo.
+
+Infraestructura (no está en el demo): el registro de evidencia (Postgres) y el motor de fracciones existen en el repo, con pruebas, pero no están conectados al demo ni a producción; son visión.
 
 Stack: Next.js, Claude (papel y redacción), Gemini (audio), Zod como contrato de datos y localStorage. La investigación con fuentes está en /docs del repo.
 ```
@@ -109,6 +113,7 @@ Sinapsis toma lo que ya pasa en el aula (voz y papel) y lo convierte en algo út
 - Sale un mapa voz × papel: quién domina, quién va bien callado, quién parece que entiende y quién tiene rezago oculto.
 - Sale una misión por alumno, fuera de la pantalla y con sus intereses (por ejemplo, dinosaurios, futbol o planetas).
 - Sale el papeleo: planeación semanal y reporte por alumno en Word, como borrador para que el maestro lo revise y lo firme.
+- Entra la conversación: el maestro pide borradores al chat del panel y los edita antes de usarlos. El alumno practica en su chat: en universidad conversa con el modelo en vivo; en primaria es una práctica guiada, sin modelo.
 
 Privacidad desde el diseño: el audio se procesa en memoria y no se guarda; no hay huella de voz, cámaras ni biometría; no hay rankings; el maestro decide. El demo usa solo datos ficticios.
 
@@ -141,6 +146,21 @@ La página pública la muestra como botón "Video Demo" (`06` §1). Si hay video
 
 No declarar ninguno. El track *SI for the Real World* ya está registrado; no lo cambies. Hoy no usamos Lovable, ElevenLabs ni Clerk. Declararlo solo si de verdad entra al demo (`06` §8, fila 8).
 
+### Capturas para la galería
+
+Están en `docs/capturas/` y se pueden subir a la galería de la plataforma (fotos del demo, Aldo):
+
+- `inicio-hero.png`: portada (`/`).
+- `panel-cuadrantes.png`: panel del maestro con los cuatro cuadrantes voz × papel.
+- `panel-chat-maestra.png`: chat de la maestra en el panel.
+- `revision-resultado.png`: revisión de hojas en papel.
+- `fichas.png`: fichas en papel para imprimir.
+- `composer-universidad-inicio.png`: chat del alumno de universidad, pantalla de inicio.
+- `composer-universidad-menu.png`: chat del alumno de universidad, menú.
+- `composer-universidad-tareas.png`: chat del alumno de universidad, tareas.
+- `composer-primaria-sofia.png`: práctica guiada de primaria (Sofía).
+- `universidad-panel.png`: panel de universidad con datos de ejemplo.
+
 ---
 
 ## 2. Checklist para quedar "entregado"
@@ -153,7 +173,10 @@ Orden sugerido. Lo que no esté en GitHub a las 19:00 probablemente no cuente (`
 - [ ] Revisar la palabra prohibida: correr el grep de la sección "Rule #1" de `AGENTS.md`. No debe imprimir nada nuevo. Hay hits conocidos que no son nuestros: el nombre del paquete del SDK (`package.json`, `lib/claude.ts`) y los textos de `docs/investigacion/china-*.md`.
 - [ ] `git pull --rebase` y `git push` a `main` (hay commits locales sin subir).
 - [ ] Confirmar en GitHub que se ven `README.md` y `docs/`.
-- [ ] Abrir https://sinapsis-green.vercel.app (portada) y recorrer el demo en vivo: `/clase` (grabar, o "Usar una clase de ejemplo" si falla la red) → `/revision` (foto, o "Usar hojas de ejemplo") → `/panel` → descargar el Word.
+- [ ] Abrir https://sinapsis-green.vercel.app (portada) y recorrer el demo en vivo: `/clase` (grabar, o "Usar clase de ejemplo" si falla la red) → `/revision` (foto, o "Usar hojas de ejemplo") → `/panel` → descargar el Word.
+- [ ] Probar el chat de la maestra en `/panel`: pedir una ficha y revisar el borrador (en vivo con Claude). Respondió en vivo en producción el 2026-11-28, al tomar las capturas.
+- [ ] Probar el chat de universidad en `/composer/universidad/paola` (respuesta en vivo con la llave; sin llave, guion fijo). Respondió en producción el 2026-11-28, al tomar las capturas.
+- [ ] Probar la práctica de primaria en `/composer/primaria/sofia` (sin modelo). Sin verificar.
 
 **Despliegue en Vercel (ya existe: https://sinapsis-green.vercel.app)**
 
@@ -170,7 +193,7 @@ Orden sugerido. Lo que no esté en GitHub a las 19:00 probablemente no cuente (`
 
 La página pública de cada proyecto tiene un botón "Video Demo" (`06` §1). Si hay video, la URL de demo apunta al video.
 
-- [ ] Guion: grabar la clase (o "Usar una clase de ejemplo") → fotografiar hojas (o "Usar hojas de ejemplo") → panel voz × papel → misión de un alumno → Word con la firma. Abrir con el papel, no con la pantalla. Decir que corre en vivo con Claude y Gemini, y que los botones de ejemplo son el respaldo.
+- [ ] Guion: grabar la clase (o "Usar clase de ejemplo") → fotografiar hojas (o "Usar hojas de ejemplo") → panel voz × papel → misión de un alumno → Word con la firma. Abrir con el papel, no con la pantalla. Decir que corre en vivo con Claude y Gemini, y que los botones de ejemplo son el respaldo.
 - [ ] Subir sin listar (YouTube o Loom) y pegar el link en "URL de demo", si da tiempo.
 
 **En la plataforma (quien tenga la sesión)**
