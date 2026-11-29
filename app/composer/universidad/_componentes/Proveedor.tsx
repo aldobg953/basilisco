@@ -60,15 +60,17 @@ const ICONOS: Record<string, string> = {
   ejercicio: "fitness_center",
 };
 
+// Vuelve al panel: el composer ocupa la pantalla y el menú global no se ve aquí.
 function Logo() {
   return (
-    <span
+    <Link
+      href="/"
       className="text-[20px] tracking-[-0.03em] text-[#2340c8]"
-      aria-label="Sinapsis"
+      aria-label="Sinapsis, ir al panel"
     >
       <span className="font-extrabold">SI</span>
       <span className="font-normal">napsis</span>
-    </span>
+    </Link>
   );
 }
 
@@ -311,9 +313,6 @@ export function Proveedor({
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium">{nombre}</p>
-              <p className="truncate text-[12px] text-[#4d586b]">
-                Datos ficticios
-              </p>
             </div>
             <Link
               href="/composer/universidad"

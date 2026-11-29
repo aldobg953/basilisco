@@ -14,13 +14,11 @@ export default function EntradaComposerUniversidad() {
   return (
     <div className="vista-alumno -mx-6 -my-8 overflow-x-clip min-h-[calc(100dvh-3rem)] bg-[#f7f7f8] px-6 pt-6 pb-14 md:-mx-10 md:min-h-screen md:px-10">
       <div className="mx-auto max-w-[1100px]">
-        <span className="mv-chip mv-chip--neutro">Datos de ejemplo</span>
-
-        <header className="relative mt-4 overflow-hidden rounded-[4px] bg-[#172661] px-6 pt-10 pb-24 text-[#ffffff] sm:px-10">
+        <header className="relative overflow-hidden rounded-[4px] bg-[#172661] px-6 pt-10 pb-24 text-[#ffffff] sm:px-10">
           <div className="mv-trama-clara pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_85%_10%,#000_10%,transparent_70%)]" aria-hidden />
           <h1 className="mv-titular relative max-w-[16ch] text-[44px] sm:text-[60px]">¿Quién entra hoy a {nombreCorto(GRUPO_UNI.materia)}?</h1>
           <p className="relative mt-4 max-w-[52ch] text-[17px] leading-relaxed text-[#dde3fb]">
-            Elige tu nombre. Adentro platicas con Sinapsis, ves tu materia, tus tareas y tus calificaciones, y haces una práctica rápida con tus propios errores.
+            Elige tu nombre.
           </p>
           <CurvasNivel color="#8e9fec" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-60" />
         </header>
@@ -48,10 +46,6 @@ export default function EntradaComposerUniversidad() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 max-w-[70ch] text-[13px] leading-relaxed text-[#4d586b]">
-            Es un inicio de sesión simulado: no hay contraseña y los alumnos son ficticios. Lo que practiques se guarda solo en este navegador. Tus
-            calificaciones las pone tu profe; Sinapsis no califica ni te compara con nadie.
-          </p>
         </section>
       </div>
     </div>

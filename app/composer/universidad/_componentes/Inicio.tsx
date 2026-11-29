@@ -58,7 +58,7 @@ export function Inicio() {
     </button>
   );
   const fichas = (
-    <div className="-mx-1 flex w-full gap-1.5 overflow-x-auto px-1 pb-0.5">
+    <div className="cp-fichas -mx-1 flex w-full gap-1.5 overflow-x-auto px-1 pb-0.5">
       {ficha(
         "Tareas pendientes",
         "description",
@@ -119,9 +119,7 @@ export function Inicio() {
             <Icono nombre="arrow_forward" tamano={16} />
           </button>
           <h1 className="mt-6 text-[38px] leading-[1.05] font-semibold tracking-[-0.035em] text-[#ffffff] sm:text-[56px]">
-            {montado ? saludo(new Date().getHours()) : "Hola"}, {c.nombre}.
-            <br />
-            ¿Qué entrenamos hoy?
+            {montado ? saludo(new Date().getHours()) : "Hola"}, {c.nombre}
           </h1>
           <p className="mt-4 text-[16px] text-[#dde3fb] sm:text-[17px]">
             {tema ? `${tema.corto} · Ahora: ${tema.temaActual}` : c.carrera}
