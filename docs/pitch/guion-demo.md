@@ -282,6 +282,7 @@ No entra en los 3:00. Sirve para preguntas de jueces, para el video (si queda ma
 | 1:15–1:25 | `/universidad/tutoria` | Alerta temprana: "Error frecuente (hipótesis)" con veces; sugerencias: preguntar en privado, pedir por escrito la explicación del último ejercicio que falló (puede decir "no sé"). | "La tutoría parte de una hipótesis, no de una calificación." |
 | 1:25–1:35 | `/universidad/alumno/[id]` (un alumno de Cálculo I (Cálculo Diferencial)) | "Ruta de complemento" con opciones por carrera; enlace "Tutoría →". | "Ruta de complemento: opciones por carrera, no un castigo." |
 | 1:35–1:45 | `/universidad/semaforo` | "Semáforo de carreras" con aviso "Prototipo de metodología, no dato oficial". Rótulos: verde "Hay señal de demanda por cubrir"; amarillo "En equilibrio"; rojo "La oferta supera la señal de demanda; no significa cerrar el programa"; gris "Sin señal clara". Fuente: IMCO 2026 y ANUIES (est.). | "Rojo no quiere decir cerrar el programa. Es una señal, no un dato oficial." |
+| Opcional, +0:10 | `/composer/universidad/paola` y `/composer/primaria` | El chat del alumno: la conversación devuelve tareas, avance y un ejercicio; el alumno contesta, marca qué tan seguro está y recibe solo "Bien" o "Casi". En primaria, la misma idea con atajos y una misión en papel. | "El alumno también conversa: la pantalla le da pistas, nunca la respuesta." |
 
 ---
 

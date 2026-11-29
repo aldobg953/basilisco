@@ -57,6 +57,7 @@ Qué hay hoy en la app (demo con un grupo ficticio de 3° de primaria, tema frac
 - Ficha del alumno (/alumno/[id]) y expediente imprimible (/alumno/[id]/expediente): progreso contra su propio punto de partida, hipótesis de error para confirmar, el espacio donde el alumno escribe primero por qué cree que se equivocó, y su plan de trabajo.
 - Grupo (/grupo) y vista de Dirección / CTE (/grupo?vista=cte): datos agregados del grupo, sin nombres de alumnos y sin rankings.
 - Universidad (/universidad), con datos ficticios fijos de Cálculo I (Cálculo Diferencial): panel, alerta temprana para tutoría (/universidad/tutoria), ficha de alumno con ruta de complemento, y semáforo de carreras para la institución (/universidad/semaforo).
+- Chat del alumno (/composer/universidad y /composer/primaria): el alumno conversa y recibe tareas, avance y ejercicios con pistas; la revisión solo contesta "Bien" o "Casi" y el navegador no recibe la respuesta correcta en claro. Universidad corre en vivo con el modelo (con guion fijo si no hay llave); primaria es una práctica guiada con atajos, sin modelo.
 - Papeleo: planeación de la semana y reporte por alumno en Word, marcados como borrador para la firma del maestro.
 - Recorrido guiado del demo (/demo).
 

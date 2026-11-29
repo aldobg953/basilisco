@@ -34,6 +34,7 @@ Sinapsis empieza y termina en el aula física. Lo que pasa en voz y papel entra 
 - **Misiones fuera de la pantalla.** Una por alumno, de unos 15 minutos, con sus intereses y evidencia en papel. Algunas se conectan con un oficio de Chihuahua.
 - **Papeleo en Word.** Planeación de la semana y reporte por alumno en `.docx`, como borrador para que el maestro lo revise y lo firme.
 - **Compositor.** Desde el panel, el maestro le pide algo a la SI en una frase ("Arma una ficha de 5 ejercicios para Sofía") y recibe un **borrador editable**: ficha, mensaje a la familia, planeación de la semana, para mañana o misión. Lo corrige, lo guarda, lo imprime o lo copia. Sin conexión ofrece un ejemplo armado con lo que ya hay en el panel.
+- **Chat del alumno.** El chat es la interfaz (misma estructura que Shopify Sidekick): el alumno escribe o toca un atajo y la conversación le devuelve componentes —tareas, calificaciones, avance, un ejercicio— que el servidor llena con los datos del alumno (ficticios en el demo). En el chat de universidad, al contestar un ejercicio marca qué tan seguro está y escribe cómo lo resolvió; la revisión le contesta solo "Bien" o "Casi", y el navegador nunca recibe la respuesta correcta en claro. En universidad el chat es abierto (`/composer/universidad`). En primaria es una práctica guiada con atajos, sin campo de texto (`/composer/primaria`): el niño dice por qué cree que se equivocó, resuelve un ejercicio parecido al de su hoja con pistas, y cierra con una misión en papel.
 - **Fichas en papel.** Ficha semanal, Boleto de salida, Dos rondas, Práctica a la medida y Hoja para la familia, listas para imprimir. La hoja vuelve por `/revision`: el ciclo papel → datos → papel.
 - **Grupo, familias y universidad.** Vista de grupo y de Dirección (datos agregados, sin nombres), página por familia y el panel de Cálculo I con alerta temprana y semáforo de carreras.
 
@@ -76,7 +77,7 @@ flowchart LR
   ZOD -.- AN
 ```
 
-- **Next.js 16** (App Router): páginas en `app/`, rutas de servidor en `app/api/{clase,revision,analisis,componer,papeleo}`.
+- **Next.js 16** (App Router): páginas en `app/`, rutas de servidor en `app/api/{clase,revision,analisis,componer,papeleo,composer}`. El chat del alumno comparte un motor (`app/composer/_motor/`: caja, conversación y protocolo, más el servidor del chat con modelo) y tiene una carpeta por nivel.
 - **Gemini** escucha el audio (`/api/clase`, cliente `lib/gemini.ts`). En producción corre con `gemini-3.6-flash`; el valor de arranque del código es `gemini-3.8-flash` (variable `GEMINI_MODEL`).
 - **Claude** (`claude-opus-5-5` por defecto, variable `CLAUDE_MODEL`) lee las hojas, redacta diagnóstico, misiones y planeación, y arma los borradores del compositor. Cliente: `lib/claude.ts`, con salida estructurada validada con Zod.
 - **Contrato Zod** en `lib/tipos.ts`: los mismos esquemas son los tipos de TypeScript y el formato de salida del modelo. El borrador del compositor tiene el suyo en `app/_lib/compositor.ts`.
@@ -92,8 +93,10 @@ flowchart LR
 - Diagnóstico y misiones en el panel ("Actualizar con lo de hoy"): Claude, por `/api/analisis`.
 - Compositor: Claude, por `/api/componer`.
 - Word para firmar: se genera en el servidor, por `/api/papeleo`.
+- Chat del alumno de universidad (`/composer/universidad/[alumnoId]`, por ejemplo [`/composer/universidad/paola`](https://sinapsis-green.vercel.app/composer/universidad/paola)): Claude por `/api/composer/universidad`, con respuesta en streaming. Sin llave de modelo, el mismo chat corre con un guion fijo.
 
 **De ejemplo** (datos ficticios, sin modelo):
+- Chat guiado de primaria (`/composer/primaria/[alumnoId]`): el guion corre en el navegador, sin modelo ni red; el tipo de error sale de las hojas de ejemplo de `lib/demo.ts`.
 - Botones de respaldo "Usar una clase de ejemplo" y "Usar hojas de ejemplo", por si falla la red o el modelo; y "Ver un ejemplo" en el compositor.
 - `/universidad` y `/rutina` ("Tu rutina de hoy"): pantallas con datos de ejemplo fijos; su captura en vivo no está integrada.
 
@@ -132,6 +135,9 @@ flowchart LR
 | `/grupo` | Grupo y vista de Dirección (`?vista=cte`) | `app/grupo/page.tsx` |
 | `/papas` | Familias | `app/papas/page.tsx` |
 | `/universidad` | Cálculo I: panel, tutoría, alumno y semáforo | `app/universidad/` |
+| `/composer/universidad` | Chat del alumno de universidad (elige alumno; `/composer/universidad/[alumnoId]`) | `app/composer/universidad/`, `app/composer/_motor/` |
+| `/composer/primaria` | Práctica guiada del niño, con atajos y sin texto libre | `app/composer/primaria/`, `app/composer/_motor/` |
+| `/api/composer/universidad` | Conversación del chat (streaming) | `app/api/composer/universidad/route.ts` |
 | `/rutina` | "Tu rutina de hoy" (visión, datos de ejemplo) | `app/rutina/page.tsx` |
 | `/estilo` | Guía de estilo de los componentes | `app/estilo/page.tsx` |
 | `/api/analisis` | Diagnóstico, misiones y planeación | `app/api/analisis/route.ts` |
