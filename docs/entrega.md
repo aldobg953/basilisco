@@ -50,7 +50,7 @@ Sinapsis es un gimnasio para la mente. El maestro graba su clase con el celular 
 Sinapsis es un gimnasio para la mente que empieza y termina en el aula física.
 
 Qué hay hoy en la app (demo con un grupo ficticio de 3° de primaria, tema fracciones):
-- Panel del maestro (/): cuadrantes voz × papel (domina, callado pero bien, parece que entiende, rezago oculto), "para mañana", misiones fuera de la pantalla, impresión y Word para firmar.
+- Panel del maestro (/panel): cuadrantes voz × papel (domina, callado pero bien, parece que entiende, rezago oculto), "para mañana", misiones fuera de la pantalla, impresión y Word para firmar.
 - Escuchar la clase (/clase): grabación en el navegador, transcripción, resumen, participaciones y dudas del grupo. Un turno se le atribuye a un alumno solo si el maestro dijo su nombre; si no, queda como "Alumno sin identificar". El audio no se guarda.
 - Revisar hojas (/revision): fotos de hojas escritas a mano. El modelo propone aciertos y el tipo de error como hipótesis; el maestro confirma antes de guardar.
 - Fichas en papel (/fichas): Ficha semanal, Boleto de salida, Dos rondas, Práctica a la medida y Hoja para la familia, listas para imprimir.
@@ -153,7 +153,7 @@ Orden sugerido. Lo que no esté en GitHub a las 19:00 probablemente no cuente (`
 - [ ] Revisar la palabra prohibida: correr el grep de la sección "Rule #1" de `AGENTS.md`. No debe imprimir nada nuevo. Hay hits conocidos que no son nuestros: el nombre del paquete del SDK (`package.json`, `lib/claude.ts`) y los textos de `docs/investigacion/china-*.md`.
 - [ ] `git pull --rebase` y `git push` a `main` (hay commits locales sin subir).
 - [ ] Confirmar en GitHub que se ven `README.md` y `docs/`.
-- [ ] Abrir https://sinapsis-green.vercel.app y recorrer el demo en vivo: `/clase` (grabar, o "Usar una clase de ejemplo" si falla la red) → `/revision` (foto, o "Usar hojas de ejemplo") → `/` → descargar el Word.
+- [ ] Abrir https://sinapsis-green.vercel.app (portada) y recorrer el demo en vivo: `/clase` (grabar, o "Usar una clase de ejemplo" si falla la red) → `/revision` (foto, o "Usar hojas de ejemplo") → `/panel` → descargar el Word.
 
 **Despliegue en Vercel (ya existe: https://sinapsis-green.vercel.app)**
 

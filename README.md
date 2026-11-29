@@ -3,8 +3,8 @@
 **Un gimnasio para la mente: la clase en voz y papel entra, y sale lo que cada alumno necesita.**
 
 [**Demo en vivo**](https://sinapsis-green.vercel.app) ·
-[Portada `/inicio`](https://sinapsis-green.vercel.app/inicio) ·
-[Panel del maestro `/`](https://sinapsis-green.vercel.app/) ·
+[Portada `/`](https://sinapsis-green.vercel.app/) ·
+[Panel del maestro `/panel`](https://sinapsis-green.vercel.app/panel) ·
 [Recorrido guiado `/demo`](https://sinapsis-green.vercel.app/demo)
 
 Hackathon Super Intelligence Chihuahua 2026 · track **SI for the Real World** · equipo **Basilisco**:
@@ -125,8 +125,8 @@ flowchart LR
 
 | Ruta | Qué es | Archivo |
 |---|---|---|
-| `/inicio` | Portada pública | `app/inicio/page.tsx` |
-| `/` | Panel: cuadrantes, para mañana, misiones, compositor, Word | `app/page.tsx`, `app/_componentes/` |
+| `/` (también `/inicio`) | Portada pública | `app/page.tsx` → `app/inicio/page.tsx` |
+| `/panel` | Panel: cuadrantes, para mañana, misiones, compositor, Word | `app/panel/page.tsx`, `app/_componentes/` |
 | `/demo` | Recorrido guiado del pitch | `app/demo/page.tsx` |
 | `/clase` | Grabar la clase | `app/clase/page.tsx`, `app/api/clase/route.ts` |
 | `/revision` | Fotos de hojas escritas a mano | `app/revision/page.tsx`, `app/api/revision/route.ts` |
@@ -156,7 +156,7 @@ cp .env.example .env.local   # llena ANTHROPIC_API_KEY y GEMINI_API_KEY (opciona
 npm run dev                  # http://localhost:3000
 ```
 
-Sin llaves, el panel y las pantallas de ejemplo funcionan con los datos de `lib/demo.ts`; las rutas `/api/*` que llaman a un modelo fallan. Para probar el flujo completo: `/clase` → `/revision` → `/` → "Descargar para firmar" (el Word). Otros comandos: `npm run build`, `npm run lint`.
+Sin llaves, el panel y las pantallas de ejemplo funcionan con los datos de `lib/demo.ts`; las rutas `/api/*` que llaman a un modelo fallan. Para probar el flujo completo: `/clase` → `/revision` → `/panel` → "Descargar para firmar" (el Word). Otros comandos: `npm run build`, `npm run lint`.
 
 ## Investigación
 

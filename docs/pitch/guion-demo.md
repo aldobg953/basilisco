@@ -2,7 +2,7 @@
 
 > Hackathon Super Intelligence Chihuahua 2026 · track "SI for the Real World". Borrador del 28-nov-2026 para ensayar con cronómetro. Entrega y congelamiento: hoy 19:00, hora de Chihuahua.
 
-**Qué corre el demo hoy.** El demo corre **en vivo** en la app publicada (https://sinapsis-green.vercel.app), con las llaves de Claude y Gemini cargadas: Claude lee las hojas (`/revision`, una hoja ~7 s) y Gemini procesa el audio de la clase (`/clase`, ~10 s). El diagnóstico completo (`/api/analisis`, Claude, 37–45 s) **no** se pulsa en el escenario. Si falla la red o un modelo, hay **datos de ejemplo** de respaldo: el botón "Usar una clase de ejemplo (sin micrófono)" en `/clase`; el botón "Usar hojas de ejemplo (sin cámara)" en `/revision`; y el diagnóstico de ejemplo que ya está guardado en el panel `/` (aparece con el aviso "Diagnóstico de ejemplo"). Ninguna cifra del guion sale de un modelo en vivo.
+**Qué corre el demo hoy.** El demo corre **en vivo** en la app publicada (https://sinapsis-green.vercel.app), con las llaves de Claude y Gemini cargadas: Claude lee las hojas (`/revision`, una hoja ~7 s) y Gemini procesa el audio de la clase (`/clase`, ~10 s). El diagnóstico completo (`/api/analisis`, Claude, 37–45 s) **no** se pulsa en el escenario. Si falla la red o un modelo, hay **datos de ejemplo** de respaldo: el botón "Usar una clase de ejemplo (sin micrófono)" en `/clase`; el botón "Usar hojas de ejemplo (sin cámara)" en `/revision`; y el diagnóstico de ejemplo que ya está guardado en el panel `/panel` (aparece con el aviso "Diagnóstico de ejemplo"). Ninguna cifra del guion sale de un modelo en vivo.
 
 **Qué duración usar.** El doc [06](../investigacion/06-hackathon-reglas-y-rubrica.md) dice que no hay rúbrica ni duración publicadas. En la edición anterior solo presentaron "los mejores", en 2 a 3 min. Por eso:
 
@@ -23,7 +23,7 @@ Preguntas de jueces: [`preguntas-jueces.md`](preguntas-jueces.md).
 1. **Una sola máquina, un solo navegador.** El panel, `/clase` y `/revision` se hablan por `localStorage` (`lib/almacen.ts`). Un celular y una laptop **no** comparten datos. Todo el demo corre en la misma laptop. El celular solo sirve para mostrar el gesto de fotografiar una hoja (no se sube nada desde él en el demo).
 2. **Quién hace qué en el escenario:** Aldo conduce los botones y narra el bloque de demo; Jorge narra el problema, la visión y el cierre; Walter cuida la laptop, el cronómetro y los respaldos. Ya no hay actores de voz: la clase es la de ejemplo.
 3. **Cambio de cuadrante.** Los datos de ejemplo se **suman** a los de demo. Mateo (4/10 de demo) con una sola hoja 10/10 queda justo en 70 %; con **dos** hojas 10/10 queda en 80 % y pasa a "Participa y domina". Valentina (0 intervenciones) pasa con la clase de ejemplo. Camila no sube con una hoja buena (3/10 de demo): su hoja sirve para mostrar la lectura de errores. **Confirmar en el ensayo** qué hojas trae el botón de ejemplo y que el cambio ocurre.
-4. **Trampas de honestidad.** (a) El botón "Imprimir misiones" **sí existe** hoy en el panel (`app/page.tsx`, llama a la impresión del navegador). No se ha probado el resultado impreso: la tarjeta de Mateo va impresa de antemano como respaldo. (b) El prompt de misiones (`app/api/analisis/route.ts`, línea 17) ya pide evidencia **en papel** y prohíbe pedir foto del alumno; verificar en el ensayo la misión que devuelve el modelo antes de citarla. (c) Los datos de ejemplo no llevan audio. La grabación en vivo de `/clase` sí envía el audio a Google en la petición; no se escribe en disco (`lib/gemini.ts`); Google puede usarlo con llave gratuita (doc [03](../investigacion/03-contexto-mexico-legal-y-operativo.md)). No decir "nadie más lo ve".
+4. **Trampas de honestidad.** (a) El botón "Imprimir misiones" **sí existe** hoy en el panel (`app/panel/page.tsx`, llama a la impresión del navegador). No se ha probado el resultado impreso: la tarjeta de Mateo va impresa de antemano como respaldo. (b) El prompt de misiones (`app/api/analisis/route.ts`, línea 17) ya pide evidencia **en papel** y prohíbe pedir foto del alumno; verificar en el ensayo la misión que devuelve el modelo antes de citarla. (c) Los datos de ejemplo no llevan audio. La grabación en vivo de `/clase` sí envía el audio a Google en la petición; no se escribe en disco (`lib/gemini.ts`); Google puede usarlo con llave gratuita (doc [03](../investigacion/03-contexto-mexico-legal-y-operativo.md)). No decir "nadie más lo ve".
 
 ---
 
@@ -47,7 +47,7 @@ Suma: 20 + 15 + 70 + 25 + 25 + 25 = **180 s = 3:00**.
 
 ### Bloque 3 · 0:35–1:45 · Demo con datos de ejemplo, sin llamadas al modelo (70 s)
 
-Antes de subir (fuera del cronómetro): en la laptop, y en un solo navegador, `/clase`, `/revision` y el panel `/` abiertos en 3 pestañas, después de "Reiniciar demo". Cronómetro visible. No hacen falta micrófono, cámara ni fotos: las hojas y la clase de ejemplo ya están en la app.
+Antes de subir (fuera del cronómetro): en la laptop, y en un solo navegador, `/clase`, `/revision` y el panel `/panel` abiertos en 3 pestañas, después de "Reiniciar demo". Cronómetro visible. No hacen falta micrófono, cámara ni fotos: las hojas y la clase de ejemplo ya están en la app.
 
 Aviso: el bloque entero dura 70 s. No tiene margen para esperas; si algo tarda, se narra y se avanza (ver Parte 4).
 
@@ -76,7 +76,7 @@ Aviso: el bloque entero dura 70 s. No tiene margen para esperas; si algo tarda, 
 
 | Tiempo | Quién | Dice | Se ve / objeto |
 |---|---|---|---|
-| 1:15–1:25 | Aldo | "Volvemos al panel. Con las hojas guardadas, Mateo y Valentina pasan a Participa y domina." | Panel `/`: tarjeta verde "Participa y domina" con Mateo y Valentina. Contador: "N clase(s) escuchada(s) · N hoja(s) revisada(s)". |
+| 1:15–1:25 | Aldo | "Volvemos al panel. Con las hojas guardadas, Mateo y Valentina pasan a Participa y domina." | Panel `/panel`: tarjeta verde "Participa y domina" con Mateo y Valentina. Contador: "N clase(s) escuchada(s) · N hoja(s) revisada(s)". |
 
 [Si no cambian, Aldo: "El sistema promedia con la historia del niño: sus hojas de antes cuentan. Miren la tarjeta de resultado." Mostrar la tarjeta de resultado de `/revision`. Explicar: Mateo tenía 40 % (4/10) de demo; con dos hojas de 10/10 su promedio por hojas llega a 80 %. Camila no sube con una sola hoja buena: es normal.]
 
@@ -95,7 +95,7 @@ Aviso: el bloque entero dura 70 s. No tiene margen para esperas; si algo tarda, 
 
 | Tiempo | Quién | Dice | Se ve / objeto |
 |---|---|---|---|
-| 1:45–1:52 | Aldo | "Esta es la misión de Mateo. Sale de su diagnóstico y de lo que le gusta: fútbol y videojuegos." | Tarjeta impresa (texto copiado del diagnóstico de ejemplo). Señalar el título, "unos 15 minutos" en la cabecera y el recuadro "Mi evidencia" (vista de impresión, `app/page.tsx`). |
+| 1:45–1:52 | Aldo | "Esta es la misión de Mateo. Sale de su diagnóstico y de lo que le gusta: fútbol y videojuegos." | Tarjeta impresa (texto copiado del diagnóstico de ejemplo). Señalar el título, "unos 15 minutos" en la cabecera y el recuadro "Mi evidencia" (vista de impresión, `app/panel/page.tsx`). |
 | 1:52–2:00 | Aldo | "La hace en casa o en el patio, con lo que tiene. Es corta, con el tiempo que dice la tarjeta. Nadie le pide a mamá o papá que califique." | Señalar "unos 15 minutos" en la cabecera de la tarjeta. |
 | 2:00–2:10 | Jorge | "La evidencia es una hoja de papel. Esa hoja regresa al salón y vuelve a entrar por `/revision`. Papel, datos, papel." | Mostrar el recuadro "Mi evidencia" de la tarjeta. |
 
@@ -124,7 +124,7 @@ Aviso para Jorge: en la app existen un prototipo de universidad (panel, tutoría
 | Hoja del gancho (Mateo, ficticia) | 1 | 0:00 | Utilería. No se sube a `/revision`. |
 | Tarjeta de misión impresa de Mateo, con el texto copiado del diagnóstico de ejemplo y el recuadro "Mi evidencia" | 2 (original y copia) | 1:45 | El texto exacto se copia del panel de ejemplo; no está en este archivo. |
 | Celular con cargador, `/clase` y `/revision` abiertos | 1 | Respaldo | Sin fotos en el demo. Sirve para el gesto de fotografiar, si se quiere, y para el video. |
-| Laptop con el panel `/` abierto y el Word de ejemplo descargado | 1 | 1:30 (respaldo) | Plan B si el Word tarda. |
+| Laptop con el panel `/panel` abierto y el Word de ejemplo descargado | 1 | 1:30 (respaldo) | Plan B si el Word tarda. |
 | Red de respaldo (hotspot del celular) | 1 | Todo el demo | La app publicada necesita conexión. Sin red, ver Parte 4. |
 | Video de respaldo (USB o celular) | 1 | Plan B | Versión de la Parte 2. |
 | Adaptador de pantalla o proyector | Según sala | Panel y Word a la vista | Confirmar con el coordinador. |
@@ -144,9 +144,9 @@ Latencias vistas en pruebas: revisión de una hoja ~7 s, clase ~10 s, diagnósti
 | 0:03–0:11 | Tarjeta de rótulo (sin app) | Pantalla completa: "PLANEA 6.º · 2018 · Chihuahua: 63.7 %" y "Fuente: PLANEA 2018". | "En 2018, casi 2 de cada 3 niños de sexto, en Chihuahua, quedaron en nivel insuficiente en matemáticas." |
 | 0:11–0:20 | `/clase` (barra lateral "Clase") | [ejemplo] Clic en "Usar una clase de ejemplo (sin micrófono)". Aparecen "Resumen", "Participaciones" y "Dudas del grupo". Señalar un turno con nombre y su frase. | "Clase de ejemplo. Un turno cuenta solo si la maestra dijo el nombre." |
 | 0:20–0:27 | `/revision` (barra lateral "Revisión") | [ejemplo] Clic en "Usar hojas de ejemplo (sin cámara)". Señalar "Hipótesis de error (confírmala)". Clic en "Confirmar y guardar en el panel" (cambia a "Guardado en el panel"). | "Hojas de ejemplo. El error es una hipótesis que la maestra confirma." |
-| 0:27–0:33 | `/` (panel), sección "Voz × Papel" | Cuatro mosaicos con cifra: "Rezago oculto", "Habla pero falla en papel", "Callado pero bien en papel", "Participa y domina". | "El panel cruza voz y papel, en cuatro cuadrantes." |
-| 0:33–0:38 | `/` (panel), sección "Misiones fuera de la pantalla" | Carrusel de misiones (nombre y título de la misión). Se ve el aviso "Diagnóstico de ejemplo". | "Misiones fuera de la pantalla, de unos 15 minutos." |
-| 0:38–0:43 | `/` (panel) y Word | Clic en "Planeación + reporte para firmar (Word)". Cambiar al .docx ya descargado: título "Planeación didáctica y reporte de seguimiento" y sección "3. Firma". | "El papeleo, en Word, listo para que la maestra firme." |
+| 0:27–0:33 | `/panel` (panel), sección "Voz × Papel" | Cuatro mosaicos con cifra: "Rezago oculto", "Habla pero falla en papel", "Callado pero bien en papel", "Participa y domina". | "El panel cruza voz y papel, en cuatro cuadrantes." |
+| 0:33–0:38 | `/panel` (panel), sección "Misiones fuera de la pantalla" | Carrusel de misiones (nombre y título de la misión). Se ve el aviso "Diagnóstico de ejemplo". | "Misiones fuera de la pantalla, de unos 15 minutos." |
+| 0:38–0:43 | `/panel` (panel) y Word | Clic en "Planeación + reporte para firmar (Word)". Cambiar al .docx ya descargado: título "Planeación didáctica y reporte de seguimiento" y sección "3. Firma". | "El papeleo, en Word, listo para que la maestra firme." |
 | 0:43–0:46 | `/fichas` (barra lateral "Fichas") | Título "Fichas de entrenamiento" y botón "Imprimir fichas". Sin clic. | "Y fichas en papel para el alumno." |
 | 0:46–0:50 | `/universidad` (barra lateral "Universidad") | Botones "Alerta temprana (tutoría) →" y "Semáforo de carreras →". Datos fijos de ejemplo. Sin clic. | "En universidad, el mismo gimnasio, con datos de ejemplo." |
 | 0:50–0:54 | `/rutina` (barra lateral "Rutina"), **visión** | Título "Tu rutina de hoy", chip "Visión universitaria" y "datos de ejemplo". | "Visión: la rutina del alumno, con datos de ejemplo." |
@@ -164,9 +164,9 @@ Control: 3 + 8 + 9 + 7 + 6 + 5 + 5 + 3 + 4 + 4 + 6 = **60 s**. El `/demo` (recor
 
 **Antes de grabar**
 1. Una laptop y un solo navegador, 1920×1080, zoom del navegador al 125 %, notificaciones apagadas. Las llaves ya están cargadas; si `/revision` falla en el ensayo, usar el bloque de ejemplo.
-2. En `/`, pulsar "Reiniciar demo" (cabecera). Confirmar que en "Misiones fuera de la pantalla" aparece el aviso "Diagnóstico de ejemplo". No pulsar "Generar diagnóstico y misiones" (pide tiempo de 37–45 s).
+2. En `/panel`, pulsar "Reiniciar demo" (cabecera). Confirmar que en "Misiones fuera de la pantalla" aparece el aviso "Diagnóstico de ejemplo". No pulsar "Generar diagnóstico y misiones" (pide tiempo de 37–45 s).
 3. Pulsar "Planeación + reporte para firmar (Word)" una vez y dejar el .docx descargado abierto en otra ventana (respaldo).
-4. Abrir una vez `/clase`, `/revision`, `/`, `/fichas`, `/universidad` y `/rutina` para que carguen antes de grabar.
+4. Abrir una vez `/clase`, `/revision`, `/panel`, `/fichas`, `/universidad` y `/rutina` para que carguen antes de grabar.
 5. Ensayar con cronómetro. Cada bloque dura 3 a 9 s; revisar que el texto se lea en el video final.
 
 **Consejos de grabación**
@@ -186,7 +186,7 @@ Cifras usadas: solo la de PLANEA 2018 (V) en el problema, y las de la sección 4
 | 0:00–0:10 | Aldo | "Esta hoja es de un niño de tercero. Una respuesta está bien. La otra, ¿por qué se equivocó?" | Hoja real escrita a mano, nombre arriba (ficticio). Sin pantalla. |
 | 0:10–0:20 | Aldo | "En 2018, en Chihuahua, 63.7 % de los alumnos de sexto de primaria estaba en nivel insuficiente en matemáticas. Casi 2 de cada 3." | Diapositiva con **63.7 %** y "PLANEA 6.º 2018, matemáticas, nivel I (insuficiente), Chihuahua". Pie: "Es el dato más reciente de primaria por estado." |
 | 0:20–0:30 | Aldo | "Sinapsis es un gimnasio para la mente. Entra lo que pasa en el aula: voz y papel. Salen diagnóstico, misiones y el papeleo de la maestra, listo para firmar." | Barra superior: "Sinapsis · Un gimnasio para la mente". |
-| 0:30–0:35 | Aldo | "Este es el panel de la maestra. Mtra. Laura Domínguez, tercero B. El tema: fracciones." | Panel `/`: "Mtra. Laura Domínguez · Grupo 3° B"; "Fracciones: medios, cuartos y octavos"; sección "Voz × Papel" en estado inicial. |
+| 0:30–0:35 | Aldo | "Este es el panel de la maestra. Mtra. Laura Domínguez, tercero B. El tema: fracciones." | Panel `/panel`: "Mtra. Laura Domínguez · Grupo 3° B"; "Fracciones: medios, cuartos y octavos"; sección "Voz × Papel" en estado inicial. |
 | 0:35–0:40 | Aldo | "Usamos la clase de ejemplo. No hay micrófono." | Clic en "Clase" → "Usar una clase de ejemplo (sin micrófono)". |
 | 0:40–1:40 | Aldo | "Esto es lo que sale de una clase: un resumen, participaciones con su frase textual y dudas del grupo. Un turno cuenta solo si la maestra dijo el nombre." | Recorrer las tarjetas "Resumen", "Participaciones" (nombre · calidad · "frase textual") y "Dudas del grupo" de la clase de ejemplo. Sin actores de voz. |
 | 1:40–1:45 | Aldo | "Ahora el papel: hojas de ejemplo, sin cámara." | "Usar hojas de ejemplo (sin cámara)" en `/revision`. |
@@ -241,7 +241,7 @@ Cada respaldo tiene que existir antes del congelamiento. Si después de grabar s
 | Capturas | Panel con el diagnóstico de ejemplo y misiones; resultado de `/clase`; tarjetas de `/revision`; Word | Aldo | Carpeta con las capturas abiertas. |
 | .docx descargado | Word generado desde el ensayo con datos de ejemplo | Walter | Se abre en Word o LibreOffice. |
 | Tarjeta de misión impresa | Tarjeta de Mateo impresa desde el texto del diagnóstico de ejemplo | Jorge imprime; Aldo revisa | Se ve bien en mano y se lee desde la primera fila. |
-| Ensayo en la URL del escenario | Los botones de ejemplo, el diagnóstico de ejemplo, el Word y una revisión en vivo de una foto (~7 s) funcionan en https://sinapsis-green.vercel.app | Walter | "Reiniciar demo", luego `/clase` → `/revision` → `/` → Word, sin errores. |
+| Ensayo en la URL del escenario | Los botones de ejemplo, el diagnóstico de ejemplo, el Word y una revisión en vivo de una foto (~7 s) funcionan en https://sinapsis-green.vercel.app | Walter | "Reiniciar demo", luego `/clase` → `/revision` → `/panel` → Word, sin errores. |
 
 ## Parte 5 · Checklist de 10 puntos antes de subir al escenario
 
@@ -251,7 +251,7 @@ Cada respaldo tiene que existir antes del congelamiento. Si después de grabar s
 - [ ] **4.** Audio en vivo (no bloquea el demo de ejemplo): una clase de prueba de 1 min grabada en `/clase` devuelve resultado (~10 s). La grabación ya usa 16 kbps (`app/clase/page.tsx`, `audioBitsPerSecond: 16000`); 1 min pesa ≈120 KB (16 kbps × 60 s), muy por debajo de 20 MB. **(Aldo)** Cómo: el resultado aparece y el audio de prueba queda muy por debajo del límite de 20 MB.
 - [ ] **5.** Hojas: "Usar hojas de ejemplo" muestra tarjetas de inmediato (sin modelo) y "Confirmar y guardar" cambia el panel. Una foto de prueba con "Revisar 1 hoja(s)" devuelve una tarjeta (~7 s). **(Aldo)** Cómo: las tarjetas aparecen, "Confirmar y guardar" cambia el panel y la foto de prueba responde.
 - [ ] **6.** localStorage limpio: clic en "Reiniciar demo". **(Aldo)** Cómo: el panel muestra los 5 alumnos de la tabla 3b: Sofía en "Participa y domina"; Mateo en "Habla, pero falla en papel"; Valentina en "Callado, pero bien en papel"; Diego y Camila en "Rezago oculto".
-- [ ] **7.** Ensayo completo con datos de ejemplo `/clase` → `/revision` → `/` → Word → misión impresa → visión → cierre, con cronómetro, al menos 2 veces. **(Aldo conduce; Jorge cronometra)** Cómo: el guion principal termina en 3:00; anotar qué bloque se alargó.
+- [ ] **7.** Ensayo completo con datos de ejemplo `/clase` → `/revision` → `/panel` → Word → misión impresa → visión → cierre, con cronómetro, al menos 2 veces. **(Aldo conduce; Jorge cronometra)** Cómo: el guion principal termina en 3:00; anotar qué bloque se alargó.
 - [ ] **8.** Respaldos en USB y celular: video de 60 s, capturas, .docx, tarjeta de misión impresa. **(Jorge)** Cómo: abrir los cuatro sin internet.
 - [ ] **9.** Red: hotspot del celular probado; el sitio abierto en las 3 pestañas (Panel, Clase, Revisión). **(Walter)** Cómo: las tres cargan con el hotspot activo.
 - [ ] **10.** Repo en GitHub con el último commit antes de las 19:00; `npm run build` pasa; campos de la plataforma llenos; URL del video pegada; "entregado" confirmado con los organizadores (ver `docs/investigacion/06`). **(Jorge)** Cómo: último commit en `main` visible en GitHub y confirmación escrita de los organizadores.
@@ -289,7 +289,7 @@ No entra en los 3:00. Sirve para preguntas de jueces, para el video (si queda ma
 ## Notas para el equipo
 
 1. **Tiempo de la demo en 3:00.** El bloque 3 dura 70 s y no depende de llamadas a modelos: usa la clase de ejemplo, las hojas de ejemplo y el diagnóstico de ejemplo. Las únicas esperas son la carga de los botones y el Word. Ensayar con cronómetro; si el reloj aprieta, recortar primero la visión (bloque 5) y no la misión impresa.
-2. **Imprimir.** El botón "Imprimir misiones" sí existe en el panel (`app/page.tsx`), pero su impresión no está probada. La tarjeta va impresa de antemano como respaldo; se copia el texto del diagnóstico de ejemplo.
+2. **Imprimir.** El botón "Imprimir misiones" sí existe en el panel (`app/panel/page.tsx`), pero su impresión no está probada. La tarjeta va impresa de antemano como respaldo; se copia el texto del diagnóstico de ejemplo.
 3. **Evidencia en papel.** El prompt de `app/api/analisis/route.ts` (línea 17) ya pide evidencia en papel y prohíbe pedir foto del alumno. Verificar en el ensayo que la misión de Mateo no pide foto. Es de Walter.
 4. **Texto de la misión de Mateo.** No está escrito en este archivo: no inventarlo. Copiar el título y las instrucciones del panel de ejemplo.
 5. **Petición final.** El piloto de 8 semanas con consentimiento de tutores es una propuesta del equipo (métricas en doc [02](../investigacion/02-evidencia-voz-papel-y-misiones.md), "Métricas para un piloto"). Confirmar con Aldo y Jorge que quieren pedir eso.

@@ -42,14 +42,16 @@ npm run db:levantar && npm run db:esquema && npm run db:sembrar   # registro en 
 npm run db:probar            # prueba del esquema en una base desechable
 npm run motor:probar         # pruebas del motor (sin base)
 ```
-There are no tests. Verify by running `npm run build` and walking the flow: `/clase` → `/revision` → `/` → download the Word file.
-Without keys the panel (`/`) still works on demo data (`lib/demo.ts`); the `/api/*` routes fail.
+There are no tests. Verify by running `npm run build` and walking the flow: `/clase` → `/revision` → `/panel` → download the Word file.
+Without keys the panel (`/panel`) still works on demo data (`lib/demo.ts`); the `/api/*` routes fail.
 Production (https://sinapsis-green.vercel.app) has both keys and runs live; it uses `GEMINI_MODEL=gemini-3.6-flash` because `gemini-3.8-flash` returned 503 (high demand) on 28-nov. When testing locally, unset `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_BASE_URL` first (agent harness vars, never used by the product).
 
 ## Code map
 | Path | What it does |
 |---|---|
-| `app/page.tsx` | Teacher panel: voice × paper quadrants, diagnosis, missions, Word download |
+| `app/page.tsx` | Root `/` re-exports the landing (`app/inicio/page.tsx`) |
+| `app/panel/page.tsx` | Teacher panel at `/panel`: voice × paper quadrants, diagnosis, missions, Word download |
+| `app/composer/**` + `app/api/composer/**` | Student chat: shared engine `_motor/`, university (live model, guion fallback) and primary (guided chips) |
 | `app/clase/page.tsx` + `app/api/clase/route.ts` | Record the class (MediaRecorder) → Gemini → `SesionClase` |
 | `app/revision/page.tsx` + `app/api/revision/route.ts` | Photos of handwritten sheets → Claude → `RevisionPapel[]` |
 | `app/api/analisis/route.ts` | Diagnosis + mission per student + weekly plan (`Analisis`) |
