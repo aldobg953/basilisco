@@ -6,6 +6,7 @@ import { pasosDe, vistaTarea } from "../_lib/datos";
 import { useComposerUni } from "./Proveedor";
 import {
   Avance,
+  BotonPreguntar,
   Calificaciones,
   Materia,
   Pasos,
@@ -14,12 +15,6 @@ import {
 } from "./registro";
 
 type Vista = "materia" | "tareas" | "calificaciones" | "practica";
-const TITULO: Record<Vista, string> = {
-  materia: "Materias",
-  tareas: "Tareas",
-  calificaciones: "Calificaciones",
-  practica: "Práctica",
-};
 
 export function VistaMenu({ vista }: { vista: Vista }) {
   const { datos, acciones } = useComposerUni();
@@ -44,6 +39,7 @@ export function VistaMenu({ vista }: { vista: Vista }) {
             titulo={mision.titulo}
             aplicacionId={mision.aplicacionId}
             pasos={pasosDe(mision)}
+            acciones={acciones}
           />
         )}
       </>
@@ -74,7 +70,7 @@ export function VistaMenu({ vista }: { vista: Vista }) {
               Práctica libre
             </h3>
             <span className="text-[13px] tabular-nums text-[#4d586b]">
-              {errores.length} temas
+              {errores.length} {errores.length === 1 ? "tema" : "temas"}
             </span>
           </div>
           <ul className="p-1.5">
@@ -84,25 +80,21 @@ export function VistaMenu({ vista }: { vista: Vista }) {
               </li>
             )}
             {errores.map((e) => (
-              <li key={e.categoria}>
-                <button
-                  type="button"
-                  onClick={() =>
-                    acciones.preguntar({
-                      tipo: "ejercicio",
-                      id: e.categoria,
-                      titulo: `Practicar: ${e.categoria}`,
-                    })
-                  }
-                  className="flex w-full items-center gap-3 rounded-[8px] px-2.5 py-2.5 text-left hover:bg-[#f7f7f8]"
-                >
-                  <span className="min-w-0 flex-1 text-[15px]">
-                    {e.categoria}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#2340c8]">
-                    Practicar <Icono nombre="chevron_right" tamano={16} />
-                  </span>
-                </button>
+              <li
+                key={e.categoria}
+                className="flex items-center gap-3 rounded-[8px] px-2.5 py-2.5 hover:bg-[#f7f7f8]"
+              >
+                <span className="min-w-0 flex-1 text-[15px]">
+                  {e.categoria}
+                </span>
+                <BotonPreguntar
+                  recurso={{
+                    tipo: "ejercicio",
+                    id: e.categoria,
+                    titulo: `Practicar: ${e.categoria}`,
+                  }}
+                  acciones={acciones}
+                />
               </li>
             ))}
           </ul>
@@ -115,9 +107,6 @@ export function VistaMenu({ vista }: { vista: Vista }) {
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto grid max-w-[820px] gap-4 px-4 py-6 sm:px-8 md:py-10">
-        <h1 className="hidden text-[28px] font-semibold tracking-[-0.03em] md:block">
-          {TITULO[vista]}
-        </h1>
         {cuerpo}
       </div>
     </div>

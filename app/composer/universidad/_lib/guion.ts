@@ -105,6 +105,11 @@ export async function guion(c: Contexto, turnos: TurnoEntrada[], veredicto: Resu
       await decir("Estas son las hojas que revisó tu profe. Lo que sigue lo entrenamos aquí: ¿quieres ver tu avance o hacemos un ejercicio?");
       return;
     }
+    if (adjunto.tipo === "avance") {
+      mostrar(componenteAvance(c));
+      await decir("Esto es contra ti mismo, hoja por hoja. ¿Por qué crees que ese error sigue apareciendo?");
+      return;
+    }
     if (adjunto.tipo === "ejercicio") {
       await decir("Va uno de práctica libre. Antes de revisar, dime qué tan seguro estás.");
       mostrar(ejercicioLibre(c, libresPrevios, adjunto.id));
@@ -115,7 +120,7 @@ export async function guion(c: Contexto, turnos: TurnoEntrada[], veredicto: Resu
   // 3. Palabras clave y fichas
   if (tiene(texto, "calific", "nota", "promedio", "pasar", "reprob")) {
     mostrar(componenteCalificaciones(c));
-    await decir("Tus calificaciones las pone y firma tu profe; yo no las calculo ni las adivino. Lo que sí puedo: entrenar contigo lo que sigue. ¿Vemos tu avance contra tu propia marca?");
+    await decir("Tus calificaciones están en el menú Calificaciones. ¿Vemos tu avance contra tu propia marca?");
     return;
   }
   if (tiene(texto, "avance", "progreso", "marca", "mejor")) {
@@ -146,7 +151,7 @@ export async function guion(c: Contexto, turnos: TurnoEntrada[], veredicto: Resu
     const hoja = c.datos.hoy.pendientes.find((x) => x.clase === "hoja");
     await decir(
       hoja
-        ? `Tienes "${hoja.titulo}" con ${hoja.problemas.length} problemas. ¿Abrimos el primero aquí? Tú lo resuelves; yo pregunto.`
+        ? `Tienes "${hoja.titulo}" con ${hoja.problemas.length} ${hoja.problemas.length === 1 ? "problema" : "problemas"}. ¿Abrimos el primero aquí? Tú lo resuelves; yo pregunto.`
         : "Hoy no hay hoja asignada. ¿Hacemos práctica libre?",
     );
     return;

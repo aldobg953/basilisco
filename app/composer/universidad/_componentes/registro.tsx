@@ -22,24 +22,34 @@ export type Acciones = {
   preguntar: (r: Recurso) => void;
   responder: (r: Respuesta) => void;
   ocupado: boolean;
+  /** true cuando el componente se pinta dentro de la conversación: ahí el botón sobra. */
+  enChat?: boolean;
 };
 
 export function BotonPreguntar({
   recurso,
   acciones,
   texto = "Preguntar a Sinapsis",
+  oscuro = false,
 }: {
   recurso: Recurso;
   acciones: Acciones;
   texto?: string;
+  /** Para encabezados sobre fondo oscuro (la tarjeta de Materia). */
+  oscuro?: boolean;
 }) {
+  if (acciones.enChat) return null;
   return (
     <button
       type="button"
       onClick={() => acciones.preguntar(recurso)}
-      className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-medium text-[#2340c8] hover:bg-[#eef1fd]"
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-medium ${
+        oscuro
+          ? "text-[#ffffff] hover:bg-[#ffffff]/15"
+          : "text-[#2340c8] hover:bg-[#eef1fd]"
+      }`}
     >
-      <Icono nombre="edit_note" tamano={15} />
+      <Icono nombre="chat" tamano={15} />
       {texto}
     </button>
   );
@@ -105,6 +115,7 @@ export function Tareas({
   tareas: VistaTarea[];
   acciones: Acciones;
 }) {
+  const pendientes = tareas.filter((t) => !t.devuelta).length;
   return (
     <Tarjeta>
       <Encabezado
@@ -112,7 +123,7 @@ export function Tareas({
         titulo="Tareas"
         extra={
           <span className="text-[13px] tabular-nums text-[#4d586b]">
-            {tareas.filter((t) => !t.devuelta).length} pendientes
+            {pendientes} {pendientes === 1 ? "pendiente" : "pendientes"}
           </span>
         }
       />
@@ -134,7 +145,9 @@ export function Tareas({
                 <p className="truncate text-[15px] font-medium">{t.titulo}</p>
                 <p className="text-[13px] text-[#4d586b]">
                   {CLASE_TEXTO[t.clase]} · {LUGAR[t.lugar]}
-                  {t.problemas ? ` · ${t.problemas} problemas` : ""}
+                  {t.problemas
+                    ? ` · ${t.problemas} ${t.problemas === 1 ? "problema" : "problemas"}`
+                    : ""}
                 </p>
               </div>
               <span
@@ -188,7 +201,6 @@ export function Calificaciones({
               titulo: "Calificaciones",
             }}
             acciones={acciones}
-            texto="Preguntar"
           />
         }
       />
@@ -263,6 +275,15 @@ export function Materia({
               Ahora: {materia.temaActual}
             </p>
           </div>
+          <BotonPreguntar
+            recurso={{
+              tipo: "materia",
+              id: materia.corto,
+              titulo: materia.nombre,
+            }}
+            acciones={acciones}
+            oscuro
+          />
         </div>
       </div>
       {[...materia.unidades].reverse().map((u) => (
@@ -291,7 +312,6 @@ export function Materia({
                   <BotonPreguntar
                     recurso={{ tipo: "materia", id: t, titulo: t }}
                     acciones={acciones}
-                    texto="Preguntar"
                   />
                 </li>
               ))}
@@ -323,7 +343,18 @@ export function Avance({
   const puntos = marca?.puntos ?? [];
   return (
     <Tarjeta>
-      <Encabezado icono="fitness_center" titulo="Tu avance" />
+      <Encabezado
+        icono="fitness_center"
+        titulo="Tu avance"
+        extra={
+          marca ? (
+            <BotonPreguntar
+              recurso={{ tipo: "avance", id: "avance", titulo: "Tu avance" }}
+              acciones={acciones}
+            />
+          ) : undefined
+        }
+      />
       {!marca ? (
         <SinDato />
       ) : (
@@ -416,10 +447,12 @@ export function Pasos({
   titulo,
   aplicacionId,
   pasos,
+  acciones,
 }: {
   titulo: string;
   aplicacionId: string;
   pasos: string[];
+  acciones: Acciones;
 }) {
   const montado = useMontado();
   const [hechos, setHechos] = useState<number[]>([]);
@@ -473,14 +506,18 @@ export function Pasos({
             />
           </svg>
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-[12px] tabular-nums text-[#4d586b]">
-            {listos} de {pasos.length} pasos
+            {listos} de {pasos.length} {pasos.length === 1 ? "paso" : "pasos"}
           </p>
           <h3 className="truncate text-[15px] font-semibold tracking-[-0.01em]">
             {titulo}
           </h3>
         </div>
+        <BotonPreguntar
+          recurso={{ tipo: "tarea", id: aplicacionId, titulo }}
+          acciones={acciones}
+        />
       </div>
       <ul className="p-1.5">
         {pasos.map((p, i) => {
@@ -517,7 +554,9 @@ export function Pasos({
 const lista = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 const texto = (v: unknown, d = "") => (typeof v === "string" ? v : d);
 
-export function crearPintar(acciones: Acciones): PintarComponente {
+export function crearPintar(base: Acciones): PintarComponente {
+  // Dentro de la conversación no se ofrece "Preguntar": la ficha ya está en el chat.
+  const acciones: Acciones = { ...base, enChat: true };
   return function PintarUni(
     componente: string,
     props: Record<string, unknown>,
@@ -557,6 +596,7 @@ export function crearPintar(acciones: Acciones): PintarComponente {
             titulo={texto(props.titulo, "Pasos")}
             aplicacionId={texto(props.aplicacionId, bloqueId)}
             pasos={lista<string>(props.pasos)}
+            acciones={acciones}
           />
         );
       case "ejercicio":
