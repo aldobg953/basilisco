@@ -131,6 +131,10 @@ function Ficha() {
           <Link href="/universidad/tutoria" className="hover:text-rey-950">
             Alerta temprana
           </Link>
+          <Link href={`/composer/universidad/${alumno.id}`} className="inline-flex items-center gap-1 hover:text-rey-950">
+            <Icono nombre="edit_note" tamano={18} />
+            Espacio de estudio
+          </Link>
           {alumno.id === ALUMNO_ID && (
             <Link href="/rutina" className="inline-flex items-center gap-1 hover:text-rey-950">
               <Icono nombre="fitness_center" tamano={18} />
