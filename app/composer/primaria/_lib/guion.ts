@@ -1,7 +1,9 @@
 // Guion fijo del composer primaria: una máquina de pasos sin modelo ni red. Solo chips, nada de texto libre.
 // Orden: metacognición (causa propia) → pista 1 (pregunta) → pista 2 → autorreporte → marca propia → misión en papel → cierre.
 import type { Bloque } from "@/app/composer/_motor/protocolo";
-import { nuevoId } from "@/app/composer/_motor/protocolo";
+// Ids por contador: sin aleatorios en el render (el prerender de Next no los admite).
+let contador = 0;
+export const nuevoId = () => `p-${++contador}`;
 import { BANCO_PRIMARIA, type EjercicioPrimaria } from "./banco";
 
 /** Minutos de la misión (convención de AGENTS.md: unos 15 minutos). */

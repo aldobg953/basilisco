@@ -7,8 +7,7 @@ import "@/app/composer/_motor/composer.css";
 import { Shell } from "@/app/composer/_motor/Shell";
 import { Conversacion } from "@/app/composer/_motor/Conversacion";
 import type { Bloque, Conversacion as Conv, Turno } from "@/app/composer/_motor/protocolo";
-import { nuevoId } from "@/app/composer/_motor/protocolo";
-import { avanzar, chipsDe, iniciar, type Chip, type Entrada, type Estado } from "../_lib/guion";
+import { avanzar, chipsDe, iniciar, nuevoId, type Chip, type Entrada, type Estado } from "../_lib/guion";
 
 type Alumno = { id: string; nombre: string; intereses: string[] };
 
