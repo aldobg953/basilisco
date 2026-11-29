@@ -1,0 +1,65 @@
+/* Motor del composer: movimiento mínimo. Prefijo cp- (CSS Modules no corre en este repo). */
+.cp-entra {
+  animation: cp-entra 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cp-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.cp-cajon {
+  animation: cp-cajon 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cp-cajon {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.cp-velo {
+  animation: cp-velo 200ms ease both;
+}
+@keyframes cp-velo {
+  from {
+    opacity: 0;
+  }
+}
+.cp-puntos span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #aeb7c5;
+  animation: cp-punto 1s ease-in-out infinite;
+}
+.cp-puntos span:nth-child(2) {
+  animation-delay: 150ms;
+}
+.cp-puntos span:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes cp-punto {
+  50% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+}
+/* Deslizador de confianza 0-100 */
+.cp-rango {
+  accent-color: #2340c8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-entra,
+  .cp-cajon,
+  .cp-velo,
+  .cp-puntos span {
+    animation: none;
+  }
+}
+/* Foto de marca (Barrancas del Cobre) desenfocada: el color vive en la imagen, no en cajas pastel. */
+.cp-fondo-foto {
+  background-image: url("/composer/barrancas.jpg");
+  background-size: cover;
+  background-position: center 40%;
+  filter: blur(28px) saturate(1.25);
+  transform: scale(1.25);
+}

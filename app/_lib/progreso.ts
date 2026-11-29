@@ -1,4 +1,4 @@
-"use client";
+// Funciones puras (sin navegador): las usan las vistas y también el servidor (app/api/composer arma el expediente con ellas).
 // Helpers de front para la vista del maestro: progreso por alumno en el tiempo y contexto del grupo.
 // Solo leen los datos de lib/almacen (no los cambian). El grupo se muestra como promedio, nunca como ranking.
 import { ALUMNOS } from "@/lib/grupo";
