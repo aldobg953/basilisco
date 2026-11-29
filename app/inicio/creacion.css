@@ -1,0 +1,110 @@
+/* Héroe "Lámina I — La chispa" y cierre de la sierra. Prefijo cre-. */
+
+.cre-banda {
+  background-color: var(--color-rey-600);
+  border-radius: 0 0 50% 50% / 0 0 120px 120px;
+  overflow: hidden;
+}
+/* Grano de imprenta sobre la banda */
+.cre-banda::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05 0 0 0 0 .09 0 0 0 0 .25 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+/* Trama de puntos sobre el grabado */
+.cre-trama {
+  background: radial-gradient(circle, rgb(14 23 64 / 0.55) 0.7px, transparent 1.2px) 0 0 / 4px 4px;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+.cre-giro {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cre-gira 60s linear infinite;
+}
+@keyframes cre-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cre-latido {
+  animation: cre-latido 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes cre-latido {
+  0%,
+  100% {
+    transform: scale(0.88);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.cre-onda {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-lago-400);
+  animation: cre-onda 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.cre-onda-2 {
+  animation-delay: 1.2s;
+}
+@keyframes cre-onda {
+  from {
+    transform: scale(0.4);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Curvas de nivel de la sierra: se dibujan una tras otra al entrar en pantalla */
+@supports (animation-timeline: view()) {
+  .cre-curvas path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cre-traza linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--k) * 4%) cover 55%;
+  }
+}
+@keyframes cre-traza {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cre-giro,
+  .cre-latido,
+  .cre-onda {
+    animation: none;
+  }
+  .cre-onda {
+    display: none;
+  }
+  .cre-curvas path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* Grano de papel sobre el héroe y el cierre */
+.cre-grano {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05 0 0 0 0 .09 0 0 0 0 .25 0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+.cre-grano-azul {
+  opacity: 0.6;
+}
