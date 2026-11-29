@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icono } from "@/components/ui";
 import "@/app/composer/_motor/composer.css";
+import "../primaria.css";
 import { Shell } from "@/app/composer/_motor/Shell";
 import { Conversacion } from "@/app/composer/_motor/Conversacion";
 import type { Bloque, Conversacion as Conv, Turno } from "@/app/composer/_motor/protocolo";
@@ -23,14 +24,14 @@ function Logo() {
   );
 }
 
-function Tarjeta({ icono, etiqueta, children }: { icono: string; etiqueta: string; children: ReactNode }) {
+function Tarjeta({ icono, etiqueta, blanca, children }: { icono: string; etiqueta: string; blanca?: boolean; children: ReactNode }) {
   return (
-    <div className="rounded-[10px] border border-[#e6e6e9] bg-[#f7f7f8] px-4 py-3">
-      <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#4d586b]">
-        <Icono nombre={icono} tamano={16} className="text-[#2340c8]" />
+    <div className={`pr-tarjeta${blanca ? " pr-tarjeta--blanca" : ""}`}>
+      <p className="pr-etiqueta">
+        <Icono nombre={icono} tamano={18} className="text-[#2340c8]" />
         {etiqueta}
       </p>
-      <div className="mt-1.5 text-[15px] leading-relaxed">{children}</div>
+      {children}
     </div>
   );
 }
@@ -45,31 +46,32 @@ function pintar(componente: string, props: Record<string, unknown>): ReactNode {
   const s = (k: string) => String(props[k] ?? "");
   switch (componente) {
     case "ejercicio":
-      return <Tarjeta icono="fitness_center" etiqueta="Ejercicio">{s("enunciado")}</Tarjeta>;
+      return (
+        <Tarjeta icono="fitness_center" etiqueta="Ejercicio">
+          <p className="pr-enunciado">{s("enunciado")}</p>
+        </Tarjeta>
+      );
     case "resultado":
       return (
-        <p className="text-[15px]">
-          <span className="text-[#4d586b]">Cómo te salió: </span>
-          <span className="font-medium">{RESULTADO_TEXTO[s("resultado")] ?? s("resultado")}</span>
+        <p className="pr-resultado">
+          Cómo te salió <strong>{RESULTADO_TEXTO[s("resultado")] ?? s("resultado")}</strong>
         </p>
       );
     case "marca":
       return (
         <Tarjeta icono="flag" etiqueta="Mi marca de hoy">
-          <p>Hoy: {s("hoy")}</p>
-          <p className="text-[#4d586b]">Lo que practicaste: {s("tipo")}</p>
+          <p className="pr-dato">
+            <strong className="font-semibold">Hoy {s("hoy")}</strong>
+            <small>Practicaste {s("tipo")}</small>
+          </p>
         </Tarjeta>
       );
     case "mision":
       return (
-        <div className="rounded-[10px] border border-[#e6e6e9] bg-[#ffffff] px-4 py-3">
-          <p className="flex items-center gap-1.5 text-[12px] font-medium text-[#4d586b]">
-            <Icono nombre="schedule" tamano={16} className="text-[#2340c8]" />
-            Misión · unos {String(props.minutos ?? 15)} minutos, fuera de la pantalla
-          </p>
-          <p className="mt-1.5 text-[16px] font-medium">{s("titulo")}</p>
-          <p className="mt-1 text-[14px] text-[#3c4555]">{s("evidencia")}</p>
-        </div>
+        <Tarjeta icono="schedule" etiqueta={`Misión · ${String(props.minutos ?? 15)} min sin pantalla`} blanca>
+          <p className="pr-titulo">{s("titulo")}</p>
+          <p className="pr-detalle">{s("evidencia")}</p>
+        </Tarjeta>
       );
     default:
       return null;
@@ -145,14 +147,9 @@ export function Guia({ alumno, tipo, grado }: { alumno: Alumno; tipo: string; gr
         <div className="min-h-0 flex-1 overflow-y-auto">
           <Conversacion conversacion={conversacion} enCurso={enCurso} pintar={(c, p) => pintar(c, p)} iconoDe={iconoDe} />
         </div>
-        <div className="flex flex-wrap justify-center gap-2 border-t border-[#e6e6e9] bg-[#ffffff] px-4 py-3">
+        <div className="pr-dock">
           {chips.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => tocar(c)}
-              className="min-h-11 rounded-full border border-[#e6e6e9] bg-[#ffffff] px-4 py-2 text-[15px] font-medium text-[#0e1740] hover:bg-[#f4f4f6]"
-            >
+            <button key={`${estado.paso}-${c.id}`} type="button" onClick={() => tocar(c)} className="pr-chip">
               {c.etiqueta}
             </button>
           ))}
