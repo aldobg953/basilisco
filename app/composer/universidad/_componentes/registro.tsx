@@ -64,7 +64,7 @@ export function Tarjeta({
 }) {
   return (
     <section
-      className={`rounded-[10px] border border-[#e6e6e9] bg-[#ffffff] ${className}`}
+      className={`rounded-2xl border border-[#e6e6e9] bg-[#ffffff] ${className}`}
     >
       {children}
     </section>

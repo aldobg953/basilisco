@@ -110,7 +110,7 @@ export function Ejercicio({
 
   return (
     <section
-      className="overflow-hidden rounded-[12px] border border-[#e6e6e9] bg-[#ffffff]"
+      className="overflow-hidden rounded-2xl border border-[#e6e6e9] bg-[#ffffff]"
       aria-label={`Ejercicio: ${titulo}`}
     >
       <div className="flex items-center justify-between gap-3 bg-[#172661] px-4 py-3 text-[#ffffff]">

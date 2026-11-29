@@ -44,7 +44,7 @@ function TurnoAlumno({
         </div>
       ) : null}
       {t.respuesta && (
-        <div className="w-full max-w-[420px] rounded-[10px] border border-[#e6e6e9] bg-[#f7f7f8] px-3.5 py-2.5">
+        <div className="w-full max-w-[420px] rounded-2xl border border-[#e6e6e9] bg-[#ffffff] px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <p className="truncate text-[12px] text-[#4d586b]">
               {t.respuesta.etiqueta}
@@ -76,7 +76,7 @@ function TurnoAlumno({
         </div>
       )}
       {texto?.tipo === "texto" && (
-        <div className="max-w-[85%] rounded-[14px] rounded-br-[4px] bg-[#f4f4f6] px-3.5 py-2 text-[15px] leading-relaxed whitespace-pre-wrap">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#2340c8] px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-[#ffffff]">
           {texto.texto}
         </div>
       )}
