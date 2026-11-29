@@ -4,6 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icono } from "@/components/ui/Icono";
 
+const CHAT = [
+  { href: "/composer/universidad/paola", nombre: "Chat universidad", icono: "forum" },
+  { href: "/composer/primaria/sofia", nombre: "Chat primaria", icono: "chat" },
+];
 const PRINCIPAL = [
   { href: "/", nombre: "Panel", icono: "home" },
   { href: "/clase", nombre: "Clase", icono: "mic" },
@@ -54,7 +58,8 @@ export function Navegacion() {
         <span className="font-extrabold">SI</span>
         <span className="font-light">napsis</span>
       </Link>
-      <Grupo enlaces={PRINCIPAL} />
+      <Grupo titulo="Sinapsis para el alumno" enlaces={CHAT} />
+      <Grupo titulo="Maestra" enlaces={PRINCIPAL} />
       <Grupo titulo="Alumnos y familias" enlaces={ALUMNO} />
       <div className="mt-auto">
         <Grupo enlaces={OTROS} />
@@ -72,7 +77,7 @@ export function NavegacionMovil() {
         <span className="font-extrabold">SI</span>
         <span className="font-light">napsis</span>
       </Link>
-      {[...PRINCIPAL, ...ALUMNO].map((e) => (
+      {[...CHAT, ...PRINCIPAL, ...ALUMNO].map((e) => (
         <Link key={e.href} href={e.href} className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-sm text-granito-600 hover:bg-hueso-200">
           <Icono nombre={e.icono} tamano={18} />
           {e.nombre}
