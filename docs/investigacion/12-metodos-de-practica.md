@@ -119,7 +119,7 @@ Riesgo de ansiedad: el tiempo **solo se compara contra el propio alumno**, nunca
 | **Alumno** | Va al grupo de 10 min con un ejercicio parecido; no recibe la respuesta, solo pistas. |
 | **Hoja** | Mitad de hoja carta para el maestro: "Mañana, 10 min: [alumno, alumno, alumno]. Explicar: [una frase]. Ejercicio parecido: [uno]." Es un espejo privado, **sin ranking**. |
 | **Regreso por foto** | El boleto de salida de mañana (tarjeta 12) cierra el ciclo. |
-| **Qué cambia** | Sección en `app/page.tsx` (Aldo): "Grupo de mañana". Prompt de `/api/analisis` y sección del Word en `/api/papeleo` (Walter). Une lo que ya describe [05 §1.3](05-china-ciclo-completo-primaria-y-universidad.md) con un disparador concreto. |
+| **Qué cambia** | Sección en `app/panel/page.tsx` (`/panel`, Aldo): "Grupo de mañana". Prompt de `/api/analisis` y sección del Word en `/api/papeleo` (Walter). Une lo que ya describe [05 §1.3](05-china-ciclo-completo-primaria-y-universidad.md) con un disparador concreto. |
 | **Esfuerzo** | **Piloto.** |
 
 ---

@@ -17,8 +17,12 @@ Los datos marcados como "(sin verificar)", "(B)" o "(est.)" no se usan en el pit
 | `alcance.md` | Qué entra al demo y qué queda como visión | Jorge (este hilo) |
 | `investigacion/05…11-*.md` | 05 ciclo chino completo · 06 reglas y entrega del hackathon · 07 necesidades de México y competencias del alumno · 08 universidad en Chihuahua · 09 papeleo docente · 10 costo por grupo · 11 oficios de Chihuahua para misiones | Hilos de investigación coordinados por Jorge |
 | `pitch/cifras.md` | Cifras para diapositivas y para responder preguntas, cada una con su fuente y marca; lista de las que no se usan y las contradicciones entre documentos | Hilos de pitch |
-| `pitch/guion-demo.md` | Guion del demo: 3 min en vivo, video de 60–90 s, extra de 5 min, plan B y checklist antes de subir al escenario | Hilos de pitch |
-| `pitch/preguntas-jueces.md` | 20 preguntas difíciles de los jueces, con respuesta corta para decir en voz alta, su respaldo en `docs/` y quién contesta | Hilos de pitch |
+| `pitch/guion-demo.md` | Guion del demo: 3 min en vivo, video de 60 s, extra de 5 min, plan B y checklist antes de subir al escenario | Hilos de pitch |
+| `pitch/preguntas-jueces.md` | 21 preguntas difíciles de los jueces, con respuesta corta para decir en voz alta, su respaldo en `docs/` y quién contesta | Hilos de pitch |
+| `capturas/` | Capturas de pantalla del demo que usa el README (panel, revisión, fichas, chat), retomadas el 2026-11-28 en producción | Equipo |
+| `composer-alumno.md` | Diseño del chat del alumno (universidad en vivo y primaria guiada): motor, pantallas y guion fijo. No se edita desde aquí | Walter (2026-11-28) |
+| `refinamiento.md` | Pulido visual de la marca ya definida: tipografía, bordes, sombras y radios, con las primitivas de `components/ui/` y la guía viva en `/estilo` | Aldo (marca y UI, según `AGENTS.md`) |
+| `diseno/` | Guía de diseño: `marca/` (concepto, tokens y referencias), `movimiento/` (flujos y demo de movimiento) y el estudio del chat universitario; entrada en `diseno/README.md` | Aldo (marca y UI, según `AGENTS.md`) |
 | `entrega.md` | Textos campo por campo para la plataforma de Escuelita Maker y checklist de entrega | Hilo de entrega |
 | `para-walter.md` | Cola de pendientes de back (`lib/**` y `app/api/**`) para Walter, con prioridad para el demo de hoy; se marca con ✅ y el hash al terminar | Jorge |
 

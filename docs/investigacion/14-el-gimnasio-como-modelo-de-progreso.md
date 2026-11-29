@@ -33,7 +33,7 @@ Fecha de consulta de todas las fuentes: 2026-11-28. Hilo de investigación de Si
 | `SesionClase`, `RevisionPapel` (`lib/tipos.ts`) | Ambas llevan `fecha` (ISO), que añade el almacén. | No hay `causaAlumno`, `confianzaAntes`, `esfuerzo` ni `tipo` de error cerrado. |
 | `lib/demo.ts` | Dos clases (20 y 27 nov) y dos hojas por alumno. Mateo: 3/10 y 4/10. | Hojas y clases de Mateo cubren solo 2 puntos. Para ver una curva hacen falta 3 o más. |
 | `app/_lib/progreso.ts` | `lineaDeTiempo`, `avancePapel` (primer y último valor), `erroresDe` (conteo total) y `promedioGrupo`. | `avancePapel` compara solo inicio y fin. `erroresDe` no distingue errores recientes de viejos. `promedioGrupo` es una comparación con el grupo (ver §10.3). |
-| `app/page.tsx` | Cuadrantes, dudas del grupo, misiones y `HojasImprimibles` (misiones). | No hay hoja semanal del alumno ni vista de trayecto. |
+| `app/panel/page.tsx` | Cuadrantes, dudas del grupo, misiones y `HojasImprimibles` (misiones). | No hay hoja semanal del alumno ni vista de trayecto. |
 
 Hecho verificable: con las cuatro hojas de Mateo de la §10.2 (dos reales, dos ficticias) el promedio simple da 0.5 y `calcularMetricas` lo deja en `parece-que-entiende`. Con solo la última hoja (0.7) y su clase, el mismo corte lo pasa a `domina`. **El promedio esconde el avance.**
 
@@ -279,7 +279,7 @@ Ninguna tarjeta muestra a un alumno junto a otro.
 
 ### 10.1 La ficha de entrenamiento (papel, semanal)
 
-**Qué es.** Una hoja carta, por alumno, impresa cada semana por el panel. Se llena en clase (para 1.° y 2.° nada se escribe en casa: 双减, V; en el repo `investigacion/05` §1.4). Es del alumno. Se llama **"Mi entrenamiento"**. Reutiliza el mecanismo de `HojasImprimibles` (`app/page.tsx`), que ya imprime las misiones. Diseño visual: Aldo.
+**Qué es.** Una hoja carta, por alumno, impresa cada semana por el panel. Se llena en clase (para 1.° y 2.° nada se escribe en casa: 双减, V; en el repo `investigacion/05` §1.4). Es del alumno. Se llama **"Mi entrenamiento"**. Reutiliza el mecanismo de `HojasImprimibles` (`app/panel/page.tsx`), que ya imprime las misiones. Diseño visual: Aldo.
 
 **Cara 1 · Mi entrenamiento (escribe el alumno)**
 
@@ -533,4 +533,4 @@ Todas consultadas el 2026-11-28.
 - `docs/investigacion/05-china-ciclo-completo-primaria-y-universidad.md` l.69 (双减, cláusulas 4 y 5) y l.185 (Wong, 2023).
 - `docs/investigacion/07-necesidades-y-competencias-del-alumno.md`, tabla D.
 - `docs/investigacion/chihuahua/02_modelos_internacionales_y_evidencia.md` l.99 (EEF metacognición, +8 meses) y l.285 (Hattie y Timperley; Wisniewski, Zierer y Hattie). Con sus URLs ya verificadas en el repo (yo no las abrí): https://assess.ucr.edu/sites/default/files/2019-02/hattietimperley_2007.pdf y https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.03087/full (`docs/datos/evidencia_intervenciones.csv` l.50–51).
-- `lib/almacen.ts`, `lib/tipos.ts`, `lib/demo.ts`, `app/_lib/progreso.ts`, `app/page.tsx`.
+- `lib/almacen.ts`, `lib/tipos.ts`, `lib/demo.ts`, `app/_lib/progreso.ts`, `app/panel/page.tsx`.

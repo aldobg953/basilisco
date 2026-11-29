@@ -22,9 +22,9 @@ Regla del equipo: el menor código posible y reutilizar lo que ya existe. Las re
 
 ## Si da tiempo
 
-4. **Vocabulario de la NEM**: cambiar `aprendizajeEsperado` por `contenido` + `pda` en `lib/tipos.ts` (archivo compartido: avisa antes). Toca también `app/api/papeleo/route.ts:26` y `app/page.tsx`, donde el panel muestra la planeación. Los PDA reales están en `datos/curriculo_sep_estructura.json`.
+4. **Vocabulario de la NEM**: cambiar `aprendizajeEsperado` por `contenido` + `pda` en `lib/tipos.ts` (archivo compartido: avisa antes). Toca también `app/api/papeleo/route.ts:26` y `app/panel/page.tsx` (`/panel`), donde el panel muestra la planeación. Los PDA reales están en `datos/curriculo_sep_estructura.json`.
 5. **`calcularMetricas`** (`lib/almacen.ts`):
-   - El front ya pasa solo los últimos 7 días con `recientes()` en `app/page.tsx`. Si lo mueves al back, el front lo quita.
+   - El front ya pasa solo los últimos 7 días con `recientes()` en `app/panel/page.tsx`. Si lo mueves al back, el front lo quita.
    - Un alumno sin hojas cae en "rezago oculto". El front ya lo muestra aparte.
    - `calidadOral` se calcula pero no se usa.
 6. **Datos en vivo contra los de demo**: `agregarSesion` y `agregarRevisiones` suman sobre el demo (`investigacion/04` §2.5).
