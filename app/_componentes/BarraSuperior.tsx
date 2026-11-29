@@ -38,7 +38,7 @@ function migas(ruta: string): { href: string; nombre: string }[] {
 
 export function BarraSuperior() {
   const ruta = usePathname();
-  if (ruta.startsWith("/papas") || ruta.startsWith("/rutina")) return null;
+  if (ruta.startsWith("/papas") || ruta.startsWith("/rutina") || ruta.startsWith("/inicio")) return null;
   const uni = ruta.startsWith("/universidad");
   const lista = migas(ruta);
   const grupo = uni ? `${GRUPO_UNI.materia}, ${GRUPO_UNI.grupo}` : `${GRUPO}, primaria`;

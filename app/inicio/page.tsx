@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Boton, CUADRANTES, GlifoCuadrante, Icono, cx } from "@/components/ui";
 import type { Cuadrante } from "@/lib/tipos";
 import { Rutina } from "./_Rutina";
+import { CierreSierra, HeroeCreacion } from "./_Creacion";
 import "./inicio.css";
 
 export const metadata: Metadata = {
@@ -57,87 +58,12 @@ function Barra() {
   );
 }
 
-/* ───────── Héroe: panel y misión armados con las piezas reales ───────── */
 const MUESTRA: { q: Cuadrante; alumno: string }[] = [
   { q: "domina", alumno: "Sofía" },
   { q: "callado-bien", alumno: "Camila" },
   { q: "parece-que-entiende", alumno: "Mateo" },
   { q: "rezago-oculto", alumno: "Diego" },
 ];
-
-function MaquetaPanel() {
-  return (
-    <div className="ini-entra relative mx-auto w-full max-w-[34rem] pb-24 sm:mb-24 sm:pb-0" style={{ ["--d" as string]: 0 }} role="img" aria-label="Vista de ejemplo del panel del maestro con los cuatro cuadrantes y una misión">
-      <div className="rounded-tarjeta border border-hueso-300 bg-white p-4 sm:p-5">
-        <div className="flex items-center justify-between">
-          <p className="text-[0.9375rem] font-semibold tracking-[-0.015em]">Fracciones en 3° B</p>
-          <span className="rounded-full bg-hueso-200 px-2.5 py-0.5 text-xs text-granito-600">Datos de ejemplo</span>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          {MUESTRA.map(({ q, alumno }, i) => (
-            <div key={q} className={cx("ini-pieza flex min-h-[7.5rem] flex-col justify-between rounded-tarjeta p-3.5", CUADRANTES[q].caja)} style={{ ["--d" as string]: i }}>
-              <GlifoCuadrante cuadrante={q} tamano={28} />
-              <div>
-                <p className="text-[0.9375rem] font-semibold leading-tight">{alumno}</p>
-                <p className="mt-0.5 text-[0.8125rem] leading-tight">{CUADRANTES[q].corto}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 flex items-center justify-between border-t border-dashed border-hueso-300 pt-3 text-[0.8125rem] text-granito-600">
-          <span>Para mañana: Mateo y Diego</span>
-          <span className="flex items-center gap-1 text-rey-600">
-            <Icono nombre="description" tamano={16} /> Word listo
-          </span>
-        </div>
-      </div>
-
-      <div className="ini-ficha absolute right-3 bottom-0 w-[17.5rem] rounded-tarjeta bg-rey-900 p-4 text-white sm:-right-6 sm:-bottom-24 sm:w-[16.5rem]">
-        <div className="flex items-center gap-3">
-          <Image src="/misiones/sofia.jpg" alt="" width={44} height={44} priority sizes="44px" className="size-11 rounded-full object-cover" />
-          <div className="min-w-0">
-            <p className="truncate text-[0.9375rem] font-semibold tracking-[-0.015em]">La cola más larga</p>
-            <p className="text-[0.8125rem] text-rey-200">Misión de Sofía, 15 min</p>
-          </div>
-        </div>
-        <div className="mt-3 rounded-lg bg-white/10 p-2.5 text-[0.8125rem] leading-snug text-rey-100">
-          Yo creo que me equivoqué porque…
-          <span className="mt-2 block h-px bg-white/25" />
-          <span className="mt-3 block h-px bg-white/25" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Heroe() {
-  return (
-    <section className={cx(contenedor, "grid items-center gap-14 pt-14 pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-24 lg:pb-28")}>
-      <div>
-        <h1 className="text-[2.875rem] leading-[1.02] font-normal tracking-[-0.05em] text-rey-950 sm:text-[4.25rem]">
-          <span className="ini-linea">
-            <span style={{ ["--d" as string]: 0 }}>Un gimnasio</span>
-          </span>
-          <span className="ini-linea">
-            <span className="text-rey-600" style={{ ["--d" as string]: 1 }}>
-              para la mente.
-            </span>
-          </span>
-        </h1>
-        <p className="ini-entra mt-6 max-w-[34rem] text-[1.1875rem] leading-relaxed text-granito-600" style={{ ["--d" as string]: 1 }}>
-          El maestro graba la clase y fotografía las hojas. Sinapsis le dice quién entiende y quién solo lo parece.
-        </p>
-        <div className="ini-entra mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: 2 }}>
-          <Boton href="/demo">Ver el demo</Boton>
-          <Boton href="/" variante="secundario">
-            Entrar al panel
-          </Boton>
-        </div>
-      </div>
-      <MaquetaPanel />
-    </section>
-  );
-}
 
 /* ───────── Franja "Funciona con" ───────── */
 const FUNCIONA = [
@@ -638,27 +564,7 @@ function Preguntas() {
   );
 }
 
-/* ───────── Cierre y pie ───────── */
-function Cierre() {
-  return (
-    <section className={cx(contenedor, "py-24 text-center sm:py-32")}>
-      <h2 className="ini-rev mx-auto max-w-3xl text-[2.5rem] leading-[1.04] font-normal tracking-[-0.05em] sm:text-[4rem]">
-        Tu clase ya dice
-        <br />
-        <span className="text-rey-600">lo que cada alumno necesita.</span>
-      </h2>
-      <div className="ini-rev mt-10 flex flex-col items-center gap-3">
-        <Boton href="/demo" className="h-12 px-7 text-[1rem]">
-          Ver el demo
-        </Boton>
-        <Boton href="/" variante="fantasma">
-          Entrar al panel
-        </Boton>
-      </div>
-    </section>
-  );
-}
-
+/* ───────── Pie ───────── */
 function Pie() {
   const col = "space-y-2.5 text-chico";
   const enlace = "text-granito-600 transition-colors hover:text-rey-600";
@@ -709,7 +615,7 @@ export default function Inicio() {
     <div className="ini bg-white text-rey-950">
       <Barra />
       <main>
-        <Heroe />
+        <HeroeCreacion />
         <Franja />
         <Valor />
         <Como />
@@ -721,7 +627,7 @@ export default function Inicio() {
         <Niveles />
         <Problema />
         <Preguntas />
-        <Cierre />
+        <CierreSierra />
       </main>
       <Pie />
     </div>
