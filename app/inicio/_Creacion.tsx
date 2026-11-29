@@ -102,20 +102,20 @@ export function HeroeCreacion() {
           className="absolute top-1/2 left-1/2 aspect-[2600/1210]"
           style={{
             width: "max(100vw, calc(100vh * 2.149))",
-            transform: `translate(-${CONTACTO.x + (50 - CONTACTO.x) * 0.55}%, -50%) scale(${camara})`,
+            transform: `translate(-${CONTACTO.x + (50 - CONTACTO.x) * 0.55}%, calc(-50% + 13vh)) scale(${camara})`,
             transformOrigin: `${CONTACTO.x}% ${CONTACTO.y}%`,
           }}
         >
           {/* Fresco sin los antebrazos */}
-          <div className={capa} style={mascara(`radial-gradient(7% 9% at ${CONTACTO.x}% ${CONTACTO.y}%, transparent 55%, black 100%)`)}>
+          <div className={capa} style={mascara(`radial-gradient(12% 7% at ${CONTACTO.x}% ${CONTACTO.y}%, transparent 60%, black 100%)`)}>
             {imagen}
           </div>
           {/* Brazo de Adán: se estira desde la izquierda */}
           <div
             className={capa}
             style={{
-              ...mascara("radial-gradient(10% 9% at 30% 46%, black 62%, transparent 100%)"),
-              transform: `translate(${-lejos * 2.6}%, ${lejos * 0.5}%)`,
+              ...mascara("radial-gradient(9% 6.5% at 31% 46%, black 60%, transparent 100%)"),
+              transform: `translate(${-lejos * 2}%, ${lejos * 0.5}%)`,
             }}
           >
             {imagen}
@@ -124,8 +124,8 @@ export function HeroeCreacion() {
           <div
             className={capa}
             style={{
-              ...mascara("radial-gradient(8.5% 7% at 44% 45%, black 55%, transparent 100%)"),
-              transform: `translate(${lejos * 2.6}%, ${-lejos * 0.9}%)`,
+              ...mascara("radial-gradient(8% 6% at 44.5% 45%, black 60%, transparent 100%)"),
+              transform: `translate(${lejos * 2}%, ${-lejos * 0.9}%)`,
             }}
           >
             {imagen}
@@ -158,7 +158,7 @@ export function HeroeCreacion() {
         <span aria-hidden className="cre-grano pointer-events-none absolute inset-0" />
 
         {/* Texto: arriba, sobre el yeso */}
-        <div className="relative mx-auto max-w-6xl px-6 pt-[9vh] md:px-10">
+        <div className="relative mx-auto max-w-6xl px-6 pt-[12vh] md:px-10">
           <h1 className="text-[2.75rem] leading-[0.98] font-medium tracking-[-0.05em] text-rey-700 sm:text-[3.75rem] lg:text-[4.25rem]">
             Prende la{" "}
             <span className="relative whitespace-nowrap">
@@ -168,7 +168,7 @@ export function HeroeCreacion() {
             <br />
             en cada alumno.
           </h1>
-          <p className="mt-4 max-w-[30rem] text-[1.0625rem] lg:max-w-[50rem] leading-relaxed text-rey-900/80 sm:text-[1.1875rem]">
+          <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-rey-900/80 sm:text-[1.1875rem]">
             Graba tu clase y tómale foto a las hojas. Sinapsis te dice quién necesita un empujón.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

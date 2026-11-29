@@ -29,14 +29,14 @@ const ENLACES = [
 /* ───────── Barra superior ───────── */
 function Barra() {
   return (
-    <header className="sticky top-0 z-40 border-b border-hueso-300 bg-white">
+    <header className="ini-barra fixed inset-x-0 top-0 z-40">
       <div className={cx(contenedor, "flex h-16 items-center justify-between gap-6")}>
         <Link href="/inicio" className="text-[1.5rem]" aria-label="Sinapsis, inicio">
           <Logo />
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Secciones">
           {ENLACES.map((e) => (
-            <a key={e.href} href={e.href} className="rounded-full px-3 py-1.5 text-chico text-granito-600 transition-colors hover:bg-hueso-200 hover:text-rey-950">
+            <a key={e.href} href={e.href} className="rounded-full px-3 py-1.5 text-chico font-medium text-rey-900/75 transition-colors hover:bg-rey-600/8 hover:text-rey-950">
               {e.nombre}
             </a>
           ))}

@@ -108,3 +108,28 @@
 .cre-grano-azul {
   opacity: 0.6;
 }
+
+/* Barra de la portada: transparente sobre el fresco; al salir del héroe toma un fondo blanco translúcido */
+.ini-barra {
+  background-color: transparent;
+}
+@supports (animation-timeline: scroll()) {
+  .ini-barra {
+    animation: ini-barra-fondo linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 300vh;
+  }
+}
+@keyframes ini-barra-fondo {
+  0%,
+  88% {
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  100% {
+    background-color: rgb(255 255 255 / 0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 #e6e6e9;
+  }
+}
