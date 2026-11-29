@@ -68,7 +68,7 @@ function tareasDe(e: Expediente): Tarea[] {
       titulo: "Hoja de repaso: derivadas y límites",
       codigo: `C1-${a.slice(0, 3).toUpperCase()}-07`,
       lugar: "casa",
-      problemas: HOJA_REPASO.map((p, i) => ({ itemId: itemDe(a, p.clave), orden: i + 1, enunciado: p.enunciado, pistas: p.pistas })),
+      problemas: HOJA_REPASO.map((p, i) => ({ itemId: itemDe(a, p.clave), orden: i + 1, enunciado: { ...p.enunciado, tipo: p.enunciado.formato }, pistas: p.pistas })),
       asignadaEn: ASIGNADA,
       devuelta: false,
     },
@@ -81,7 +81,7 @@ function tareasDe(e: Expediente): Tarea[] {
       titulo: e.mision.titulo,
       codigo: null,
       lugar: "casa",
-      problemas: [{ itemId: itemDe(a, "mision"), orden: 1, enunciado: { texto: e.mision.instrucciones, formato: "abierta", pasos: [e.mision.evidencia] }, pistas: [] }],
+      problemas: [{ itemId: itemDe(a, "mision"), orden: 1, enunciado: { tipo: "mision", texto: e.mision.instrucciones, formato: "abierta", pasos: [e.mision.evidencia] }, pistas: [] }],
       asignadaEn: ASIGNADA,
       devuelta: false,
     });

@@ -178,7 +178,7 @@ export function Calificaciones({
   return (
     <Tarjeta>
       <Encabezado
-        icono="fact_check"
+        icono="check_circle"
         titulo={materia ? `Calificaciones · ${materia}` : "Calificaciones"}
         extra={
           <BotonPreguntar

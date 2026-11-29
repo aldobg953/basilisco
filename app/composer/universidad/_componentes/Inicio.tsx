@@ -72,7 +72,7 @@ export function Inicio() {
         datos ? errores : undefined,
       )}
       {ficha("Mi avance", "map", "¿Cómo va mi avance?")}
-      {ficha("Calificaciones", "fact_check", "¿Cuáles son mis calificaciones?")}
+      {ficha("Calificaciones", "check_circle", "¿Cuáles son mis calificaciones?")}
     </div>
   );
 

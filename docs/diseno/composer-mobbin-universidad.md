@@ -1,51 +1,24 @@
-# Composer universitario: referencias de Mobbin y qué tomamos
+# Composer universitario: chat primero (referencias de Mobbin)
 
-Superficie: `/composer/universidad` (entrada) y `/composer/universidad/[alumnoId]` (el composer de Cálculo I).
-Construye sobre lo que Aldo ya juntó en `movimiento/flujos.md` y `refinamiento.md` (lecciones de Duolingo, Hevy, Headway, Ladder, Google Classroom, el reporte de curso de Canva, Clerk y Shopify); esas no se repiten aquí. El lenguaje visual es el de las vistas del alumno de Aldo (`/rutina`, `/papas`): fondo `#f7f7f8`, tarjetas blancas, botón de plástico azul, tarjeta noche con el enunciado en serif y curvas de nivel, y la chispa solo en el momento de logro.
+El composer **es** la interfaz: el alumno escribe y Sinapsis arma la pantalla dentro de la conversación (tareas, calificaciones, materia, avance, pasos y ejercicios interactivos). Los menús de la app (Materias, Tareas, Calificaciones, Práctica) son páginas delgadas hechas con los mismos componentes que el chat. El modelo de referencia es el composer Sidekick de Shopify, con la marca de Aldo (superficies blancas, líneas finas, azul rey como único acento, color en la foto).
 
-Regla para leer la tabla: cada referencia aporta **un** patrón. Si una app trae algo que choca con la marca o con las reglas del producto (la SI no da respuestas de tareas, no califica, no compara), se dice qué se rechaza y por qué.
+## Patrones que tomamos
 
-## a) Chat y composer
+| Patrón (fuente) | Cómo quedó en Sinapsis |
+|---|---|
+| Barra lateral con los menús de la app y, abajo, "Sidekick conversations" ([Shopify, conversación a página completa](https://mobbin.com/screens/1e1a7c4f-cff3-447b-ac21-16d287925cd5)) | Barra con Inicio, Materias, Tareas, Calificaciones y Práctica; debajo, "Conversaciones", de la más nueva a la más vieja. En celular se vuelve cajón. |
+| Inicio con saludo, un composer al centro y fichas con conteos ([Shopify, inicio](https://mobbin.com/screens/a14400bb-6617-4890-af09-01c012c69998)) | Portada con la foto de las Barrancas del Cobre desenfocada, "¿Qué entrenamos hoy?", composer de dos capas y fichas "Tareas pendientes 3" y "Práctica de hoy 2", sacadas de sus datos. |
+| Al mandar algo, el área principal se vuelve la conversación con el composer fijo abajo ([Shopify](https://mobbin.com/screens/1e1a7c4f-cff3-447b-ac21-16d287925cd5)) | Igual. El historial vive en `localStorage` (`sinapsis:composer-uni:conversaciones`). |
+| Lista de pendientes para palomear dentro del chat ([Shopify, To-dos](https://mobbin.com/screens/afb11e9d-3397-4f53-83a1-7cbafb3cc26b)) | Componente `pasos`: anillo de avance, "1 de 4 pasos", cada paso se palomea. |
+| "+" que adjunta entidades de la app como fichas ([Shopify, selector de recursos](https://mobbin.com/screens/a864d63d-4ba9-44c7-9f83-2278c6751347)) | "+" con pestañas Tareas, Materias, Calificaciones y Ejercicios. Lo elegido entra como ficha en la caja. |
+| Seleccionar algo de la página para preguntar por eso ([Shopify](https://mobbin.com/screens/4711589b-f3dd-458c-97a0-db8afa4e9505)) | Cada tarjeta y cada tema trae "Preguntar a Sinapsis", que abre la conversación con esa ficha adjunta. |
+| Panel lateral del asistente ([Shopify Sidekick](https://mobbin.com/screens/f18701c2-d09a-43a9-a3ba-f060475c638e)) | Descartado: aquí el chat no es un panel al costado, es la pantalla. |
+| Lo que el usuario elige en un widget se vuelve su turno, como ficha compacta ([Navan](https://mobbin.com/screens/39b5baf9-e66c-4fce-9daf-21681c538d15)) | La respuesta de un ejercicio aparece como su turno: lo que eligió, su confianza, cuántas pistas usó y cómo lo resolvió, con el veredicto "Bien" o "Casi". |
+| Pregunta de opciones dentro de la conversación ([Productboard](https://mobbin.com/screens/a4aa36d8-9151-4cc1-bec6-704a1bb846ce), [n8n](https://mobbin.com/screens/6bc98265-b7c3-436a-8a07-4064b7907721)) | Ejercicio de opción múltiple con letras; también respuesta corta, hueco en una fórmula y ordenar pasos. |
+| Tarjetas en línea dentro de la respuesta ([Jasper](https://mobbin.com/screens/3adeb750-a508-4297-b329-deef50a572ad)) | Texto y componentes se intercalan en el orden en que llegan del stream. |
 
-| Referencia | Patrón que tomamos | Cómo queda en Sinapsis |
-|---|---|---|
-| [Snapchat, asistente del chat](https://mobbin.com/screens/59b76426-ce15-49dd-8a6f-484c43c6bd2c) | Tarjeta de arranque con 4 cosas que puedes pedir, arriba del campo. | Las sugerencias del chat vacío salen del expediente del alumno: su error más reciente, su misión, la última clase y la práctica rápida. **Rechazo:** los emojis de cada fila; van íconos de Material Symbols. |
-| [Intercom, chat nuevo](https://mobbin.com/screens/c9b71ba0-6b38-4aeb-96e4-26e9f9a8cab1) | Titular grande que pregunta "por dónde empezamos", el campo y filas con ícono, título y bajada. | "¿En qué le entramos hoy, Ximena?" en el titular 300 azul rey de la marca, y filas de título + bajada en gris. |
-| [TikTok Tako, respuesta](https://mobbin.com/screens/ccfbc6dd-339b-4a90-b5e3-3f2c83020f04) | Atajos para seguir debajo de cada respuesta. | Tres píldoras: "Dame otra pista", "Explícamelo con otro ejemplo" y "Te paso mi intento, revísalo" (esta prepara el campo en vez de mandar). **Rechazo:** pulgares arriba/abajo (no se califica al coach) y flechas en los atajos (tic de plantilla, refinamiento §11). |
-| [Perplexity, cita en el campo](https://mobbin.com/screens/181b0438-4252-4c71-a36c-acb69bcda63d) | Chip de contexto dentro del composer, con × para quitarlo. | Si el alumno pregunta desde un panel (un tema, su misión, una opción de la ruta), el campo muestra "Sobre misión: La cubeta de la cocina" y el servidor se lo pasa al modelo. **Rechazo:** selector de modelo; al alumno no le importa. |
-| [Brainly, solución paso a paso](https://mobbin.com/screens/56f78bfd-ef0e-44d2-8017-804e12009126) | Bloques que se abren uno por uno (Tip, Explicación, Paso). | Solo como **preguntas guía** que se revelan una a la vez en la práctica. **Rechazo:** la tarjeta "Final Answer". Sinapsis nunca entrega la respuesta de una tarea. |
-| [Brainly, tutor con pestañas](https://mobbin.com/screens/c09ae5b4-b22c-4464-b0fe-1143eb5387a4) | Pregunta, Respuesta y Chat en pestañas. | **Rechazo completo:** parte la conversación en tres. En el composer el chat es el centro y lo demás lo rodea. |
+La caja de escribir usa la anatomía de PromptInput (Body, Textarea, Footer, Tools, Button, Submit), con el mismo aspecto que la "caja de pedidos" del Compositor del maestro: así los dos se sienten del mismo producto.
 
-## b) Navegación del alumno entre materia, tareas y calificaciones
-
-| Referencia | Patrón que tomamos | Cómo queda en Sinapsis |
-|---|---|---|
-| [Productboard, agente](https://mobbin.com/screens/2de4d34c-149a-4bf8-bcbf-3c0938fe2501) y [Mindtrip, panel derecho](https://mobbin.com/screens/24ba8303-035e-4f3a-a3ad-b409d56b1d38) | Chat al centro y un panel de contexto al lado que no lo tapa. | En escritorio ancho (xl): chat a la izquierda y un panel de 400 px con pestañas en píldora (`TabsPill`: Tareas, Materia, Notas). Consultas tu misión sin perder la conversación. |
-| [Insight Timer, cursos](https://mobbin.com/screens/d92804fa-1917-4c56-a628-74211598327c) | Píldoras segmentadas arriba de la lista. | En pantallas angostas, las cuatro secciones (Chat, Tareas, Materia, Notas) van en `TabsPill` **arriba**, fijas al hacer scroll. |
-| [App de calorías, barra flotante](https://mobbin.com/screens/dc43f6be-c5f3-463f-9b39-1d7cb3fa3975) | Barra de pestañas flotante abajo. | **Rechazo** para esta superficie: abajo vive el campo de escribir (la zona del pulgar). Una barra flotante se pelearía con el composer. |
-
-## c) Práctica rápida al ritmo de una lección
-
-| Referencia | Patrón que tomamos | Cómo queda en Sinapsis |
-|---|---|---|
-| [Brainly, práctica](https://mobbin.com/screens/231f74b0-d748-4394-9538-56872304c092) | Barra de avance por segmentos arriba y opciones de ancho completo. | Un segmento por reactivo con los colores de `/rutina`: azul rey sin pistas, azul claro con pistas, achurado el actual o el que no salió. Opciones blancas con letra en círculo y la expresión en serif. |
-| [Brilliant, expresión con huecos](https://mobbin.com/screens/47dd8d3e-4082-4d09-93d6-46e6bf4ef126) | Expresión resuelta con huecos que completa el alumno. | "Ejemplo a medias" (ejemplo desvanecido, docs/investigacion/12): pasos resueltos y el último con un hueco punteado en verde lago. **Rechazo:** la mascota. |
-| [Insight Timer, racha](https://mobbin.com/screens/e50c7520-4ca8-4eb4-b615-fc8e416efe63) | Racha con el siguiente hito: "¿llegas a 3 días?". | Al cerrar la serie: `<Racha>` de Aldo (en palabras, sin fuego) y "Si vuelves mañana, llegas a 3 días seguidos". **Rechazo:** el botón de compromiso ("I'm committed"); presiona con culpa. |
-
-Lo que ya estaba en `flujos.md` y se aplica tal cual: cada pista quita un disco de la barra (Hevy), la hoja de error abajo con un solo botón y sin culpa (Duolingo), y la celebración escalonada con las manos de *La creación de Adán*, que es la única chispa de la pantalla.
-
-## d) Tablero de la materia y avance
-
-| Referencia | Patrón que tomamos | Cómo queda en Sinapsis |
-|---|---|---|
-| [Google Classroom, tarjeta de clase](https://mobbin.com/screens/aa370228-dde6-4234-9c50-257d4ef13888) | Tarjeta de la clase con encabezado de color y lo que sigue adentro. Aldo citó esta pantalla por su estado vacío; aquí se toma otra cosa. | Tarjeta de Cálculo I con encabezado noche y curvas de nivel; abajo, las unidades derivadas de las sesiones (Límites, Derivadas), sus clases y temas, cada tema con "Preguntar". |
-| [Contra, panel con lista](https://mobbin.com/screens/cecc903d-9815-44aa-9ea3-84c50da40043) | Panel lateral con una lista corta de pendientes y una acción por fila. | Tareas = práctica de hoy, misión fuera de la pantalla y ruta de complemento, cada una con un estado y una sola acción. |
-| [WHOOP, récords personales](https://mobbin.com/screens/cc6f5d47-4cb4-4c58-b49d-fbfac86abde4) | Progreso contra tus propios récords, no contra otros. | "Tu avance contra ti" (doc 14): mi marca, errores que se van, voz en clase y kilos levantados. Va separado de "Calificaciones" y dice "no es calificación". |
-| [Brainly, rondas de examen](https://mobbin.com/screens/92017fa8-9625-4468-861a-538b901557c7) | Historial de rondas con un solo "Practicar ahora". | Se queda el CTA único. **Rechazo:** el puntaje en insignia verde ("Score: 7 of 15") porque se lee como calificación; la última serie se muestra como "4 de 5", en gris, dentro del avance personal. |
-
-## Decisiones que salen de aquí
-
-1. **El chat es el centro** y no hay selector de modos: materia, tareas y notas lo rodean (panel en escritorio ancho, pestañas arriba en angosto).
-2. **Calificación = solo lo que registró el profesor** (hojas revisadas y el parcial, que aparece como "aún no registrado"). Todo lo demás es avance contra la propia marca y se etiqueta así.
-3. **La práctica se abre encima de todo**, como una lección: sin distracciones hasta terminar o salir (Esc). Se puede abrir directo con `?practica=1`.
-4. **Una sola chispa por pantalla**: al terminar la serie, entre las manos de Adán. Sin conteos ni rebotes; la racha se dice con palabras.
+## Qué no tomamos
+- El gris de Shopify: aquí el fondo es blanco, las superficies son `#f7f7f8` y las líneas `#e6e6e9`.
+- Calificar o predecir: el componente de calificaciones solo muestra las hojas que firmó el profesor.

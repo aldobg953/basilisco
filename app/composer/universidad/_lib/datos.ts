@@ -1,29 +1,16 @@
 // Capa de datos del composer universitario (cliente y servidor).
-// Formas del contrato del cliente del alumno (Walter, 28-nov). Cuando exista lib/registro/contrato.ts en main, ese archivo manda.
+// Tipos del contrato real: lib/registro/contrato.ts (manda sobre db/contratos.md).
 // Intenta el registro real (/api/registro/alumnos/:id/hoy y /marca) y, si responde 404/503 o no hay red, cae a los datos de ejemplo.
 // Nada de aquí trae respuestas, hipótesis ni datos de otro alumno.
 
-export type Id = string;
-export type Fecha = string;
-export type Alumno = { id: Id; nombrePila: string; intereses: string[] };
+// Formas del contrato real (lib/registro/contrato.ts manda). Solo tipos: el Zod no viaja al navegador.
+import type { z } from "zod";
+import type { Alumno, RespuestaHoy, RespuestaMarca, Tarea, CuerpoRespuestas as CuerpoRespuestasZ } from "@/lib/registro/contrato";
 
-export type Problema = { itemId: Id; orden: number; enunciado: unknown; pistas: string[] };
-export type Tarea = {
-  aplicacionId: Id;
-  clase: "hoja" | "mision" | "defensa";
-  proposito: "diagnostico" | "practica" | "mision" | "defensa";
-  titulo: string;
-  codigo: string | null;
-  lugar: "aula" | "casa" | "otro";
-  problemas: Problema[];
-  asignadaEn: Fecha;
-  devuelta: boolean;
-};
-export type Hoy = { alumno: Alumno; pendientes: Tarea[] };
-export type Marca = {
-  puntos: { fecha: Fecha; aciertos: number; total: number; pendientes: number }[];
-  erroresQueSeVan: { categoria: string; estado: "en_entrenamiento" | "ya_no_aparece" | "nuevo" }[];
-};
+export type { Alumno, Tarea };
+export type Id = string;
+export type Hoy = z.infer<typeof RespuestaHoy>;
+export type Marca = z.infer<typeof RespuestaMarca>;
 
 /** Lo que el contrato del alumno aún no trae y el composer necesita (ver el reporte del PR). Solo existe en los datos de ejemplo. */
 export type Extras = {
@@ -36,6 +23,8 @@ export type DatosAlumno = { hoy: Hoy; marca: Marca | null; extras: Extras | null
 
 /** Enunciado tal como lo pinta el composer. El contrato lo deja como `unknown`; estas son las formas que sabemos pintar. */
 export type Enunciado = {
+  /** Tipo de problema (campo del contrato). */
+  tipo?: string;
   texto: string;
   formato: "opcion" | "numero" | "hueco" | "ordenar" | "abierta";
   pasos?: string[];
@@ -45,10 +34,11 @@ export type Enunciado = {
 
 export function leerEnunciado(e: unknown): Enunciado {
   if (typeof e === "string") return { texto: e, formato: "abierta" };
-  if (e && typeof e === "object" && typeof (e as Enunciado).texto === "string") {
-    const x = e as Enunciado;
-    const formato = ["opcion", "numero", "hueco", "ordenar", "abierta"].includes(x.formato) ? x.formato : "abierta";
-    return { ...x, formato };
+  if (e && typeof e === "object") {
+    const x = e as Partial<Enunciado> & { texto?: string | null };
+    const formatos = ["opcion", "numero", "hueco", "ordenar", "abierta"];
+    const formato = (formatos.includes(String(x.formato)) ? x.formato : formatos.includes(String(x.tipo)) ? x.tipo : "abierta") as Enunciado["formato"];
+    return { ...x, texto: typeof x.texto === "string" ? x.texto : "Sin dato", formato };
   }
   return { texto: "Sin dato", formato: "abierta" };
 }
@@ -117,9 +107,7 @@ export const cargarDatosCliente = (alumno: string, senal?: AbortSignal) =>
 // Sobre una tarea asignada se manda lo que hizo: su respuesta, su causa (antes de cualquier corrección) y su confianza previa.
 // Si el registro no está (404/503), queda pendiente en este navegador.
 
-export type CuerpoRespuestas = {
-  respuestas: { itemId: Id; tipo: "respuesta_en_pantalla" | "causa_propia" | "confianza_previa"; contenido: unknown; pistasUsadas?: number }[];
-};
+export type CuerpoRespuestas = z.input<typeof CuerpoRespuestasZ>;
 
 export function cuerpoRespuestas(itemId: Id, valor: unknown, causa: string, confianza: number | null, pistasUsadas: number): CuerpoRespuestas {
   const respuestas: CuerpoRespuestas["respuestas"] = [{ itemId, tipo: "respuesta_en_pantalla", contenido: valor, pistasUsadas }];

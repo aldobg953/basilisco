@@ -53,14 +53,13 @@ export function PromptInput({
   );
 }
 
+/** Misma caja que el Compositor del maestro ("caja de pedidos" de Aldo): campo redondeado, anillo fino y enfoque suave. */
 export function PromptInputBody({ children }: { children: ReactNode }) {
   const v = useContext(VarianteCtx);
   return (
     <div
-      className={`border border-[#e6e6e9] bg-[#ffffff] p-2 focus-within:border-[#c9cfdc] ${
-        v === "portada"
-          ? "rounded-[17px] px-3 pt-3 shadow-[0_1px_2px_rgb(0_0_0/0.06)]"
-          : "rounded-[12px] shadow-[0_1px_2px_rgb(0_0_0/0.05)]"
+      className={`bg-[#ffffff] p-2 ring-1 ring-black/[0.08] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-16px_rgb(0_0_0/0.12)] transition-shadow focus-within:ring-black/[0.14] focus-within:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-16px_rgb(0_0_0/0.18)] ${
+        v === "portada" ? "rounded-[17px] px-3 pt-3" : "rounded-2xl pl-3"
       }`}
     >
       {children}
@@ -140,7 +139,7 @@ export function PromptInputSubmit({
   disabled: boolean;
 }) {
   const v = useContext(VarianteCtx);
-  const tam = v === "portada" ? "size-10" : "size-8";
+  const tam = v === "portada" ? "size-11" : "size-10";
   return enCurso ? (
     <button
       type="button"
@@ -155,7 +154,7 @@ export function PromptInputSubmit({
       type="submit"
       disabled={disabled}
       aria-label="Enviar"
-      className={`grid ${tam} place-items-center rounded-full bg-[#2340c8] text-[#ffffff] disabled:bg-[#e6e6e9] disabled:text-[#8a93a3]`}
+      className={`boton-plastico grid ${tam} place-items-center rounded-full disabled:opacity-35`}
     >
       <Icono nombre="send" tamano={18} />
     </button>
