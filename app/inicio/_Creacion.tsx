@@ -1,11 +1,12 @@
 "use client";
 // Héroe de la portada: La creación de Adán en puntillismo azul sobre papel, a pantalla completa.
 // Coreografía por scroll (sticky): Adán y el Creador (dos recortes con fondo transparente) se acercan
-// hasta tocarse; salta la chispa con ondas y un remolino puntillista que gira.
+// hasta tocarse; salta la chispa (shader WebGL en trama de puntos, ver _Chispa.tsx).
 // Funciona en todos los navegadores (progreso por scroll con rAF). Con "reducir movimiento" o ?unida se ve el final.
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Chispa } from "./_Chispa";
 import "./creacion.css";
 
 const tramo = (a: number, b: number, x: number) => {
@@ -18,32 +19,6 @@ function Destello({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 40 40" className={className} aria-hidden>
       <path d="M20 0 C21.6 12 28 18.4 40 20 C28 21.6 21.6 28 20 40 C18.4 28 12 21.6 0 20 C12 18.4 18.4 12 20 0Z" fill="currentColor" />
       <circle cx="20" cy="20" r="3.2" fill="#fbf8f1" />
-    </svg>
-  );
-}
-
-/** Remolino puntillista: tres brazos de puntos que se abren en espiral (como en la lámina de la marca). */
-function Remolino() {
-  const puntos = useMemo(() => {
-    const out: { x: number; y: number; r: number }[] = [];
-    for (let brazo = 0; brazo < 3; brazo++) {
-      for (let i = 0; i < 150; i++) {
-        const t = i / 150;
-        const ang = brazo * ((Math.PI * 2) / 3) + t * Math.PI * 3.2;
-        const rad = 18 + t * 300;
-        const jitter = Math.sin(i * 12.9898 + brazo * 78.233) * 6;
-        out.push({ x: Math.cos(ang) * (rad + jitter), y: Math.sin(ang) * (rad + jitter), r: 1.2 + (1 - t) * 2.4 });
-      }
-    }
-    return out;
-  }, []);
-  return (
-    <svg viewBox="-340 -340 680 680" className="h-full w-full" aria-hidden>
-      <g className="cre-giro">
-        {puntos.map((p, i) => (
-          <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(2)} />
-        ))}
-      </g>
     </svg>
   );
 }
@@ -124,27 +99,12 @@ export function HeroeCreacion() {
             transformOrigin: "80% 45%",
           })}
 
-          {/* Remolino puntillista alrededor del contacto */}
-          <div
-            className="pointer-events-none absolute aspect-square w-[34%] text-rey-700"
-            style={{
-              left: `${CONTACTO.x}%`,
-              top: `${CONTACTO.y}%`,
-              transform: `translate(-50%,-50%) scaleY(0.55) scale(${0.2 + chispa * 0.8}) rotate(${p * 200}deg)`,
-              opacity: chispa * 0.8,
-            }}
-          >
-            <Remolino />
-          </div>
-          {/* Chispa con ondas */}
-          <div
-            className="pointer-events-none absolute size-[2.4%]"
-            style={{ left: `${CONTACTO.x}%`, top: `${CONTACTO.y}%`, transform: `translate(-50%,-50%) scale(${chispa})`, opacity: chispa }}
-          >
-            <span className="cre-onda" />
-            <span className="cre-onda cre-onda-2" />
-            <Destello className="cre-latido relative h-full w-full text-lago-400" />
-          </div>
+          {/* Chispa: shader WebGL en trama de puntos alrededor del contacto */}
+          <Chispa
+            intensidad={chispa}
+            className="pointer-events-none absolute aspect-[2/1] w-[30%]"
+            style={{ left: `${CONTACTO.x}%`, top: `${CONTACTO.y}%`, transform: "translate(-50%,-50%)" }}
+          />
         </div>
 
         {/* Grano de imprenta sobre todo */}
