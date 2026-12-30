@@ -130,7 +130,7 @@ action = "Leer y escribir en el registro de evidencia por sus rutas"
 who = "Maestra, alumno"
 enforced = "no"
 how = "Ninguna ruta de /api/registro comprueba identidad; toda acción se atribuye a la primera docente del grupo. Sin DATABASE_URL todas responden 503."
-evidence = ["file:lib/registro/ciclo.ts:30", "file:lib/registro/ruta.ts:48"]
+evidence = ["file:lib/registro/ciclo.ts:30", "file:lib/registro/ruta.ts:13"]
 
 [[permissions]]
 id = "perm.consent-before-capture"
