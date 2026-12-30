@@ -105,7 +105,7 @@ export function SystemScene(p: Props) {
 
   return (
     <div className="sc-wrap" style={{ right: p.panelWidth, bottom: p.bottomInset }}>
-      {webglOk ? <Canvas camera={{ position: [0, scene.width * 0.62, scene.floors[0].z0 + scene.width * 0.62], fov: 42, near: 0.5, far: 900 }} dpr={[1, 2]}>
+      {webglOk ? <div className="sc-canvas"><Canvas camera={{ position: [0, scene.width * 0.62, scene.floors[0].z0 + scene.width * 0.62], fov: 42, near: 0.5, far: 900 }} dpr={[1, 2]}>
         <ViewOffset left={SIM_W} />
         <color attach="background" args={["#f4f5f7"]} />
         <ambientLight intensity={0.75} />
@@ -117,7 +117,7 @@ export function SystemScene(p: Props) {
         {steps.slice(0, step + 1).map((s, i) => <Trail key={i} from={s.from} to={s.to} color={s.kind === "response" ? "#1da23e" : clientColor(simClient ?? undefined)} />)}
         {current?.node && current.tables.map((t) => scene.tables.get(t) && <Trail key={t} from={current.to} to={lift(scene.tables.get(t)!.pos, 0.6)} color="#336791" dashed />)}
         {current?.infra.map((id) => { const s = scene.infra.find((x) => x.part.id === id); return s ? <Trail key={id} from={current.to} to={lift(s.pos, 1)} color="#2340c8" dashed /> : null; })}
-      </Canvas> : <div className="sc-empty">Este navegador no puede dibujar la escena 3D. El recorrido se lee completo en la lista de pasos.</div>}
+      </Canvas></div> : <div className="sc-empty">Este navegador no puede dibujar la escena 3D. El recorrido se lee completo en la lista de pasos.</div>}
 
       <div className="sim" onClick={(e) => e.stopPropagation()}>
         <div className="sim-tabs">

@@ -2,7 +2,7 @@
 
 export type Lens = "home" | "system" | "data" | "pages" | "architecture" | "capabilities" | "flows" | "plan" | "problems" | "evolution";
 export const LENS_IDS: Lens[] = ["home", "system", "data", "pages", "architecture", "capabilities", "flows", "plan", "problems", "evolution"];
-export type SelType = "domain" | "capability" | "relationship" | "rule" | "flow" | "module" | "table" | "endpoint" | "component" | "link" | "page" | "plan" | "problem" | "decision";
+export type SelType = "domain" | "capability" | "relationship" | "rule" | "flow" | "module" | "table" | "endpoint" | "component" | "link" | "page" | "plan" | "problem" | "decision" | "storage" | "schema" | "env" | "term" | "permission";
 export interface Selection {
   type: SelType;
   id: string;
@@ -28,9 +28,10 @@ export interface ViewState {
   opt: string | null; // option shown on the map
   foundation: boolean;
   pf: ProblemFilter;
+  dtab: "tables" | "keys" | "contracts" | "env"; // what the data lens shows
 }
 
-export const DEFAULT_VIEW: ViewState = { lens: "home", sel: null, snap: null, cmp: null, step: 0, tour: null, dec: null, opt: null, foundation: false, pf: NO_FILTER };
+export const DEFAULT_VIEW: ViewState = { lens: "home", sel: null, snap: null, cmp: null, step: 0, tour: null, dec: null, opt: null, foundation: false, pf: NO_FILTER, dtab: "tables" };
 
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
@@ -53,6 +54,7 @@ export function readHash(): ViewState {
     dec: p.get("dec"),
     opt: p.get("opt"),
     foundation: p.get("foundation") === "1",
+    dtab: (["keys", "contracts", "env"] as const).find((t) => t === p.get("dtab")) ?? "tables",
     pf: { sev: list(p.get("sev")), typ: list(p.get("typ")), dom: list(p.get("dom")), st: list(p.get("st")) },
   };
 }
@@ -68,6 +70,7 @@ export function writeHash(v: ViewState) {
   if (v.dec && v.opt) p.set("opt", v.opt);
   if ((v.sel?.type === "flow" || v.tour || v.dec) && v.step) p.set("step", String(v.step));
   if (v.foundation) p.set("foundation", "1");
+  if (v.dtab !== "tables" && v.lens === "data") p.set("dtab", v.dtab);
   for (const k of ["sev", "typ", "dom", "st"] as const) if (v.pf[k].length) p.set(k, v.pf[k].join(","));
   const hash = p.toString();
   const url = `${window.location.pathname}${window.location.search}${hash ? "#" + hash : ""}`;

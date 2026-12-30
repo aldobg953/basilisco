@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { diffSnapshots, loadIndex, loadSnapshot, type AtlasIndex, type Snapshot } from "./data";
 import { focusFor, searchMatches } from "./highlight";
 import { computeLayout } from "./layout";
@@ -8,21 +8,43 @@ import { Search } from "./Search";
 import { DEFAULT_VIEW, readHash, writeHash, type Selection, type ViewState } from "./state";
 import { ADDED, CHANGED, domainHue, domainInk, EDGE, IN_COLOR, OUT_COLOR, REMOVED, STATUS } from "./theme";
 import { Timeline } from "./Timeline";
-import { SystemScene } from "./scene/SystemScene";
 import { PagesView } from "./PagesView";
 import { DbView } from "./DbView";
+import { ContractsView, DATA_TABS } from "./ContractsView";
+import { Home } from "./Home";
+import { Mark, PLAN_ORDER, PLAN_STATE, SEVERITY, SEVERITY_ORDER } from "./marks";
+import { PlanView } from "./PlanView";
+import { ProblemsView } from "./ProblemsView";
+// three.js loads only when the system view opens.
+const SystemScene = lazy(() => import("./scene/SystemScene").then((m) => ({ default: m.SystemScene })));
 
 const LENSES: { id: ViewState["lens"]; label: string; question: string }[] = [
+  { id: "home", label: "Portada", question: "¿Qué hay, qué sigue y qué está roto?" },
   { id: "system", label: "Sistema", question: "¿Qué piezas hay y cómo viaja una petición o una navegación?" },
-  { id: "data", label: "Base de datos", question: "¿Dónde se guarda cada dato, cómo se enlaza y qué lo separa?" },
+  { id: "data", label: "Datos", question: "¿Dónde se guarda cada dato, cómo se enlaza y qué lo separa?" },
   { id: "pages", label: "Páginas", question: "¿Qué pantallas llaman a qué endpoints, servicios y tablas?" },
   { id: "architecture", label: "Dominios", question: "¿Cómo dependen los dominios entre sí?" },
   { id: "capabilities", label: "Capacidades", question: "¿Qué puede hacer hoy?" },
   { id: "flows", label: "Flujos", question: "¿Cómo se comporta?" },
+  { id: "plan", label: "Plan", question: "¿Qué está hecho, qué se está haciendo y qué falta decidir?" },
+  { id: "problems", label: "Problemas", question: "¿Qué está roto o en riesgo, y quién lo resolverá?" },
   { id: "evolution", label: "Evolución", question: "¿Cómo ha cambiado?" },
 ];
 
+const NARROW = "(max-width: 820px)";
+function useNarrow() {
+  const [n, setN] = useState(() => window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    const m = window.matchMedia(NARROW);
+    const f = () => setN(m.matches);
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return n;
+}
+
 export function App() {
+  const narrow = useNarrow();
   const [index, setIndex] = useState<AtlasIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<ViewState>(readHash);
@@ -89,11 +111,13 @@ export function App() {
 
   const panelLens = view.lens;
   // In the system view a request plays in the scene with its own step list; no side panel.
-  const panelHidden = view.lens === "data" || (view.lens === "system" && sel?.type === "endpoint");
-  const panelOpen = !panelHidden && (!!sel || (panelLens !== "architecture" && panelLens !== "system" && panelLens !== "pages"));
-  const panelWidth = panelOpen ? Math.min(440, Math.max(340, window.innerWidth * 0.3)) : 0;
+  const panelHidden = view.lens === "data" || (view.lens === "system" && (sel?.type === "endpoint" || sel?.type === "page"));
+  const listLens = ["home", "plan", "problems", "architecture", "system", "pages"];
+  const panelOpen = !panelHidden && (!!sel || !listLens.includes(panelLens));
+  const panelWidth = panelOpen ? (narrow ? window.innerWidth : Math.min(440, Math.max(340, window.innerWidth * 0.3))) : 0;
   const timelineExpanded = view.lens === "evolution";
-  const bottomInset = timelineExpanded ? 150 : 48;
+  const hasTimeline = ["system", "architecture", "capabilities", "flows", "evolution"].includes(view.lens);
+  const bottomInset = hasTimeline ? (timelineExpanded ? 150 : 48) : 0;
 
   // Fly the camera to whatever was selected, so context is never lost.
   useEffect(() => {
@@ -122,14 +146,18 @@ export function App() {
 
   const back = useCallback(() => {
     if (searchOpen) { setSearchOpen(false); return; }
-    if (!sel) { setFocusReq({ x: 0, y: 0, radius: 0, nonce: Date.now() }); return; }
+    if (!sel) {
+      if (view.lens !== "home") update({ lens: "home" });
+      else setFocusReq({ x: 0, y: 0, radius: 0, nonce: Date.now() });
+      return;
+    }
     if (sel.type === "capability" || sel.type === "rule") {
       const owner = sel.type === "capability" ? snap?.knowledge.capabilities.find((c) => c.id === sel.id)?.domain : snap?.knowledge.rules.find((r) => r.id === sel.id)?.domain;
       if (owner) { select({ type: "domain", id: owner }); return; }
     }
     select(null);
     setFocusReq({ x: 0, y: 0, radius: 0, nonce: Date.now() });
-  }, [searchOpen, sel, snap, select]);
+  }, [searchOpen, sel, snap, select, view.lens, update]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -140,6 +168,14 @@ export function App() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [back]);
+
+  // Jump to any lens with something selected (used by the home, plan and problem screens).
+  const go = useCallback((lens: ViewState["lens"], s: Selection | null) => {
+    setPreviewRule(null);
+    setIntro(false);
+    const dtab = s?.type === "storage" ? "keys" : s?.type === "schema" ? "contracts" : s?.type === "env" ? "env" : "tables";
+    update({ lens, sel: s, step: 0, tour: null, dec: null, opt: null, ...(lens === "data" ? { dtab } : {}) });
+  }, [update]);
 
   const share = () => {
     navigator.clipboard?.writeText(window.location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); }).catch(() => window.prompt("Copia este enlace", window.location.href));
@@ -166,13 +202,19 @@ export function App() {
 
   const k = snap.knowledge;
   const declaredCaps = k.capabilities.filter((c) => !c.undeclared);
-  const crumbs: { label: string; color?: string; onClick?: () => void }[] = [{ label: "Panorama", onClick: () => { select(null); setFocusReq({ x: 0, y: 0, radius: 0, nonce: Date.now() }); } }];
+  const lensLabel = LENSES.find((l) => l.id === view.lens)?.label ?? "Portada";
+  const crumbs: { label: string; color?: string; onClick?: () => void }[] = [{ label: lensLabel, onClick: () => { select(null); setFocusReq({ x: 0, y: 0, radius: 0, nonce: Date.now() }); } }];
   if (sel) {
     const domId = sel.type === "domain" ? sel.id : sel.type === "capability" ? k.capabilities.find((c) => c.id === sel.id)?.domain : sel.type === "rule" ? k.rules.find((r) => r.id === sel.id)?.domain : undefined;
     const dom = k.domains.find((d) => d.id === domId);
     if (dom) crumbs.push({ label: dom.name, color: domainInk(dom.id), onClick: () => select({ type: "domain", id: dom.id }) });
     if (sel.type === "capability") crumbs.push({ label: k.capabilities.find((c) => c.id === sel.id)?.name ?? sel.id });
     if (sel.type === "rule") crumbs.push({ label: k.rules.find((r) => r.id === sel.id)?.title ?? sel.id });
+    if (sel.type === "plan") crumbs.push({ label: k.plan?.items.find((i) => i.id === sel.id)?.title ?? sel.id });
+    if (sel.type === "decision") crumbs.push({ label: k.plan?.decisions.find((d) => d.id === sel.id)?.title ?? sel.id });
+    if (sel.type === "problem") crumbs.push({ label: k.problems?.find((p) => p.id === sel.id)?.title ?? sel.id });
+    if (sel.type === "page") crumbs.push({ label: sel.id });
+    if (sel.type === "endpoint") crumbs.push({ label: sel.id });
     if (sel.type === "flow") crumbs.push({ label: `Flujo: ${k.flows.find((f) => f.id === sel.id)?.name ?? sel.id}` });
     if (sel.type === "relationship") {
       const r = k.relationships.find((x) => x.id === sel.id);
@@ -185,13 +227,37 @@ export function App() {
   const tourFlow = [...k.flows].sort((a, b) => new Set(b.steps.map((s) => s.domain)).size - new Set(a.steps.map((s) => s.domain)).size)[0];
 
   return (
-    <div className={`app lens-${view.lens}`} onClick={() => setLegend(false)}>
-      {view.lens === "system" ? (
-        <SystemScene snap={snap} sel={sel} panelWidth={panelWidth} bottomInset={bottomInset} onSelect={select} />
+    <div className={`app lens-${view.lens}${narrow ? " narrow" : ""}`} onClick={() => setLegend(false)}>
+      {view.lens === "home" ? (
+        <Home snap={snap} onGo={go} />
+      ) : view.lens === "plan" ? (
+        <PlanView snap={snap} panelWidth={panelWidth} onSelect={select} />
+      ) : view.lens === "problems" ? (
+        <ProblemsView snap={snap} filter={view.pf} panelWidth={panelWidth} onFilter={(pf) => update({ pf })} onSelect={select} />
+      ) : view.lens === "system" ? (
+        <Suspense fallback={<div className="loading"><div className="loading-orb" />Cargando la escena…</div>}>
+          <SystemScene snap={snap} sel={sel} panelWidth={panelWidth} bottomInset={bottomInset} onSelect={select} />
+        </Suspense>
       ) : view.lens === "data" ? (
-        <DbView snap={snap} view={view} onUpdate={update} />
+        <>
+          <div className="data-tabs" role="tablist" onClick={(e) => e.stopPropagation()}>
+            {DATA_TABS.map((t) => (
+              <button key={t.id} role="tab" aria-selected={view.dtab === t.id} className={view.dtab === t.id ? "active" : ""} onClick={() => update({ dtab: t.id, sel: null })}>{t.label}</button>
+            ))}
+          </div>
+          {view.dtab === "tables" ? <DbView snap={snap} view={view} onUpdate={update} /> : <ContractsView snap={snap} tab={view.dtab} sel={sel} onSelect={select} />}
+        </>
       ) : view.lens === "pages" ? (
-        <PagesView snap={snap} onOpenEndpoint={(id) => { update({ lens: "system" }); select({ type: "endpoint", id }); }} />
+        <PagesView snap={snap} onOpenEndpoint={(id) => { update({ lens: "system" }); select({ type: "endpoint", id }); }} onOpenPage={(route) => { update({ lens: "system" }); select({ type: "page", id: route }); }} />
+      ) : view.lens === "architecture" && narrow ? (
+        <div className="pages-view">
+          <header className="ph"><div className="eyebrow">Dominios</div><h1>Dominios</h1></header>
+          {k.domains.map((d) => (
+            <button key={d.id} className="row-btn" onClick={() => select({ type: "domain", id: d.id })}>
+              <span><b>{d.name}</b><small>{d.summary}</small></span>
+            </button>
+          ))}
+        </div>
       ) : (
       <MapView
         snap={snap}
@@ -285,10 +351,11 @@ export function App() {
         onStep={(n) => update({ step: n })}
         onSelect={select}
         onPreviewRule={setPreviewRule}
+        onGo={go}
         onClose={() => (sel ? back() : update({ lens: DEFAULT_VIEW.lens }))}
       />}
 
-      {view.lens !== "data" && <Timeline
+      {hasTimeline && <Timeline
         index={index}
         current={currentEntry!.id}
         compare={view.cmp}
@@ -299,12 +366,26 @@ export function App() {
         onExpand={() => update({ lens: timelineExpanded ? DEFAULT_VIEW.lens : "evolution" })}
       />}
 
-      {view.lens !== "system" && view.lens !== "pages" && view.lens !== "data" && <div className="legend-wrap" style={{ bottom: bottomInset + 12 }} onClick={(e) => e.stopPropagation()}>
-        <button className="legend-btn" onClick={() => setLegend(!legend)}>Cómo leer el mapa</button>
+      {view.lens !== "system" && view.lens !== "pages" && view.lens !== "data" && !(narrow && view.lens === "architecture") && <div className="legend-wrap" style={{ bottom: bottomInset + 12 }} onClick={(e) => e.stopPropagation()}>
+        <button className="legend-btn" onClick={() => setLegend(!legend)}>{["home", "plan", "problems"].includes(view.lens) ? "Leyenda" : "Cómo leer el mapa"}</button>
         <label className="toggle" title="La fundación técnica la usan todos; sus conexiones se ocultan para no tapar las de negocio">
           <input type="checkbox" checked={view.foundation} onChange={(e) => update({ foundation: e.target.checked })} /> conexiones con la fundación
         </label>
-        {legend && (
+        {legend && ["home", "plan", "problems"].includes(view.lens) && (
+          <div className="legend">
+            <div className="legend-col">
+              <h4>Gravedad</h4>
+              {SEVERITY_ORDER.map((s) => <div key={s} className="lg-row"><Mark meta={SEVERITY[s]} size={18} /><span><b>{SEVERITY[s].label}</b><small>{SEVERITY[s].description}</small></span></div>)}
+            </div>
+            <div className="legend-col">
+              <h4>Estado del trabajo</h4>
+              {PLAN_ORDER.map((s) => <div key={s} className="lg-row"><Mark meta={PLAN_STATE[s]} size={18} /><span><b>{PLAN_STATE[s].label}</b><small>{PLAN_STATE[s].description}</small></span></div>)}
+              <h4>Navegación</h4>
+              <small className="muted">Clic: abrir el detalle · Esc: volver · / : buscar</small>
+            </div>
+          </div>
+        )}
+        {legend && !["home", "plan", "problems"].includes(view.lens) && (
           <div className="legend">
             <div className="legend-col">
               <h4>Capacidades</h4>
@@ -335,7 +416,7 @@ export function App() {
         {isLatest && <button className="link" disabled={rebuilding} onClick={rebuild} title="Vuelve a analizar el checkout actual">{rebuilding ? "analizando…" : "reanalizar"}</button>}
       </div>}
 
-      <Search snap={snap} open={searchOpen} query={query} onQuery={setQuery} onClose={() => setSearchOpen(false)} onGo={(s) => { setSearchOpen(false); select(s); if (s.type === "flow") update({ lens: "flows" }); }} />
+      <Search snap={snap} open={searchOpen} query={query} onQuery={setQuery} onClose={() => setSearchOpen(false)} onGo={(s) => { setSearchOpen(false); go(s.type === "flow" ? "flows" : s.type === "plan" || s.type === "decision" ? "plan" : s.type === "problem" ? "problems" : s.type === "term" || s.type === "permission" ? "home" : s.type === "page" || s.type === "endpoint" ? "system" : s.type === "table" || s.type === "storage" || s.type === "schema" || s.type === "env" ? "data" : view.lens, s); }} />
       {error && snap && <div className="toast">{error}</div>}
     </div>
   );
