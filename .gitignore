@@ -43,3 +43,9 @@ next-env.d.ts
 
 # almacén local de fotos y audio (desarrollo)
 /.almacen/
+
+# Atlas de arquitectura (datos y build generados)
+/tools/atlas/data/
+/tools/atlas/web/dist/
+/tools/atlas/web/node_modules/
+__pycache__/
