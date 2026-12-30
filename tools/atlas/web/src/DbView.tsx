@@ -1,6 +1,7 @@
 // "Base de datos": every table and view on a fixed map, with the links between them.
 // Structure comes from the migrations; purposes, examples and tours from knowledge/database.toml.
 
+import { asButton } from "./a11y";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { easeCubicInOut } from "d3-ease";
 import { select } from "d3-selection";
@@ -168,7 +169,7 @@ function DbMap({ db, decision, option, snap, view, onUpdate }: { db: Database; d
   return (
     <>
       <div className="db-toolbar" style={{ right: PANEL }}>
-        <input placeholder="Buscar tabla o columna…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input aria-label="Buscar tabla o columna" placeholder="Buscar tabla o columna…" value={query} onChange={(e) => setQuery(e.target.value)} />
         {db.zones.map((z) => (
           <button key={z.id} title={z.summary} className={`db-zone ${zones.has(z.id) ? "on" : ""}`} style={{ "--hue": z.color } as CSSProperties}
             onClick={() => setZones((old) => { const next = new Set(old); if (!next.delete(z.id)) next.add(z.id); return next; })}>{z.title}</button>
@@ -207,7 +208,7 @@ function DbMap({ db, decision, option, snap, view, onUpdate }: { db: Database; d
             const mode = focus?.modes?.get(x.name);
             const color = colorOf(x);
             return (
-              <g key={x.name} transform={`translate(${b.x},${b.y})`} opacity={lit(x.name) ? 1 : 0.28} className="db-card"
+              <g key={x.name} transform={`translate(${b.x},${b.y})`} opacity={lit(x.name) ? 1 : 0.28} className="db-card" {...asButton(x.title, () => pick({ type: "table", id: x.name }))}
                 onMouseEnter={() => setHover(x.name)} onMouseLeave={() => setHover(null)} onClick={() => pick({ type: "table", id: x.name })}>
                 <rect width={b.w} height={b.h} rx={10} fill={main ? color : "#fff"} stroke={focus?.rejected?.has(x.name) ? TRIGGER : x.state ? STATE[x.state] : color} strokeWidth={main || focus?.rejected?.has(x.name) ? 3.4 : x.state ? 2.4 : 1.6} strokeDasharray={x.kind === "view" ? "6 4" : undefined} />
                 {(() => { const [l1, l2] = twoLines(x.title); return <>

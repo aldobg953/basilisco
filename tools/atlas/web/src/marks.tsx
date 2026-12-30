@@ -7,27 +7,27 @@ export interface MarkMeta { label: string; color: string; shape: Shape; descript
 
 export const SEVERITY: Record<Severity, MarkMeta> = {
   critical: { label: "Crítica", color: "#b42318", shape: "triangle", description: "Puede dañar a personas o datos, o dejar el producto inservible." },
-  high: { label: "Alta", color: "#b4540a", shape: "diamond", description: "Rompe algo importante o expone información." },
-  medium: { label: "Media", color: "#8a6a00", shape: "circle", description: "Molesta o limita, pero hay manera de seguir." },
+  high: { label: "Alta", color: "#9c4608", shape: "diamond", description: "Rompe algo importante o expone información." },
+  medium: { label: "Media", color: "#7a5c00", shape: "circle", description: "Molesta o limita, pero hay manera de seguir." },
   low: { label: "Baja", color: "#616161", shape: "ring", description: "Mejora pendiente sin efecto grave hoy." },
 };
 export const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low"];
 
 export const PLAN_STATE: Record<PlanState, MarkMeta> = {
-  done: { label: "Hecho", color: "#1a7f37", shape: "check", description: "Ya está en el código integrado." },
-  doing: { label: "En curso", color: "#8a6a00", shape: "half", description: "Hay trabajo en una rama o PR sin integrar." },
+  done: { label: "Hecho", color: "#16692d", shape: "check", description: "Ya está en el código integrado." },
+  doing: { label: "En curso", color: "#7a5c00", shape: "half", description: "Hay trabajo en una rama o PR sin integrar." },
   next: { label: "Siguiente", color: "#2340c8", shape: "ring", description: "Decidido; puede esperar a otro trabajo." },
   undecided: { label: "Por decidir", color: "#0e7490", shape: "dashed", description: "Falta elegir entre opciones antes de empezar." },
-  dropped: { label: "Descartado", color: "#757575", shape: "dash", description: "Se decidió no hacerlo." },
+  dropped: { label: "Descartado", color: "#666666", shape: "dash", description: "Se decidió no hacerlo." },
 };
 export const PLAN_ORDER: PlanState[] = ["done", "doing", "next", "undecided", "dropped"];
 
 export const PROBLEM_STATE: Record<ProblemState, MarkMeta> = {
   open: { label: "Abierto", color: "#b42318", shape: "ring", description: "Nadie lo ha resuelto." },
   decided: { label: "Decidido", color: "#2340c8", shape: "square", description: "Ya se eligió la solución; falta hacerla." },
-  doing: { label: "En curso", color: "#8a6a00", shape: "half", description: "Se está resolviendo." },
-  resolved: { label: "Resuelto", color: "#1a7f37", shape: "check", description: "Resuelto con commit y comprobación." },
-  discarded: { label: "Descartado", color: "#757575", shape: "dash", description: "No se va a resolver; el motivo está anotado." },
+  doing: { label: "En curso", color: "#7a5c00", shape: "half", description: "Se está resolviendo." },
+  resolved: { label: "Resuelto", color: "#16692d", shape: "check", description: "Resuelto con commit y comprobación." },
+  discarded: { label: "Descartado", color: "#666666", shape: "dash", description: "No se va a resolver; el motivo está anotado." },
 };
 export const PROBLEM_STATE_ORDER: ProblemState[] = ["open", "decided", "doing", "resolved", "discarded"];
 

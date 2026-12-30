@@ -71,7 +71,7 @@ export function writeHash(v: ViewState) {
   if ((v.sel?.type === "flow" || v.tour || v.dec) && v.step) p.set("step", String(v.step));
   if (v.foundation) p.set("foundation", "1");
   if (v.dtab !== "tables" && v.lens === "data") p.set("dtab", v.dtab);
-  for (const k of ["sev", "typ", "dom", "st"] as const) if (v.pf[k].length) p.set(k, v.pf[k].join(","));
+  if (v.lens === "problems") for (const k of ["sev", "typ", "dom", "st"] as const) if (v.pf[k].length) p.set(k, v.pf[k].join(","));
   const hash = p.toString();
   const url = `${window.location.pathname}${window.location.search}${hash ? "#" + hash : ""}`;
   if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {

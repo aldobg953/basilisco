@@ -216,7 +216,7 @@ export function App() {
       await refreshIndex();
       update({ snap: null });
     } catch (e) {
-      setError(`No se pudo reanalizar (se mantiene el último snapshot): ${e instanceof Error ? e.message : e}`);
+      setError(`No se pudo reanalizar (se mantiene la última versión): ${e instanceof Error ? e.message : e}`);
       setTimeout(() => setError(null), 6000);
     } finally {
       setRebuilding(false);
@@ -254,6 +254,34 @@ export function App() {
 
   return (
     <div className={`app lens-${view.lens}${narrow ? " narrow" : ""}`} style={{ "--inset": `${bottomInset}px` } as CSSProperties} onClick={() => setLegend(false)}>
+      <header className="topbar" onClick={(e) => e.stopPropagation()}>
+        <div className="brand" onClick={() => crumbs[0].onClick?.()}>
+          <span className="brand-logo">SI</span>
+          <span className="brand-product">{snap.meta.product}</span>
+        </div>
+        <nav className="crumbs">
+          {crumbs.map((c, i) => (
+            <span key={i} className="crumb-item">
+              {i > 0 && <span className="sep">›</span>}
+              <button disabled={!c.onClick || i === crumbs.length - 1} onClick={c.onClick} style={c.color ? { color: c.color } : undefined}>{c.label}</button>
+            </span>
+          ))}
+        </nav>
+        <div className="lenses" role="tablist">
+          {LENSES.map((l) => (
+            <button key={l.id} role="tab" aria-selected={view.lens === l.id} className={view.lens === l.id ? "active" : ""} onClick={() => update({ lens: l.id, tour: null, dec: null, opt: null, sel: (l.id === "flows" && sel?.type !== "flow") || sel?.type === "link" ? null : sel })} title={l.question}>
+              {l.label}
+            </button>
+          ))}
+        </div>
+        <div className="actions">
+          <button className="search-trigger" onClick={() => setSearchOpen(true)} title="Buscar (/ o Ctrl+K)">
+            <span>Buscar</span><kbd>/</kbd>
+          </button>
+          <button className="chip-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "Copiado" : "Enlace"}</button>
+        </div>
+      </header>
+
       {view.lens === "home" ? (
         <Home snap={snap} onGo={go} />
       ) : view.lens === "plan" ? (
@@ -303,33 +331,6 @@ export function App() {
       />
       )}
 
-      <header className="topbar" onClick={(e) => e.stopPropagation()}>
-        <div className="brand" onClick={() => crumbs[0].onClick?.()}>
-          <span className="brand-logo">SI</span>
-          <span className="brand-product">{snap.meta.product}</span>
-        </div>
-        <nav className="crumbs">
-          {crumbs.map((c, i) => (
-            <span key={i} className="crumb-item">
-              {i > 0 && <span className="sep">›</span>}
-              <button disabled={!c.onClick || i === crumbs.length - 1} onClick={c.onClick} style={c.color ? { color: c.color } : undefined}>{c.label}</button>
-            </span>
-          ))}
-        </nav>
-        <div className="lenses" role="tablist">
-          {LENSES.map((l) => (
-            <button key={l.id} role="tab" aria-selected={view.lens === l.id} className={view.lens === l.id ? "active" : ""} onClick={() => update({ lens: l.id, tour: null, dec: null, opt: null, sel: (l.id === "flows" && sel?.type !== "flow") || sel?.type === "link" ? null : sel })} title={l.question}>
-              {l.label}
-            </button>
-          ))}
-        </div>
-        <div className="actions">
-          <button className="search-trigger" onClick={() => setSearchOpen(true)} title="Buscar (/ o Ctrl+K)">
-            <span>Buscar</span><kbd>/</kbd>
-          </button>
-          <button className="chip-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "Copiado" : "Enlace"}</button>
-        </div>
-      </header>
 
       {!isLatest && (
         <div className="history-banner" onClick={(e) => e.stopPropagation()}>

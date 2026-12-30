@@ -54,7 +54,7 @@ check("db list (no database)", renderToString(h(DbList, { snap: { ...snap, datab
 // Evolution: one snapshot with no commit, then a changed copy.
 const evo = (s, diff, idx = index) => renderToString(h(Panel, { snap: s, index: idx, lens: "evolution", sel: null, step: 0, diff, compareId: null, onStep: noop, onSelect: noop, onPreviewRule: noop, onGo: noop, onClose: noop }));
 const bare = structuredClone(snap); bare.meta.short = ""; bare.meta.sha = ""; bare.meta.date = "";
-check("evolution (single snapshot, no commit)", evo(bare, null), "Solo hay un snapshot", "sin commit", "sin fecha");
+check("evolution (single snapshot, no commit)", evo(bare, null), "Solo hay una versión", "sin commit", "sin fecha");
 const after = structuredClone(snap);
 after.knowledge.plan.items[0].state = after.knowledge.plan.items[0].state === "done" ? "doing" : "done";
 after.knowledge.problems.pop();

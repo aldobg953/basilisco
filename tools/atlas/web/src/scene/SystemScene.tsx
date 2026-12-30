@@ -175,7 +175,7 @@ export function SystemScene(p: Props) {
         <div className="sim-run" onClick={(e) => e.stopPropagation()}>
           <div className="sim-run-head">
             <span className={`sim-kind k-${current.kind}`}>{STEP_LABEL[current.node?.layer ?? current.kind] ?? current.kind}</span>
-            <span className="muted small">paso {step + 1} de {steps.length}</span>
+            <span className="muted small nowrap">paso {step + 1} de {steps.length}</span>
             <span className="sim-ctrl">
               <button title="Anterior" disabled={step === 0} onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }}>Anterior</button>
               <button title={playing ? "Pausa" : "Reproducir"} onClick={() => { if (step >= steps.length - 1) setStep(0); setPlaying(!playing || step >= steps.length - 1); }}>{playing ? "Pausa" : "Reproducir"}</button>
@@ -218,7 +218,7 @@ export function SystemScene(p: Props) {
       </div>}
 
       {hover && <div className="sc-tip" style={{ left: hover.x + 14, top: hover.y + 12 }}><b>{hover.title}</b>{hover.body && <small>{hover.body}</small>}</div>}
-      {!scene.hasTraces && <div className="sc-empty">Este snapshot no tiene recorridos por endpoint. Pulsa «reanalizar».</div>}
+      {!scene.hasTraces && <div className="sc-empty">Esta versión no tiene recorridos por endpoint. Pulsa «reanalizar».</div>}
     </div>
   );
 }
@@ -248,7 +248,7 @@ function ViewOffset({ left, right }: { left: number; right: number }) {
   const { camera, size } = useThree();
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
-    if (size.width > (left + right) * 2) cam.setViewOffset(size.width, size.height, -(left - right) / 2, 0, size.width, size.height);
+    if (size.width > left + right + 320) cam.setViewOffset(size.width, size.height, -(left - right) / 2, 0, size.width, size.height);
     else cam.clearViewOffset();
     cam.updateProjectionMatrix();
   }, [camera, size.width, size.height, left, right]);
@@ -262,9 +262,9 @@ function Controls({ scene, left, right }: { scene: Scene; left: number; right: n
   useEffect(() => {
     const front = scene.floors[0].z0 + 12, back = scene.floors[scene.floors.length - 1].z1;
     const target = new THREE.Vector3(0, 0, (front + back) / 2);
-    const free = Math.max(320, size.width - (size.width > (left + right) * 2 ? left + right : 0));
+    const free = Math.max(320, size.width - (size.width > left + right + 320 ? left + right : 0));
     const tanV = Math.tan((FOV * Math.PI) / 360), tanH = tanV * (free / size.height);
-    const dist = Math.max((scene.width / 2 + 16) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.15;
+    const dist = Math.max((scene.width / 2 + 20) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.15;
     camera.position.copy(target).addScaledVector(new THREE.Vector3(0, 0.78, 0.63).normalize(), dist);
     const c = new OrbitControls(camera, gl.domElement);
     c.enableDamping = true;

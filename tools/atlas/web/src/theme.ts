@@ -36,13 +36,13 @@ export interface StatusMeta {
 }
 
 export const STATUS: Record<Status, StatusMeta> = {
-  verified: { label: "Verificada", short: "Verif.", color: "#1da23e", fill: "solid", description: "Código completo y pruebas de integración que pasaron en la ejecución registrada." },
+  verified: { label: "Verificada", short: "Verif.", color: "#16692d", fill: "solid", description: "Código completo y pruebas de integración que pasaron en la ejecución registrada." },
   implemented: { label: "Implementada", short: "Impl.", color: "#2340c8", fill: "solid", description: "Código completo, sin validación suficiente registrada." },
-  in_progress: { label: "En implementación", short: "En curso", color: "#d99a00", fill: "half", description: "Parte del código existe, o el trabajo está en una rama sin integrar." },
-  blocked: { label: "Bloqueada", short: "Bloq.", color: "#ff0d00", fill: "hollow", description: "No implementada y depende de algo que tampoco lo está." },
+  in_progress: { label: "En implementación", short: "En curso", color: "#7a5c00", fill: "half", description: "Parte del código existe, o el trabajo está en una rama sin integrar." },
+  blocked: { label: "Bloqueada", short: "Bloq.", color: "#b42318", fill: "hollow", description: "No implementada y depende de algo que tampoco lo está." },
   planned: { label: "Planeada", short: "Plan", color: "#0e7490", fill: "hollow", dash: "3 3", description: "Objetivo declarado con fuente citada; sin código todavía." },
-  deprecated: { label: "Obsoleta", short: "Obs.", color: "#9e9e9e", fill: "hollow", description: "Declarada como reemplazada." },
-  unknown: { label: "Sin evidencia", short: "?", color: "#a8a8a8", fill: "hollow", dash: "1 3", description: "Sin evidencia resoluble y sin plan citado. Atlas no adivina." },
+  deprecated: { label: "Obsoleta", short: "Obs.", color: "#666666", fill: "hollow", description: "Declarada como reemplazada." },
+  unknown: { label: "Sin evidencia", short: "?", color: "#666666", fill: "hollow", dash: "1 3", description: "Sin evidencia resoluble y sin plan citado. Atlas no adivina." },
 };
 
 export const STATUS_PLURAL: Record<Status, string> = {
@@ -50,11 +50,11 @@ export const STATUS_PLURAL: Record<Status, string> = {
 };
 
 export const CERTAINTY: Record<string, { label: string; color: string; description: string }> = {
-  confirmed: { label: "Confirmada", color: "#1da23e", description: "Toda su evidencia de código existe en esta revisión." },
-  inferred: { label: "Inferida", color: "#b07d00", description: "Interpretación razonable del código que necesita confirmación." },
+  confirmed: { label: "Confirmada", color: "#16692d", description: "Toda su evidencia de código existe en esta revisión." },
+  inferred: { label: "Inferida", color: "#7a5c00", description: "Interpretación razonable del código que necesita confirmación." },
   planned: { label: "Planeada", color: "#0e7490", description: "Declarada como objetivo; no implementada." },
-  stale: { label: "Desactualizada", color: "#ff0d00", description: "Declarada como confirmada, pero su evidencia ya no existe." },
-  unconfirmed: { label: "Sin confirmar", color: "#b07d00", description: "Declarada, pero el código no muestra la conexión." },
+  stale: { label: "Desactualizada", color: "#b42318", description: "Declarada como confirmada, pero su evidencia ya no existe." },
+  unconfirmed: { label: "Sin confirmar", color: "#7a5c00", description: "Declarada, pero el código no muestra la conexión." },
 };
 
 // Structural edge kinds are derived from imports and foreign keys.
@@ -92,11 +92,11 @@ export const KIND_LABEL: Record<string, string> = {
   discovered: "Descubierto sin declarar",
 };
 
-export const OUT_COLOR = "#ca3500"; // this domain depends on…
-export const IN_COLOR = "#2b7fd4"; // …depends on this domain
-export const ADDED = "#1da23e";
-export const REMOVED = "#ff0d00";
-export const CHANGED = "#d99a00";
+export const OUT_COLOR = "#b03a00"; // this domain depends on…
+export const IN_COLOR = "#1f64b0"; // …depends on this domain
+export const ADDED = "#16692d";
+export const REMOVED = "#b42318";
+export const CHANGED = "#7a5c00";
 
 // Tokens follow AGENTS.md Rule #3 of this repository: theme colors used inside the SVG map,
 // where CSS variables are not available to every attribute.

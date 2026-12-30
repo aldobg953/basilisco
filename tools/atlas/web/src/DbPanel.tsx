@@ -189,7 +189,7 @@ function Home({ db, onUpdate }: Props) {
         {db.zones.map((z) => <p key={z.id} className="db-zone-row"><i style={{ background: z.color }} /><span><b>{z.title}.</b> {z.summary}</span></p>)}
       </Section>
       <Section title="Ver qué tablas usa un endpoint" hint="Un endpoint es un punto de entrada del servidor: una acción que una pantalla puede pedir.">
-        <select className="db-select" value="" onChange={(e) => onUpdate({ sel: { type: "endpoint", id: e.target.value } })}>
+        <select className="db-select" aria-label="Elegir un endpoint" value="" onChange={(e) => onUpdate({ sel: { type: "endpoint", id: e.target.value } })}>
           <option value="" disabled>Elige uno de {db.endpoints.length}…</option>
           {db.endpoints.map((e) => <option key={e.id} value={e.id}>{e.id.replace("/api/admin/v1", "")}</option>)}
         </select>
