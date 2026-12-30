@@ -140,31 +140,54 @@ def _endpoint(idx: Index, ep: dict) -> None:
     ep["trace"] = trace_endpoint(idx, ep)
 
 
-def _page(idx: Index, page: dict) -> None:
-    """Storage keys, components, and endpoint calls reached from every symbol of the page module."""
-    nodes = {
+def _reached(idx: Index, module: str) -> set[tuple[str, str]]:
+    """Every node reached from any symbol of ``module``."""
+    return {
         (m, q)
-        for qual in idx.modules[page["module"]]["symbols"]
-        for m, q, _d, _p in reach(idx, (page["module"], qual))
+        for qual in idx.modules[module]["symbols"]
+        for m, q, _d, _p in reach(idx, (module, qual))
     }
+
+
+def _layout_chain(idx: Index, page: dict) -> list[str]:
+    """Module ids of the nested layouts of ``page``, nearest first. The root layout is dropped."""
+    layouts = {p["module"]: p for p in idx.x["pages"] if p["kind"] == "layout"}
+    chain: list[str] = []
+    mid = page.get("layout")
+    while mid in layouts and mid not in chain:
+        chain.append(mid)
+        mid = layouts[mid].get("layout")
+    return chain[:-1]
+
+
+def _page(idx: Index, page: dict) -> None:
+    """Storage keys, components, and endpoint calls reached from the page module and its nested layouts."""
+    chain = _layout_chain(idx, page)
+    page["layouts"] = chain
+    own = _reached(idx, page["module"])
+    inherited = [_reached(idx, mid) for mid in chain]
+    nodes = own.union(*inherited)
     page["storage"] = sorted({s["key"] for m, q in nodes for s in idx.modules[m].get("storage", {}).get(q, [])})
     page["components"] = sorted(
         f"symbol:{m}:{q}" for m, q in nodes if idx.modules[m]["symbols"][q]["kind"] == "component"
     )
     calls: dict[tuple[str, str], dict] = {}
-    for m, q in sorted(nodes):
-        for f in idx.modules[m].get("fetches", {}).get(q, []):
-            key = (f["method"], f["path"])
-            if key in calls:
-                continue
-            ep = idx.endpoint_for_url(f["method"], f["path"])
-            calls[key] = {
-                "method": f["method"],
-                "path": f["path"],
-                "file": idx.modules[m]["path"],
-                "line": f["line"],
-                "endpoint": f"{ep['method']} {ep['path']}" if ep else None,
-            }
+    groups = [("page", own)] + [("layout", group) for group in inherited]
+    for via, group in groups:
+        for m, q in sorted(group):
+            for f in idx.modules[m].get("fetches", {}).get(q, []):
+                key = (f["method"], f["path"])
+                if key in calls:
+                    continue
+                ep = idx.endpoint_for_url(f["method"], f["path"])
+                calls[key] = {
+                    "method": f["method"],
+                    "path": f["path"],
+                    "file": idx.modules[m]["path"],
+                    "line": f["line"],
+                    "endpoint": f"{ep['method']} {ep['path']}" if ep else None,
+                    "via": via,
+                }
     page["calls"] = sorted(calls.values(), key=lambda c: (c["path"], c["method"]))
 
 

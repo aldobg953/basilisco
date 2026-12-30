@@ -128,7 +128,20 @@ const kindFor = (M, name) =>
   M.tsx && /^[A-Z]/.test(name) ? "component" : /^use[A-Z]/.test(name) ? "hook" : M.server ? "action" : "function";
 const memberName = (m) =>
   m.name && (ts.isIdentifier(m.name) || ts.isStringLiteral(m.name) || ts.isPrivateIdentifier(m.name)) ? m.name.text : null;
-const paramMap = (fn) => new Map(fn.parameters.flatMap((p, i) => (ts.isIdentifier(p.name) ? [[p.name.text, i]] : [])));
+// Nombre local de cada parámetro -> {index, prop}. prop: clave desestructurada de un objeto (null si es identificador simple).
+const paramMap = (fn) => {
+  const m = new Map();
+  fn.parameters.forEach((p, index) => {
+    if (ts.isIdentifier(p.name)) m.set(p.name.text, { index, prop: null });
+    else if (ts.isObjectBindingPattern(p.name)) {
+      for (const el of p.name.elements) {
+        const k = el.propertyName ?? el.name;
+        if (!el.dotDotDotToken && ts.isIdentifier(el.name) && (ts.isIdentifier(k) || ts.isStringLiteral(k))) m.set(el.name.text, { index, prop: k.text });
+      }
+    }
+  });
+  return m;
+};
 
 // Zod: root identifier, methods from the root outward (steps[last] is applied to the root).
 function chainOf(node) {
@@ -479,6 +492,7 @@ function identRef(M, n, qual) {
   if (target) add(M.refs, qual, { target, kind: kindOf(r), line: startOf(M.sf, r) });
 }
 function apiPath(s) {
+  if (s.startsWith("{}/api/")) s = s.slice(2); // an unknown origin before the path (server or browser)
   if (!s.startsWith("/api/")) return null;
   return s.split("?")[0].replace(/\/$/, "");
 }
@@ -489,8 +503,23 @@ function fetchMethod(M, obj) {
   const v = prop ? evalString(prop.initializer, M) : null;
   return v ? v.toUpperCase() : "GET";
 }
-function registerWrapper(M, top, paramName, extra) {
-  WRAP[`${M.id}:${top.qual}`] = { ...extra, qual: top.qual, paramIndex: top.params.get(paramName) };
+// WRAP[<module>:<qual>] = [{kind, qual, target, paramIndex, prop, method, modes}]. Returns true when something new was registered.
+function registerWrapper(M, top, paramName, kind, value) {
+  const target = `${M.id}:${top.qual}`;
+  const { index, prop } = top.params.get(paramName);
+  const list = (WRAP[target] ??= []);
+  let w = list.find((x) => x.kind === kind && x.paramIndex === index && x.prop === prop && (kind === "storage" || x.method === value));
+  let changed = false;
+  if (!w) {
+    w = { kind, qual: top.qual, target, paramIndex: index, prop, method: value, modes: [] };
+    list.push(w);
+    changed = true;
+  }
+  if (kind === "storage" && !w.modes.includes(value)) {
+    w.modes.push(value);
+    changed = true;
+  }
+  return changed;
 }
 function fetchCall(M, n, qual, top) {
   const arg = n.arguments[0];
@@ -502,7 +531,7 @@ function fetchCall(M, n, qual, top) {
   }
   if (p !== null && p.startsWith("http")) return;
   if (arg && ts.isIdentifier(arg) && top?.params.has(arg.text)) {
-    registerWrapper(M, top, arg.text, { kind: "fetch", method: fetchMethod(M, n.arguments[1]) });
+    registerWrapper(M, top, arg.text, "fetch", fetchMethod(M, n.arguments[1]));
     return;
   }
   warn(M.rel, startOf(M.sf, n), "La llamada fetch no tiene una ruta literal");
@@ -539,7 +568,7 @@ function storageCall(M, n, qual, top, mode) {
     return;
   }
   if (arg && ts.isIdentifier(arg) && top?.params.has(arg.text)) {
-    registerWrapper(M, top, arg.text, { kind: "storage", mode });
+    registerWrapper(M, top, arg.text, "storage", mode);
     return;
   }
   const items = iterElements(n, arg);
@@ -593,7 +622,7 @@ function walk(M, root, qual, top) {
     if (ts.isIdentifier(n)) identRef(M, n, qual);
     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateExpression(n)) sqlCheck(M, n, qual);
     if (ts.isPropertyAccessExpression(n) || ts.isElementAccessExpression(n) || ts.isVariableDeclaration(n)) envCheck(M, n, qual);
-    if (ts.isCallExpression(n) || ts.isNewExpression(n)) CALLS.push({ M, n, qual });
+    if (ts.isCallExpression(n) || ts.isNewExpression(n)) CALLS.push({ M, n, qual, top });
     if (ts.isCallExpression(n)) callCheck(M, n, qual, top);
     n.forEachChild(visit);
   };
@@ -606,7 +635,7 @@ for (const M of mods) {
   }
 }
 
-// Pass 3: calls to wrappers, now that every wrapper is known.
+// Pass 3: calls to wrappers. Propagation first (fixpoint, cap 10), then emission.
 function calleeTarget(M, c) {
   if (ts.isIdentifier(c)) return targetOf(M, c.text);
   if (ts.isPropertyAccessExpression(c) && ts.isIdentifier(c.expression)) {
@@ -615,20 +644,49 @@ function calleeTarget(M, c) {
   }
   return null;
 }
-for (const { M, n, qual } of CALLS) {
+const wrappersOf = (M, n) => {
   const t = calleeTarget(M, n.expression);
-  const w = t && WRAP[t];
-  if (!w) continue;
-  const line = startOf(M.sf, n);
+  return t ? (WRAP[t] ?? []) : [];
+};
+// Node that carries the value for wrapper w: the argument, or the property `w.prop` of an object-literal argument.
+function wrapperValueNode(n, w) {
   const arg = n.arguments?.[w.paramIndex];
-  const v = arg ? evalString(arg, M) : null;
-  if (v === null) {
-    warn(M.rel, line, `Llamada a ${w.qual} con una ruta o clave que no es literal`);
-  } else if (w.kind === "fetch") {
-    const p = apiPath(v);
-    if (p) add(M.fetches, qual, { method: w.method, path: p, line });
-  } else {
-    add(M.storage, qual, { key: v, mode: w.mode, line });
+  if (!arg || w.prop === null) return arg ?? null;
+  if (!ts.isObjectLiteralExpression(arg)) return null;
+  for (const p of arg.properties) {
+    if (ts.isPropertyAssignment(p) && memberName(p) === w.prop) return p.initializer;
+    if (ts.isShorthandPropertyAssignment(p) && p.name.text === w.prop) return p.name;
+  }
+  return null;
+}
+const modesOf = (w) => (w.kind === "storage" ? w.modes : [w.method]);
+for (let iter = 0, changed = true; changed && iter < 10; iter++) {
+  changed = false;
+  for (const { M, n, top } of CALLS) {
+    if (!top) continue;
+    for (const w of wrappersOf(M, n)) {
+      const node = wrapperValueNode(n, w);
+      if (!node || !ts.isIdentifier(node) || !top.params.has(node.text)) continue;
+      for (const v of modesOf(w)) changed = registerWrapper(M, top, node.text, w.kind, v) || changed;
+    }
+  }
+}
+for (const { M, n, qual, top } of CALLS) {
+  const line = startOf(M.sf, n);
+  let warned = false;
+  for (const w of wrappersOf(M, n)) {
+    const node = wrapperValueNode(n, w);
+    const v = node ? evalString(node, M) : null;
+    if (v === null) {
+      const isParam = node && ts.isIdentifier(node) && top?.params.has(node.text);
+      if (!isParam && !warned) warn(M.rel, line, `Llamada a ${w.qual} con una ruta o clave que no es literal`);
+      warned = true;
+    } else if (w.kind === "fetch") {
+      const p = apiPath(v);
+      if (p) add(M.fetches, qual, { method: w.method, path: p, line });
+    } else {
+      for (const mode of w.modes) add(M.storage, qual, { key: v, mode, line });
+    }
   }
 }
 

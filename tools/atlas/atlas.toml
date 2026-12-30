@@ -77,13 +77,3 @@ reason = "El script carga el archivo de entorno línea por línea; los nombres r
 file = "scripts/sembrar.ts"
 contains = "Variable de entorno con nombre dinámico"
 reason = "El script carga el archivo de entorno línea por línea; los nombres reales están documentados en .env.example."
-
-[[acknowledged]]
-file = "app/composer/_motor/useMotor.ts"
-contains = "no es literal"
-reason = "El gancho recibe la ruta y las claves de almacenamiento como parámetros del chat; cada chat las fija con valores propios."
-
-[[acknowledged]]
-file = "app/composer/_motor/useMotor.ts"
-contains = "no tiene una ruta literal"
-reason = "El gancho recibe la ruta del endpoint como parámetro; cada chat la fija con un valor propio."
