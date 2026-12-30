@@ -25,15 +25,25 @@ PLAN_LABEL = {
     "undecided": "por decidir",
     "dropped": "descartado",
 }
-PROBLEM_LABEL = {
+PROBLEM_STATE_LABEL = {
     "open": "abierto",
     "decided": "decidido",
     "doing": "en curso",
     "resolved": "resuelto",
     "discarded": "descartado",
 }
+TYPE_LABEL = {
+    "error": "error",
+    "security": "seguridad",
+    "performance": "rendimiento",
+    "accessibility": "accesibilidad",
+    "data": "datos",
+    "debt": "deuda",
+    "missing-test": "prueba faltante",
+    "contradiction": "contradicción",
+}
 DECISION_LABEL = {"open": "abierta", "decided": "decidida"}
-CERTAINTY_LABEL = {"verified": "verificado", "suspected": "sospechoso"}
+CERTAINTY_LABEL = {"verified": "comprobado", "suspected": "sospecha"}
 SEVERITY_ORDER = ["critical", "high", "medium", "low"]
 SEVERITY_LABEL = {"critical": "crítica", "high": "alta", "medium": "media", "low": "baja"}
 SEVERITY_RANK = {s: i for i, s in enumerate(SEVERITY_ORDER)}
@@ -304,9 +314,9 @@ def _problem(k: dict, problem_id: str) -> str:
     p = _find(k["problems"], problem_id)
     out = [f"# Problema: {p['title']} (`{p['id']}`)\n", p["summary"], ""]
     out += _campos(
-        ("Tipo", p.get("type")),
+        ("Tipo", TYPE_LABEL.get(p.get("type"), p.get("type"))),
         ("Gravedad", SEVERITY_LABEL.get(p.get("severity"), p.get("severity"))),
-        ("Estado", PROBLEM_LABEL.get(p["state"], p["state"])),
+        ("Estado", PROBLEM_STATE_LABEL.get(p["state"], p["state"])),
         ("Motivo", p.get("reason")),
         ("Afecta a", p.get("affects")),
         ("Ejemplo", p.get("example")),
