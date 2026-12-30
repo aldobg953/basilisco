@@ -452,7 +452,7 @@ kbd { border: 1px solid var(--line-2); border-radius: 6px; padding: 0 5px; color
 .db-panel .ph { padding-top: 14px; }
 .db-rows { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); margin-bottom: 10px; }
 .db-rows table { border-collapse: collapse; font-size: 12px; }
-.db-rows th { font: 600 10.5px var(--mono); text-align: left; color: var(--muted); background: var(--surface-2); }
+.db-rows th { font: 600 12px var(--mono); text-align: left; color: var(--muted); background: var(--surface-2); }
 .db-rows th, .db-rows td { padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .db-rows tr:last-child td { border-bottom: 0; }
 .db-rows .mark { background: #fff6d6; color: var(--text); font-weight: 700; }

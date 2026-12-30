@@ -315,6 +315,8 @@ export interface Snapshot {
     storage?: { key: string; uses: { file: string; line: number; mode: "R" | "W" | "RW" }[] }[];
     schemas?: { name: string; module: string; file: string; line: number; fields: { name: string; type: string }[]; used_by: string[] }[];
     warnings?: { file: string; line: number; message: string }[];
+    /** Display names of the infrastructure ids an endpoint can reach ("postgres" -> "PostgreSQL"). */
+    service_names?: Record<string, string>;
     markers?: { file: string; line: number; text: string }[];
     totals: Record<string, number>;
   };
