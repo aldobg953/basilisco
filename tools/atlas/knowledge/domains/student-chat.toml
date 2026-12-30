@@ -1,0 +1,359 @@
+# Dominio Chat del alumno: la conversación donde el alumno ve sus tareas, practica y recibe pistas.
+# Los alumnos de los ejemplos son ficticios.
+
+[domain]
+id = "student-chat"
+name = "Chat del alumno"
+kind = "core"
+summary = "Un chat para el alumno: en universidad conversa libremente con el modelo, y en primaria practica con botones y sin escribir."
+responsibility = """
+La conversación es la pantalla. El alumno pide algo y el sistema le muestra tarjetas dentro del chat: tareas, calificaciones, materias, avance o un ejercicio para contestar ahí mismo. El modelo decide cuándo mostrar una tarjeta; el servidor pone los datos, así que el modelo no los inventa.
+
+Cuando el alumno contesta un ejercicio, el servidor lo revisa y solo dice «bien» o «casi»; el navegador nunca recibe la respuesta correcta. El sistema da una pista en forma de pregunta y nunca la solución de una tarea asignada.
+
+En primaria no hay modelo ni texto libre: una secuencia fija de pasos con botones (causa del error, pistas, ejercicio, cómo le salió, misión en papel). En universidad, sin llave del modelo, un guion fijo responde con las mismas tarjetas.
+
+Nadie inicia sesión: el alumno elige quién es en una lista. Los datos son de ejemplo.
+"""
+owns = ["app/composer", "app/api/composer", "lib/composer"]
+
+[[domain.glossary]]
+term = "Práctica libre"
+meaning = "Ejercicios nuevos que el alumno pide por su cuenta, separados de las tareas que le asignó el profesor."
+evidence = ["doc:docs/composer-alumno.md#Reglas que no se rompen"]
+
+[[domain.glossary]]
+term = "Autorreporte"
+meaning = "Lo que el alumno dice que respondió o cómo lo resolvió. Pesa menos que una hoja revisada y nunca es una calificación."
+evidence = ["symbol:lib/registro/evaluar:PESO_AUTORREPORTE"]
+
+[[capabilities]]
+id = "student-chat.university-chat"
+group = "Chat de universidad"
+name = "Conversar con el modelo y ver tarjetas"
+summary = "El alumno de universidad escribe y recibe respuestas en vivo, con tarjetas de tareas, calificaciones, materias, avance y ejercicios dentro de la conversación."
+actors = ["Alumno de universidad"]
+requires = ["Llave del modelo (ANTHROPIC_API_KEY); sin ella, el guion fijo"]
+produces = ["Una respuesta por flujo de líneas JSON con texto y tarjetas, y el veredicto de cada ejercicio"]
+depends_on = ["student-chat.university-fallback"]
+evidence = [
+  "endpoint:POST /api/composer/universidad",
+  "symbol:app/api/composer/universidad/route:POST",
+  "symbol:app/composer/_motor/servidor:conversarConHerramientas",
+  "symbol:app/composer/universidad/_lib/herramientas:herramientasDe",
+  "symbol:lib/composer:expedienteDe",
+  "page:/composer/universidad/{alumnoId}",
+]
+completion = [
+  "Si hay llave pero el modelo falla (por ejemplo, la llave es rechazada), responde 200 con «Se me cortó la idea. ¿Me lo repites?» y no cae al guion de respaldo (app/api/composer/universidad/route.ts:124, app/composer/_motor/servidor.ts:33). En la auditoría el chat de producción mostró ese mensaje.",
+  "Cualquiera puede pedir el expediente de cualquier alumno con solo conocer su identificador: la ruta no pide sesión (app/api/composer/universidad/route.ts:106).",
+  "Un historial de 30 turnos y 4,000 caracteres por turno es el único límite (app/api/composer/universidad/route.ts:16).",
+  "La defensa oral queda pendiente: el chat no la simula ni la califica.",
+]
+sources = ["doc:docs/composer-alumno.md#Cómo funciona", "doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "student-chat.check-answers"
+group = "Chat de universidad"
+name = "Revisar la respuesta de un ejercicio en el servidor"
+summary = "Cuando el alumno contesta, el servidor compara con la clave y responde solo «bien» o «casi». La clave viaja sellada, no en claro."
+actors = ["Alumno de universidad"]
+requires = ["Un ejercicio mostrado en el chat"]
+produces = ["Un veredicto: bien, casi o sin dato"]
+depends_on = ["student-chat.university-chat"]
+evidence = [
+  "symbol:app/composer/_motor/servidor:sellar",
+  "symbol:app/composer/_motor/servidor:abrir",
+  "symbol:app/composer/universidad/_lib/ejemplo:revisar",
+  "symbol:app/composer/universidad/_lib/ejemplo:claveDeTarea",
+  "env:COMPOSER_CLAVE",
+]
+completion = [
+  "Las tareas que vienen del registro real no tienen clave todavía: su veredicto es «sin dato» (app/api/composer/universidad/route.ts:73).",
+  "La llave del sello sale de COMPOSER_CLAVE o, si falta, de ANTHROPIC_API_KEY; sin ninguna, es una llave al azar por proceso y los ejercicios sellados dejan de abrirse al reiniciar (app/composer/_motor/servidor.ts:145).",
+  "COMPOSER_CLAVE no está en .env.example.",
+]
+sources = ["doc:docs/composer-alumno.md#Reglas que no se rompen"]
+
+[[capabilities]]
+id = "student-chat.university-menus"
+group = "Chat de universidad"
+name = "Ver tareas, materias, calificaciones y práctica sin chatear"
+summary = "Páginas para cada menú que muestran las mismas tarjetas que el chat, y cada tarjeta trae «Preguntar a Sinapsis»."
+actors = ["Alumno de universidad"]
+requires = []
+produces = ["Cinco pantallas: inicio, materias, tareas, calificaciones y práctica"]
+depends_on = ["student-chat.university-chat"]
+evidence = [
+  "page:/composer/universidad",
+  "page:/composer/universidad/{alumnoId}/materias",
+  "page:/composer/universidad/{alumnoId}/tareas",
+  "page:/composer/universidad/{alumnoId}/calificaciones",
+  "page:/composer/universidad/{alumnoId}/practica",
+  "symbol:app/composer/universidad/_componentes/VistaMenu:VistaMenu",
+]
+completion = [
+  "El alumno elige quién es en una lista: es un inicio de sesión simulado (app/composer/universidad/page.tsx:1).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "student-chat.university-fallback"
+group = "Chat de universidad"
+name = "Responder sin llave del modelo"
+summary = "Un guion fijo contesta a botones y palabras clave con las mismas tarjetas, para que el demo no quede en blanco."
+actors = ["Alumno de universidad"]
+requires = []
+produces = ["Respuestas con tarjetas hechas con datos de ejemplo"]
+evidence = [
+  "symbol:app/composer/universidad/_lib/guion:guion",
+  "endpoint:GET /api/composer/datos",
+  "symbol:app/composer/universidad/_lib/ejemplo:datosDeEjemplo",
+]
+completion = [
+  "Solo se activa si no hay llave; con una llave rechazada no se activa.",
+]
+sources = ["doc:docs/composer-alumno.md#Cómo funciona"]
+
+[[capabilities]]
+id = "student-chat.registry-data"
+group = "Conexión con el registro"
+name = "Leer lo que le toca al alumno del registro"
+summary = "El chat intenta leer lo asignado y el avance del alumno del registro de evidencia, y si no responde usa los datos de ejemplo."
+actors = ["Alumno de universidad"]
+requires = ["DATABASE_URL"]
+produces = ["Tareas asignadas y avance propio"]
+depends_on = ["registry.read"]
+evidence = [
+  "symbol:app/composer/universidad/_lib/datos:cargarDatos",
+  "file:app/composer/universidad/_lib/datos.ts:93",
+  "endpoint:GET /api/registro/alumnos/{id}/hoy",
+  "endpoint:GET /api/registro/alumnos/{id}/marca",
+]
+completion = [
+  "Hoy siempre cae a los datos de ejemplo porque la producción no tiene base de datos (app/composer/universidad/_lib/datos.ts:3).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "student-chat.send-answers"
+group = "Conexión con el registro"
+name = "Mandar lo que el alumno respondió al registro"
+summary = "Las respuestas a una tarea asignada se mandan como autorreporte, junto con cómo dice el alumno que lo resolvió y qué tan seguro estaba."
+actors = ["Alumno de universidad"]
+requires = ["DATABASE_URL", "Una aplicación aceptada por el profesor"]
+produces = ["Observaciones de autorreporte en el registro"]
+depends_on = ["registry.capture"]
+evidence = [
+  "endpoint:POST /api/registro/aplicaciones/{id}/respuestas",
+  "file:app/composer/universidad/_lib/datos.ts:125",
+  "symbol:lib/registro/captura:registrarRespuestas",
+]
+completion = [
+  "Sin base de datos, la respuesta se guarda en el navegador (sinapsis:composer-uni:pendientes) para mandarse después.",
+]
+sources = ["doc:docs/composer-alumno.md#Reglas que no se rompen"]
+
+[[capabilities]]
+id = "student-chat.primary-guided"
+group = "Práctica de primaria"
+name = "Practicar con botones, sin escribir"
+summary = "El niño elige su nombre y recorre pasos con botones: cómo cree que se equivocó, un ejercicio con pistas, cómo le salió, su marca y una misión en papel."
+actors = ["Alumno de primaria", "Familia"]
+requires = []
+produces = ["Una sesión de práctica guiada guardada en el navegador"]
+evidence = [
+  "page:/composer/primaria",
+  "page:/composer/primaria/{alumnoId}",
+  "symbol:app/composer/primaria/_lib/guion:nuevoId",
+  "symbol:app/composer/primaria/_lib/banco:BANCO_PRIMARIA",
+  "symbol:app/composer/primaria/_componentes/Guia:Guia",
+]
+completion = [
+  "No usa modelo: el banco de ejercicios es fijo y solo trae enunciado y pistas (app/composer/primaria/_lib/banco.ts:1).",
+  "No manda nada al registro: la sesión vive en el navegador.",
+  "La PR #3 propone otra versión de primaria y choca con esta; el plan del MVP la deja en pausa (docs/mvp/plan.md).",
+]
+sources = ["doc:docs/alcance.md#Decidido", "pr:#3"]
+
+[[rules]]
+id = "student-chat.never-give-answer"
+title = "En una tarea asignada solo se dan pistas"
+condition = "El alumno pide el resultado de una tarea asignada o falla un ejercicio."
+exceptions = "En práctica libre el modelo sí puede explicar más; y puede resolver completo un problema distinto como ejemplo."
+outcome = "El modelo da una pregunta guía a la vez y nunca la respuesta ni el procedimiento completo."
+capabilities = ["student-chat.university-chat", "student-chat.primary-guided"]
+domains = ["student-chat"]
+certainty = "inferred"
+evidence = ["file:app/api/composer/universidad/route.ts:29", "file:app/api/composer/universidad/route.ts:34", "file:app/composer/primaria/_lib/banco.ts:2"]
+
+[[rules]]
+id = "student-chat.server-checks"
+title = "El navegador nunca recibe la respuesta correcta"
+condition = "Se muestra un ejercicio al alumno."
+exceptions = "Ninguna conocida."
+outcome = "El navegador recibe el enunciado, las pistas y una referencia opaca (un token sellado); la comparación se hace en el servidor."
+capabilities = ["student-chat.check-answers"]
+domains = ["student-chat"]
+certainty = "confirmed"
+evidence = ["symbol:app/composer/_motor/servidor:sellar", "file:app/composer/universidad/_lib/herramientas.ts:11"]
+
+[[rules]]
+id = "student-chat.no-grades"
+title = "El modelo nunca dice ni predice una calificación"
+condition = "El alumno pregunta por su calificación o si va a pasar."
+exceptions = "Es una instrucción al modelo: nada en el código comprueba lo que contesta."
+outcome = "La calificación la pone y firma el profesor. El modelo tampoco compara con otros alumnos."
+capabilities = ["student-chat.university-chat"]
+domains = ["student-chat"]
+certainty = "inferred"
+evidence = ["file:app/api/composer/universidad/route.ts:39"]
+
+[[rules]]
+id = "student-chat.metacognition-first"
+title = "Primero la causa que el alumno cree, luego la pista"
+condition = "Empieza la práctica guiada de primaria."
+exceptions = "En universidad es una instrucción al modelo."
+outcome = "El primer paso pregunta cómo cree el niño que se equivocó, antes de mostrar cualquier hipótesis o pista."
+capabilities = ["student-chat.primary-guided"]
+domains = ["student-chat"]
+certainty = "confirmed"
+evidence = ["file:app/composer/primaria/_lib/guion.ts:2"]
+
+[[relationships]]
+from = "student-chat"
+to = "platform"
+kind = "invokes"
+mode = "sync"
+title = "El chat usa el cliente del modelo y el grupo"
+why = "El chat de universidad conversa con Claude y el grupo da el contexto."
+data = "Turnos del alumno, expediente y herramientas; vuelve un flujo de texto y tarjetas."
+operations = "grupoParaPrompt, el cliente del SDK del modelo."
+failure = "Sin llave se usa el guion fijo; con llave rechazada, el chat dice que se cortó la idea."
+evidence = ["symbol:lib/grupo-prompt:grupoParaPrompt", "file:app/composer/_motor/servidor.ts:81"]
+
+[[relationships]]
+from = "student-chat"
+to = "registry"
+kind = "accesses-data"
+mode = "sync"
+title = "El chat lee y escribe en el registro cuando hay base"
+why = "Lo que le toca al alumno y lo que responde vive en el registro."
+data = "Tareas asignadas, avance y respuestas del alumno."
+operations = "hoy, marca y respuestas."
+failure = "Si no responde, usa los datos de ejemplo."
+evidence = ["file:app/composer/universidad/_lib/datos.ts:93", "file:app/composer/universidad/_lib/datos.ts:125"]
+
+[[relationships]]
+from = "student-chat"
+to = "groups"
+kind = "shares-contract"
+mode = "sync"
+title = "El chat usa el progreso del grupo"
+why = "El avance y los errores del alumno se calculan con las mismas funciones que la ficha de la maestra."
+data = "Línea de tiempo, errores y marca de cada alumno."
+operations = "lineaDeTiempo, erroresDe, miMarca."
+failure = "Sin datos propios se usan los de ejemplo."
+evidence = ["symbol:app/_lib/progreso:miMarca", "file:lib/composer.ts:5"]
+
+[[flows]]
+id = "student-chat.exercise-loop"
+name = "Un ejercicio dentro del chat de universidad"
+summary = "El camino de un ejercicio de tarea, desde que se muestra hasta la pista. El alumno es ficticio."
+trigger = "El alumno pide empezar una tarea."
+capabilities = ["student-chat.university-chat", "student-chat.check-answers", "student-chat.send-answers"]
+nature = "static"
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "request"
+title = "El alumno escribe o toca una tarjeta"
+detail = "El navegador manda la conversación (hasta 30 turnos) y el identificador del alumno."
+evidence = ["endpoint:POST /api/composer/universidad", "file:app/api/composer/universidad/route.ts:16"]
+branches = [
+  { when = "El alumno no existe", outcome = "Responde 404." },
+  { when = "El último turno no es del alumno", outcome = "Responde 400 «Escríbeme algo y le entramos»." },
+]
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "query"
+title = "El servidor arma el expediente"
+detail = "Lee del registro y, si no responde, usa los datos de ejemplo."
+evidence = ["symbol:app/composer/universidad/_lib/datos:cargarDatos", "symbol:lib/composer:expedienteDe"]
+branches = [{ when = "No hay base de datos", outcome = "Usa los datos de ejemplo con la misma forma." }]
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "operation"
+title = "El modelo decide qué tarjeta mostrar"
+detail = "El modelo llama una herramienta y el servidor llena la tarjeta con datos reales. Un ejercicio lleva la clave sellada."
+evidence = ["symbol:app/composer/_motor/servidor:conversarConHerramientas", "symbol:app/composer/universidad/_lib/herramientas:herramientasDe"]
+branches = [
+  { when = "No hay llave del modelo", outcome = "Responde un guion fijo con las mismas tarjetas." },
+  { when = "El modelo falla", outcome = "El chat dice «Se me cortó la idea» y no cae al guion." },
+]
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "validation"
+title = "El alumno contesta y el servidor revisa"
+detail = "Abre la clave sellada y responde bien o casi. Si dijo cómo lo resolvió y qué tan seguro estaba, también se manda."
+evidence = ["symbol:app/composer/universidad/_lib/ejemplo:revisar", "symbol:app/composer/_motor/servidor:abrir"]
+branches = [{ when = "La tarea viene del registro real", outcome = "No hay clave: el veredicto es sin dato." }]
+
+[[flows.steps]]
+domain = "registry"
+kind = "state-change"
+title = "Lo respondido se guarda como autorreporte"
+detail = "Con base de datos entra al registro como evidencia de menor peso; sin base queda pendiente en el navegador."
+evidence = ["endpoint:POST /api/registro/aplicaciones/{id}/respuestas"]
+branches = [{ when = "La base responde sin consentimiento", outcome = "Se le dice al alumno con claridad y no se reintenta." }]
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "response"
+title = "Sinapsis responde con una pista"
+detail = "Si salió «casi», una pregunta guía; si salió «bien», reconoce el esfuerzo y abre el siguiente problema."
+evidence = ["file:app/api/composer/universidad/route.ts:29"]
+branches = []
+
+[[flows]]
+id = "student-chat.primary-practice"
+name = "La práctica guiada de primaria"
+summary = "Los pasos que recorre un niño de ejemplo, solo con botones."
+trigger = "El niño elige su nombre en la entrada de primaria."
+capabilities = ["student-chat.primary-guided"]
+nature = "static"
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "operation"
+title = "Elige su nombre"
+detail = "La entrada lista a los cinco alumnos de ejemplo."
+evidence = ["page:/composer/primaria"]
+branches = [{ when = "El identificador no existe", outcome = "Muestra una página de no encontrado." }]
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "operation"
+title = "Dice cómo cree que se equivocó"
+detail = "Primero la causa propia con botones, antes de ver pistas."
+evidence = ["file:app/composer/primaria/_lib/guion.ts:2"]
+branches = []
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "operation"
+title = "Resuelve un ejercicio con dos pistas"
+detail = "Una pregunta guía y luego una pista, nunca la solución."
+evidence = ["symbol:app/composer/primaria/_lib/banco:BANCO_PRIMARIA"]
+branches = []
+
+[[flows.steps]]
+domain = "student-chat"
+kind = "response"
+title = "Cierra con su marca y una misión en papel"
+detail = "Le muestra su avance contra sí mismo y lo manda de regreso a la hoja."
+evidence = ["symbol:app/composer/primaria/_lib/guion:nuevoId"]
+branches = []
