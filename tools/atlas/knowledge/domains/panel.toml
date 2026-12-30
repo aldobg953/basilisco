@@ -144,7 +144,7 @@ depends_on = ["panel.diagnose"]
 evidence = [
   "endpoint:POST /api/papeleo",
   "symbol:app/api/papeleo/route:POST",
-  "symbol:app/panel/page:descargarPapeleo",
+  "file:app/panel/page.tsx:103",
 ]
 completion = [
   "El documento dice «Aprendizaje esperado», que es vocabulario del plan 2017; el plan vigente usa «Contenido» y «PDA» (app/api/papeleo/route.ts:26).",
@@ -306,5 +306,5 @@ domain = "panel"
 kind = "response"
 title = "Descarga el Word para firmar"
 detail = "El servidor arma el documento con el análisis; no llama a ningún modelo. El paso «Firma» sigue sin marcarse."
-evidence = ["endpoint:POST /api/papeleo", "symbol:app/panel/page:descargarPapeleo"]
+evidence = ["endpoint:POST /api/papeleo", "file:app/panel/page.tsx:103"]
 branches = [{ when = "La generación falla", outcome = "Se muestra «No se pudo generar el Word»." }]
