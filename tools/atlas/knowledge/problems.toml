@@ -1,0 +1,884 @@
+# Problemas conocidos: errores, riesgos, deuda y huecos, cada uno con su evidencia.
+# Un problema pasa a «resuelto» solo si cita el commit y la comprobación.
+
+[[problems]]
+id = "P-01"
+title = "Las rutas de los modelos no piden sesión ni limitan el uso"
+summary = "Cualquiera que conozca la dirección de una ruta puede llamarla y gastar las llaves de los modelos."
+type = "security"
+severity = "high"
+severity_reason = "Cuesta dinero real y no hay forma de saber quién llamó; se agrava en cuanto haya datos de niños."
+affects = "El equipo, que paga las llaves, y las familias, si algún día sus datos pasan por estas rutas."
+example = "Una persona ajena manda 500 fotos en un ciclo a la dirección de revisión de hojas; el sistema las lee todas y las cobra a la cuenta del equipo."
+certainty = "verified"
+verified_how = "Leí cada ruta: ninguna consulta una sesión ni cuenta usos, y no existen proxy.ts ni middleware.ts (ls en la raíz y en app/)."
+domains = ["platform", "sheets", "class", "panel", "student-chat"]
+capabilities = ["sheets.read-with-model", "class.listen-with-model", "panel.diagnose", "panel.compose", "student-chat.university-chat"]
+evidence = ["file:app/api/revision/route.ts:67", "file:app/api/clase/route.ts:28", "file:app/api/analisis/route.ts:26", "file:app/api/componer/route.ts:33", "file:app/api/composer/universidad/route.ts:100"]
+solution = "Pedir sesión de docente en cada ruta, limitar cuántas fotos y cuánto audio acepta y poner un tope diario por docente."
+plan = ["plan.mvp-a-base-access", "plan.mvp-b-sheets-models"]
+check = "Una petición sin sesión recibe 401, y una docente que pasa su tope diario recibe un aviso claro."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-02"
+title = "Las rutas del registro no comprueban quién llama"
+summary = "Toda acción del registro se atribuye a la primera docente del grupo, sin importar quién la pida."
+type = "security"
+severity = "high"
+severity_reason = "El registro es la historia legal de un niño; atribuirla a la persona equivocada la invalida."
+affects = "Maestras y alumnos."
+example = "Una segunda maestra corrige la hoja de Mateo y el registro dice que la corrigió la primera docente del grupo."
+certainty = "verified"
+verified_how = "docenteDeGrupo toma la primera fila de grupo_docente ordenada por id (lib/registro/ciclo.ts:30) y las rutas no leen sesión."
+domains = ["registry"]
+capabilities = ["registry.teacher-actions", "registry.capture"]
+evidence = ["file:lib/registro/ciclo.ts:30", "file:lib/registro/escrituras.ts:28"]
+solution = "Resolver la docente desde la sesión y devolver «no encontrado» si el recurso es de otro grupo."
+plan = ["plan.mvp-a-base-access"]
+check = "Una prueba en la que la docente 2 pide cada ruta con los identificadores de la docente 1 recibe 404."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-03"
+title = "Ninguna tabla tiene seguridad por filas"
+summary = "Las 30 tablas del registro no tienen reglas por fila; si el proveedor de la base expone una API automática, cualquiera con la llave leería todo."
+type = "security"
+severity = "medium"
+severity_reason = "Hoy no hay base en producción y la aplicación entra con un rol limitado; sube a alta al cargar datos reales."
+affects = "Las familias, cuando haya datos reales."
+example = "El proveedor publica una API sobre la base y una llave de lectura filtrada deja ver los nombres de pila y las hojas de un grupo."
+certainty = "verified"
+verified_how = "Leí db/esquema.sql: no hay ninguna sentencia de seguridad por fila; el extractor del Atlas reporta rls en falso en las 30 tablas."
+domains = ["registry"]
+capabilities = ["registry.schema-rules"]
+evidence = ["file:db/esquema.sql:1180", "table:persona"]
+solution = "Activar la seguridad por fila en cada tabla con una regla solo para el rol de la aplicación, antes de cargar datos."
+decision = "decision.provider"
+plan = ["plan.mvp-a-base-access"]
+check = "Un rol distinto del de la aplicación no lee ninguna fila de ninguna tabla."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-04"
+title = "Confirmar otra vez las mismas hojas las duplica"
+summary = "Si se vuelven a cargar las mismas fotos o los ejemplos y se confirma de nuevo, las hojas se agregan otra vez y el promedio cambia."
+type = "data"
+severity = "medium"
+severity_reason = "El botón desaparece tras confirmar, así que ocurre solo al repetir el proceso; distorsiona el avance de un alumno."
+affects = "La maestra y la ficha de cada alumno."
+example = "La maestra confirma 10 hojas, vuelve a elegir las mismas fotos y confirma: el panel muestra 13 y luego 16."
+certainty = "verified"
+verified_how = "agregarRevisiones solo concatena sin comparar (lib/almacen.ts:28); tras guardar, el botón se reemplaza por «Guardado» (app/revision/page.tsx:342) y volver a elegir fotos lo restablece."
+domains = ["sheets"]
+capabilities = ["sheets.confirm-and-save"]
+evidence = ["file:lib/almacen.ts:28", "file:app/revision/page.tsx:342"]
+solution = "Guardar cada hoja una vez, reconociéndola por la huella de su foto."
+plan = ["plan.mvp-d-teacher-cycle", "plan.mvp-b-sheets-models"]
+check = "Confirmar dos veces la misma foto deja una sola hoja."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-05"
+title = "La maestra no puede corregir lo que el modelo leyó"
+summary = "En Revisar hojas solo se puede elegir el alumno cuando no se leyó el nombre; el puntaje, los errores y un alumno mal asignado no se corrigen."
+type = "contradiction"
+severity = "high"
+severity_reason = "Contradice la regla de que la maestra revisa y firma; un error de lectura llega tal cual al panel."
+affects = "La maestra y el alumno al que se le asigne mal una hoja."
+example = "El modelo lee 4/10 en la hoja de Camila cuando eran 7/10; la maestra solo puede confirmar o empezar de nuevo."
+certainty = "verified"
+verified_how = "El único control de edición es el selector de alumno que aparece si el nombre no se reconoció (app/revision/page.tsx:288); no hay otro campo editable. Las rutas de corrección del registro existen pero ninguna pantalla las llama."
+domains = ["sheets"]
+capabilities = ["sheets.confirm-and-save", "sheets.registry-correction"]
+evidence = ["file:app/revision/page.tsx:288", "endpoint:POST /api/registro/correcciones"]
+solution = "Mostrar la foto junto a cada ejercicio y dejar cambiar la respuesta, si es correcta y el alumno, guardando cada cambio al momento."
+plan = ["plan.mvp-d-teacher-cycle", "plan.mvp-b-sheets-models"]
+check = "Cambiar una respuesta queda registrado como corrección y el panel cambia."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-06"
+title = "Un ejercicio en blanco o ilegible baja el porcentaje de aciertos"
+summary = "En el camino que usa la pantalla, el modelo cuenta todos los ejercicios en el total, así que lo omitido o ilegible baja el porcentaje igual que un error."
+type = "contradiction"
+severity = "medium"
+severity_reason = "Falta de dato se lee como mal desempeño; en el registro sí se separan."
+affects = "Los alumnos con hojas incompletas."
+example = "Valentina deja 2 de 10 ejercicios en blanco y acierta los otros 8: el panel muestra 8/10 como si hubiera fallado dos."
+certainty = "verified"
+verified_how = "La instrucción al modelo pide contar todos los ejercicios como total (app/api/revision/route.ts:32) y la revisión devuelve solo aciertos y total; la vista del registro sí cuenta omitidos aparte (lib/registro/lecturas.ts:214)."
+domains = ["sheets", "panel"]
+capabilities = ["sheets.read-with-model", "sheets.registry-list"]
+evidence = ["file:app/api/revision/route.ts:32", "file:lib/registro/lecturas.ts:214"]
+solution = "Guardar por ejercicio si se leyó, se omitió o fue ilegible, y calcular los aciertos solo sobre lo leído."
+plan = ["plan.mvp-b-sheets-models"]
+check = "Una hoja con 2 ejercicios en blanco muestra 2 omitidos y aciertos sobre 8."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-07"
+title = "El promedio del grupo no coincide entre dos pantallas"
+summary = "La vista de grupo toma el promedio del último día con hojas y la ficha del alumno toma el de todo el periodo."
+type = "data"
+severity = "medium"
+severity_reason = "Dos números distintos con la misma etiqueta restan confianza a todo el panel."
+affects = "La maestra y la dirección."
+example = "La ficha de Sofía dice «Promedio del grupo: 53 %» y la pantalla Tu grupo dice 60 %."
+certainty = "verified"
+verified_how = "resumenGrupo usa el último valor de la serie (app/grupo/_componentes/calculos.ts:66) y resumenAlumno promedia todos los días (app/alumno/_componentes/ficha.ts:32)."
+domains = ["groups"]
+capabilities = ["groups.group-view", "groups.student-profile"]
+evidence = ["file:app/grupo/_componentes/calculos.ts:66", "file:app/alumno/_componentes/ficha.ts:32"]
+solution = "Definir un solo promedio del grupo y usarlo en las dos pantallas."
+plan = ["plan.mvp-c-access-group"]
+check = "Una prueba confirma que las dos pantallas muestran el mismo número con los mismos datos."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-08"
+title = "Quien no tiene hojas aparece como «rezago oculto»"
+summary = "El cálculo de cuadrantes toma el papel de un alumno sin hojas como cero; si además habla poco cae en «rezago oculto»."
+type = "error"
+severity = "medium"
+severity_reason = "Es una falsa alarma que puede etiquetar mal a un niño; el panel lo evita pero la vista de grupo no."
+affects = "Los alumnos sin hojas."
+example = "Diego no tiene hojas esta semana; la pantalla Tu grupo lo cuenta en «Atención urgente»."
+certainty = "verified"
+verified_how = "calcularMetricas usa desempeno ?? 0 (lib/almacen.ts:69) y alumnosPorCuadrante no filtra a quien no tiene hojas (app/grupo/_componentes/calculos.ts:107); el panel los aparta en app/panel/page.tsx:59."
+domains = ["panel", "groups"]
+capabilities = ["panel.quadrants", "groups.group-view"]
+evidence = ["file:lib/almacen.ts:69", "file:app/grupo/_componentes/calculos.ts:107", "file:app/panel/page.tsx:59"]
+solution = "Dar un estado «sin datos» a quien no tiene hojas; ya lo resuelve el commit 85eec0a de la PR #2."
+plan = ["plan.pr2-pendientes"]
+check = "Un alumno sin hojas no aparece en ningún cuadrante."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-09"
+title = "«Habla» cuenta intervenciones, no si fueron correctas"
+summary = "Un alumno «habla» con 2 o más intervenciones aunque estén mal; la calidad de lo dicho se calcula y no se usa en el cuadrante."
+type = "debt"
+severity = "medium"
+severity_reason = "«Parece que entiende» debería significar hablar con seguridad y fallar en papel; hoy significa solo hablar."
+affects = "La maestra, que lee los cuadrantes."
+example = "Mateo dice tres veces algo incorrecto y queda como «habla»; Valentina habla una vez, bien, y queda como que no habla."
+certainty = "verified"
+verified_how = "habla = intervenciones >= 2 (lib/almacen.ts:68); calidadOral se calcula en la línea 64 y ningún lector la usa en Metricas."
+domains = ["panel"]
+capabilities = ["panel.quadrants"]
+evidence = ["file:lib/almacen.ts:64", "file:lib/almacen.ts:68"]
+solution = "Decidir con producto qué significa «habla» y usar la calidad oral; la PR #2 solo quita el campo sin uso."
+plan = []
+check = "Hay una definición escrita de «habla» y una prueba que la cumple."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-10"
+title = "La portada dice que el audio no se guarda, pero el registro lo guarda"
+summary = "La portada y el guion del demo prometen que el audio no se guarda; con base de datos y almacén, el código lo guarda."
+type = "contradiction"
+severity = "medium"
+severity_reason = "Una promesa de privacidad falsa es grave ante una familia; hoy es cierta en producción porque no hay base."
+affects = "Las familias y la escuela."
+example = "Con base y almacén activos, la maestra graba la clase y el archivo queda en la carpeta del almacén hasta el fin del ciclo."
+certainty = "verified"
+verified_how = "La portada afirma «no lo guardamos» (app/inicio/page.tsx:513) y registrarClase guarda los bytes con guardarBytes (lib/registro/captura.ts:141)."
+domains = ["showcase", "class", "registry"]
+capabilities = ["showcase.landing", "class.registry-capture"]
+evidence = ["file:app/inicio/page.tsx:513", "file:lib/registro/captura.ts:141"]
+solution = "Ajustar el texto de la portada a lo que haga el MVP: sin voz por ahora, o con aviso de que se guarda hasta el fin del ciclo."
+plan = ["plan.mvp-e-order-tests"]
+check = "El texto de la portada coincide con lo que el código hace con el audio."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-11"
+title = "Las fotos y el audio llegan al modelo antes de revisar el consentimiento"
+summary = "La foto o el audio se manda al modelo y solo después se comprueba si el alumno tiene consentimiento."
+type = "security"
+severity = "high"
+severity_reason = "Datos de menores salen hacia un tercero sin permiso comprobado."
+affects = "Las familias."
+example = "La maestra sube la hoja de un alumno cuya familia no firmó; el modelo la lee y solo entonces la base rechaza atribuirla."
+certainty = "verified"
+verified_how = "En ambas rutas la llamada al modelo precede a la consulta de la base (app/api/revision/route.ts:76 antes de :88; app/api/clase/route.ts:35 antes de :41)."
+domains = ["sheets", "class"]
+capabilities = ["sheets.read-with-model", "class.listen-with-model"]
+evidence = ["file:app/api/revision/route.ts:76", "file:app/api/clase/route.ts:35"]
+solution = "Mostrar antes de subir qué alumnos no tienen consentimiento y no mandar su hoja; el riesgo restante es que alguien la suba igual."
+plan = ["plan.mvp-d-teacher-cycle", "plan.mvp-b-sheets-models"]
+check = "Una hoja sin consentimiento no llega al modelo."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-12"
+title = "Una hoja se atribuye por nombre de pila y toma la primera coincidencia"
+summary = "El registro compara el nombre de pila y toma al primer alumno que coincide."
+type = "error"
+severity = "medium"
+severity_reason = "Con dos alumnos con el mismo nombre la hoja puede quedar con el equivocado."
+affects = "Los alumnos con nombre repetido."
+example = "En un grupo con dos Sofías, la hoja de la segunda queda en el expediente de la primera."
+certainty = "verified"
+verified_how = "lista.find compara normal(nombre_pila) con el id o el nombre escrito y devuelve la primera coincidencia (lib/registro/captura.ts:105)."
+domains = ["sheets", "registry"]
+capabilities = ["sheets.registry-capture"]
+evidence = ["file:lib/registro/captura.ts:105"]
+solution = "Comparar por identificador primero y por nombre solo si exactamente un alumno coincide; si no, dejar la hoja sin dueño."
+plan = ["plan.mvp-b-sheets-models"]
+check = "Con dos Sofías, la hoja queda sin dueño y la maestra elige."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-13"
+title = "Un ejercicio que no es de fracciones nunca se valora"
+summary = "El motor solo entiende fracciones; cualquier otro ejercicio se guarda como texto y la hoja saldría con cero aciertos."
+type = "data"
+severity = "medium"
+severity_reason = "Impide usar el registro con otro tema, aunque la maestra pudiera confirmar."
+affects = "Las maestras de otros temas."
+example = "Una hoja de multiplicaciones sale con 0 aciertos y todo pendiente."
+certainty = "verified"
+verified_how = "problemaDe devuelve ejercicio.leido salvo para cinco tipos de fracciones (lib/registro/captura.ts:55-62) y el catálogo del motor tiene 7 constructos de fracciones (lib/motor/catalogo.ts:24)."
+domains = ["sheets", "engine"]
+capabilities = ["sheets.registry-capture", "engine.catalog"]
+evidence = ["file:lib/registro/captura.ts:62", "file:lib/motor/catalogo.ts:24"]
+solution = "Guardar el acierto que confirme la maestra para los temas que el motor no conoce."
+plan = ["plan.mvp-b-sheets-models"]
+check = "Una hoja que no es de fracciones muestra los aciertos que la maestra confirma."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-14"
+title = "Si falla el envío de la clase, la grabación se pierde"
+summary = "Cuando la petición falla, la pantalla muestra el error y no ofrece reintentar con el mismo audio."
+type = "error"
+severity = "medium"
+severity_reason = "Una clase de 40 minutos se pierde por un fallo de red."
+affects = "La maestra."
+example = "El wifi se cae al terminar la grabación y la maestra tiene que dar la clase otra vez."
+certainty = "verified"
+verified_how = "enviar atrapa el error y llama a setError (app/clase/page.tsx:127); no existe ningún botón ni función que reutilice el audio."
+domains = ["class"]
+capabilities = ["class.record"]
+evidence = ["file:app/clase/page.tsx:116", "file:app/clase/page.tsx:127"]
+solution = "Conservar el audio hasta que el envío salga bien y ofrecer reintentar."
+plan = []
+check = "Tras un fallo, el botón Reintentar envía el mismo audio."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-15"
+title = "El paso «Firma» del panel nunca se marca como hecho"
+summary = "El estado del último paso del ciclo está fijo en falso."
+type = "error"
+severity = "low"
+severity_reason = "Es engañoso pero no pierde datos."
+affects = "La maestra."
+example = "La maestra baja el Word, lo firma, y el panel sigue diciendo que falta la firma."
+certainty = "verified"
+verified_how = "El paso «planeacion» tiene hecho: false escrito en el código (app/panel/page.tsx:188)."
+domains = ["panel"]
+capabilities = ["panel.flow-steps"]
+evidence = ["file:app/panel/page.tsx:188"]
+solution = "Marcarlo hecho cuando se descargó el Word de la semana."
+plan = ["plan.mvp-d-teacher-cycle"]
+check = "Tras descargar el Word, el paso se marca."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-16"
+title = "La dirección /clase?vista=… muestra estados de prueba a cualquiera"
+summary = "Un parámetro de la dirección abre estados de grabación y de resultado sin usar el micrófono."
+type = "debt"
+severity = "low"
+severity_reason = "Solo muestra datos de ejemplo, pero es un atajo de depuración público."
+affects = "Quien presenta el demo."
+example = "Abrir /clase?vista=resultado muestra una clase que nunca se grabó."
+certainty = "verified"
+verified_how = "El efecto lee el parámetro vista y cambia el estado (app/clase/page.tsx:72)."
+domains = ["class"]
+capabilities = ["class.record"]
+evidence = ["file:app/clase/page.tsx:72"]
+solution = "Quitar los estados de prueba del código de producción."
+plan = []
+check = "La dirección con ?vista= ya no cambia la pantalla."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-17"
+title = "El Word usa términos del plan 2017 y etiqueta a todos como «rezago»"
+summary = "El documento dice «Aprendizaje esperado» y titula «Reporte de rezago» a todos los alumnos, aunque les vaya bien."
+type = "contradiction"
+severity = "medium"
+severity_reason = "Usa vocabulario que el equipo decidió no usar y etiqueta a niños que no están rezagados."
+affects = "La maestra y las familias que lean el documento."
+example = "Valentina, con 9 de 10, aparece en la sección «Reporte de rezago»."
+certainty = "verified"
+verified_how = "El código escribe los dos textos fijos (app/api/papeleo/route.ts:26 y :35) y lib/tipos.ts nombra el campo aprendizajeEsperado (lib/tipos.ts:55)."
+domains = ["panel", "platform"]
+capabilities = ["panel.word", "platform.shared-contract"]
+evidence = ["file:app/api/papeleo/route.ts:26", "file:app/api/papeleo/route.ts:35", "file:lib/tipos.ts:55"]
+solution = "Usar «Contenido» y «PDA» y titular la sección «Seguimiento»; el commit 56d4e59 de la PR #2 cambia el vocabulario."
+plan = ["plan.pr2-pendientes", "plan.mvp-b-sheets-models"]
+check = "El Word ya no contiene «Aprendizaje esperado» ni «Reporte de rezago»."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-18"
+title = "La misión pide «qué foto» entregar"
+summary = "La descripción del campo de evidencia le pide al modelo una foto o producto, contra la regla de no pedir fotos del niño."
+type = "contradiction"
+severity = "medium"
+severity_reason = "Puede producir misiones que pidan fotos de menores o de su casa."
+affects = "Los niños y sus familias."
+example = "El modelo propone «toma una foto de tu cocina» como evidencia."
+certainty = "verified"
+verified_how = "La descripción del campo evidencia dice «qué foto o producto debe entregar» (lib/tipos.ts:49)."
+domains = ["platform", "panel"]
+capabilities = ["platform.shared-contract", "panel.diagnose"]
+evidence = ["file:lib/tipos.ts:49", "file:app/api/analisis/route.ts:17"]
+solution = "Cambiar la descripción a «qué producto en papel debe entregar»."
+plan = ["plan.mvp-b-sheets-models"]
+check = "La descripción ya no menciona foto."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-19"
+title = "Un error interno vuelve al navegador con su texto"
+summary = "Varias rutas devuelven el mensaje original del error y un cuerpo inválido produce un error 500."
+type = "security"
+severity = "medium"
+severity_reason = "Puede revelar detalles internos y no distingue un error del usuario de uno del sistema."
+affects = "Cualquier persona que llame las rutas."
+example = "Un cuerpo que no es JSON hace que /api/analisis responda 500 con el texto del error de lectura."
+certainty = "verified"
+verified_how = "Los catch devuelven e.message (app/api/revision/route.ts:111; app/api/clase/route.ts:61; app/api/analisis/route.ts:47) y /api/papeleo no tiene ningún try/catch (app/api/papeleo/route.ts:12)."
+domains = ["sheets", "class", "panel"]
+capabilities = ["sheets.read-with-model", "class.listen-with-model", "panel.diagnose", "panel.word"]
+evidence = ["file:app/api/revision/route.ts:111", "file:app/api/clase/route.ts:61", "file:app/api/analisis/route.ts:47", "file:app/api/papeleo/route.ts:12"]
+solution = "Validar el cuerpo con un esquema, devolver un error genérico y dejar el detalle solo en el registro del servidor."
+plan = ["plan.mvp-b-sheets-models"]
+check = "Un cuerpo inválido da 400 con un mensaje genérico."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-20"
+title = "Si el modelo falla con llave puesta, el chat no cae al guion"
+summary = "El guion de respaldo solo se usa cuando falta la llave; si la llave está pero el modelo falla, el chat dice que se cortó la idea."
+type = "error"
+severity = "medium"
+severity_reason = "El demo del chat se queda sin respuesta justo cuando la llave está mal."
+affects = "El alumno de universidad y quien presenta el demo."
+example = "La llave de Claude es rechazada y el chat responde «Se me cortó la idea. ¿Me lo repites?» en cada mensaje."
+certainty = "verified"
+verified_how = "La decisión es if (!hayLlave()) guion(...) (app/api/composer/universidad/route.ts:124) y el error se atrapa sin pasar al guion (app/composer/_motor/servidor.ts:33). En la auditoría se vio el mensaje en producción."
+domains = ["student-chat"]
+capabilities = ["student-chat.university-chat", "student-chat.university-fallback"]
+evidence = ["file:app/api/composer/universidad/route.ts:124", "file:app/composer/_motor/servidor.ts:33"]
+solution = "Si el modelo falla, usar el guion de respaldo."
+plan = []
+check = "Con una llave inválida, el chat responde con el guion."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-21"
+title = "La llave de Claude fue rechazada en producción"
+summary = "En la auditoría, /api/analisis respondió 401 en producción; la revisión de hojas y el compositor usan el mismo cliente."
+type = "error"
+severity = "high"
+severity_reason = "Si es cierto, el diagnóstico, la lectura de hojas y los borradores no funcionan en producción."
+affects = "La maestra."
+example = "La maestra pulsa «Actualizar» y el panel muestra un error de llave."
+certainty = "suspected"
+verified_how = "Solo lo vio la auditoría; no hice ninguna llamada a producción ni leí .env.local."
+domains = ["platform", "panel"]
+capabilities = ["platform.model-client", "panel.diagnose"]
+evidence = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución", "file:lib/claude.ts:7"]
+solution = "Comprobar la llave en el proveedor de publicación y volver a probar las cinco rutas."
+plan = []
+check = "Las cinco rutas del modelo responden 200 con una petición de prueba."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-22"
+title = "Leer la evidencia de un alumno se vuelve lento con muchas observaciones"
+summary = "La función de evidencia calcula todo antes de filtrar al alumno; con 44,622 observaciones tardó 2.38 s."
+type = "performance"
+severity = "medium"
+severity_reason = "Con unos 1,000 alumnos cada pantalla tardaría segundos; hoy no hay tanta carga."
+affects = "La maestra con grupos grandes."
+example = "Abrir el expediente de un alumno tarda 2.38 s en una base con unos 1,000 alumnos."
+certainty = "suspected"
+verified_how = "Medición de la auditoría en una base desechable; la causa es probable y falta EXPLAIN. No la repetí."
+domains = ["registry"]
+capabilities = ["registry.read"]
+evidence = ["function:evidencia_al", "doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+solution = "Confirmar la causa con EXPLAIN y filtrar por alumno antes de calcular."
+plan = ["plan.mvp-a-base-access"]
+check = "Con 44,622 observaciones la consulta de un alumno tarda menos de 100 ms."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-23"
+title = "52 de 65 llaves foráneas no tienen índice"
+summary = "Las llaves que apuntan a otras tablas no tienen un índice que empiece por esa columna, y los borrados en cascada las recorren."
+type = "performance"
+severity = "medium"
+severity_reason = "Alarga las consultas y los borrados al crecer los datos."
+affects = "Todas las consultas del registro."
+example = "Borrar un alumno recorre sin índice las observaciones y las correcciones."
+certainty = "verified"
+verified_how = "Con el lector del Atlas conté 65 llaves foráneas en tablas y 52 cuyas columnas no encabezan la llave primaria, una restricción única ni un índice."
+domains = ["registry"]
+capabilities = ["registry.schema-rules"]
+evidence = ["file:db/esquema.sql:9", "table:observacion"]
+solution = "Indexar las llaves que usan la evidencia, la vista de hojas y los borrados, justificando cada una con EXPLAIN."
+plan = ["plan.mvp-a-base-access"]
+check = "Cada llave usada por las consultas lentas tiene un índice y el plan lo usa."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-24"
+title = "La evaluación llama al modelo con una conexión de la base abierta"
+summary = "El modelo se llama dentro de la transacción, mientras la conexión sigue ocupada; el pool es de 5."
+type = "performance"
+severity = "medium"
+severity_reason = "Unas pocas evaluaciones a la vez agotan las conexiones."
+affects = "Quien evalúe un grupo mientras otros usan la aplicación."
+example = "Seis maestras piden evaluar a la vez; la sexta espera hasta que el modelo termine alguna."
+certainty = "verified"
+verified_how = "La ruta abre la transacción en la línea 22 y evaluarYPublicar llama al formulador del modelo dentro de ella (app/api/registro/grupos/[grupoId]/evaluaciones/route.ts:22-32); el pool tiene max 5 (lib/registro/db.ts:15)."
+domains = ["registry"]
+capabilities = ["registry.evaluate"]
+evidence = ["file:app/api/registro/grupos/[grupoId]/evaluaciones/route.ts:22", "file:lib/registro/db.ts:15"]
+solution = "Calcular y redactar con el modelo fuera de la transacción y volver a calcular si la evidencia cambió."
+plan = ["plan.mvp-a-base-access"]
+check = "La conexión se libera mientras el modelo escribe."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-25"
+title = "En Vercel no hay almacén para las fotos y el audio"
+summary = "El almacén es una carpeta local; en Vercel devuelve nada y la captura no se registra."
+type = "data"
+severity = "medium"
+severity_reason = "Aun con base de datos, ninguna hoja real quedaría guardada."
+affects = "Toda la captura real."
+example = "Con base de datos conectada en producción, la ruta de revisión avisa «no hay almacén de objetos configurado»."
+certainty = "verified"
+verified_how = "almacen() devuelve null si existe la variable VERCEL (lib/registro/almacen-objetos.ts:31) y guardarBytes lanza un error en ese caso (lib/registro/captura.ts:37)."
+domains = ["registry", "sheets", "class"]
+capabilities = ["registry.capture", "sheets.registry-capture"]
+evidence = ["file:lib/registro/almacen-objetos.ts:31", "file:lib/registro/captura.ts:37"]
+solution = "Elegir un almacén privado con región y retención aceptables y guardar con una interfaz común."
+decision = "decision.provider"
+plan = ["plan.mvp-b-sheets-models"]
+check = "Una hoja se guarda y se lee de vuelta con una dirección que caduca."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-26"
+title = "Borrar a una persona no se puede pedir desde ninguna parte"
+summary = "La base tiene funciones para borrar a un alumno y purgar un artefacto, pero ninguna ruta ni pantalla las llama, y nadie vacía la cola de objetos."
+type = "data"
+severity = "medium"
+severity_reason = "El derecho de cancelación no es operable; sin datos reales todavía no hay daño."
+affects = "Las familias."
+example = "Una madre pide borrar los datos de su hijo y el equipo no tiene cómo ejecutarlo sin entrar a la base."
+certainty = "verified"
+verified_how = "Busqué con grep purgar_artefacto, borrar_persona y borrado_objeto en app, lib y scripts: solo aparecen en db/esquema.sql."
+domains = ["registry"]
+capabilities = ["registry.erase"]
+evidence = ["function:borrar_persona", "function:purgar_artefacto", "table:borrado_objeto"]
+solution = "Crear la ruta y la pantalla de borrado y un proceso que vacíe la cola de objetos."
+plan = ["plan.mvp-a-base-access", "plan.mvp-c-access-group"]
+check = "Borrar a un alumno elimina sus datos y sus fotos."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-27"
+title = "El esquema no tiene migraciones"
+summary = "Cargar el esquema otra vez no cambia una base que ya lo tiene; no hay forma de evolucionarla."
+type = "debt"
+severity = "medium"
+severity_reason = "El primer cambio de una columna obliga a rehacer la base."
+affects = "El equipo."
+example = "Agregar una columna a persona requiere borrar la base y volver a sembrar."
+certainty = "verified"
+verified_how = "cargarEsquema se salta la carga si existe la tabla observacion (scripts/db.mjs:56-58)."
+domains = ["registry"]
+capabilities = ["registry.schema-rules"]
+evidence = ["file:scripts/db.mjs:56"]
+solution = "Agregar archivos de migración numerados y una tabla que registre cuáles se aplicaron."
+plan = ["plan.mvp-a-base-access"]
+check = "Una migración se aplica a una base vacía y a una sembrada."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-28"
+title = "No hay CI y casi no hay pruebas"
+summary = "Ninguna acción automática corre tsc, lint ni pruebas en cada cambio, y no hay pruebas de las rutas ni de las pantallas."
+type = "missing-test"
+severity = "medium"
+severity_reason = "Un cambio puede romper el demo sin que nadie lo note."
+affects = "El equipo."
+example = "Un cambio en lib/tipos.ts rompe la página de hojas y nadie lo ve hasta desplegar."
+certainty = "verified"
+verified_how = "No existe la carpeta .github; las únicas pruebas son los 5 archivos de lib/motor (22 pruebas) y db/prueba.sql, que prueba solo el esquema."
+domains = ["platform", "engine"]
+capabilities = ["platform.build-deploy", "engine.estimate"]
+evidence = ["file:package.json:6", "file:lib/motor/estimar.test.ts:28"]
+solution = "Correr tsc, lint, las pruebas del motor, db:probar con una base y el build en cada PR."
+plan = ["plan.mvp-e-order-tests"]
+check = "Un PR con un error de tipos falla en CI."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-29"
+title = "No hay páginas de error ni de carga"
+summary = "Faltan error.tsx, global-error.tsx, loading.tsx y not-found.tsx; ante un fallo se ve la pantalla por omisión."
+type = "debt"
+severity = "low"
+severity_reason = "Mala experiencia, sin pérdida de datos."
+affects = "Cualquier persona que llegue a una pantalla rota."
+example = "Una dirección que no existe muestra la página de no encontrado de Next, sin la marca."
+certainty = "verified"
+verified_how = "ls de app/error.tsx, app/global-error.tsx, app/loading.tsx y app/not-found.tsx: ninguno existe."
+domains = ["platform"]
+capabilities = ["platform.shell"]
+evidence = ["file:app/layout.tsx:1"]
+solution = "Crear las cuatro páginas con los componentes de la marca."
+plan = ["plan.mvp-e-order-tests"]
+check = "Una dirección inexistente muestra la página de la marca."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-30"
+title = "La aplicación no define cabeceras de seguridad"
+summary = "next.config.ts no establece cabeceras de seguridad; en la auditoría solo apareció la que pone el proveedor."
+type = "security"
+severity = "medium"
+severity_reason = "Sin ellas, la página puede incrustarse en otros sitios y no limita qué carga."
+affects = "Cualquier persona que use la aplicación."
+example = "Otro sitio incrusta /revision en un marco y confunde a una maestra."
+certainty = "verified"
+verified_how = "Leí next.config.ts: no tiene headers(); la observación de producción es de la auditoría."
+domains = ["platform"]
+capabilities = ["platform.build-deploy"]
+evidence = ["file:next.config.ts:3"]
+solution = "Definir CSP, frame-ancestors, nosniff, política de referencia y de permisos, sin romper la cámara de /revision."
+plan = ["plan.mvp-e-order-tests"]
+check = "Las cabeceras aparecen en una petición y la cámara sigue funcionando."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-31"
+title = "No existe un aviso de privacidad"
+summary = "El repositorio no tiene ninguna página de aviso de privacidad; la portada solo dice que haría falta uno."
+type = "data"
+severity = "high"
+severity_reason = "Hace falta antes de grabar o subir hojas de niños reales."
+affects = "Las familias y la escuela."
+example = "Una madre pregunta qué hacen con la foto de la hoja de su hijo y no hay dónde leerlo."
+certainty = "verified"
+verified_how = "No existe app/privacidad ni otra página con ese texto; la única mención está en una respuesta de la portada (app/inicio/page.tsx:513)."
+domains = ["showcase", "platform"]
+capabilities = ["showcase.landing"]
+evidence = ["file:app/inicio/page.tsx:513", "doc:docs/datos/privacidad_etica.md"]
+solution = "Publicar un borrador de aviso, marcado como pendiente de revisión legal, y no afirmar cumplimiento."
+plan = ["plan.mvp-e-order-tests", "plan.pilot-consent-and-tier"]
+check = "Existe una página del aviso enlazada desde la portada y desde la captura."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-32"
+title = "Las vistas de familia y el chat usan identificadores adivinables"
+summary = "La vista de una familia es /papas/ y el nombre del alumno, y el chat acepta el identificador de cualquier alumno."
+type = "security"
+severity = "medium"
+severity_reason = "Hoy los datos son ficticios; con datos reales sería un acceso abierto."
+affects = "Las familias y los alumnos."
+example = "Quien escribe /papas/sofia ve el diagnóstico de esa alumna."
+certainty = "verified"
+verified_how = "La ruta resuelve el alumno por su id de ejemplo (app/papas/[alumno]/page.tsx:24) y el chat toma alumnoId del cuerpo (app/api/composer/universidad/route.ts:106); ninguno comprueba sesión."
+domains = ["families", "student-chat"]
+capabilities = ["families.view", "student-chat.university-chat"]
+evidence = ["file:app/papas/[alumno]/page.tsx:24", "file:app/api/composer/universidad/route.ts:106"]
+solution = "Usar un enlace con un código que caduque para la familia y sesión para el alumno."
+plan = ["plan.mvp-a-base-access", "plan.mvp-e-order-tests"]
+check = "Una dirección con un nombre ya no muestra datos."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-33"
+title = "En celular el menú esconde el panel y algunas pantallas se desbordan"
+summary = "La auditoría visual dice que en un teléfono el menú no muestra Panel y que /fichas y el expediente se salen de la pantalla."
+type = "accessibility"
+severity = "medium"
+severity_reason = "La maestra suele usar el celular; no lo repetí."
+affects = "Quien use el teléfono."
+example = "En un teléfono de 390 px, /fichas necesita deslizar de lado para leer una ficha."
+certainty = "suspected"
+verified_how = "Observación de otro hilo sobre producción; no abrí ninguna pantalla."
+domains = ["platform", "sheets", "groups"]
+capabilities = ["platform.shell", "sheets.printable-sheets", "groups.student-file"]
+evidence = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+solution = "Mostrar Panel en el menú móvil y revisar el desborde a 390 px."
+plan = ["plan.mvp-e-order-tests", "plan.mvp-d-teacher-cycle"]
+check = "Las dos pantallas se leen a 390 px sin deslizar de lado."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-34"
+title = "Fallas de contraste en misiones y en revisión"
+summary = "Una revisión automática halló una falla grave de contraste en misiones y tres en /revision con datos de ejemplo."
+type = "accessibility"
+severity = "low"
+severity_reason = "Dificulta leer a quien ve poco; no impide usar."
+affects = "Personas con baja visión."
+example = "Un texto gris claro sobre blanco en una tarjeta de misión no alcanza el contraste mínimo."
+certainty = "suspected"
+verified_how = "Resultado de axe de la auditoría; no lo repetí."
+domains = ["panel", "sheets"]
+capabilities = ["panel.missions", "sheets.confirm-and-save"]
+evidence = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+solution = "Subir el contraste de los textos señalados."
+plan = ["plan.mvp-d-teacher-cycle"]
+check = "axe no reporta fallas graves en esas dos pantallas."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-35"
+title = "El guion del demo es público y está enlazado desde la portada"
+summary = "La portada enlaza «Ver el demo» a una página que dice qué decir y qué tocar en cada paso."
+type = "debt"
+severity = "low"
+severity_reason = "Una maestra o un jurado puede ver el guion interno."
+affects = "Quien presenta el demo."
+example = "Una visitante abre /demo y lee «Muestra los cuatro cuadrantes»."
+certainty = "verified"
+verified_how = "Los enlaces están en app/inicio/_Creacion.tsx:131 y :160 y la página no pide nada (app/demo/page.tsx:1)."
+domains = ["showcase"]
+capabilities = ["showcase.demo-tour"]
+evidence = ["file:app/inicio/_Creacion.tsx:131", "file:app/demo/page.tsx:1"]
+solution = "Quitar el enlace de la portada o pedir una clave."
+plan = ["plan.mvp-e-order-tests"]
+check = "La portada ya no enlaza al guion."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-36"
+title = "«Reiniciar demo» borra sin confirmar"
+summary = "El botón al pie del panel y el del guion borran las clases, las hojas y el diagnóstico con un solo clic."
+type = "error"
+severity = "low"
+severity_reason = "Un clic accidental pierde el trabajo guardado en ese navegador."
+affects = "La maestra."
+example = "La maestra pulsa el botón pequeño al pie y pierde las 13 hojas de la semana."
+certainty = "verified"
+verified_how = "El botón llama reiniciar directo (app/panel/page.tsx:291) y el del guion hace lo mismo (app/demo/page.tsx:43)."
+domains = ["panel", "showcase"]
+capabilities = ["panel.reset", "showcase.demo-tour"]
+evidence = ["file:app/panel/page.tsx:291", "file:app/demo/page.tsx:43"]
+solution = "Quitar el botón del panel y pedir confirmación en el guion."
+plan = ["plan.mvp-d-teacher-cycle"]
+check = "No existe un borrado de un clic."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-37"
+title = "La planeación de la semana no se puede editar"
+summary = "Las misiones se editan pero la planeación se muestra solo para leer."
+type = "contradiction"
+severity = "low"
+severity_reason = "La maestra revisa y firma, pero no puede ajustar la planeación."
+affects = "La maestra."
+example = "La planeación pone matemáticas el jueves y la maestra tiene un examen: no puede moverla."
+certainty = "verified"
+verified_how = "La pestaña Planeación solo pinta texto sin campos de edición (app/panel/page.tsx:267), mientras las misiones sí tienen editar."
+domains = ["panel"]
+capabilities = ["panel.planning-view"]
+evidence = ["file:app/panel/page.tsx:267"]
+solution = "Hacer editable cada día; cada edición es una decisión nueva con historial."
+plan = ["plan.mvp-d-teacher-cycle"]
+check = "Editar un día se guarda y se ve en el Word."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-38"
+title = "Tres variables de entorno se usan y no están documentadas"
+summary = "COMPOSER_CLAVE, PRUEBA_PREFIJO y SINAPSIS_COMMIT se leen en el código y no aparecen en .env.example."
+type = "debt"
+severity = "low"
+severity_reason = "Quien configure otra máquina no sabrá que existen."
+affects = "El equipo."
+example = "Sin COMPOSER_CLAVE, los ejercicios sellados dejan de abrirse al reiniciar el servidor."
+certainty = "verified"
+verified_how = "El extractor del Atlas marca las tres como no documentadas (documented = falso)."
+domains = ["platform", "student-chat"]
+capabilities = ["platform.build-deploy", "student-chat.check-answers"]
+evidence = ["file:.env.example:2", "env:COMPOSER_CLAVE"]
+solution = "Agregarlas, con su explicación, a .env.example."
+plan = []
+check = "check del Atlas no lista variables sin documentar."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-39"
+title = "La familia ve «ya está con la maestra», pero la foto no sale del navegador"
+summary = "Al «enviar» la foto, la pantalla dice que ya está con la maestra; en realidad solo se guarda en el navegador de la familia."
+type = "contradiction"
+severity = "medium"
+severity_reason = "La familia cree que cumplió y la maestra nunca la recibe."
+affects = "Las familias y la maestra."
+example = "Mateo termina su misión, su mamá manda la foto y la maestra no la ve."
+certainty = "verified"
+verified_how = "enviar llama marcarCumplida (app/papas/[alumno]/PanelPapas.tsx:350), que escribe en localStorage (app/_lib/misiones.ts:40); no hay ninguna llamada a un servidor."
+domains = ["families"]
+capabilities = ["families.submit-evidence"]
+evidence = ["file:app/papas/[alumno]/PanelPapas.tsx:352", "file:app/_lib/misiones.ts:40"]
+solution = "Guardar la evidencia en el registro, o decir con claridad que solo vive en ese navegador."
+plan = []
+check = "La maestra ve la evidencia enviada desde otro dispositivo."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-40"
+title = "Los datos de ejemplo se mezclan con los reales en el navegador"
+summary = "Quien no ha guardado nada ve el ejemplo como si fuera suyo, y al guardar el primero se suma al ejemplo."
+type = "data"
+severity = "medium"
+severity_reason = "Los números de una maestra real pueden incluir alumnos y hojas inventados."
+affects = "La maestra."
+example = "Tras confirmar una hoja de Mateo, su promedio incluye las hojas ficticias que ya estaban."
+certainty = "verified"
+verified_how = "getRevisiones y getSesiones devuelven los datos de ejemplo cuando el navegador está vacío y agregar suma sobre ellos (lib/almacen.ts:22-28)."
+domains = ["groups", "panel"]
+capabilities = ["groups.fixed-group", "panel.quadrants"]
+evidence = ["file:lib/almacen.ts:22", "file:lib/almacen.ts:28"]
+solution = "Separar el modo demo del modo real; el commit 4a95946 de la PR #2 reemplaza el ejemplo al guardar el primero, y el MVP lo retira."
+plan = ["plan.pr2-pendientes", "plan.mvp-d-teacher-cycle"]
+check = "Una cuenta nueva no ve ningún dato de ejemplo."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-41"
+title = "Nadie ha medido cuánto acierta el modelo leyendo hojas ni voz"
+summary = "No hay una medición con hojas etiquetadas del acierto de la lectura ni de la atribución de turnos."
+type = "missing-test"
+severity = "high"
+severity_reason = "Todo el producto descansa en esas lecturas; sin medir no se puede decir qué tan confiable es."
+affects = "La maestra y el pitch."
+example = "El modelo lee 3/10 en una hoja de 7/10 y nadie sabe qué tan frecuente es."
+certainty = "verified"
+verified_how = "Revisé scripts/ y docs/mvp/: no hay ningún script ni resultado de una medición de lectura (scripts/ tiene db.mjs, iconos, probar-captura y sembrar)."
+domains = ["sheets", "class"]
+capabilities = ["sheets.read-with-model", "class.listen-with-model"]
+evidence = ["file:scripts/probar-captura.mts:1", "doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+solution = "Correr una carpeta de hojas etiquetadas y publicar el acierto por ejercicio y por nombre; no inventar resultados."
+plan = ["plan.mvp-b-sheets-models"]
+check = "Hay un script y un resultado real con hojas etiquetadas."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-42"
+title = "Con silencio, el modelo de audio inventó un resumen"
+summary = "En una prueba con 2 s de silencio, el modelo devolvió el resumen de una clase y tardó 17.75 s."
+type = "error"
+severity = "medium"
+severity_reason = "Inventar una clase que no existió engaña a la maestra."
+affects = "La maestra."
+example = "La maestra graba por error con el micrófono callado y recibe un resumen de fracciones."
+certainty = "suspected"
+verified_how = "Observación de la auditoría; no volví a probarla."
+domains = ["class"]
+capabilities = ["class.listen-with-model"]
+evidence = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución", "file:app/api/clase/route.ts:15"]
+solution = "Rechazar audios sin voz y pedir que la lectura no invente."
+plan = []
+check = "Un audio en silencio devuelve «no se oye nada»."
+state = "open"
+state_reason = "Sin trabajo en curso que lo resuelva."
+
+[[problems]]
+id = "P-43"
+title = "No hay forma de dar de alta una escuela, un grupo, un alumno o un consentimiento"
+summary = "Todo el grupo está escrito en el código y en el script de siembra; ninguna pantalla ni ruta crea grupos o alumnos."
+type = "data"
+severity = "high"
+severity_reason = "Una maestra real no puede usar el sistema con su grupo."
+affects = "Cualquier maestra nueva."
+example = "Una maestra de otro grupo entra y ve a Sofía, Mateo y los demás alumnos de ejemplo."
+certainty = "verified"
+verified_how = "Los alumnos son la constante ALUMNOS (lib/grupo.ts:9) y el único alta es scripts/sembrar.ts; no existe ninguna ruta de alta bajo /api/registro."
+domains = ["groups", "registry"]
+capabilities = ["groups.fixed-group", "registry.seed"]
+evidence = ["file:lib/grupo.ts:9", "file:scripts/sembrar.ts:13"]
+solution = "Crear las rutas y la pantalla de alta de grupo, alumnos y consentimientos."
+plan = ["plan.mvp-a-base-access", "plan.mvp-c-access-group"]
+check = "Una cuenta nueva crea su grupo y sus alumnos sin ayuda."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."
+
+[[problems]]
+id = "P-44"
+title = "Sin prueba de que las rutas funcionan con la base"
+summary = "db/prueba.sql prueba el esquema solo; ninguna prueba llama las rutas con una base real."
+type = "missing-test"
+severity = "medium"
+severity_reason = "Un cambio puede romper el registro sin avisar."
+affects = "El equipo."
+example = "Un cambio en captura.ts rompe el guardado de hojas y nadie lo ve hasta producción."
+certainty = "verified"
+verified_how = "Los archivos de prueba son los de lib/motor y db/prueba.sql; scripts/probar-captura.mts es un script manual (scripts/probar-captura.mts:1)."
+domains = ["registry"]
+capabilities = ["registry.capture", "registry.schema-rules"]
+evidence = ["file:db/prueba.sql:1", "file:scripts/probar-captura.mts:1"]
+solution = "Pruebas de rutas con el cliente del modelo reemplazado y una base desechable en CI."
+plan = ["plan.mvp-e-order-tests", "plan.mvp-a-base-access"]
+check = "CI llama cada ruta del registro contra una base desechable."
+state = "open"
+state_reason = "Abierto; el trabajo que lo resolvería está en el plan y todavía no termina."

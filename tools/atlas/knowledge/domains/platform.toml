@@ -52,7 +52,7 @@ requires = []
 produces = ["Nivel, tema, contexto y lista de alumnos para el prompt"]
 evidence = ["symbol:lib/grupo-prompt:grupoParaPrompt"]
 completion = [
-  "Solo acepta «primaria» y «universidad», con grupos fijos escritos en el código; un grupo real no cabe (lib/grupo-prompt.ts:3).",
+  "Solo acepta «primaria» y «universidad», con grupos fijos escritos en el código; un grupo real no cabe (lib/grupo-prompt.ts:4).",
 ]
 sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
 

@@ -118,7 +118,7 @@ evidence = [
 ]
 completion = [
   "No hay altas de escuela, grupo, alumno ni consentimiento fuera de scripts/sembrar.ts.",
-  "Los modelos solo aceptan los grupos «primaria» y «universidad» (lib/grupo-prompt.ts:3).",
+  "Los modelos solo aceptan los grupos «primaria» y «universidad» (lib/grupo-prompt.ts:4).",
   "Los datos de ejemplo se mezclan con los reales en localStorage: quien no ha guardado nada ve el ejemplo como si fuera suyo (lib/almacen.ts:22).",
 ]
 sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]

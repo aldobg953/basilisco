@@ -4,6 +4,9 @@
 # Rutas que ninguna pantalla llama todavía (las usará la maestra cuando el registro se conecte).
 internal = [
   "GET /api/registro/alumnos/{id}/evidencia",
+  "GET /api/registro/grupos/{grupoId}",
+  "GET /api/registro/grupos/{grupoId}/hojas",
+  "POST /api/registro/grupos/{grupoId}/evaluaciones",
   "GET /api/registro/alumnos/{id}/expediente",
   "POST /api/registro/alumnos/{id}/siguiente-problema",
   "POST /api/registro/correcciones",

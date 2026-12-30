@@ -1,0 +1,25 @@
+# Registro de iteración: conocimiento declarado del Atlas de Sinapsis.
+
+id = "2026-12-30-knowledge"
+date = "2026-12-30"
+agent = "Claude Sonnet 5.5"
+goal = "Declarar qué existe, qué sigue y qué está roto en Sinapsis, con evidencia comprobada contra el código."
+branch = "piece/atlas-knowledge"
+pr = ""
+commits = ["125482e", "cc2f9bc", "e762a96", "f0bcb6a", "8c364e4", "25384b5", "b5f0129", "41ed0f7", "00221dc", "3584c86", "63b1a1f", "3a8eed3", "b30860e", "ef2a4af", "6fa7bd1", "7cecb42", "634ebc6", "4c6e09b"]
+domains = ["sheets", "class", "panel", "groups", "registry", "engine", "families", "student-chat", "university", "showcase", "platform"]
+rules = []
+relationships = []
+evidence = ["file:tools/atlas/knowledge/problems.toml:1", "file:tools/atlas/knowledge/plan.toml:1"]
+
+pending = [
+  "Ninguna capacidad es «verificada»: el repositorio no tiene pruebas de integración de las rutas con la base.",
+  "Los problemas P-21, P-22, P-33, P-34 y P-42 son sospechas: salen de la auditoría del 30 de diciembre y no se repitieron.",
+  "Las opciones de la decisión del proveedor son clases de proveedor propuestas por el Atlas; la fuente no nombra proveedores.",
+  "Hace falta que una persona revise el texto declarado: el Atlas solo comprueba que la evidencia existe.",
+]
+
+[[verification]]
+command = "python3 tools/atlas/atlas.py check --strict"
+result = "passed"
+summary = "62 capacidades, 37 reglas, 19 elementos del plan, 44 problemas, 0 rotas, 0 sin declarar"
