@@ -204,6 +204,7 @@ def _slim_extraction(x: dict) -> dict:
             }
             for e in x["endpoints"]
         ],
+        "service_names": CFG.service_names,
         "pages": x["pages"],
         "tables": [
             {

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 MAX_DEPTH = 7
 MAX_NODES = 60
 TRACE_LAYERS = {"api", "service", "data", "core"}
+STEP_KINDS = {"function", "component", "hook", "action"}
 
 
 def _services(modules: set[str], packages: set[str]) -> set[str]:
@@ -57,7 +58,11 @@ def reach(idx: Index, start: tuple[str, str]) -> list[tuple[str, str, int, int |
 
 
 def trace_endpoint(idx: Index, ep: dict) -> dict:
-    """Depth-first path from the handler of ``ep``, in source order, through the business layers."""
+    """Depth-first path from the handler of ``ep``, in source order, through the business layers.
+
+    Only steps (see ``STEP_KINDS``) become nodes. Any other symbol is folded into its nearest step
+    ancestor: its tables and services are merged into that node, and its callees become children of it.
+    """
     nodes: list[dict] = []
     seen: set[tuple[str, str]] = set()
     truncated = False
@@ -66,38 +71,45 @@ def trace_endpoint(idx: Index, ep: dict) -> dict:
         nonlocal truncated
         if (mod, qual) in seen:
             return
-        if len(nodes) >= MAX_NODES or depth > MAX_DEPTH:
+        info = idx.modules[mod]
+        sym = info["symbols"][qual]
+        step = parent is None or sym["kind"] in STEP_KINDS
+        if step and (len(nodes) >= MAX_NODES or depth > MAX_DEPTH):
             truncated = True
             return
         seen.add((mod, qual))
-        info = idx.modules[mod]
-        sym = info["symbols"][qual]
         reads, writes = dbaccess.symbol_access(idx, mod, qual)
         refs = sorted(info.get("refs", {}).get(qual, []), key=lambda r: r["line"])
         targets = [idx.target(r["target"]) for r in refs]
-        index = len(nodes)
-        nodes.append(
-            {
-                "module": mod,
-                "qual": qual,
-                "layer": info["layer"],
-                "file": info["path"],
-                "line": sym["line"],
-                "doc": sym["doc"],
-                "depth": depth,
-                "parent": parent,
-                "tables": sorted(reads | writes),
-                "uses": sorted(
-                    _services(
-                        {t[0] for t in targets if t},
-                        {imp["package"] for imp in info["imports"] if imp.get("package")},
-                    )
-                ),
-            }
+        services = _services(
+            {t[0] for t in targets if t},
+            {imp["package"] for imp in info["imports"] if imp.get("package")},
         )
+        if step:
+            index = len(nodes)
+            nodes.append(
+                {
+                    "module": mod,
+                    "qual": qual,
+                    "layer": info["layer"],
+                    "file": info["path"],
+                    "line": sym["line"],
+                    "doc": sym["doc"],
+                    "depth": depth,
+                    "parent": parent,
+                    "tables": sorted(reads | writes),
+                    "uses": sorted(services),
+                }
+            )
+            child_depth, child_parent = depth + 1, index
+        else:
+            node = nodes[parent]
+            node["tables"] = sorted(set(node["tables"]) | reads | writes)
+            node["uses"] = sorted(set(node["uses"]) | services)
+            child_depth, child_parent = depth, parent
         for found in targets:
             if _enterable(idx, found):
-                visit(found[0], found[1], depth + 1, index)
+                visit(found[0], found[1], child_depth, child_parent)
 
     if ep["module"] in idx.modules and ep["function"] in idx.modules[ep["module"]]["symbols"]:
         visit(ep["module"], ep["function"], 0, None)
