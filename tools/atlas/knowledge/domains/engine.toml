@@ -1,0 +1,180 @@
+# Dominio Motor de fracciones: el cálculo que estima qué error de concepto tiene un alumno y diseña el siguiente problema.
+# Código puro, sin base de datos ni llamadas a modelos. Los ejemplos son ficticios.
+
+[domain]
+id = "engine"
+name = "Motor de fracciones"
+kind = "core"
+summary = "Un cálculo que, con las respuestas de un alumno, estima qué errores de concepto tiene y elige el siguiente problema que mejor los distingue."
+responsibility = """
+Cada error de concepto (por ejemplo, creer que el denominador mayor hace mayor la fracción) es un simulador: dice qué respondería un alumno que lo tiene. El motor compara lo que el alumno respondió con lo que cada simulador predice y calcula la probabilidad de cada error. No usa un modelo de lenguaje: es matemática exacta y siempre da el mismo resultado con los mismos datos.
+
+Después diseña el siguiente problema: el que más separa a las hipótesis que siguen vivas. Cada hipótesis es algo que la maestra debe confirmar; el motor no califica a nadie.
+
+Solo conoce fracciones de 3.º de primaria: cinco tipos de problema y siete constructos. Hoy ninguna pantalla visible lo usa; lo llama el registro de evidencia, que no está conectado en producción.
+"""
+owns = ["lib/motor"]
+
+[[domain.glossary]]
+term = "Constructo"
+meaning = "Una hipótesis sobre cómo piensa el alumno: un error de concepto, un descuido o dominar el tema."
+evidence = ["symbol:lib/motor/catalogo:CATALOGO", "symbol:lib/motor/catalogo:CODIGOS_CONSTRUCTO"]
+
+[[domain.glossary]]
+term = "Hipótesis viva"
+meaning = "Un error de concepto cuya probabilidad está entre 5 % y 95 %: todavía no se puede descartar ni dar por cierto."
+evidence = ["symbol:lib/motor/disenar:UMBRAL_VIVA"]
+
+[[capabilities]]
+id = "engine.problems"
+group = "Problemas"
+name = "Definir los problemas de fracciones"
+summary = "Describe los cinco tipos de problema (comparar, ordenar, sumar, representar y escribir), su respuesta correcta y cómo se entiende lo que escribió el alumno."
+actors = ["Sistema"]
+requires = []
+produces = ["La respuesta correcta, la respuesta normalizada del alumno y un enunciado corto por problema"]
+evidence = [
+  "symbol:lib/motor/problemas:TIPOS_PROBLEMA",
+  "symbol:lib/motor/problemas:validarProblema",
+  "symbol:lib/motor/problemas:leerFraccion",
+  "symbol:lib/motor/problemas:esAcierto",
+]
+tests = ["lib/motor/problemas.test.ts"]
+completion = [
+  "Solo fracciones de 3.º de primaria: un ejercicio de otro tema no se entiende y se guarda como texto (lib/registro/captura.ts:62).",
+]
+sources = ["doc:db/README.md#Registro de evidencia (Postgres)"]
+
+[[capabilities]]
+id = "engine.catalog"
+group = "Hipótesis"
+name = "Catálogo de errores de concepto"
+summary = "Siete hipótesis, cada una con un simulador que dice qué respondería un alumno que la tiene."
+actors = ["Sistema"]
+requires = []
+produces = ["Cinco errores de concepto, el descuido y el dominio, con sus simuladores"]
+depends_on = ["engine.problems"]
+evidence = [
+  "symbol:lib/motor/catalogo:CATALOGO",
+  "symbol:lib/motor/catalogo:esOportunidad",
+  "symbol:lib/motor/catalogo:constructo",
+]
+tests = ["lib/motor/catalogo.test.ts"]
+completion = [
+  "Solo 7 constructos, todos de fracciones.",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "engine.estimate"
+group = "Estimar"
+name = "Estimar la probabilidad de cada hipótesis"
+summary = "Con las respuestas de un alumno calcula, para cada hipótesis, qué tan probable es, y marca qué respuestas la apoyan o la contradicen."
+actors = ["Sistema"]
+requires = ["Respuestas leídas del alumno"]
+produces = ["Una estimación por hipótesis con su evidencia y una valoración de acierto por respuesta"]
+depends_on = ["engine.catalog"]
+evidence = [
+  "symbol:lib/motor/estimar:estimar",
+  "symbol:lib/motor/estimar:PARAMETROS",
+  "symbol:lib/motor/estimar:PREVIAS",
+]
+tests = ["lib/motor/estimar.test.ts"]
+completion = [
+  "Los deslices (0.1 y 0.3), el azar (0.1) y las previas son constantes fijas en el código (lib/motor/estimar.ts:44).",
+  "Nadie ha medido con hojas reales cuánto acierta el motor al ubicar un error.",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Proceso y negocio"]
+
+[[capabilities]]
+id = "engine.design"
+group = "Diseñar"
+name = "Diseñar el siguiente problema"
+summary = "Entre un conjunto fijo de problemas, elige el que más ayuda a distinguir entre las hipótesis que siguen vivas, y dice qué respondería cada una."
+actors = ["Sistema"]
+requires = ["Estimaciones de un alumno"]
+produces = ["Un problema, su ganancia de información y la predicción de cada hipótesis"]
+depends_on = ["engine.estimate"]
+evidence = [
+  "symbol:lib/motor/disenar:disenar",
+  "symbol:lib/motor/disenar:gananciaEsperada",
+  "symbol:lib/motor/disenar:candidatos",
+]
+tests = ["lib/motor/disenar.test.ts"]
+completion = [
+  "El espacio de problemas es fijo; no se generan problemas nuevos.",
+]
+sources = ["doc:db/README.md#Siembra"]
+
+[[rules]]
+id = "engine.missing-is-not-evidence"
+title = "Ilegible u omitido no cuenta como evidencia en contra"
+condition = "Una respuesta se marca ilegible, omitida o no se entiende."
+exceptions = "Ninguna conocida."
+outcome = "No mueve ninguna probabilidad: falta de dato no es dato."
+capabilities = ["engine.estimate"]
+domains = ["engine"]
+certainty = "confirmed"
+evidence = ["file:lib/motor/estimar.ts:10", "file:lib/motor/estimar.ts:63"]
+
+[[rules]]
+id = "engine.hypothesis-not-verdict"
+title = "Las probabilidades son hipótesis, no un veredicto"
+condition = "El motor estima un error de concepto."
+exceptions = "Ninguna conocida."
+outcome = "Cada probabilidad responde «¿tiene este error?» por separado y no suman 1. La maestra decide si la confirma."
+capabilities = ["engine.estimate"]
+domains = ["engine", "registry"]
+certainty = "confirmed"
+evidence = ["file:lib/motor/estimar.ts:5", "doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[rules]]
+id = "engine.deterministic"
+title = "Mismos datos, mismo resultado"
+condition = "Se diseña el siguiente problema."
+exceptions = "Ninguna conocida."
+outcome = "Si dos problemas empatan, gana el primero en el orden fijo; el diseño no usa azar."
+capabilities = ["engine.design"]
+domains = ["engine"]
+certainty = "confirmed"
+evidence = ["file:lib/motor/disenar.ts:12", "test:lib/motor/disenar.test.ts"]
+
+[[flows]]
+id = "engine.estimate-then-design"
+name = "De las respuestas del alumno al siguiente problema"
+summary = "Lo que hace el motor con la evidencia de un alumno de ejemplo."
+trigger = "El registro pide evaluar o diseñar para un alumno."
+capabilities = ["engine.estimate", "engine.design"]
+nature = "static"
+
+[[flows.steps]]
+domain = "engine"
+kind = "validation"
+title = "Se entienden las respuestas"
+detail = "Cada respuesta se normaliza a texto canónico; solo las sumas se comparan por valor (3/4 es igual a 6/8)."
+evidence = ["symbol:lib/motor/problemas:validarProblema", "symbol:lib/motor/problemas:esAcierto"]
+branches = [{ when = "Una respuesta no se entiende", outcome = "Queda fuera del cálculo; no cuenta a favor ni en contra." }]
+
+[[flows.steps]]
+domain = "engine"
+kind = "operation"
+title = "Se calcula la probabilidad de cada hipótesis"
+detail = "Parte de una probabilidad previa y suma el peso de cada respuesta. Una hoja pesa 1 y lo que responde el alumno en el celular pesa menos."
+evidence = ["symbol:lib/motor/estimar:estimar", "symbol:lib/registro/evaluar:PESO_AUTORREPORTE"]
+branches = [{ when = "No hay ninguna respuesta", outcome = "Las probabilidades se quedan en las previas." }]
+
+[[flows.steps]]
+domain = "engine"
+kind = "operation"
+title = "Se eligen las hipótesis vivas"
+detail = "Las que están entre 5 % y 95 %, más la de dominio. El descuido no entra porque no predice una respuesta concreta."
+evidence = ["symbol:lib/motor/disenar:UMBRAL_VIVA"]
+branches = [{ when = "Ninguna hipótesis de concepto sigue viva", outcome = "Se propone práctica y se dice que es práctica." }]
+
+[[flows.steps]]
+domain = "engine"
+kind = "response"
+title = "Se elige el problema más informativo"
+detail = "Gana el que mayor ganancia de información da; en un empate, el primero del orden fijo. Devuelve también qué respondería cada hipótesis."
+evidence = ["symbol:lib/motor/disenar:disenar", "symbol:lib/motor/disenar:gananciaEsperada"]
+branches = []
