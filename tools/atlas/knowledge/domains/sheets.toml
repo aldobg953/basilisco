@@ -57,7 +57,7 @@ sources = ["doc:AGENTS.md#Known technical limits"]
 id = "sheets.read-with-model"
 group = "Revisar hojas"
 name = "Leer y revisar las hojas con el modelo"
-summary = "Las fotos van a Claude, que devuelve por hoja lo que leyó y el conteo de aciertos y errores."
+summary = "El modelo lee cada foto y devuelve lo que está escrito, junto con un conteo de aciertos y errores."
 actors = ["Maestra"]
 requires = ["Llave del modelo (ANTHROPIC_API_KEY)", "Fotos preparadas"]
 produces = ["Una revisión por hoja: alumno, tema, aciertos, total y tipos de error"]
@@ -97,7 +97,7 @@ evidence = [
 ]
 completion = [
   "La maestra no puede corregir el puntaje, los errores ni un alumno mal asignado; solo puede elegir alumno si no se leyó el nombre (app/revision/page.tsx:288).",
-  "Cada «Confirmar» agrega las hojas otra vez, sin revisar si ya estaban (lib/almacen.ts:28).",
+  "Si se cargan y se confirman otra vez las mismas fotos, las hojas se agregan de nuevo: nada compara con lo ya guardado (lib/almacen.ts:28). Tras confirmar, el botón desaparece (app/revision/page.tsx:342); el duplicado ocurre al volver a elegir fotos o usar los ejemplos y confirmar.",
   "Si una hoja se asigna al alumno equivocado, no hay forma de deshacerlo desde la pantalla.",
 ]
 sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
@@ -267,12 +267,12 @@ evidence = ["file:app/revision/page.tsx:99", "doc:AGENTS.md#Product invariants (
 id = "sheets.missing-is-not-wrong"
 title = "Omitido o ilegible no cuenta como error"
 condition = "Un ejercicio está en blanco o no se alcanza a leer."
-exceptions = "Ninguna conocida."
-outcome = "Se cuenta aparte como omitido o ilegible; no baja los aciertos ni se registra como error."
+exceptions = "Solo se cumple en el registro. En el camino que usa hoy la pantalla, el modelo devuelve únicamente aciertos y total, y el total incluye los ejercicios en blanco o ilegibles (el modelo cuenta todos los ejercicios de la hoja, app/api/revision/route.ts:32), así que bajan el porcentaje."
+outcome = "En el registro se cuentan aparte como omitido o ilegible y no se registran como error. En el panel actual no se distinguen de un ejercicio mal contestado."
 capabilities = ["sheets.registry-list"]
 domains = ["sheets"]
 certainty = "confirmed"
-evidence = ["file:lib/registro/lecturas.ts:214", "table:v_revision_papel"]
+evidence = ["file:app/api/revision/route.ts:32", "file:lib/registro/lecturas.ts:214", "table:v_revision_papel"]
 
 [[rules]]
 id = "sheets.retention"
@@ -364,57 +364,73 @@ nature = "static"
 domain = "sheets"
 kind = "operation"
 title = "La maestra elige o toma las fotos"
-detail = "Una foto por hoja, desde la cámara, los archivos o arrastrándolas. Solo se aceptan imágenes al arrastrar."
-branches = ["Si no hay fotos, puede usar las hojas de ejemplo.", "Un archivo que no es imagen se ignora al arrastrar."]
+detail = "Una foto por hoja, desde la cámara, los archivos o arrastrándolas."
 evidence = ["page:/revision", "file:app/revision/page.tsx:110"]
+branches = [
+  { when = "No tiene fotos a la mano", outcome = "Puede usar las hojas de ejemplo." },
+  { when = "Arrastra un archivo que no es imagen", outcome = "Se ignora." },
+]
 
 [[flows.steps]]
 domain = "sheets"
 kind = "operation"
 title = "El navegador reduce cada foto"
 detail = "Lado largo máximo de 2,576 px y JPEG al 80 %. Si la copia pesa más que el original, se manda el original."
-branches = ["Si el navegador no puede procesar la imagen, se manda tal cual."]
 evidence = ["symbol:app/revision/page:reducir"]
+branches = [{ when = "El navegador no puede procesar la imagen", outcome = "Se manda tal cual." }]
 
 [[flows.steps]]
 domain = "sheets"
-kind = "operation"
-title = "Las fotos salen de 3 en 3 hacia la ruta"
-detail = "Cada lote es una petición POST con las imágenes. La pantalla muestra «Leyendo hojas 1–3 de 7…»."
-branches = ["Si un lote falla, las hojas de lotes anteriores se conservan y se muestra el error.", "Un 413 se explica como fotos demasiado pesadas."]
+kind = "request"
+title = "Las fotos salen de 3 en 3 hacia el servidor"
+detail = "Cada lote es una petición con las imágenes. La pantalla muestra «Leyendo hojas 1–3 de 7…»."
 evidence = ["endpoint:POST /api/revision", "file:app/revision/page.tsx:76"]
+branches = [
+  { when = "Un lote falla", outcome = "Las hojas de lotes anteriores se conservan y se muestra el error." },
+  { when = "El servidor responde 413", outcome = "Se explica que las fotos pesan demasiado." },
+]
 
 [[flows.steps]]
 domain = "platform"
-kind = "external"
+kind = "operation"
 title = "El modelo lee y revisa cada hoja"
 detail = "Por hoja devuelve la lectura (qué está escrito) y la revisión (aciertos, total, errores). Si no lee el nombre, el alumno es «desconocido»."
-branches = ["Sin llave o con llave rechazada: error 500.", "Si el modelo rechaza la petición: error.", "Si la salida no es un JSON válido: error."]
 evidence = ["symbol:lib/claude:claudeJSON", "file:app/api/revision/route.ts:76"]
+branches = [
+  { when = "No hay llave o el modelo la rechaza", outcome = "La ruta responde 500 y la pantalla avisa que falta la llave." },
+  { when = "El modelo rechaza la petición o no devuelve un JSON válido", outcome = "La ruta responde 500 con el texto del error." },
+]
 
 [[flows.steps]]
 domain = "registry"
-kind = "operation"
+kind = "state-change"
 title = "Con base de datos, cada hoja se registra"
 detail = "Se guarda la foto, la lectura y una observación por ejercicio; se atribuye al alumno solo si está inscrito y con consentimiento."
-branches = ["Sin base de datos: no se guarda y la respuesta sigue igual.", "Sin almacén de objetos o con la base caída: la hoja no se registra y la respuesta trae un aviso.", "Nombre desconocido o sin consentimiento: la hoja queda sin dueño."]
 evidence = ["symbol:lib/registro/captura:registrarHoja", "file:app/api/revision/route.ts:86"]
+branches = [
+  { when = "No hay base de datos", outcome = "No se guarda y la respuesta sigue igual." },
+  { when = "No hay almacén de objetos o la base falla", outcome = "La hoja no se registra y la respuesta trae un aviso." },
+  { when = "El nombre no coincide o falta el consentimiento", outcome = "La hoja queda sin dueño." },
+]
 
 [[flows.steps]]
 domain = "sheets"
-kind = "operation"
+kind = "validation"
 title = "La maestra revisa cada hoja"
 detail = "Ve el alumno, el tema, los aciertos y los errores. Si no se leyó el nombre, elige de quién es."
-branches = ["No puede confirmar mientras haya hojas sin alumno.", "No puede corregir puntajes ni errores."]
 evidence = ["file:app/revision/page.tsx:288", "file:app/revision/page.tsx:350"]
+branches = [
+  { when = "Hay hojas sin alumno", outcome = "No puede confirmar hasta elegirlo." },
+  { when = "El puntaje o los errores están mal", outcome = "No se pueden corregir; solo queda descartar y empezar de nuevo." },
+]
 
 [[flows.steps]]
 domain = "sheets"
-kind = "operation"
+kind = "state-change"
 title = "La maestra confirma y las revisiones se guardan"
-detail = "Las revisiones se agregan a localStorage y el panel las toma al abrirse."
-branches = ["Confirmar dos veces agrega las hojas dos veces."]
+detail = "Las revisiones se agregan al navegador y el panel las toma al abrirse. Después de confirmar, el botón desaparece."
 evidence = ["symbol:lib/almacen:agregarRevisiones", "storage:sinapsis:revisiones"]
+branches = [{ when = "Vuelve a elegir las mismas fotos o los ejemplos y confirma otra vez", outcome = "Las hojas se agregan de nuevo, porque nada las compara con lo guardado." }]
 
 [[flows]]
 id = "sheets.print"
@@ -426,24 +442,24 @@ nature = "static"
 
 [[flows.steps]]
 domain = "sheets"
-kind = "operation"
+kind = "query"
 title = "La pantalla lee las revisiones y las sesiones guardadas"
-detail = "Si no hay ninguna, usa los datos de ejemplo del demo."
-branches = ["El navegador sin datos propios muestra las fichas con datos de ejemplo."]
+detail = "Las toma del navegador."
 evidence = ["symbol:lib/almacen:getRevisiones", "file:app/fichas/page.tsx:208"]
+branches = [{ when = "El navegador no tiene datos propios", outcome = "Las fichas se arman con los datos de ejemplo del demo." }]
 
 [[flows.steps]]
 domain = "sheets"
 kind = "operation"
 title = "La maestra elige tipo de hoja y alumno"
 detail = "Cinco tipos (Ficha semanal, Boleto de salida, Dos rondas, Práctica a la medida, Hoja para la familia) y todo el grupo o un alumno."
-branches = []
 evidence = ["page:/fichas", "file:app/fichas/page.tsx:30"]
+branches = []
 
 [[flows.steps]]
 domain = "sheets"
-kind = "operation"
+kind = "response"
 title = "Imprime en tamaño carta"
-detail = "El botón Imprimir abre el diálogo del navegador; los márgenes los pone la regla @page."
-branches = ["Cada alumno sale en su propia hoja."]
+detail = "El botón Imprimir abre el diálogo del navegador; los márgenes los pone la regla de impresión de la página."
 evidence = ["file:app/fichas/page.tsx:235"]
+branches = [{ when = "Imprime a todo el grupo", outcome = "Cada alumno sale en su propia hoja." }]
