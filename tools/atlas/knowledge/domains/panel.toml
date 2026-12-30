@@ -87,7 +87,7 @@ evidence = [
   "storage:sinapsis:vista:analisis",
 ]
 completion = [
-  "El cuerpo de la petición no se valida con un esquema: un cuerpo inválido da error 500 y el texto interno vuelve al navegador (app/api/analisis/route.ts:28, app/api/analisis/route.ts:47).",
+  "Solo el grupo se valida; las clases y las hojas del cuerpo no tienen esquema. Un cuerpo inválido da error 500 y el texto interno vuelve al navegador (app/api/analisis/route.ts:28, app/api/analisis/route.ts:47).",
   "Cualquiera puede llamar la ruta y no hay límite de uso (app/api/analisis/route.ts:26).",
   "El esquema de la misión pide «qué foto o producto debe entregar», contra la regla de no pedir fotos (lib/tipos.ts:49).",
   "Sin llave del modelo la pantalla sigue mostrando el diagnóstico de ejemplo (app/panel/page.tsx:85).",

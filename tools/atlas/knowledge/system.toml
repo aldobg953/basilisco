@@ -1,0 +1,149 @@
+# Lo que rodea a la aplicación: quién la usa y de qué servicios depende.
+# Los identificadores de clientes e infraestructura son fijos: el motor y la interfaz los usan.
+
+# Rutas que ninguna pantalla llama todavía (las usará la maestra cuando el registro se conecte).
+internal = [
+  "GET /api/registro/alumnos/{id}/evidencia",
+  "GET /api/registro/alumnos/{id}/expediente",
+  "POST /api/registro/alumnos/{id}/siguiente-problema",
+  "POST /api/registro/correcciones",
+  "POST /api/registro/decisiones/{id}/aplicar",
+  "POST /api/registro/decisiones/{id}/resolucion",
+  "POST /api/registro/entregas",
+  "GET /api/registro/grupos/{grupoId}/decisiones",
+  "GET /api/registro/grupos/{grupoId}/hallazgos",
+  "POST /api/registro/juicios",
+]
+
+[backend]
+name = "Sinapsis"
+kind = "Aplicación Next.js (pantallas y rutas en un solo proyecto)"
+summary = "Una sola aplicación con las pantallas y las rutas de servidor. Las rutas llaman a los modelos y, si hay base de datos, al registro de evidencia."
+
+# ---------------------------------------------------------------------------------------------
+# Clientes
+# ---------------------------------------------------------------------------------------------
+
+[[clients]]
+id = "maestra"
+name = "Maestra de primaria"
+audience = "Una maestra de primaria que usa Sinapsis para entender a su grupo."
+tech = "Navegador (pantallas /panel, /clase, /revision, /grupo, /fichas, /alumno)"
+summary = "Graba la clase, fotografía hojas, revisa el diagnóstico, edita misiones, imprime fichas y baja el Word para firmar."
+sources = ["page:/panel", "page:/clase", "page:/revision", "page:/grupo", "page:/fichas", "page:/alumno/{id}"]
+endpoints = [
+  "POST /api/clase",
+  "POST /api/revision",
+  "POST /api/analisis",
+  "POST /api/papeleo",
+  "POST /api/componer",
+]
+
+[[clients]]
+id = "alumno"
+name = "Alumno"
+audience = "Un alumno de universidad (chat en vivo) o de primaria (práctica con botones)."
+tech = "Navegador, sobre todo en celular (pantallas /composer)"
+summary = "Conversa, ve sus tareas y practica; sus respuestas son un autorreporte. Elige quién es en una lista: no inicia sesión."
+sources = ["page:/composer/universidad/{alumnoId}", "page:/composer/primaria/{alumnoId}"]
+endpoints = [
+  "POST /api/composer/universidad",
+  "GET /api/composer/datos",
+  "GET /api/registro/alumnos/{id}/hoy",
+  "GET /api/registro/alumnos/{id}/marca",
+  "POST /api/registro/aplicaciones/{id}/respuestas",
+]
+
+[[clients]]
+id = "familia"
+name = "Familia"
+audience = "La mamá, el papá o la persona que acompaña al niño en casa."
+tech = "Navegador en celular (pantallas /papas); la maestra comparte el enlace por WhatsApp"
+summary = "Lee qué se vio hoy, cómo ayudar y la misión de la semana, y puede subir una foto de lo que hicieron."
+sources = ["page:/papas", "page:/papas/{alumno}"]
+endpoints = []
+
+[[clients]]
+id = "visitante"
+name = "Visitante"
+audience = "Cualquier persona que llega por primera vez: un jurado, una escuela o un curioso."
+tech = "Navegador (portada, demo, guía de estilo y visión de la rutina)"
+summary = "Lee qué es Sinapsis y recorre el demo con datos ficticios. No necesita llaves del modelo."
+sources = ["page:/", "page:/demo", "page:/estilo", "page:/rutina"]
+endpoints = []
+
+# ---------------------------------------------------------------------------------------------
+# Infraestructura
+# ---------------------------------------------------------------------------------------------
+
+[[infrastructure]]
+id = "postgres"
+name = "Postgres (registro de evidencia)"
+kind = "database"
+tech = "Postgres 17, conectado con DATABASE_URL"
+role = "Guarda fotos, lecturas, correcciones, evaluaciones y decisiones sin borrar ni reescribir historia."
+summary = "Construida y probada. La producción no tiene base: las rutas del registro responden 503."
+sources = ["file:db/esquema.sql:9", "env:DATABASE_URL", "symbol:lib/registro/db:pool"]
+endpoints = [
+  "POST /api/clase",
+  "POST /api/revision",
+  "GET /api/registro/grupos/{grupoId}",
+  "GET /api/registro/grupos/{grupoId}/hojas",
+  "POST /api/registro/grupos/{grupoId}/evaluaciones",
+]
+
+[[infrastructure]]
+id = "object-store"
+name = "Almacén de objetos"
+kind = "storage"
+tech = "Carpeta local en disco (ALMACEN_DIR o .almacen/)"
+role = "Guarda los bytes de las fotos de hojas y del audio de la clase; la base solo guarda la llave."
+summary = "Solo existe una carpeta local para desarrollo. En Vercel no hay almacén: con base de datos, la captura no se registraría."
+sources = ["symbol:lib/registro/almacen-objetos:almacen", "env:ALMACEN_DIR", "file:lib/registro/almacen-objetos.ts:31"]
+endpoints = ["POST /api/clase", "POST /api/revision"]
+
+[[infrastructure]]
+id = "claude"
+name = "Claude (modelo de lectura y redacción)"
+kind = "model"
+tech = "SDK de Anthropic, modelo claude-opus-5-5 por omisión (CLAUDE_MODEL)"
+role = "Lee las fotos de las hojas, redacta el diagnóstico, las misiones, la planeación y los borradores, y conversa con el alumno de universidad."
+summary = "Lo llaman cinco rutas. En la auditoría, /api/analisis respondió 401 en producción."
+sources = ["symbol:lib/claude:claudeJSON", "env:ANTHROPIC_API_KEY", "env:CLAUDE_MODEL"]
+endpoints = [
+  "POST /api/revision",
+  "POST /api/analisis",
+  "POST /api/componer",
+  "POST /api/composer/universidad",
+  "POST /api/registro/grupos/{grupoId}/evaluaciones",
+]
+
+[[infrastructure]]
+id = "gemini"
+name = "Gemini (modelo de audio)"
+kind = "model"
+tech = "SDK de Google, modelo gemini-3.8-flash por omisión (GEMINI_MODEL)"
+role = "Escucha la grabación de la clase y devuelve temas, dudas, participaciones y transcripción."
+summary = "Claude no recibe audio, por eso el audio va a Gemini. La producción usa otro modelo porque el de omisión respondió 503 el 28 de noviembre."
+sources = ["symbol:lib/gemini:geminiAudioJSON", "env:GEMINI_API_KEY", "env:GEMINI_MODEL"]
+endpoints = ["POST /api/clase"]
+
+[[infrastructure]]
+id = "browser"
+name = "Navegador de la persona"
+kind = "client-storage"
+tech = "localStorage"
+role = "Guarda clases, hojas confirmadas, el diagnóstico, las misiones, los borradores y las conversaciones."
+summary = "Hoy es el almacén real de la interfaz. Si se borra el navegador, se pierde todo, y no se comparte entre dispositivos."
+sources = ["storage:sinapsis:sesiones", "storage:sinapsis:revisiones", "storage:sinapsis:vista:analisis", "storage:sinapsis:misiones"]
+endpoints = []
+
+[[infrastructure]]
+id = "vercel"
+name = "Vercel (publicación)"
+kind = "hosting"
+tech = "Vercel, sinapsis-green.vercel.app"
+role = "Publica la aplicación y guarda las llaves como variables de entorno."
+summary = "La producción corre aquí con las llaves de los dos modelos y sin base de datos. No hay CI ni cabeceras de seguridad propias."
+sources = ["env:VERCEL", "file:next.config.ts:3", "doc:AGENTS.md#Commands"]
+endpoints = []
