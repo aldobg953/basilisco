@@ -1,0 +1,401 @@
+# Dominio Registro de evidencia: la base de datos que guarda lo que pasó en el aula, sin borrar ni reescribir la historia.
+# Está construido y probado, pero la producción no tiene base de datos. Los ejemplos son ficticios.
+
+[domain]
+id = "registry"
+name = "Registro de evidencia"
+kind = "foundation"
+summary = "Una base de datos que conserva cada foto, lectura, corrección, evaluación y decisión como una fila nueva, y hace cumplir el consentimiento."
+responsibility = """
+Es la memoria de largo plazo que el demo todavía no usa. Guarda lo que se captura (fotos de hojas, audio de la clase, respuestas del alumno), lo que la maestra corrige o juzga, lo que el motor evalúa y lo que el sistema propone.
+
+Nada se borra ni se reescribe: cada cambio es una fila nueva y la base misma rechaza lo que rompe las reglas (sin consentimiento no se captura ni se atribuye, una ejecución cerrada no admite resultados, la maestra acepta antes de aplicar). Para borrar a una persona o purgar un artefacto existen funciones de la base que ninguna ruta ni pantalla llama todavía.
+
+Las rutas de /api/registro responden 503 sin DATABASE_URL, y la producción no la tiene. Ninguna pantalla visible las usa, salvo el chat de universidad, que intenta leer el registro y cae a datos de ejemplo.
+"""
+owns = ["lib/registro", "app/api/registro", "scripts/db", "scripts/sembrar", "scripts/probar-captura"]
+tables = [
+  "escuela", "grupo", "docente", "grupo_docente", "persona", "inscripcion", "consentimiento",
+  "ejecucion", "arquetipo", "constructo", "problema", "instrumento", "instrumento_item", "decision",
+  "prediccion", "aplicacion", "artefacto", "lectura", "observacion", "entrega", "correccion",
+  "juicio_docente", "evaluacion", "evaluacion_insumo", "valoracion", "estimacion",
+  "estimacion_evidencia", "decision_evaluacion", "solicitud_derechos", "borrado_objeto",
+  "evidencia_vigente", "v_revision_papel",
+]
+
+[[domain.glossary]]
+term = "Artefacto"
+meaning = "Lo que se capturó tal cual: una foto de una hoja, el audio de una clase o un texto del alumno."
+evidence = ["table:artefacto"]
+
+[[domain.glossary]]
+term = "Ejecución"
+meaning = "Una corrida del modelo o del motor (leer, evaluar, diseñar). Se abre, produce resultados y se cierra."
+evidence = ["table:ejecucion"]
+
+[[domain.glossary]]
+term = "Evaluación publicada"
+meaning = "Lo que el sistema cree de un alumno en un dominio en cierto momento, con la evidencia que vio. Solo hay una vigente por alumno y dominio."
+evidence = ["table:evaluacion", "file:db/esquema.sql:361"]
+
+[[domain.glossary]]
+term = "Decisión"
+meaning = "Algo que el sistema propone, como el siguiente problema o una misión, y que la maestra acepta o rechaza una sola vez."
+evidence = ["table:decision"]
+
+[[capabilities]]
+id = "registry.schema-rules"
+group = "Reglas de la base"
+name = "Que la propia base haga cumplir las reglas"
+summary = "La base rechaza guardar sin consentimiento, reescribir historia o aplicar algo que la maestra no aceptó."
+actors = ["Sistema"]
+requires = ["Postgres 17 con el esquema cargado"]
+produces = ["Historia inmutable, consentimiento exigido y un solo estado oficial por lectura y evaluación"]
+evidence = [
+  "file:db/esquema.sql:466",
+  "function:tiene_consentimiento",
+  "function:no_se_borra",
+  "function:no_se_actualiza",
+  "function:artefacto_exige_consentimiento",
+  "function:entrega_exige_consentimiento",
+  "function:aplicacion_exige_prediccion",
+  "function:ejecucion_transicion",
+  "table:consentimiento",
+  "table:lectura",
+  "table:evaluacion",
+]
+completion = [
+  "Ninguna de las 30 tablas tiene seguridad por filas (RLS): si el proveedor expone una API automática sobre la base, cualquiera con la llave la leería (db/esquema.sql).",
+  "52 de 65 llaves foráneas no tienen índice, según la auditoría; esta cuenta no se ha repetido aquí.",
+  "Sin migraciones: cargar el esquema otra vez no cambia una base que ya lo tiene (scripts/db.mjs).",
+  "Sin pruebas de integración con la aplicación: db/prueba.sql prueba el esquema solo, con un rol de la aplicación.",
+]
+sources = ["doc:db/README.md#Registro de evidencia (Postgres)", "doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "registry.capture"
+group = "Captura"
+name = "Guardar lo que se captura"
+summary = "Una foto, un audio o lo que el alumno responde en su celular entra como artefacto, con una lectura y una observación por ejercicio o turno."
+actors = ["Maestra", "Alumno"]
+requires = ["DATABASE_URL", "Almacén de objetos", "Consentimiento vigente"]
+produces = ["Un artefacto, su lectura oficial y sus observaciones"]
+depends_on = ["registry.schema-rules"]
+evidence = [
+  "symbol:lib/registro/captura:registrarHoja",
+  "symbol:lib/registro/captura:registrarClase",
+  "symbol:lib/registro/captura:registrarRespuestas",
+  "endpoint:POST /api/registro/aplicaciones/{id}/respuestas",
+  "function:promover_lectura",
+  "table:artefacto",
+  "table:lectura",
+  "table:observacion",
+]
+completion = [
+  "Las respuestas del alumno llegan desde el celular a una aplicación ya aceptada, sin pedir sesión: quien conozca el código puede mandarlas (app/api/registro/aplicaciones/[id]/respuestas/route.ts).",
+  "Los bytes viven en una carpeta local; no hay almacén de objetos de producción (lib/registro/almacen-objetos.ts:31).",
+  "Hojas y audio se detallan en los dominios Hojas y Clase.",
+]
+sources = ["doc:docs/mvp/plan.md#2. Lo que ya existe y se reutiliza"]
+
+[[capabilities]]
+id = "registry.teacher-actions"
+group = "Maestra"
+name = "Corregir, atribuir y juzgar"
+summary = "La maestra corrige una lectura, dice de quién es una hoja, o confirma, refuta o dice «no sé» sobre una hipótesis. Nada se pisa: cada acción es una fila nueva."
+actors = ["Maestra"]
+requires = ["DATABASE_URL"]
+produces = ["Correcciones, entregas y juicios"]
+depends_on = ["registry.capture"]
+evidence = [
+  "endpoint:POST /api/registro/correcciones",
+  "endpoint:POST /api/registro/entregas",
+  "endpoint:POST /api/registro/juicios",
+  "symbol:lib/registro/escrituras:corregir",
+  "symbol:lib/registro/escrituras:entregar",
+  "symbol:lib/registro/escrituras:juzgar",
+  "table:correccion",
+  "table:juicio_docente",
+]
+completion = [
+  "Ninguna pantalla llama estas rutas (las correcciones de hojas se explican en el dominio Hojas).",
+  "Las rutas no comprueban quién llama: toda acción se atribuye a la primera docente del grupo por orden de id (lib/registro/ciclo.ts:31).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "registry.evaluate"
+group = "Evaluar"
+name = "Evaluar al grupo con el motor y publicar"
+summary = "Para cada alumno calcula qué domina y qué errores podrían explicar sus fallos, con la evidencia que lo sostiene, y publica la evaluación."
+actors = ["Maestra"]
+requires = ["DATABASE_URL", "Hojas leídas", "Llave del modelo (opcional, solo para la prosa)"]
+produces = ["Una evaluación publicada por alumno con su manifiesto, valoraciones y estimaciones"]
+depends_on = ["registry.capture"]
+evidence = [
+  "endpoint:POST /api/registro/grupos/{grupoId}/evaluaciones",
+  "symbol:lib/registro/evaluar:evaluarYPublicar",
+  "symbol:lib/registro/formular:formuladorConModelo",
+  "function:publicar_evaluacion",
+  "table:evaluacion",
+  "table:estimacion",
+  "table:valoracion",
+]
+completion = [
+  "Llama al modelo con una conexión de la base abierta dentro de la transacción; el pool es de 5 conexiones, así que unas pocas evaluaciones a la vez lo agotan (app/api/registro/grupos/[grupoId]/evaluaciones/route.ts:22, lib/registro/db.ts:15).",
+  "Solo sabe de fracciones: el catálogo del motor tiene 7 constructos.",
+  "Si la evidencia cambia mientras el modelo escribe la prosa, se publica con la evidencia con la que empezó.",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "registry.propose-and-apply"
+group = "Proponer"
+name = "Proponer el siguiente problema y aplicarlo"
+summary = "El sistema diseña el problema que mejor distingue entre las hipótesis de un alumno, la maestra lo acepta, y solo entonces se entrega con un código impreso en la hoja."
+actors = ["Maestra", "Alumno"]
+requires = ["DATABASE_URL", "Una evaluación publicada"]
+produces = ["Una decisión propuesta con la predicción de cada hipótesis, y una aplicación para el alumno"]
+depends_on = ["registry.evaluate"]
+evidence = [
+  "endpoint:POST /api/registro/alumnos/{id}/siguiente-problema",
+  "endpoint:POST /api/registro/decisiones/{id}/resolucion",
+  "endpoint:POST /api/registro/decisiones/{id}/aplicar",
+  "symbol:lib/registro/disenar:disenarYProponer",
+  "symbol:lib/registro/disenar:proponerMision",
+  "symbol:lib/registro/disenar:proponerPlaneacion",
+  "table:decision",
+  "table:prediccion",
+  "table:aplicacion",
+]
+completion = [
+  "proponerMision y proponerPlaneacion existen, pero /api/analisis no las llama: las misiones del panel no se guardan en el registro (app/api/analisis/route.ts).",
+  "Sin pantalla para aceptar o rechazar una decisión.",
+]
+sources = ["doc:docs/mvp/plan.md#2. Lo que ya existe y se reutiliza"]
+
+[[capabilities]]
+id = "registry.read"
+group = "Consultar"
+name = "Consultar el registro"
+summary = "Hay rutas para ver el grupo, la evidencia de un alumno (hoy o en una fecha pasada), su expediente, su avance, lo que le toca, qué errores comparten varios y las decisiones pendientes."
+actors = ["Maestra", "Alumno"]
+requires = ["DATABASE_URL"]
+produces = ["Lecturas en JSON; las del alumno nunca incluyen respuestas, hipótesis ni predicciones"]
+depends_on = ["registry.capture"]
+evidence = [
+  "endpoint:GET /api/registro/grupos/{grupoId}",
+  "endpoint:GET /api/registro/alumnos/{id}/evidencia",
+  "endpoint:GET /api/registro/alumnos/{id}/expediente",
+  "endpoint:GET /api/registro/alumnos/{id}/marca",
+  "endpoint:GET /api/registro/alumnos/{id}/hoy",
+  "endpoint:GET /api/registro/grupos/{grupoId}/hallazgos",
+  "endpoint:GET /api/registro/grupos/{grupoId}/decisiones",
+  "symbol:lib/registro/lecturas:expediente",
+  "symbol:lib/registro/lecturas:marca",
+  "symbol:lib/registro/lecturas:hoy",
+  "function:evidencia_al",
+  "table:evidencia_vigente",
+]
+completion = [
+  "Solo el chat de universidad lee «hoy» y «marca»; si no responden, usa datos de ejemplo (app/composer/universidad/_lib/datos.ts:93).",
+  "Las vistas de familia usan direcciones adivinables (/papas/sofia) y las rutas no piden sesión.",
+  "Con 44,622 observaciones (unos 1,000 alumnos) la evidencia de un alumno tardó 2.38 s, contra 4.4 ms con 222; no se ha repetido (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "registry.erase"
+group = "Privacidad"
+name = "Borrar a una persona o purgar un artefacto"
+summary = "La base tiene funciones para borrar a un alumno y sus datos, y para purgar una foto o un audio, con una cola de objetos por borrar."
+actors = ["Sistema"]
+requires = ["Una solicitud de derechos resuelta"]
+produces = ["Datos borrados y objetos encolados para borrarse del almacén"]
+evidence = [
+  "function:borrar_persona",
+  "function:purgar_artefacto",
+  "table:solicitud_derechos",
+  "table:borrado_objeto",
+]
+completion = [
+  "Ninguna ruta ni pantalla llama estas funciones, y nada vacía la cola de objetos: pedir un borrado hoy no borra nada.",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "registry.seed"
+group = "Datos de ejemplo"
+name = "Sembrar el grupo de ejemplo en la base"
+summary = "Un comando carga el grupo 3.º B con cuatro semanas de hojas, correcciones, evaluaciones y misiones, todo ficticio."
+actors = ["Quien desarrolla"]
+requires = ["Una base vacía", "DATABASE_URL"]
+produces = ["Un grupo completo en la base, con ids estables"]
+evidence = ["file:scripts/sembrar.ts:13", "symbol:lib/registro/ids:idDeterminista", "file:db/README.md:32"]
+completion = [
+  "Se siembra una sola vez por base; para repetir hay que borrar el volumen.",
+  "Es la única forma de dar de alta escuela, grupo, alumno y consentimiento.",
+]
+sources = ["doc:db/README.md#Siembra"]
+
+[[rules]]
+id = "registry.no-consent-no-capture"
+title = "Sin consentimiento no se captura ni se atribuye"
+condition = "Se guarda un audio de clase o se entrega un trabajo a un alumno."
+exceptions = "Solo cuenta el consentimiento vigente al capturar y al guardar; uno otorgado después no es retroactivo."
+outcome = "La base rechaza el guardado. El código traduce el rechazo a un error 403 con el código «sin_consentimiento»."
+capabilities = ["registry.schema-rules", "registry.capture"]
+domains = ["registry"]
+certainty = "confirmed"
+evidence = ["function:artefacto_exige_consentimiento", "function:entrega_exige_consentimiento", "function:otorgamiento_no_retroactivo", "file:lib/registro/db.ts:82"]
+
+[[rules]]
+id = "registry.history-is-immutable"
+title = "Nada se borra ni se reescribe"
+condition = "Se intenta cambiar o borrar una fila."
+exceptions = "Solo ciertas columnas que cierran algo pueden actualizarse (estado, resolución, retiro de consentimiento, fin de inscripción, datos de la persona). Borrar a una persona pasa por una función de la base."
+outcome = "La base rechaza el cambio; una corrección es una fila nueva que apunta a la anterior."
+capabilities = ["registry.schema-rules", "registry.teacher-actions"]
+domains = ["registry"]
+certainty = "confirmed"
+evidence = ["function:no_se_borra", "function:no_se_actualiza", "file:db/esquema.sql:1182"]
+
+[[rules]]
+id = "registry.teacher-accepts-first"
+title = "La maestra acepta antes de aplicar"
+condition = "El sistema propone una decisión (siguiente problema, misión o planeación)."
+exceptions = "Ninguna conocida."
+outcome = "Solo una decisión aceptada se puede aplicar al alumno, y se resuelve una sola vez."
+capabilities = ["registry.propose-and-apply"]
+domains = ["registry"]
+certainty = "confirmed"
+evidence = ["function:resuelve_ahora", "function:aplicacion_exige_prediccion", "endpoint:POST /api/registro/decisiones/{id}/resolucion"]
+
+[[rules]]
+id = "registry.student-views-hide-answers"
+title = "El alumno nunca ve respuestas, hipótesis ni predicciones"
+condition = "Un cliente del alumno lee «hoy» o «marca»."
+exceptions = "Ninguna conocida."
+outcome = "Las respuestas devueltas no llevan códigos de constructo, hipótesis, probabilidades ni predicciones."
+capabilities = ["registry.read"]
+domains = ["registry"]
+certainty = "confirmed"
+evidence = ["file:app/api/registro/alumnos/[id]/hoy/route.ts:1", "file:app/api/registro/alumnos/[id]/marca/route.ts:1", "file:db/README.md:68"]
+
+[[rules]]
+id = "registry.model-writes-prose-only"
+title = "El modelo escribe la prosa; el motor decide los números"
+condition = "Se evalúa a un alumno."
+exceptions = "Sin llave del modelo se usa una formulación determinista."
+outcome = "Cada frase del modelo debe citar evidencia del manifiesto de ese alumno; una frase sin cita válida se descarta."
+capabilities = ["registry.evaluate"]
+domains = ["registry", "engine"]
+certainty = "confirmed"
+evidence = ["file:lib/registro/formular.ts:1", "symbol:lib/registro/evaluar:formulacionBase"]
+
+[[relationships]]
+from = "registry"
+to = "engine"
+kind = "invokes"
+mode = "sync"
+title = "Registro usa el motor para evaluar y diseñar"
+why = "El motor calcula qué domina el alumno y qué problema distingue mejor entre sus hipótesis."
+data = "Observaciones leídas; vuelven estimaciones y un problema diseñado."
+operations = "estimar, disenar, validarProblema."
+failure = "Un ejercicio que el motor no reconoce se guarda solo como texto."
+evidence = ["symbol:lib/registro/evaluar:evaluarYPublicar", "symbol:lib/registro/disenar:disenarYProponer"]
+
+[[relationships]]
+from = "registry"
+to = "platform"
+kind = "invokes"
+mode = "sync"
+title = "Registro usa el cliente del modelo para escribir prosa"
+why = "La evaluación se explica a la maestra con frases que citan evidencia."
+data = "Las estimaciones y las claves de evidencia; vuelven frases."
+operations = "claudeJSON."
+failure = "Sin llave o con error, se usa la formulación determinista."
+evidence = ["symbol:lib/registro/formular:formuladorConModelo"]
+
+[[flows]]
+id = "registry.evaluate-flow"
+name = "De las observaciones a la evaluación publicada"
+summary = "Cómo el registro pasa de lo leído a lo que cree de cada alumno."
+trigger = "Alguien pide evaluar un grupo."
+capabilities = ["registry.evaluate"]
+nature = "static"
+
+[[flows.steps]]
+domain = "registry"
+kind = "request"
+title = "Se pide evaluar un grupo"
+detail = "El cuerpo indica el dominio (fracciones por omisión) y si se quiere prosa del modelo."
+evidence = ["endpoint:POST /api/registro/grupos/{grupoId}/evaluaciones"]
+branches = [
+  { when = "No hay DATABASE_URL", outcome = "Responde 503 con «El registro todavía no está conectado»." },
+  { when = "El cuerpo no es válido", outcome = "Responde 400 con el campo que falla." },
+]
+
+[[flows.steps]]
+domain = "registry"
+kind = "query"
+title = "Se leen los alumnos inscritos y su evidencia vigente"
+detail = "Solo cuentan las respuestas con lectura oficial y las correcciones vigentes de la maestra."
+evidence = ["function:evidencia_al", "table:evidencia_vigente"]
+branches = [{ when = "Un ejercicio es omitido o ilegible", outcome = "Se cuenta como dato faltante, no como error." }]
+
+[[flows.steps]]
+domain = "engine"
+kind = "operation"
+title = "El motor estima y el modelo escribe la prosa"
+detail = "El motor calcula qué domina el alumno y qué errores son más probables. El modelo redacta frases que citan evidencia."
+evidence = ["symbol:lib/registro/evaluar:calcular", "symbol:lib/registro/formular:formuladorConModelo"]
+branches = [{ when = "No hay llave del modelo, o se pide sin prosa", outcome = "Se usa la formulación determinista." }]
+
+[[flows.steps]]
+domain = "registry"
+kind = "state-change"
+title = "Se inserta y se publica"
+detail = "Se guarda la evaluación con su manifiesto, valoraciones y estimaciones, y se publica; la anterior deja de ser vigente."
+evidence = ["function:publicar_evaluacion", "table:evaluacion"]
+branches = [{ when = "Algo falla a la mitad", outcome = "La transacción se revierte y no queda nada." }]
+
+[[flows]]
+id = "registry.next-problem-flow"
+name = "Del siguiente problema a la respuesta del alumno"
+summary = "El ciclo en que el sistema propone, la maestra acepta y el alumno responde."
+trigger = "Alguien pide el siguiente problema de un alumno."
+capabilities = ["registry.propose-and-apply", "registry.capture"]
+nature = "static"
+
+[[flows.steps]]
+domain = "registry"
+kind = "operation"
+title = "El motor diseña el problema"
+detail = "Elige el que más distingue entre las hipótesis vivas y congela la predicción de cada una."
+evidence = ["symbol:lib/registro/disenar:disenarYProponer", "table:prediccion"]
+branches = [{ when = "El alumno no está inscrito en ningún grupo", outcome = "Falla con «no encontrado»." }]
+
+[[flows.steps]]
+domain = "registry"
+kind = "validation"
+title = "La maestra acepta o rechaza"
+detail = "La decisión se resuelve una sola vez."
+evidence = ["endpoint:POST /api/registro/decisiones/{id}/resolucion", "function:resuelve_ahora"]
+branches = [{ when = "Ya estaba resuelta", outcome = "Responde 409 «no permitido»." }]
+
+[[flows.steps]]
+domain = "registry"
+kind = "state-change"
+title = "Se aplica y se imprime el código"
+detail = "Solo una decisión aceptada se entrega; la ruta devuelve el código que va en la hoja del alumno."
+evidence = ["endpoint:POST /api/registro/decisiones/{id}/aplicar", "function:aplicacion_exige_prediccion"]
+branches = [{ when = "No fue aceptada o no tiene predicción completa", outcome = "La base la rechaza." }]
+
+[[flows.steps]]
+domain = "registry"
+kind = "response"
+title = "El alumno responde desde el celular"
+detail = "Entra como autorreporte, con menos peso que una hoja fotografiada, y nunca como calificación."
+evidence = ["endpoint:POST /api/registro/aplicaciones/{id}/respuestas", "symbol:lib/registro/captura:registrarRespuestas", "symbol:lib/registro/evaluar:PESO_AUTORREPORTE"]
+branches = [{ when = "La aplicación no existe", outcome = "Responde 404." }]
