@@ -11,11 +11,9 @@ const toml = (() => {
   }
 })();
 const port = Number(/^port\s*=\s*(\d+)/m.exec(toml)?.[1] ?? 8777);
-const fixture = process.env.ATLAS_FIXTURE === "1";
 
-// ATLAS_FIXTURE=1 serves fixtures/out (fictional data) instead of proxying the Atlas server.
+// In development, /data and /api go to the Atlas server (python3 tools/atlas/atlas.py serve).
 export default defineConfig({
   plugins: [react()],
-  publicDir: fixture ? "fixtures/out" : false,
-  server: fixture ? {} : { proxy: { "/data": `http://127.0.0.1:${port}`, "/api": `http://127.0.0.1:${port}` } },
+  server: { proxy: { "/data": `http://127.0.0.1:${port}`, "/api": `http://127.0.0.1:${port}` } },
 });
