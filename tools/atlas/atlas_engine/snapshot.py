@@ -13,18 +13,16 @@ import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from pathlib import Path
 
+from . import trace
+from .config import ATLAS_DIR, CFG, REPO_ROOT
 from .database import build_database
 from .extract import extract
 from .knowledge import Index, build_knowledge, load_declarations
-from .trace import trace_endpoint
 
-SCHEMA_VERSION = 5
-ATLAS_DIR = Path(__file__).resolve().parent.parent
-REPO_ROOT = ATLAS_DIR.parent.parent
+SCHEMA_VERSION = 6
 KNOWLEDGE_DIR = ATLAS_DIR / "knowledge"
 DATA_DIR = ATLAS_DIR / "data"
 SNAP_DIR = DATA_DIR / "snapshots"
-CACHE_DIR = DATA_DIR / "cache"
 RESULTS_DIR = DATA_DIR / "test-results"
 
 
@@ -37,7 +35,7 @@ def git_ok(*args: str) -> bool:
 
 
 def integration_ref() -> str:
-    for ref in (os.environ.get("ATLAS_REF"), "origin/stage/e15", "stage/e15", "origin/develop", "develop"):
+    for ref in (os.environ.get("ATLAS_REF"), *CFG.refs):
         if ref and git_ok("rev-parse", "--verify", "--quiet", ref):
             return ref
     return "HEAD"
@@ -66,30 +64,29 @@ def knowledge_hash() -> str:
     for path in sorted(KNOWLEDGE_DIR.rglob("*.toml")):
         h.update(path.relative_to(KNOWLEDGE_DIR).as_posix().encode())
         h.update(path.read_bytes())
+    h.update((ATLAS_DIR / "atlas.toml").read_bytes())
     return h.hexdigest()[:12]
 
 
 # -- test results ---------------------------------------------------------------
 def ingest_junit(xml_paths: list[Path], sha: str, note: str = "") -> Path:
-    """Store per-file pass/fail counts from one or more pytest ``--junitxml`` reports."""
+    """Store per-file pass, fail and skip counts from Node test reporter reports (JUnit format)."""
     files: dict[str, dict] = {}
-    cases = [case for xml_path in xml_paths for case in ET.parse(xml_path).iter("testcase")]
-    for case in cases:
-        classname = case.get("classname", "")
-        parts = classname.split(".")
-        # tests.integration.test_visits[.TestClass] -> tests/integration/test_visits.py
-        while parts and not parts[-1].startswith("test_"):
-            parts.pop()
-        if not parts:
-            continue
-        path = "backend/" + "/".join(parts) + ".py"
-        r = files.setdefault(path, {"passed": 0, "failed": 0, "skipped": 0})
-        if case.find("failure") is not None or case.find("error") is not None:
-            r["failed"] += 1
-        elif case.find("skipped") is not None:
-            r["skipped"] += 1
-        else:
-            r["passed"] += 1
+    for xml_path in xml_paths:
+        for case in ET.parse(xml_path).iter("testcase"):
+            file = case.get("file")
+            if not file:
+                continue
+            path = Path(file)
+            if path.is_absolute() and path.is_relative_to(REPO_ROOT):
+                file = path.relative_to(REPO_ROOT).as_posix()
+            r = files.setdefault(file, {"passed": 0, "failed": 0, "skipped": 0})
+            if case.find("failure") is not None or case.find("error") is not None:
+                r["failed"] += 1
+            elif case.find("skipped") is not None:
+                r["skipped"] += 1
+            else:
+                r["passed"] += 1
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{sha}.json"
     payload = {
@@ -129,12 +126,12 @@ def load_iterations(knowledge: dict | None, integration: str) -> list[dict]:
             merged = exists and git_ok("merge-base", "--is-ancestor", c, integration)
             commits.append({"sha": c, "exists": exists, "integrated": merged})
         for d in rec.get("domains", []):
-            checks.append({"claim": f"domain {d}", "ok": d in domains})
+            checks.append({"claim": f"dominio {d}", "ok": d in domains})
         for c in rec.get("capabilities", []):
             cap = caps.get(c.get("id"))
             ok = cap is not None
-            note = f"status now {cap['status']}" if cap else "capability not found in knowledge"
-            checks.append({"claim": f"capability {c.get('id')} ({c.get('change', 'changed')})", "ok": ok, "note": note})
+            note = f"estado actual {cap['status']}" if cap else "capacidad no encontrada en el conocimiento"
+            checks.append({"claim": f"capacidad {c.get('id')} ({c.get('change', 'changed')})", "ok": ok, "note": note})
         if commits and all(c["integrated"] for c in commits):
             state = "integrated"
         elif commits and any(c["exists"] for c in commits):
@@ -155,17 +152,18 @@ def load_iterations(knowledge: dict | None, integration: str) -> list[dict]:
 
 # -- build ----------------------------------------------------------------------------
 def _module_graph(modules: dict) -> list[dict]:
-    """Modules with the app modules they import, for tracing a request through the layers."""
-    out = []
-    for name, m in modules.items():
-        targets = set()
-        for imp in m["imports"]:
-            full = f"{imp['module']}.{imp['symbol']}" if imp["symbol"] else imp["module"]
-            target = full if full in modules else imp["module"]
-            if target in modules and target != name:
-                targets.add(target)
-        out.append({"module": name, "path": m["path"], "doc": m["doc"], "loc": m["loc"], "imports": sorted(targets)})
-    return out
+    """Modules with their file, layer and the resolved modules they import."""
+    return [
+        {
+            "module": name,
+            "path": m["path"],
+            "doc": m["doc"],
+            "loc": m["loc"],
+            "layer": m["layer"],
+            "imports": sorted({imp["module"] for imp in m["imports"] if imp["module"]}),
+        }
+        for name, m in modules.items()
+    ]
 
 
 def _slim_extraction(x: dict) -> dict:
@@ -182,6 +180,9 @@ def _slim_extraction(x: dict) -> dict:
                     "line",
                     "summary",
                     "dependencies",
+                    "validates",
+                    "services",
+                    "max_duration",
                     "calls",
                     "trace",
                     "status_code",
@@ -189,6 +190,7 @@ def _slim_extraction(x: dict) -> dict:
             }
             for e in x["endpoints"]
         ],
+        "pages": x["pages"],
         "tables": [
             {
                 "table": t["table"],
@@ -197,22 +199,40 @@ def _slim_extraction(x: dict) -> dict:
                 "path": t["path"],
                 "line": t["line"],
                 "doc": t["doc"],
-                "kind": t.get("kind", "table"),
+                "kind": t["kind"],
                 "columns": [c["name"] for c in t["columns"]],
                 "foreign_keys": t["foreign_keys"],
+                "indexes": t["indexes"],
             }
             for t in x["tables"]
+        ],
+        "functions": [
+            {k: f[k] for k in ("name", "origin", "language", "definer", "trigger", "reads", "writes")}
+            for f in x["functions"]
         ],
         "tests": [
             {"path": t["path"], "layer": t["layer"], "count": len(t["tests"]), "urls": t["urls"]} for t in x["tests"]
         ],
-        "worker_tasks": x["worker_tasks"],
-        "pages": x["pages"],
         "modules": _module_graph(x["modules"]),
+        "env": x["env"],
+        "storage": x["storage"],
+        "schemas": x["schemas"],
+        "markers": x["markers"],
+        "warnings": x["warnings"],
         "totals": {
             "modules": len(x["modules"]),
             "endpoints": len(x["endpoints"]),
-            "tables": len(x["tables"]),
+            "pages": sum(p["kind"] == "page" for p in x["pages"]),
+            "components": sum(s["kind"] == "component" for m in x["modules"].values() for s in m["symbols"].values()),
+            "schemas": len(x["schemas"]),
+            "env": len(x["env"]),
+            "storage": len(x["storage"]),
+            "tables": sum(t["kind"] == "table" for t in x["tables"]),
+            "views": sum(t["kind"] == "view" for t in x["tables"]),
+            "functions": len(x["functions"]),
+            "triggers": sum(len(t["triggers"]) for t in x["tables"]),
+            "indexes": sum(len(t["indexes"]) for t in x["tables"]),
+            "warnings": len(x["warnings"]),
             "test_files": len(x["tests"]),
             "test_functions": sum(len(t["tests"]) for t in x["tests"]),
             "loc": sum(m["loc"] for m in x["modules"].values()),
@@ -221,37 +241,48 @@ def _slim_extraction(x: dict) -> dict:
 
 
 def build_from_tree(root: Path, meta: dict, test_results: dict | None) -> dict:
-    extraction = extract(root)
-    idx = Index(extraction)
-    for ep in extraction["endpoints"]:
-        ep["trace"] = trace_endpoint(idx, ep)
+    x = extract(root)
+    idx = Index(x, root, commit_exists=lambda sha: git_ok("cat-file", "-e", f"{sha}^{{commit}}"))
     declarations = load_declarations(KNOWLEDGE_DIR)
-    knowledge = build_knowledge(extraction, declarations, test_results)
+    plan = declarations.get("plan", {})
+    idx.plan_ids = {item["id"] for key in ("items", "decisions") for item in plan.get(key, [])}
+    trace.enrich(idx)
+    knowledge = build_knowledge(x, declarations, test_results, idx)
     database, issues = build_database(idx, root, KNOWLEDGE_DIR)
     knowledge["issues"].extend(issues)
+    knowledge["issues"].extend(
+        {"severity": "warning", "subject": f"{w['file']}:{w['line']}", "message": w["message"]}
+        for w in x["warnings"]
+        if w["acknowledged"] is None
+    )
     return {
         "schema": SCHEMA_VERSION,
         "meta": {
             **meta,
+            "product": CFG.name,
             "built_at": datetime.now(UTC).isoformat(timespec="milliseconds"),
             "knowledge_hash": knowledge_hash(),
             "repo_url": repo_url(),
             "test_run": (test_results or {}).get("__source__"),
         },
-        "structure": _slim_extraction(extraction),
+        "structure": _slim_extraction(x),
         "knowledge": knowledge,
         "database": database,
     }
 
 
 def _archive_tree(sha: str, dest: Path) -> None:
+    """Extract the whole tree at ``sha`` except generated folders, the Atlas itself and environment files."""
+    excluded = [
+        ":(exclude)public",
+        ":(exclude)node_modules",
+        ":(exclude).next",
+        ":(exclude)tools",
+        ":(exclude,glob)**/.env*",
+    ]
     with tempfile.NamedTemporaryFile(suffix=".tar") as tmp:
-        paths = [
-            p
-            for p in ("backend/app", "backend/tests", "backend/migrations", "frontend/src", "docs", "README.md")
-            if git_ok("cat-file", "-e", f"{sha}:{p}")
-        ]
-        subprocess.run(["git", "archive", "--format=tar", "-o", tmp.name, sha, *paths], cwd=REPO_ROOT, check=True)
+        cmd = ["git", "archive", "--format=tar", "-o", tmp.name, sha, "--", ".", *excluded]
+        subprocess.run(cmd, cwd=REPO_ROOT, check=True)
         with tarfile.open(tmp.name) as tar:
             tar.extractall(dest, filter="data")
 
@@ -266,7 +297,7 @@ def build_commit(sha: str, *, label: str | None = None) -> dict:
     """Build a snapshot for a committed revision (code read from git, not the worktree)."""
     meta = commit_meta(sha)
     meta.update(kind="commit", label=label, integrated=git_ok("merge-base", "--is-ancestor", sha, integration_ref()))
-    meta["knowledge_mode"] = "current declarations evaluated against the code of this revision"
+    meta["knowledge_mode"] = "declaraciones actuales evaluadas contra el código de esta revisión"
     with tempfile.TemporaryDirectory(prefix="atlas-") as tmp:
         _archive_tree(meta["sha"], Path(tmp))
         snap = build_from_tree(Path(tmp), meta, load_test_results(meta["sha"]))
@@ -278,16 +309,15 @@ def build_worktree() -> dict:
     """Build a snapshot of the current checkout, including uncommitted changes."""
     sha = git("rev-parse", "HEAD")
     meta = commit_meta(sha)
-    dirty = bool(
-        git("status", "--porcelain", "--", "backend/app", "backend/tests", "backend/migrations", "frontend/src", "docs")
-    )
+    paths = [p for p in (*CFG.code, *CFG.schema, *CFG.docs) if (REPO_ROOT / p).exists()]
+    dirty = bool(paths) and bool(git("status", "--porcelain", "--", *paths))
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
     meta.update(
         kind="worktree" if dirty else "commit",
         branch=branch,
         dirty=dirty,
         integrated=(not dirty) and git_ok("merge-base", "--is-ancestor", sha, integration_ref()),
-        knowledge_mode="current declarations evaluated against the current checkout",
+        knowledge_mode="declaraciones actuales evaluadas contra el árbol de trabajo actual",
     )
     if dirty:
         meta["date"] = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -297,11 +327,27 @@ def build_worktree() -> dict:
 
 
 # -- diff ---------------------------------------------------------------------------------
+def _delta(ma: dict, mb: dict) -> dict:
+    """Added, removed and state-changed ids between two collections keyed by id."""
+    return {
+        "added": sorted(set(mb) - set(ma)),
+        "removed": sorted(set(ma) - set(mb)),
+        "state_changed": [
+            {"id": k, "from": ma[k]["state"], "to": mb[k]["state"]}
+            for k in sorted(set(ma) & set(mb))
+            if ma[k]["state"] != mb[k]["state"]
+        ],
+    }
+
+
 def diff(a: dict, b: dict) -> dict:
     """Relevant differences from snapshot ``a`` (older) to ``b`` (newer)."""
 
     def keyed(snap: dict, key: str, field: str = "id") -> dict:
-        return {x[field]: x for x in snap["knowledge"][key]}
+        return {x[field]: x for x in snap["knowledge"].get(key, [])}
+
+    def plan_items(snap: dict) -> dict:
+        return {x["id"]: x for x in snap["knowledge"].get("plan", {}).get("items", [])}
 
     out: dict = {"from": a["meta"]["id"], "to": b["meta"]["id"]}
     # If only one side has a recorded test run, "verified" vs "implemented" reflects the run, not the code.
@@ -348,6 +394,11 @@ def diff(a: dict, b: dict) -> dict:
             sa = {t[field] for t in a["structure"][key]}
             sb = {t[field] for t in b["structure"][key]}
         out[key] = {"added": sorted(sb - sa), "removed": sorted(sa - sb)}
+    pa = {p["route"] for p in a["structure"].get("pages", []) if p.get("kind") == "page"}
+    pb = {p["route"] for p in b["structure"].get("pages", []) if p.get("kind") == "page"}
+    out["pages"] = {"added": sorted(pb - pa), "removed": sorted(pa - pb)}
+    out["plan"] = _delta(plan_items(a), plan_items(b))
+    out["problems"] = _delta(keyed(a, "problems"), keyed(b, "problems"))
     ta = {t["path"]: t["count"] for t in a["structure"]["tests"]}
     tb = {t["path"]: t["count"] for t in b["structure"]["tests"]}
     out["tests"] = {
