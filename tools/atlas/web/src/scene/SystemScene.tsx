@@ -5,7 +5,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Snapshot } from "../data";
 import type { Selection } from "../state";
 import { domainInk } from "../theme";
-import { buildScene, clientColor, FLOOR_LABEL, INTERNAL, simulate, UNASSIGNED, type Block, type Scene, type Step, type Vec3 } from "./layout";
+import { buildScene, clientColor, FLOOR_LABEL, INTERNAL, pageId, simulate, simulatePage, UNASSIGNED, type Block, type Scene, type Step, type Vec3 } from "./layout";
 
 interface Props {
   snap: Snapshot;
@@ -16,8 +16,12 @@ interface Props {
 }
 
 const HOP_MS = 1150;
-const KIND_COLOR: Record<Block["kind"], string> = { router: "#7d97e6", service: "#5fb39b", guard: "#e0b44a", repository: "#d29a5a" };
-const KIND_LABEL: Record<Block["kind"], string> = { router: "router", service: "servicio", guard: "guard", repository: "repositorio" };
+const KIND_COLOR: Record<Block["kind"], string> = { page: "#6b8de0", service: "#5fb39b", data: "#d29a5a" };
+const KIND_LABEL: Record<Block["kind"], string> = { page: "pantalla", service: "servicio", data: "acceso a datos" };
+
+const webglOk = (() => {
+  try { return !!document.createElement("canvas").getContext("webgl2") || !!document.createElement("canvas").getContext("webgl"); } catch { return false; }
+})();
 
 interface Hover {
   x: number;
@@ -36,14 +40,18 @@ export function SystemScene(p: Props) {
   const [hover, setHover] = useState<Hover | null>(null);
 
   const endpointSel = sel?.type === "endpoint" ? sel.id : null;
-  const simClient = endpointSel ? (scene.endpointClients.get(endpointSel)?.includes(client) ? client : scene.endpointClients.get(endpointSel)?.[0] ?? null) : null;
-  const steps = useMemo(() => (endpointSel ? simulate(scene, endpointSel, simClient) : []), [scene, endpointSel, simClient]);
+  const pageSel = sel?.type === "page" ? sel.id : null;
+  const runKey = endpointSel ?? pageSel;
+  const ownersOf = (key: string | null, isPage: boolean) => (key ? (isPage ? scene.blocks.get(pageId(key))?.clients : scene.endpointClients.get(key)) : undefined);
+  const owners = ownersOf(runKey, !!pageSel);
+  const simClient = runKey ? (owners?.includes(client) ? client : owners?.[0] ?? null) : null;
+  const steps = useMemo(() => (endpointSel ? simulate(scene, endpointSel, simClient) : pageSel ? simulatePage(scene, pageSel, simClient) : []), [scene, endpointSel, pageSel, simClient]);
 
   // The simulator shows the app that sends the selected request.
   useEffect(() => {
-    const owners = endpointSel ? scene.endpointClients.get(endpointSel) : undefined;
-    if (endpointSel) setClient((c) => (owners?.length ? (owners.includes(c) ? c : owners[0]) : "unassigned"));
-  }, [endpointSel, scene]);
+    if (runKey) setClient((c) => (owners?.length ? (owners.includes(c) ? c : owners[0]) : "unassigned"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [runKey, scene]);
 
   // A new request starts from the client and plays on its own.
   useEffect(() => {
@@ -64,9 +72,11 @@ export function SystemScene(p: Props) {
     const ports = new Set<string>();
     const infra = new Set<string>();
     if (steps.length) {
-      ports.add(endpointSel!);
+      if (endpointSel) ports.add(endpointSel);
+      if (pageSel) modules.add(pageId(pageSel));
       for (const s of steps.slice(0, step + 1)) {
         if (s.node) modules.add(s.node.module);
+        if (s.port) ports.add(s.port);
         s.tables.forEach((t) => tables.add(t));
         s.infra.forEach((i) => infra.add(i));
       }
@@ -79,7 +89,7 @@ export function SystemScene(p: Props) {
     for (const t of scene.tables.values()) if (by(t.clients)) tables.add(t.table);
     for (const pt of scene.ports.values()) if (client === "unassigned" ? !pt.clients.length && !pt.internal : pt.clients.includes(client)) ports.add(pt.key);
     return { modules, tables, ports, infra, mode: "client" as const };
-  }, [steps, step, endpointSel, sel?.type, sel?.id, client, scene]);
+  }, [steps, step, endpointSel, pageSel, sel?.type, sel?.id, client, scene]);
 
   const hoverProps = (title: string, body?: string) => ({
     onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHover({ x: e.nativeEvent.clientX, y: e.nativeEvent.clientY, title, body }); document.body.style.cursor = "pointer"; },
@@ -91,10 +101,11 @@ export function SystemScene(p: Props) {
     ? (snap.knowledge.system?.unassigned ?? [])
     : (activeClient?.endpoints.filter((e) => e.ok).map((e) => e.label) ?? []);
   const current = steps[step];
+  const clientPages = [...scene.blocks.values()].filter((b) => b.kind === "page" && (client === "unassigned" ? !b.clients.length : b.clients.includes(client)));
 
   return (
     <div className="sc-wrap" style={{ right: p.panelWidth, bottom: p.bottomInset }}>
-      <Canvas camera={{ position: [0, scene.width * 0.62, scene.floors[0].z0 + scene.width * 0.62], fov: 42, near: 0.5, far: 900 }} dpr={[1, 2]}>
+      {webglOk ? <div className="sc-canvas"><Canvas camera={{ position: [0, scene.width * 0.62, scene.floors[0].z0 + scene.width * 0.62], fov: 42, near: 0.5, far: 900 }} dpr={[1, 2]}>
         <ViewOffset left={SIM_W} />
         <color attach="background" args={["#f4f5f7"]} />
         <ambientLight intensity={0.75} />
@@ -105,8 +116,8 @@ export function SystemScene(p: Props) {
         {current && <Packet key={`${endpointSel}:${step}`} step={current} color={clientColor(simClient ?? undefined)} />}
         {steps.slice(0, step + 1).map((s, i) => <Trail key={i} from={s.from} to={s.to} color={s.kind === "response" ? "#1da23e" : clientColor(simClient ?? undefined)} />)}
         {current?.node && current.tables.map((t) => scene.tables.get(t) && <Trail key={t} from={current.to} to={lift(scene.tables.get(t)!.pos, 0.6)} color="#336791" dashed />)}
-        {current?.infra.map((id) => { const s = scene.infra.find((x) => x.part.id === id); return s ? <Trail key={id} from={current.to} to={lift(s.pos, 1)} color="#d9467b" dashed /> : null; })}
-      </Canvas>
+        {current?.infra.map((id) => { const s = scene.infra.find((x) => x.part.id === id); return s ? <Trail key={id} from={current.to} to={lift(s.pos, 1)} color="#2340c8" dashed /> : null; })}
+      </Canvas></div> : <div className="sc-empty">Este navegador no puede dibujar la escena 3D. El recorrido se lee completo en la lista de pasos.</div>}
 
       <div className="sim" onClick={(e) => e.stopPropagation()}>
         <div className="sim-tabs">
@@ -126,7 +137,18 @@ export function SystemScene(p: Props) {
           </div>
           <div className="sim-screen">
             {client === "unassigned" && <p className="sim-note">Asígnalos a una app en <code>{snap.knowledge.system?.source}</code> (lista <code>endpoints</code> del cliente). Se pueden simular igual.</p>}
-            {!clientEndpoints.length && <p className="sim-note">Esta app no tiene endpoints asignados.</p>}
+            {!clientEndpoints.length && !clientPages.length && <p className="sim-note">Nada asignado a este grupo todavía.</p>}
+            {clientPages.length > 0 && (
+              <div className="sim-group">
+                <div className="sim-group-title">Pantallas</div>
+                {clientPages.map((b) => (
+                  <button key={b.id} className={`sim-action ${pageSel === b.id.slice(5) ? "active" : ""}`} onClick={() => onSelect({ type: "page", id: b.id.slice(5) })} title={b.path}>
+                    <span className="m m-get">Abrir</span>
+                    <span className="sim-action-text"><b>{b.label}</b><code>{b.path}</code></span>
+                  </button>
+                ))}
+              </div>
+            )}
             {groupByDomain(scene, clientEndpoints).map(([lane, keys]) => (
               <div key={lane} className="sim-group">
                 <div className="sim-group-title" style={{ color: domainInk(lane) }}>{scene.lanes.find((l) => l.id === lane)?.name ?? lane}</div>
@@ -138,7 +160,7 @@ export function SystemScene(p: Props) {
                       <span className={`m m-${ep.method.toLowerCase()}`}>{ep.method}</span>
                       <span className="sim-action-text">
                         <b>{ep.summary || ep.function.replaceAll("_", " ")}</b>
-                        <code>{ep.path.replace("/api/v1", "")}</code>
+                        <code>{ep.path}</code>
                       </span>
                     </button>
                   );
@@ -155,10 +177,10 @@ export function SystemScene(p: Props) {
             <span className={`sim-kind k-${current.kind}`}>{STEP_LABEL[current.node?.layer ?? current.kind] ?? current.kind}</span>
             <span className="muted small">paso {step + 1} de {steps.length}</span>
             <span className="sim-ctrl">
-              <button title="Anterior" disabled={step === 0} onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }}>◀</button>
-              <button title={playing ? "Pausa" : "Reproducir"} onClick={() => { if (step >= steps.length - 1) setStep(0); setPlaying(!playing || step >= steps.length - 1); }}>{playing ? "❚❚" : "▶"}</button>
-              <button title="Siguiente" disabled={step >= steps.length - 1} onClick={() => { setPlaying(false); setStep((s) => Math.min(steps.length - 1, s + 1)); }}>▶▶</button>
-              <button title="Cerrar (Esc)" onClick={() => onSelect(null)}>×</button>
+              <button title="Anterior" disabled={step === 0} onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }}>Anterior</button>
+              <button title={playing ? "Pausa" : "Reproducir"} onClick={() => { if (step >= steps.length - 1) setStep(0); setPlaying(!playing || step >= steps.length - 1); }}>{playing ? "Pausa" : "Reproducir"}</button>
+              <button title="Siguiente" disabled={step >= steps.length - 1} onClick={() => { setPlaying(false); setStep((s) => Math.min(steps.length - 1, s + 1)); }}>Siguiente</button>
+              <button title="Cerrar (Esc)" onClick={() => onSelect(null)}>Cerrar</button>
             </span>
           </div>
           <b className="sim-run-title">{current.title}</b>
@@ -172,6 +194,19 @@ export function SystemScene(p: Props) {
               </button>
             ))}
           </div>
+          <details className="route-text" open>
+            <summary>Recorrido en texto</summary>
+            <ol>
+              {steps.map((s, i) => (
+                <li key={i} className={i === step ? "on" : ""}>
+                  <b>{s.title}</b>
+                  {s.detail && <> — {s.detail}</>}
+                  {s.tables.length > 0 && <> Toca las tablas: {s.tables.join(", ")}.</>}
+                  {s.infra.length > 0 && <> Usa: {s.infra.map((id) => scene.infra.find((x) => x.part.id === id)?.part.name ?? id).join(", ")}.</>}
+                </li>
+              ))}
+            </ol>
+          </details>
           <p className="muted small">Recorrido estático: las llamadas que el código hace, en orden. Muestra todas las ramas posibles, no solo las de una petición concreta.</p>
         </div>
       )}
@@ -188,7 +223,7 @@ export function SystemScene(p: Props) {
   );
 }
 
-const STEP_LABEL: Record<string, string> = { request: "Petición", guard: "Guard", response: "Respuesta", api: "Router", service: "Servicio", repository: "Repositorio" };
+const STEP_LABEL: Record<string, string> = { open: "Navegación", request: "Petición", guard: "Acceso", response: "Respuesta", api: "Endpoint", page: "Pantalla", service: "Servicio", data: "Acceso a datos", core: "Núcleo" };
 
 function groupByDomain(scene: Scene, keys: string[]): [string, string[]][] {
   const out = new Map<string, string[]>();
@@ -252,7 +287,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
   const w = scene.width + 3;
   const front = scene.floors[0].z0;
   const back = scene.floors[scene.floors.length - 1];
-  const monoBack = scene.floors.find((f) => f.floor === "repository")!.z1;
+  const monoBack = scene.floors.find((f) => f.floor === "data")!.z1;
   const dimO = lit.mode === "request" ? 0.12 : 0.22;
   return (
     <group>
@@ -265,7 +300,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
         <edgesGeometry args={[new THREE.BoxGeometry(w + 1.4, 4.6, front - monoBack + 2)]} />
         <lineBasicMaterial color="#1e1e1e" transparent opacity={0.45} />
       </lineSegments>
-      <Label text="Backend HG · monolito FastAPI" pos={[0, 5.2, front + 1.4]} size={1.1} weight={800} />
+      <Label text="Sistema Sinapsis" pos={[0, 5.2, front + 1.4]} size={1.1} weight={800} />
 
       {scene.floors.map((f) => {
         const isDb = f.floor === "database";
@@ -280,7 +315,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
           </group>
         );
       })}
-      <Label text="🐘 PostgreSQL" pos={[0, 2.2, back.z1 - 0.8]} size={1} weight={800} color="#336791" />
+      <Label text="PostgreSQL" pos={[0, 2.2, back.z1 - 0.8]} size={1} weight={800} color="#336791" />
 
       {scene.lanes.map((l) => (
         <group key={l.id}>
@@ -307,7 +342,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
       })}
 
       {[...scene.blocks.values()].map((b) => (
-        <BlockMesh key={b.id} b={b} on={lit.modules.has(b.id)} selected={sel?.type === "module" && sel.id === b.id} dim={dimO} onSelect={onSelect} hoverProps={hoverProps} showLabel={lit.mode === "request" && lit.modules.has(b.id)} />
+        <BlockMesh key={b.id} b={b} on={lit.modules.has(b.id)} selected={(sel?.type === "module" && sel.id === b.id) || (sel?.type === "page" && b.id === pageId(sel.id))} dim={dimO} onSelect={onSelect} hoverProps={hoverProps} showLabel={lit.mode === "request" && lit.modules.has(b.id)} />
       ))}
 
       {[...scene.tables.values()].map((t) => {
@@ -317,7 +352,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
           <group key={t.table} position={t.pos}>
             <mesh position={[0, 0.3, 0]} onClick={(e) => { e.stopPropagation(); onSelect({ type: "table", id: t.table }); }} {...hoverProps(t.table, t.clients.length ? `la usan: ${t.clients.join(", ")}` : "ninguna app asignada llega a ella")}>
               <cylinderGeometry args={[0.55, 0.55, 0.6, 24]} />
-              <meshStandardMaterial color={selected ? "#fe0038" : "#336791"} transparent opacity={on || selected ? 1 : dimO + 0.08} emissive={on && lit.mode === "request" ? "#336791" : "#000"} emissiveIntensity={0.4} />
+              <meshStandardMaterial color={selected ? "#2340c8" : "#336791"} transparent opacity={on || selected ? 1 : dimO + 0.08} emissive={on && lit.mode === "request" ? "#336791" : "#000"} emissiveIntensity={0.4} />
             </mesh>
             {(on && lit.mode === "request") || selected ? <Label text={t.table} pos={[0, 1.2, 0]} size={0.42} color="#1e3d5c" /> : null}
           </group>
@@ -333,8 +368,8 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
         return (
           <group key={s.part.id} position={s.pos}>
             <mesh position={[0, 0.8, 0]} onClick={(e) => { e.stopPropagation(); onSelect({ type: "component", id: s.part.id }); }} {...hoverProps(s.part.name, s.part.role)}>
-              {s.part.kind === "external" ? <sphereGeometry args={[1.1, 24, 16]} /> : s.part.kind === "process" ? <octahedronGeometry args={[1.1]} /> : <boxGeometry args={[1.8, 1.6, 1.8]} />}
-              <meshStandardMaterial color={s.part.kind === "cache" ? "#d63a2f" : s.part.kind === "external" ? "#3448c5" : "#6b6b6b"} transparent opacity={on ? 1 : 0.55} emissive={on ? "#d9467b" : "#000"} emissiveIntensity={0.35} />
+              {s.part.kind === "external" ? <sphereGeometry args={[1.1, 24, 16]} /> : <boxGeometry args={[1.8, 1.6, 1.8]} />}
+              <meshStandardMaterial color={s.part.kind === "external" ? "#2340c8" : "#6b6b6b"} transparent opacity={on ? 1 : 0.55} emissive={on ? "#2340c8" : "#000"} emissiveIntensity={0.35} />
             </mesh>
             <Label text={s.part.name} pos={[0, 2.5, 0]} size={0.6} />
           </group>
@@ -349,11 +384,11 @@ function BlockMesh({ b, on, selected, dim, onSelect, hoverProps, showLabel }: { 
   const stripeW = 1.2 / Math.max(1, b.clients.length);
   return (
     <group position={b.pos}>
-      <mesh position={[0, b.height / 2, 0]} onClick={(e) => { e.stopPropagation(); onSelect({ type: "module", id: b.id }); }} {...hoverProps(`${b.label} · ${KIND_LABEL[b.kind]}`, `${b.path}${b.doc ? `\n${b.doc}` : ""}${b.clients.length ? `\nLo usan: ${b.clients.join(", ")}` : ""}`)}>
-        {b.kind === "guard" ? <cylinderGeometry args={[0.6, 0.6, b.height, 8]} /> : <boxGeometry args={[1.2, b.height, 1.1]} />}
-        <meshStandardMaterial color={selected ? "#fe0038" : KIND_COLOR[b.kind]} transparent opacity={opacity} emissive={on && showLabel ? KIND_COLOR[b.kind] : "#000"} emissiveIntensity={0.35} />
+      <mesh position={[0, b.height / 2, 0]} onClick={(e) => { e.stopPropagation(); onSelect(b.kind === "page" ? { type: "page", id: b.id.slice(5) } : { type: "module", id: b.id }); }} {...hoverProps(`${b.label} · ${KIND_LABEL[b.kind]}`, `${b.path}${b.doc ? `\n${b.doc}` : ""}${b.clients.length ? `\nLo usan: ${b.clients.join(", ")}` : ""}`)}>
+        <boxGeometry args={[1.2, b.height, 1.1]} />
+        <meshStandardMaterial color={selected ? "#2340c8" : KIND_COLOR[b.kind]} transparent opacity={opacity} emissive={on && showLabel ? KIND_COLOR[b.kind] : "#000"} emissiveIntensity={0.35} />
       </mesh>
-      {b.kind !== "guard" && b.clients.map((c, i) => (
+      {b.clients.map((c, i) => (
         <mesh key={c} position={[-0.6 + stripeW * (i + 0.5), b.height + 0.04, 0]}>
           <boxGeometry args={[stripeW, 0.08, 1.1]} />
           <meshStandardMaterial color={clientColor(c)} transparent opacity={opacity} />
@@ -434,7 +469,7 @@ function labelTexture(text: string, color: string, weight: number) {
   if (!hit) {
     const c = document.createElement("canvas");
     const ctx = c.getContext("2d")!;
-    const font = `${weight} 64px "Mona Sans", system-ui, sans-serif`;
+    const font = `${weight} 64px Inter, system-ui, sans-serif`;
     ctx.font = font;
     const w = Math.ceil(ctx.measureText(text).width) + 40;
     c.width = w;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { STATUS_ORDER, evidenceUrl, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status } from "./data";
+import { DecisionDetail, PermissionDetail, PlanDetail, ProblemDetail, TermDetail } from "./PlanPanel";
 import type { Lens, Selection } from "./state";
 import { buildSystem, endpointKey, LAYER_LABEL, shortName, type SystemModel } from "./system";
 import { ADDED, CERTAINTY, domainHue, domainInk, EDGE_KIND, IN_COLOR, KIND_LABEL, OUT_COLOR, REMOVED, STATUS, STEP_KIND } from "./theme";
@@ -15,6 +16,7 @@ interface Props {
   onStep: (n: number) => void;
   onSelect: (s: Selection | null) => void;
   onPreviewRule: (id: string | null) => void;
+  onGo: (lens: Lens, sel: Selection | null) => void;
   onClose: () => void;
 }
 
@@ -39,6 +41,16 @@ export function Panel(p: Props) {
   } else if (sel?.type === "flow") {
     const f = k.flows.find((x) => x.id === sel.id);
     body = f ? <FlowView {...p} flow={f} /> : <Missing what="flujo" />;
+  } else if (sel?.type === "plan") {
+    body = <PlanDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "decision") {
+    body = <DecisionDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "term") {
+    body = <TermDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "permission") {
+    body = <PermissionDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "problem") {
+    body = <ProblemDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
   } else if (sel?.type === "module" || sel?.type === "table" || sel?.type === "endpoint" || sel?.type === "component") {
     body = <SystemDetail {...p} sel={sel} />;
     const domain = sel.type === "module" || sel.type === "table" || sel.type === "endpoint" ? ownerDomain(snap, sel) : null;
@@ -129,7 +141,7 @@ function DomainView(p: Props & { id: string }) {
         <Section title="Flujos en los que participa">
           {flows.map((f) => (
             <button key={f.id} className="row-btn" onClick={() => p.onSelect({ type: "flow", id: f.id })}>
-              <span className="play">▶</span>
+              <span className="play">›</span>
               <span>
                 <b>{f.name}</b>
                 <small>{f.steps.length} pasos · {f.steps.filter((s) => s.domain === d.id).length} en {d.name}</small>
@@ -229,7 +241,7 @@ function CapabilityView(p: Props & { cap: Capability }) {
         <Section title="Recorrer en un flujo">
           {flows.map((f) => (
             <button key={f.id} className="row-btn" onClick={() => p.onSelect({ type: "flow", id: f.id })}>
-              <span className="play">▶</span><span><b>{f.name}</b><small>{f.steps.length} pasos</small></span>
+              <span className="play">›</span><span><b>{f.name}</b><small>{f.steps.length} pasos</small></span>
             </button>
           ))}
         </Section>
@@ -331,7 +343,7 @@ function RelationshipView(p: Props & { id: string }) {
             <ul className="contacts">
               {r.evidence.map((e, i) => (
                 <li key={i}>
-                  <a href={evidenceUrl(p.snap.meta, e) ?? undefined} target="_blank" rel="noreferrer"><code>{e.file.replace("src/app/", "")}:{e.line}</code></a>
+                  <a href={evidenceUrl(p.snap.meta, e) ?? undefined} target="_blank" rel="noreferrer"><code>{e.file}:{e.line}</code></a>
                   <small>{e.detail}</small>
                 </li>
               ))}
@@ -382,7 +394,7 @@ function FlowList(p: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Perspectiva · Flujos</div>
-        <h1>Cómo se comporta HG Admin Agencies</h1>
+        <h1>Cómo se comporta el sistema</h1>
         <p className="lede">Elige un proceso y recórrelo paso a paso sobre el mapa: qué lo dispara, qué dominio actúa, qué se valida, qué cambia y qué pasa si algo falla.</p>
       </header>
       <div className="notice">
@@ -437,7 +449,7 @@ function FlowView(p: Props & { flow: Flow }) {
       </header>
       <div className="player">
         <button className="icon-btn" onClick={() => p.onStep(Math.max(0, step - 1))} disabled={step === 0} title="Paso anterior (←)">‹</button>
-        <button className="icon-btn primary" onClick={() => { if (step >= f.steps.length - 1) p.onStep(0); setPlaying(!playing); }} title="Reproducir (espacio)">{playing ? "❚❚" : "▶"}</button>
+        <button className="icon-btn primary" onClick={() => { if (step >= f.steps.length - 1) p.onStep(0); setPlaying(!playing); }} title="Reproducir (espacio)">{playing ? "Pausa" : "Reproducir"}</button>
         <button className="icon-btn" onClick={() => p.onStep(Math.min(f.steps.length - 1, step + 1))} disabled={step >= f.steps.length - 1} title="Paso siguiente (→)">›</button>
         <div className="player-track">
           {f.steps.map((x, i) => (
@@ -495,8 +507,8 @@ function CapabilitiesOverview(p: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Perspectiva · Capacidades</div>
-        <h1>¿Qué puede hacer HG Admin Agencies hoy?</h1>
-        <p className="lede">Cada punto del mapa es algo que el backend permite hacer. Su forma y color dicen cuánta evidencia lo respalda.</p>
+        <h1>¿Qué puede hacer hoy?</h1>
+        <p className="lede">Cada punto del mapa es algo que el sistema permite hacer. Su forma y color dicen cuánta evidencia lo respalda.</p>
       </header>
       <StatusStrip caps={declared} onFilter={setFilter} filter={filter} />
       <div className="criteria">
@@ -698,7 +710,7 @@ function Certainty({ c }: { c: string }) {
   return <span className="chip" style={{ color: m.color, borderColor: m.color + "55" }} title={m.description}>{m.label}</span>;
 }
 
-function EvidenceList({ items, snap, compact }: { items: Evidence[]; snap: Snapshot; compact?: boolean }) {
+export function EvidenceList({ items, snap, compact }: { items: Evidence[]; snap: Snapshot; compact?: boolean }) {
   if (!items.length) return null;
   return (
     <ul className={`evidence ${compact ? "compact" : ""}`}>
@@ -717,16 +729,16 @@ function EvidenceList({ items, snap, compact }: { items: Evidence[]; snap: Snaps
   );
 }
 
-const EV_KIND: Record<string, string> = { endpoint: "endpoint", symbol: "código", table: "tabla", test: "prueba", file: "archivo", doc: "doc", pr: "PR", decision: "decisión" };
+const EV_KIND: Record<string, string> = { page: "pantalla", env: "variable", storage: "navegador", endpoint: "endpoint", symbol: "código", table: "tabla", test: "prueba", file: "archivo", doc: "doc", pr: "PR", decision: "decisión" };
 
 function shortRef(e: Evidence) {
   if (e.kind === "symbol") return e.label.replace(/^app\./, "");
   if (e.kind === "test") return e.ref.slice(5).replace("tests/", "");
-  if (e.kind === "file") return e.ref.slice(5).replace("src/app/", "");
+  if (e.kind === "file") return e.ref.slice(5);
   return e.label;
 }
 
-function Section({ title, hint, children, accent }: { title: string; hint?: string; children: ReactNode; accent?: string }) {
+export function Section({ title, hint, children, accent }: { title: string; hint?: string; children: ReactNode; accent?: string }) {
   return (
     <section className="section">
       <h3 style={accent ? { color: accent } : undefined}>{title}</h3>
@@ -755,7 +767,7 @@ function TechList({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function Field({ label, text }: { label: string; text: string }) {
+export function Field({ label, text }: { label: string; text: string }) {
   return (
     <div className="field">
       <div className="field-label">{label}</div>
@@ -764,7 +776,7 @@ function Field({ label, text }: { label: string; text: string }) {
   );
 }
 
-function Bullets({ items }: { items: string[] }) {
+export function Bullets({ items }: { items: string[] }) {
   return <ul className="bullets">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 }
 
@@ -800,7 +812,7 @@ function ModLink({ sys, id, onSelect }: { sys: SystemModel; id: string; onSelect
     <button className="row-btn" onClick={() => onSelect({ type: "module", id })}>
       <span>
         <b>{m ? shortName(m) : id}</b>
-        <small>{m ? `${LAYER_LABEL[m.layer] ?? m.layer} · ${m.path.replace("src/app/", "")}` : id}</small>
+        <small>{m ? `${LAYER_LABEL[m.layer] ?? m.layer} · ${m.path}` : id}</small>
       </span>
     </button>
   );
@@ -858,18 +870,29 @@ function ModuleDetail(p: Props & { sys: SystemModel; id: string }) {
 function TableDetail(p: Props & { sys: SystemModel; id: string }) {
   const { sys, snap } = p;
   const t = sys.tables.get(p.id);
-  if (!t) return <Missing what="tabla" />;
+  if (!t) {
+    const d = snap.database?.tables.find((x) => x.name === p.id);
+    if (!d) return <Missing what="tabla" />;
+    return (
+      <>
+        <header className="ph"><div className="eyebrow">{d.kind === "view" ? "Vista" : "Tabla"}</div><h1><code>{d.name}</code></h1><p className="lede">{d.purpose || d.title}</p></header>
+        <Section title={`Columnas · ${d.columns.length}`}>
+          <ul className="bullets mono-list">{d.columns.map((c) => <li key={c.name}><code>{c.name}</code> <span className="muted small">{c.type}</span></li>)}</ul>
+        </Section>
+      </>
+    );
+  }
   const domain = sys.tableDomain.get(t.table) ?? "";
   const incoming = snap.structure.tables.flatMap((o) => o.foreign_keys.filter((fk) => fk.target_table === t.table).map((fk) => ({ table: o.table, fk })));
-  const users = (sys.modules.get(t.module)?.importedBy ?? []).filter((x) => ["repository", "service"].includes(sys.modules.get(x)?.layer ?? ""));
+  const users = snap.structure.endpoints.filter((e) => e.trace?.nodes.some((n) => n.tables.includes(t.table)));
   const url = evidenceUrl(snap.meta, { file: t.path, line: t.line });
   return (
     <>
       <header className="ph" style={{ ["--hue" as string]: domainHue(domain) }}>
         <div className="eyebrow">Tabla</div>
         <h1><code>{t.table}</code></h1>
-        <p className="lede">{t.doc || `Modelo ${t.class}.`}</p>
-        <p className="muted small">Modelo {url ? <a href={url} target="_blank" rel="noreferrer"><code>{t.class}</code></a> : <code>{t.class}</code>}</p>
+        <p className="lede">{t.doc}</p>
+        <p className="muted small">Definida en {url ? <a href={url} target="_blank" rel="noreferrer"><code>{t.path}:{t.line}</code></a> : <code>{t.path}:{t.line}</code>}</p>
       </header>
       <Section title={`Columnas · ${t.columns.length}`}>
         <ul className="bullets mono-list">{t.columns.map((c) => {
@@ -878,12 +901,9 @@ function TableDetail(p: Props & { sys: SystemModel; id: string }) {
         })}</ul>
       </Section>
       {incoming.length > 0 && <Section title={`La referencian · ${incoming.length}`}>{incoming.map(({ table, fk }) => <TableLink key={`${table}.${fk.column}`} name={table} note={`${table}.${fk.column}${fk.ondelete ? ` · ${fk.ondelete}` : ""}`} onSelect={p.onSelect} />)}</Section>}
-      {sys.hasImports && (
-        <Section title="Quién la lee o escribe" hint="Repositorios y servicios que importan su modelo.">
-          {users.length ? users.map((x) => <ModLink key={x} sys={sys} id={x} onSelect={p.onSelect} />) : <p className="muted small">Ningún repositorio ni servicio importa su modelo directamente.</p>}
-          <ModLink sys={sys} id={t.module} onSelect={p.onSelect} />
-        </Section>
-      )}
+      <Section title="Quién la toca" hint="Endpoints cuyo recorrido llega a esta tabla.">
+        {users.length ? users.map((e) => <EndpointLink key={endpointKey(e)} ep={e} onSelect={p.onSelect} />) : <p className="muted small">Ningún endpoint llega a ella en los recorridos analizados.</p>}
+      </Section>
     </>
   );
 }

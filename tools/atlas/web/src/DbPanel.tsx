@@ -175,7 +175,7 @@ function Home({ db, onUpdate }: Props) {
       </header>
       <Section title="Recorridos">
         {db.tours.map((t) => (
-          <button key={t.id} className="row-btn" onClick={() => onUpdate({ tour: t.id, dec: null, opt: null, step: 0, sel: null })}><span className="play">▶</span><span><b>{t.title}</b><small>{t.summary}</small></span></button>
+          <button key={t.id} className="row-btn" onClick={() => onUpdate({ tour: t.id, dec: null, opt: null, step: 0, sel: null })}><span className="play">›</span><span><b>{t.title}</b><small>{t.summary}</small></span></button>
         ))}
       </Section>
       {db.proposed && <Section title={`Avance: ${count(db, "decidida")} de ${db.proposed.roadmap.flatMap((x) => x.items).length} decisiones`} hint="Decides en el chat. Las que tienen flecha ya se pueden ver en el mapa. Nada está implementado.">
@@ -318,7 +318,7 @@ function LinkInfo({ db, l, onPick }: Props & { l: DbLink }) {
         </Section>
         <Section title="Dato técnico" hint={l.on_delete === "restrict" ? "RESTRICT: no dejar borrar lo que está en uso." : "Sin regla escrita (NO ACTION): en la práctica, tampoco deja borrar lo que está en uso."}>
           <p><code>{l.from} ({l.columns!.join(", ")}) → {l.to} ({l.target_columns!.join(", ")})</code></p>
-          {l.columns!.length > 1 && <p className="hint">Usa varias columnas a la vez.{l.columns!.includes("site_id") && " Como incluye site_id, una fila de GWM no puede apuntar a una de Subaru."}</p>}
+          {l.columns!.length > 1 && <p className="hint">Usa varias columnas a la vez.</p>}
           <p><code>{l.origin}</code></p>
         </Section>
       </> : <Section title="Qué significa"><p>La vista no guarda nada: cada vez que alguien la consulta, lee «{to.title}». Si cambia ahí, cambia aquí.</p><p><code>{l.origin}</code></p></Section>}
