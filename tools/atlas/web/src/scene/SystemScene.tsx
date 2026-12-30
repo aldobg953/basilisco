@@ -264,7 +264,7 @@ function Controls({ scene, left, right }: { scene: Scene; left: number; right: n
     const target = new THREE.Vector3(0, 0, (front + back) / 2);
     const free = Math.max(320, size.width - (size.width > left + right + 320 ? left + right : 0));
     const tanV = Math.tan((FOV * Math.PI) / 360), tanH = tanV * (free / size.height);
-    const dist = Math.max((scene.width / 2 + 20) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.15;
+    const dist = Math.max((scene.width / 2 + 7) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.05;
     camera.position.copy(target).addScaledVector(new THREE.Vector3(0, 0.78, 0.63).normalize(), dist);
     const c = new OrbitControls(camera, gl.domElement);
     c.enableDamping = true;

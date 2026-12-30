@@ -527,7 +527,7 @@ function CapabilitiesOverview(p: Props) {
         </Section>
       )}
       {Object.entries(byDomain).map(([dom, caps]) => (
-        <Section key={dom} title={k.domains.find((d) => d.id === dom)?.name ?? dom} accent={domainHue(dom)}>
+        <Section key={dom} title={k.domains.find((d) => d.id === dom)?.name ?? dom} accent={domainInk(dom)}>
           {caps.map((c) => <CapRow key={c.id} cap={c} onSelect={p.onSelect} />)}
         </Section>
       ))}
