@@ -30,8 +30,8 @@ export function Timeline(p: Props) {
   return (
     <div className={`timeline ${p.expanded ? "expanded" : ""}`} style={{ right: p.panelWidth }} onClick={(e) => e.stopPropagation()}>
       <div className="tl-head">
-        <button className="tl-title" onClick={p.onExpand} title="Línea del tiempo: cada punto es un snapshot de una revisión del repositorio">
-          Evolución <span className="muted">· {snaps.length} snapshots</span>
+        <button className="tl-title" onClick={p.onExpand} title="Línea del tiempo: cada punto es una versión del análisis, hecha sobre una revisión del repositorio">
+          Evolución <span className="muted">· {snaps.length} {snaps.length === 1 ? "versión" : "versiones"}</span>
         </button>
         {p.expanded && (
           <span className="tl-help muted small">

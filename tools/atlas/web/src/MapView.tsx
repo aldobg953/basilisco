@@ -325,14 +325,14 @@ export function MapView(p: Props) {
         <text className="domain-name" textAnchor="middle" y={foundation ? -2 : flow ? -dn.r - 14 : k < 0.7 || lens === "capabilities" ? 6 : -dn.r * 0.18} fontSize={foundation ? 15 : Math.max(15, dn.r * 0.26)}>{d.name}</text>
         {!foundation && !flow && lens !== "capabilities" && k >= 0.7 && (
           <>
-            <WrappedText text={d.summary} width={dn.r * 1.55} y={-dn.r * 0.18 + 16} size={Math.max(8.5, dn.r * 0.105)} maxLines={dn.r > 60 ? 3 : 2} className="domain-summary" />
-            <text className="domain-meta" textAnchor="middle" y={dn.r * 0.62} fontSize={Math.max(8, dn.r * 0.1)}>
+            <WrappedText text={d.summary} width={dn.r * 1.55} y={-dn.r * 0.18 + 16} size={Math.max(12, dn.r * 0.105)} maxLines={dn.r > 60 ? 3 : 2} className="domain-summary" />
+            <text className="domain-meta" textAnchor="middle" y={dn.r * 0.62} fontSize={Math.max(12, dn.r * 0.1)}>
               {declared.length} capacidades · {kn.rules.filter((r) => r.domain === d.id).length} reglas
             </text>
           </>
         )}
-        {foundation && <text className="domain-meta" textAnchor="middle" y={16} fontSize={10}>{showFoundationEdges ? "conexiones visibles" : "todos dependen de ella · conexiones ocultas"}</text>}
-        {!d.declared && <text className="domain-meta warn" textAnchor="middle" y={dn.r + 18} fontSize={10}>sin declarar</text>}
+        {foundation && <text className="domain-meta" textAnchor="middle" y={16} fontSize={12}>{showFoundationEdges ? "conexiones visibles" : "todos dependen de ella · conexiones ocultas"}</text>}
+        {!d.declared && <text className="domain-meta warn" textAnchor="middle" y={dn.r + 18} fontSize={12}>sin declarar</text>}
         {changed && !added && <circle cx={dn.r * 0.72} cy={-dn.r * 0.72} r={6} fill={CHANGED} stroke={PAPER} strokeWidth={2} />}
       </g>,
     );

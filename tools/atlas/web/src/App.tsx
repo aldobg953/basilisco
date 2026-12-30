@@ -76,10 +76,16 @@ export function App() {
   useEffect(() => {
     let rev: number | null = null;
     let failed: string | null = null;
+    let shown = false;
     const id = setInterval(async () => {
       const live = await fetch("/api/live").then((r) => r.json()).catch(() => null);
       if (!live) return;
-      if (live.error !== failed) { failed = live.error; setError(failed && `El Atlas no pudo leer el último cambio (se mantiene lo anterior): ${failed}`); }
+      const err: string | null = live.error ?? null;
+      if (err !== failed) {
+        failed = err;
+        if (err) { shown = true; setError(`El Atlas no pudo leer el último cambio (se mantiene lo anterior): ${err}`); }
+        else if (shown) { shown = false; setError(null); }
+      }
       if (rev !== null && live.rev !== rev) refreshIndex();
       rev = live.rev;
     }, 700);
@@ -130,7 +136,9 @@ export function App() {
   const panelWidth = panelOpen ? (narrow ? window.innerWidth : Math.min(440, Math.max(340, window.innerWidth * 0.3))) : 0;
   const timelineExpanded = view.lens === "evolution";
   const hasTimeline = ["system", "architecture", "capabilities", "flows", "evolution"].includes(view.lens);
-  const bottomInset = hasTimeline ? (timelineExpanded ? 150 : 48) : 0;
+  const FOOT = 36; // height of the footer bar (legend, foundation toggle, revision chip)
+  const timelineH = hasTimeline ? (timelineExpanded ? 156 : 52) : 0;
+  const bottomInset = narrow ? 0 : timelineH + FOOT;
 
   // Fly the camera to whatever was selected, so context is never lost.
   useEffect(() => {
@@ -210,7 +218,7 @@ export function App() {
     }
   };
 
-  if (error && !snap) return <div className="fatal"><h1>Atlas de arquitectura</h1><p>{error}</p></div>;
+  if (error && !snap) return <div className="fatal"><h1>Atlas de arquitectura</h1><p>{error}</p><button className="chip-btn" onClick={() => window.location.reload()}>Reintentar</button></div>;
   if (!snap || !layout || !index) return <div className="loading"><div className="loading-orb" />Cargando el mapa…</div>;
 
   const k = snap.knowledge;
@@ -240,7 +248,7 @@ export function App() {
   const tourFlow = [...k.flows].sort((a, b) => new Set(b.steps.map((s) => s.domain)).size - new Set(a.steps.map((s) => s.domain)).size)[0];
 
   return (
-    <div className={`app lens-${view.lens}${narrow ? " narrow" : ""}`} onClick={() => setLegend(false)}>
+    <div className={`app lens-${view.lens}${narrow ? " narrow" : ""}`} style={{ "--inset": `${bottomInset}px` } as CSSProperties} onClick={() => setLegend(false)}>
       {view.lens === "home" ? (
         <Home snap={snap} onGo={go} />
       ) : view.lens === "plan" ? (
@@ -314,7 +322,7 @@ export function App() {
           <button className="search-trigger" onClick={() => setSearchOpen(true)} title="Buscar (/ o Ctrl+K)">
             <span>Buscar concepto…</span><kbd>/</kbd>
           </button>
-          <button className="icon-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "Copiado" : "Enlace"}</button>
+          <button className="chip-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "Copiado" : "Enlace"}</button>
         </div>
       </header>
 
@@ -379,11 +387,12 @@ export function App() {
         onExpand={() => update({ lens: timelineExpanded ? DEFAULT_VIEW.lens : "evolution" })}
       />}
 
-      {view.lens !== "system" && view.lens !== "pages" && view.lens !== "data" && !(narrow && view.lens === "architecture") && <div className="legend-wrap" style={{ bottom: bottomInset + 12 }} onClick={(e) => e.stopPropagation()}>
+      <div className="footbar" style={{ bottom: timelineH, right: panelWidth }} onClick={(e) => e.stopPropagation()}>
+      {view.lens !== "system" && view.lens !== "pages" && view.lens !== "data" && !(narrow && view.lens === "architecture") && <div className="legend-wrap" onClick={(e) => e.stopPropagation()}>
         <button className="legend-btn" onClick={() => setLegend(!legend)}>{["home", "plan", "problems"].includes(view.lens) ? "Leyenda" : "Cómo leer el mapa"}</button>
-        <label className="toggle" title="La fundación técnica la usan todos; sus conexiones se ocultan para no tapar las de negocio">
+        {view.lens === "architecture" && <label className="toggle" title="La fundación técnica la usan todos; sus conexiones se ocultan para no tapar las de negocio">
           <input type="checkbox" checked={view.foundation} onChange={(e) => update({ foundation: e.target.checked })} /> conexiones con la fundación
-        </label>
+        </label>}
         {legend && ["home", "plan", "problems"].includes(view.lens) && (
           <div className="legend">
             <div className="legend-col">
@@ -423,11 +432,12 @@ export function App() {
         )}
       </div>}
 
-      {view.lens !== "data" && <div className="snapshot-chip" style={{ right: panelWidth + 80, bottom: bottomInset + 14 }} onClick={(e) => e.stopPropagation()}>
+      <div className="snapshot-chip">
         <span className={`dot ${snap.meta.integrated ? "ok" : "warn"}`} />
         <span title={snap.meta.knowledge_mode}>{snap.meta.kind === "worktree" ? "checkout con cambios" : snap.meta.short || "sin commit"} · {new Date(snap.meta.built_at).toLocaleString("es", { dateStyle: "short", timeStyle: "short" })}</span>
         {isLatest && <button className="link" disabled={rebuilding} onClick={rebuild} title="Vuelve a analizar el checkout actual">{rebuilding ? "analizando…" : "reanalizar"}</button>}
-      </div>}
+      </div>
+      </div>
 
       <Search snap={snap} open={searchOpen} query={query} onQuery={setQuery} onClose={() => setSearchOpen(false)} onGo={(s) => { setSearchOpen(false); go(s.type === "flow" ? "flows" : s.type === "plan" || s.type === "decision" ? "plan" : s.type === "problem" ? "problems" : s.type === "term" || s.type === "permission" ? "home" : s.type === "page" || s.type === "endpoint" ? "system" : s.type === "table" || s.type === "storage" || s.type === "schema" || s.type === "env" ? "data" : view.lens, s); }} />
       {error && snap && <div className="toast">{error}</div>}

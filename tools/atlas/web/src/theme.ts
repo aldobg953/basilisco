@@ -45,6 +45,10 @@ export const STATUS: Record<Status, StatusMeta> = {
   unknown: { label: "Sin evidencia", short: "?", color: "#a8a8a8", fill: "hollow", dash: "1 3", description: "Sin evidencia resoluble y sin plan citado. Atlas no adivina." },
 };
 
+export const STATUS_PLURAL: Record<Status, string> = {
+  verified: "verificadas", implemented: "implementadas", in_progress: "en implementación", blocked: "bloqueadas", planned: "planeadas", deprecated: "obsoletas", unknown: "sin evidencia",
+};
+
 export const CERTAINTY: Record<string, { label: string; color: string; description: string }> = {
   confirmed: { label: "Confirmada", color: "#1da23e", description: "Toda su evidencia de código existe en esta revisión." },
   inferred: { label: "Inferida", color: "#b07d00", description: "Interpretación razonable del código que necesita confirmación." },

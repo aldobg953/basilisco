@@ -87,6 +87,8 @@ export interface Scene {
   endpointClients: Map<string, string[]>;
   hasTraces: boolean;
   pages: Page[];
+  /** Name of the capability that cites each endpoint: a plain title for the person reading. */
+  endpointCaps: Map<string, string>;
 }
 
 type Page = NonNullable<Snapshot["structure"]["pages"]>[number];
@@ -130,6 +132,8 @@ export function buildScene(snap: Snapshot): Scene {
       endpointClients.set(e.label, [...(endpointClients.get(e.label) ?? []), c.id]);
     }
   }
+  const endpointCaps = new Map<string, string>();
+  for (const c of k.capabilities) for (const e of c.evidence) if (e.kind === "endpoint" && !endpointCaps.has(e.label)) endpointCaps.set(e.label, c.name);
   const internal = new Set((system?.internal ?? []).map((e) => e.label));
   const moduleClients = new Map<string, Set<string>>();
   const tableClients = new Map<string, Set<string>>();
@@ -243,6 +247,8 @@ export function buildScene(snap: Snapshot): Scene {
       .forEach((p, i) => {
         const clients = new Set<string>();
         for (const c of p.calls) for (const id of endpointClients.get(`${c.method} ${c.path}`) ?? []) clients.add(id);
+        // The client's declared pages count too, even when the page calls nothing.
+        for (const c of system?.clients ?? []) if (c.evidence.some((e) => e.ok && e.ref === `page:${p.route}`)) clients.add(c.id);
         blocks.set(pageId(p.route), {
           id: pageId(p.route),
           lane: l.id,
@@ -279,14 +285,17 @@ export function buildScene(snap: Snapshot): Scene {
   const side = width / 2 + 5;
   const infraParts = (system?.infrastructure ?? []).filter((i) => i.kind !== "database");
   const count = { left: 0, right: 0 };
+  // Spread along the whole depth so their (long) labels never overlap.
+  const total = { left: infraParts.filter(isBrowserStore).length, right: infraParts.filter((p) => !isBrowserStore(p)).length };
+  const zTop = floors[0].z0 - 1, zBottom = floorZ.get("data")!.z1;
   const infra: InfraSlot[] = infraParts.map((part) => {
     const left = isBrowserStore(part);
-    const f = floorZ.get(left ? "page" : "service")!;
     const i = left ? count.left++ : count.right++;
-    return { part, pos: [left ? -side : side, 0, (f.z0 + f.z1) / 2 - i * 3] };
+    const n = left ? total.left : total.right;
+    return { part, pos: [left ? -side : side, 0, zTop + ((zBottom - zTop) * (i + 0.5)) / n] };
   });
 
-  return { lanes, floors, blocks, ports, tables, devices, infra, width, endpointClients, hasTraces: endpoints.some((e) => e.trace), pages };
+  return { lanes, floors, blocks, ports, tables, devices, infra, width, endpointClients, hasTraces: endpoints.some((e) => e.trace), pages, endpointCaps };
 }
 
 // ------------------------------------------------------------------ simulation
@@ -325,7 +334,7 @@ export function simulate(scene: Scene, key: string, clientId: string | null, fro
     {
       kind: "request",
       title: `${who} envía ${ep.method} ${ep.path}`,
-      detail: `${ep.summary || ""}${noAccess}`.trim(),
+      detail: [scene.endpointCaps.get(key), ep.summary && `Detalle técnico: ${ep.summary}`, noAccess.trim()].filter(Boolean).join(". ").replace(/\.\./g, "."),
       from: origin,
       to: lift(port.pos, 0.4),
       port: key,
@@ -400,7 +409,7 @@ export function simulatePage(scene: Scene, route: string, clientId: string | nul
     steps.push({ kind: "response", title: `Y ${page.calls.length - MAX_CALLS} llamadas más`, detail: "Se muestran las primeras para que el recorrido siga legible.", from: at, to: at, tables: [], infra: [] });
   }
   if (!page.calls.length) {
-    steps.push({ kind: "response", title: "Esta pantalla no llama a ningún endpoint", detail: "Trabaja con datos del navegador o contenido propio.", from: at, to: at, tables: [], infra: [] });
+    steps.push({ kind: "response", title: "No llama al servidor", detail: "Trabaja con datos del navegador o con contenido propio.", from: at, to: at, tables: [], infra: [] });
   }
   return steps;
 }

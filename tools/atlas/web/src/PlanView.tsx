@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import type { PlanDecision, PlanItem, Snapshot } from "./data";
+import { planRef } from "./links";
 import { Mark, MarkLabel, PLAN_ORDER, PLAN_STATE } from "./marks";
 import type { Selection } from "./state";
 
@@ -14,7 +15,6 @@ const COLUMNS = PLAN_ORDER.filter((s) => s !== "done" && s !== "dropped");
 export function PlanView({ snap, panelWidth, onSelect }: Props) {
   const plan = snap.knowledge.plan;
   const items = [...(plan?.items ?? [])].sort((a, b) => a.order - b.order);
-  const byId = new Map(items.map((i) => [i.id, i]));
   const open = (plan?.decisions ?? []).filter((d) => d.state === "open");
   const decided = (plan?.decisions ?? []).filter((d) => d.state === "decided");
 
@@ -36,7 +36,7 @@ export function PlanView({ snap, panelWidth, onSelect }: Props) {
                   <h3><MarkLabel meta={PLAN_STATE[state]} /> <span className="muted">{col.length}</span></h3>
                   <p className="muted small">{PLAN_STATE[state].description}</p>
                   {col.length === 0 && <p className="muted small empty">Nada en esta columna.</p>}
-                  {col.map((i) => <Card key={i.id} item={i} byId={byId} onSelect={onSelect} />)}
+                  {col.map((i) => <Card key={i.id} snap={snap} item={i} onSelect={onSelect} />)}
                 </section>
               );
             })}
@@ -44,7 +44,7 @@ export function PlanView({ snap, panelWidth, onSelect }: Props) {
           {items.some((i) => i.state === "dropped") && (
             <details className="plain-details">
               <summary>Descartado · {items.filter((i) => i.state === "dropped").length}</summary>
-              {items.filter((i) => i.state === "dropped").map((i) => <Card key={i.id} item={i} byId={byId} onSelect={onSelect} />)}
+              {items.filter((i) => i.state === "dropped").map((i) => <Card key={i.id} snap={snap} item={i} onSelect={onSelect} />)}
             </details>
           )}
         </>
@@ -69,21 +69,21 @@ export function PlanView({ snap, panelWidth, onSelect }: Props) {
   );
 }
 
-function Card({ item, byId, onSelect }: { item: PlanItem; byId: Map<string, PlanItem>; onSelect: Props["onSelect"] }) {
-  const dep = (id: string) => byId.get(id);
+function Card({ snap, item, onSelect }: { snap: Snapshot; item: PlanItem; onSelect: Props["onSelect"] }) {
+  const dep = (id: string) => planRef(snap, id);
   return (
     <button className="plan-card" onClick={() => onSelect({ type: "plan", id: item.id })}>
       <b>{item.title}</b>
       <span className="small">{item.summary}</span>
       <span className="plan-tags">
         {item.provisional && <span className="chip warn" title="Vive en una rama o PR sin integrar">Provisional</span>}
-        {item.decision && <span className="chip">Decisión: {item.decision}</span>}
+        {item.decision && <span className="chip">{dep(item.decision)?.title ?? "Decisión pendiente"}</span>}
       </span>
       {item.depends_on.length > 0 && (
-        <span className="plan-rel small">Depende de: {item.depends_on.map((id) => <span key={id} className="rel">{dep(id) ? <Mark meta={PLAN_STATE[dep(id)!.state]} size={11} /> : null} {dep(id)?.title ?? `${id} (no existe)`}</span>)}</span>
+        <span className="plan-rel small">Depende de: {item.depends_on.map((id) => <span key={id} className="rel">{dep(id) ? <Mark meta={PLAN_STATE[dep(id)!.state]} size={12} /> : null} {dep(id)?.title ?? "Punto que ya no existe en el plan"}</span>)}</span>
       )}
-      {item.blocked_by.length > 0 && <span className="plan-rel small bad">Bloqueado por: {item.blocked_by.join(", ")}</span>}
-      {item.blocking.length > 0 && <span className="plan-rel small">Bloquea a {item.blocking.length}: {item.blocking.map((id) => byId.get(id)?.title ?? id).join(", ")}</span>}
+      {item.blocked_by.length > 0 && <span className="plan-rel small bad">Bloqueado por: {item.blocked_by.map((id) => dep(id)?.title ?? id).join(", ")}</span>}
+      {item.blocking.length > 0 && <span className="plan-rel small">Bloquea a {item.blocking.length}: {item.blocking.map((id) => dep(id)?.title ?? id).join(", ")}</span>}
     </button>
   );
 }

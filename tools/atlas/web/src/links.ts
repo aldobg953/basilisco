@@ -31,3 +31,13 @@ export function placesOf(snap: Snapshot, x: { domains: string[]; capabilities: s
   }
   return out.slice(0, MAX);
 }
+
+/** What a plan link points to: a plan item or a decision, with a readable name. */
+export function planRef(snap: Snapshot, id: string): { title: string; state: "done" | "doing" | "next" | "undecided" | "dropped"; sel: Selection } | null {
+  const plan = snap.knowledge.plan;
+  const item = plan?.items.find((i) => i.id === id);
+  if (item) return { title: item.title, state: item.state, sel: { type: "plan", id } };
+  const d = plan?.decisions.find((x) => x.id === id);
+  if (d) return { title: `Decisión: ${d.title}`, state: d.state === "open" ? "undecided" : "done", sel: { type: "decision", id } };
+  return null;
+}

@@ -105,13 +105,13 @@ export function SystemScene(p: Props) {
 
   return (
     <div className="sc-wrap" style={{ right: p.panelWidth, bottom: p.bottomInset }}>
-      {webglOk ? <div className="sc-canvas"><Canvas camera={{ position: [0, scene.width * 0.62, scene.floors[0].z0 + scene.width * 0.62], fov: 42, near: 0.5, far: 900 }} dpr={[1, 2]}>
-        <ViewOffset left={SIM_W} />
+      {webglOk ? <div className="sc-canvas"><Canvas camera={{ position: [0, scene.width * 0.62, scene.floors[0].z0 + scene.width * 0.62], fov: FOV, near: 0.5, far: 900 }} dpr={[1, 2]}>
+        <ViewOffset left={SIM_W} right={steps.length ? RUN_W : 0} />
         <color attach="background" args={["#f4f5f7"]} />
         <ambientLight intensity={0.75} />
         <directionalLight position={[20, 40, 30]} intensity={1.1} />
         <directionalLight position={[-30, 20, -20]} intensity={0.35} />
-        <Controls target={[0, 0, (scene.floors[0].z0 + scene.floors[scene.floors.length - 1].z1) / 2]} />
+        <Controls scene={scene} left={SIM_W} right={steps.length ? RUN_W : 0} />
         <World scene={scene} lit={lit} sel={sel} onSelect={onSelect} hoverProps={hoverProps} setClient={setClient} client={client} />
         {current && <Packet key={`${endpointSel}:${step}`} step={current} color={clientColor(simClient ?? undefined)} />}
         {steps.slice(0, step + 1).map((s, i) => <Trail key={i} from={s.from} to={s.to} color={s.kind === "response" ? "#1da23e" : clientColor(simClient ?? undefined)} />)}
@@ -123,7 +123,7 @@ export function SystemScene(p: Props) {
         <div className="sim-tabs">
           {clients.map((c) => (
             <button key={c.id} className={client === c.id ? "active" : ""} style={{ "--c": clientColor(c.id) } as CSSProperties} onClick={() => setClient(c.id)}>
-              {c.name} <small>{c.endpoints.filter((e) => e.ok).length}</small>
+              {c.name} <small>{c.endpoints.filter((e) => e.ok).length + [...scene.blocks.values()].filter((b) => b.kind === "page" && b.clients.includes(c.id)).length}</small>
             </button>
           ))}
           <button className={client === "unassigned" ? "active" : ""} style={{ "--c": UNASSIGNED } as CSSProperties} onClick={() => setClient("unassigned")}>
@@ -144,7 +144,7 @@ export function SystemScene(p: Props) {
                 {clientPages.map((b) => (
                   <button key={b.id} className={`sim-action ${pageSel === b.id.slice(5) ? "active" : ""}`} onClick={() => onSelect({ type: "page", id: b.id.slice(5) })} title={b.path}>
                     <span className="m m-get">Abrir</span>
-                    <span className="sim-action-text"><b>{b.label}</b><code>{b.path}</code></span>
+                    <span className="sim-action-text"><b>{b.label}</b>{scene.pages.find((p) => `page:${p.route}` === b.id)?.calls.length === 0 ? <small>No llama al servidor</small> : <code>{b.path}</code>}</span>
                   </button>
                 ))}
               </div>
@@ -159,7 +159,7 @@ export function SystemScene(p: Props) {
                     <button key={key} className={`sim-action ${endpointSel === key ? "active" : ""}`} onClick={() => onSelect({ type: "endpoint", id: key })} title={key}>
                       <span className={`m m-${ep.method.toLowerCase()}`}>{ep.method}</span>
                       <span className="sim-action-text">
-                        <b>{ep.summary || ep.function.replaceAll("_", " ")}</b>
+                        <b>{scene.endpointCaps.get(key) ?? (ep.summary || ep.function.replaceAll("_", " "))}</b>
                         <code>{ep.path}</code>
                       </span>
                     </button>
@@ -239,36 +239,44 @@ const lift = (p: Vec3, y: number): Vec3 => [p[0], p[1] + y, p[2]];
 
 // ------------------------------------------------------------------ 3D pieces
 
-const SIM_W = 330;
+const SIM_W = 330; // the simulator list on the left
+const RUN_W = 430; // the step card on the right, when a route is playing
+const FOV = 42;
 
-/** Center the picture in the space right of the simulator instead of behind it. */
-function ViewOffset({ left }: { left: number }) {
+/** Center the picture in the free area between the simulator (left) and the step card (right). */
+function ViewOffset({ left, right }: { left: number; right: number }) {
   const { camera, size } = useThree();
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
-    if (size.width > left * 2) cam.setViewOffset(size.width, size.height, -left / 2, 0, size.width, size.height);
+    if (size.width > (left + right) * 2) cam.setViewOffset(size.width, size.height, -(left - right) / 2, 0, size.width, size.height);
     else cam.clearViewOffset();
     cam.updateProjectionMatrix();
-  }, [camera, size.width, size.height, left]);
+  }, [camera, size.width, size.height, left, right]);
   return null;
 }
 
-function Controls({ target }: { target: Vec3 }) {
-  const { camera, gl } = useThree();
+/** Orbit controls, with the camera placed so the whole scene fits the free area. */
+function Controls({ scene, left, right }: { scene: Scene; left: number; right: number }) {
+  const { camera, gl, size } = useThree();
   const ref = useRef<OrbitControls | null>(null);
   useEffect(() => {
+    const front = scene.floors[0].z0 + 12, back = scene.floors[scene.floors.length - 1].z1;
+    const target = new THREE.Vector3(0, 0, (front + back) / 2);
+    const free = Math.max(320, size.width - (size.width > (left + right) * 2 ? left + right : 0));
+    const tanV = Math.tan((FOV * Math.PI) / 360), tanH = tanV * (free / size.height);
+    const dist = Math.max((scene.width / 2 + 10) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.15;
+    camera.position.copy(target).addScaledVector(new THREE.Vector3(0, 0.78, 0.63).normalize(), dist);
     const c = new OrbitControls(camera, gl.domElement);
     c.enableDamping = true;
     c.dampingFactor = 0.08;
     c.maxPolarAngle = Math.PI * 0.48;
     c.minDistance = 8;
-    c.maxDistance = 220;
-    c.target.set(...target);
+    c.maxDistance = Math.max(220, dist * 1.6);
+    c.target.copy(target);
     c.update();
     ref.current = c;
     return () => c.dispose();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [camera, gl]);
+  }, [camera, gl, scene, left, right, size.width, size.height]);
   useFrame(() => ref.current?.update());
   return null;
 }
@@ -300,7 +308,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
         <edgesGeometry args={[new THREE.BoxGeometry(w + 1.4, 4.6, front - monoBack + 2)]} />
         <lineBasicMaterial color="#1e1e1e" transparent opacity={0.45} />
       </lineSegments>
-      <Label text="Sistema Sinapsis" pos={[0, 5.2, front + 1.4]} size={1.1} weight={800} />
+      <Label text="Sistema Sinapsis" pos={[0, 0.4, front + 4.2]} size={1.3} weight={800} />
 
       {scene.floors.map((f) => {
         const isDb = f.floor === "database";
@@ -311,15 +319,15 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
               <boxGeometry args={[w, 0.2, d]} />
               <meshStandardMaterial color={isDb ? "#cfdbe8" : "#ffffff"} />
             </mesh>
-            <Label text={FLOOR_LABEL[f.floor]} pos={[-w / 2 - 0.6, 0.3, (f.z0 + f.z1) / 2]} size={0.75} anchor="right" color={isDb ? "#336791" : "#616161"} />
+            <Label text={FLOOR_LABEL[f.floor]} pos={[-w / 2 - 0.6, 0.3, (f.z0 + f.z1) / 2]} size={1.1} anchor="right" color={isDb ? "#336791" : "#616161"} />
           </group>
         );
       })}
-      <Label text="PostgreSQL" pos={[0, 2.2, back.z1 - 0.8]} size={1} weight={800} color="#336791" />
+      <Label text="PostgreSQL" pos={[0, 2.2, back.z1 - 0.8]} size={1.2} weight={800} color="#336791" />
 
       {scene.lanes.map((l) => (
         <group key={l.id}>
-          <Label text={l.name} pos={[l.x, 0.4, front + 0.9]} size={0.62} color={domainInk(l.id)} weight={800} />
+          <Label text={l.name} pos={[l.x, 0.4, front + 0.9 + (scene.lanes.indexOf(l) % 2) * 1.3]} size={0.85} color={domainInk(l.id)} weight={800} />
           {scene.floors.map((f) => (
             <mesh key={f.floor} position={[l.x, -0.005, (f.z0 + f.z1) / 2]}>
               <boxGeometry args={[5.2, 0.02, f.z0 - f.z1 - 0.4]} />
@@ -334,7 +342,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
         const on = lit.ports.has(pt.key);
         const selected = sel?.type === "endpoint" && sel.id === pt.key;
         return (
-          <mesh key={pt.key} position={lift(pt.pos, 0.2)} onClick={(e) => { e.stopPropagation(); onSelect({ type: "endpoint", id: pt.key }); }} {...hoverProps(pt.key, `${pt.endpoint.summary || pt.endpoint.function} · ${pt.clients.length ? pt.clients.join(", ") : pt.internal ? "interno" : "sin asignar"}`)}>
+          <mesh key={pt.key} position={lift(pt.pos, 0.2)} onClick={(e) => { e.stopPropagation(); onSelect({ type: "endpoint", id: pt.key }); }} {...hoverProps(pt.key, `${scene.endpointCaps.get(pt.key) ?? (pt.endpoint.summary || pt.endpoint.function)} · ${pt.clients.length ? pt.clients.join(", ") : pt.internal ? "interno" : "sin asignar"}`)}>
             <boxGeometry args={selected ? [0.6, 0.6, 0.6] : [0.42, 0.4, 0.42]} />
             <meshStandardMaterial color={color} transparent opacity={on || selected ? 1 : dimO} emissive={selected ? color : "#000"} emissiveIntensity={selected ? 0.5 : 0} />
           </mesh>
@@ -371,7 +379,7 @@ function World({ scene, lit, sel, onSelect, hoverProps, setClient, client }: Wor
               {s.part.kind === "external" ? <sphereGeometry args={[1.1, 24, 16]} /> : <boxGeometry args={[1.8, 1.6, 1.8]} />}
               <meshStandardMaterial color={s.part.kind === "external" ? "#2340c8" : "#6b6b6b"} transparent opacity={on ? 1 : 0.55} emissive={on ? "#2340c8" : "#000"} emissiveIntensity={0.35} />
             </mesh>
-            <Label text={s.part.name} pos={[0, 2.5, 0]} size={0.6} />
+            <Label text={s.part.name} pos={[0, 2.6, 0]} size={0.9} />
           </group>
         );
       })}
@@ -418,7 +426,7 @@ function DeviceMesh({ d, active, onClick, hoverProps }: { d: Scene["devices"][nu
           <meshStandardMaterial color="#3a3a3a" />
         </mesh>
       )}
-      <Label text={d.part.name} pos={[0, h / 2 + 0.8, 0]} size={0.7} weight={800} color={d.color} />
+      <Label text={d.part.name} pos={[0, h / 2 + 0.9, 0]} size={0.9} weight={800} color={d.color} />
     </group>
   );
 }

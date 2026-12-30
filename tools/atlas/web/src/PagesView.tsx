@@ -43,7 +43,7 @@ export function PagesView({ snap, onOpenEndpoint, onOpenPage }: { snap: Snapshot
                     </summary>
                     {p.layout && <p className="small muted">Marco: <code>{p.layout}</code></p>}
                     {p.storage.length > 0 && <p className="small">Guarda en el navegador: {p.storage.map((s) => <code key={s}>{s}</code>)}</p>}
-                    {p.components.length > 0 && <p className="small">Usa {p.components.length} componentes: {p.components.slice(0, 8).join(", ")}{p.components.length > 8 ? "…" : ""}</p>}
+                    {p.components.length > 0 && <p className="small">Usa {p.components.length} componentes: {[...new Set(p.components.map((c) => c.split(":").pop() ?? c))].slice(0, 8).join(", ")}{p.components.length > 8 ? "…" : ""}</p>}
                     {p.kind === "page" && <button className="chip-btn" onClick={() => onOpenPage(p.route)}>Ver la navegación en Sistema</button>}
                     {!p.calls.length && <p className="small muted">No llama a ningún endpoint.</p>}
                     {p.calls.map((c) => {
