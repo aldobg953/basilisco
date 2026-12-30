@@ -1,0 +1,190 @@
+# Dominio Grupo y alumnos: el grupo de ejemplo y lo que la maestra ve de él y de cada alumno.
+# Todos los nombres son ficticios.
+
+[domain]
+id = "groups"
+name = "Grupo y alumnos"
+kind = "core"
+summary = "La vista del grupo completo, la ficha de cada alumno y el grupo ficticio del que parten todas las pantallas."
+responsibility = """
+Muestra cómo va el grupo y cómo va cada alumno contra sí mismo, con el promedio del grupo como referencia y sin ordenar a nadie por puntaje. La maestra confirma, descarta o marca «no sé» sobre la hipótesis de error, y puede anotar lo que el alumno dice que le pasó.
+
+Hoy no existe un grupo real. El grupo de 3.º B (cinco alumnos), el de universidad (ocho) y la escuela viven como constantes en el código, y los datos de ejemplo se siembran desde ahí. No hay altas de escuela, grupo, alumno ni consentimiento en ninguna pantalla.
+"""
+owns = ["app/grupo", "app/alumno", "lib/grupo!", "lib/demo", "app/_lib/progreso"]
+
+[[domain.glossary]]
+term = "Marca"
+meaning = "El avance de un alumno contra su propio punto de partida, nunca contra otros alumnos."
+evidence = ["file:app/_lib/progreso.ts:105"]
+
+[[capabilities]]
+id = "groups.group-view"
+group = "Grupo"
+name = "Ver cómo va el grupo"
+summary = "Una pantalla con el resumen del grupo, su promedio en papel, dónde está cada quién, los errores más frecuentes y las dudas."
+actors = ["Maestra", "Dirección"]
+requires = ["Clases y hojas guardadas en el navegador"]
+produces = ["Resumen, promedio en papel, cuadrantes, errores frecuentes y una fila por alumno en orden alfabético"]
+depends_on = ["panel.quadrants"]
+evidence = [
+  "page:/grupo",
+  "symbol:app/grupo/page:GrupoPage",
+  "symbol:app/grupo/_componentes/calculos:resumenGrupo",
+  "symbol:app/grupo/_componentes/calculos:alumnosPorCuadrante",
+  "file:app/grupo/page.tsx:47",
+]
+completion = [
+  "Con la dirección /grupo?vista=cte se ve una vista para Dirección; no pide sesión ni permiso (app/grupo/page.tsx:47).",
+  "El promedio del grupo es el del último día con hojas (app/grupo/_componentes/calculos.ts:66); en la ficha del alumno es el de todo el periodo (app/alumno/_componentes/ficha.ts:32). Los dos números pueden no coincidir.",
+  "Los alumnos sin hojas aparecen como «rezago oculto» (app/grupo/_componentes/calculos.ts:107).",
+  "Se desborda en celular (docs/mvp/auditoria-2026-12-30.md, sin volver a comprobar).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "groups.student-profile"
+group = "Alumno"
+name = "Ver la ficha de un alumno"
+summary = "La ficha muestra cómo participa y cómo va en papel un alumno frente a sí mismo y al promedio del grupo, y qué le toca hacer."
+actors = ["Maestra"]
+requires = ["Clases y hojas guardadas en el navegador"]
+produces = ["Métricas del alumno, gráfica de avance, hipótesis de error y plan de trabajo"]
+depends_on = ["panel.quadrants", "panel.diagnose"]
+evidence = [
+  "page:/alumno/{id}",
+  "symbol:app/alumno/[id]/page:FichaAlumno",
+  "symbol:app/alumno/_componentes/ficha:resumenAlumno",
+  "symbol:app/alumno/_componentes/PlanTrabajo:PlanTrabajo",
+]
+completion = [
+  "Un identificador desconocido (por ejemplo /alumno/noexiste) muestra «No encontramos a este alumno» pero responde 200, no 404: la página decide en el navegador (app/alumno/[id]/page.tsx:72).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "groups.hypothesis-judgement"
+group = "Alumno"
+name = "Confirmar o descartar la hipótesis de error"
+summary = "La maestra marca «Sí», «No» o «No sé» sobre cada tipo de error que el modelo supone, y anota lo que el alumno escribió sobre su error."
+actors = ["Maestra"]
+requires = ["Un diagnóstico generado"]
+produces = ["Confirmaciones y causas guardadas en el navegador"]
+depends_on = ["groups.student-profile"]
+evidence = [
+  "symbol:app/alumno/_componentes/HipotesisError:HipotesisError",
+  "symbol:app/alumno/_componentes/MetacognicionAlumno:MetacognicionAlumno",
+  "symbol:app/_lib/vista:confirmar",
+  "symbol:app/_lib/vista:guardarCausaAlumno",
+  "storage:sinapsis:vista:confirmaciones",
+  "storage:sinapsis:vista:causa-alumno",
+]
+completion = [
+  "Las confirmaciones solo viven en el navegador; el registro tiene su propio camino para los juicios, que ninguna pantalla usa todavía (app/api/registro/juicios/route.ts).",
+  "La causa del error la teclea la maestra por el alumno, no el propio alumno en su celular (app/alumno/_componentes/MetacognicionAlumno.tsx:37).",
+]
+sources = ["doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[capabilities]]
+id = "groups.student-file"
+group = "Alumno"
+name = "Ver el expediente de un alumno"
+summary = "Una hoja con su avance, los hechos de proceso, lo que sigue y lo que el propio alumno piensa de su avance."
+actors = ["Maestra"]
+requires = ["Clases y hojas guardadas en el navegador"]
+produces = ["Expediente en pantalla"]
+depends_on = ["groups.student-profile"]
+evidence = ["page:/alumno/{id}/expediente", "symbol:app/alumno/[id]/expediente/page:Expediente"]
+completion = [
+  "Se desborda en celular (docs/mvp/auditoria-2026-12-30.md, sin volver a comprobar).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+
+[[capabilities]]
+id = "groups.fixed-group"
+group = "Datos del grupo"
+name = "Grupo ficticio y datos de ejemplo"
+summary = "La escuela, la maestra, el grupo, el tema y los alumnos están escritos en el código, junto con las clases, hojas y diagnósticos de ejemplo."
+actors = ["Quien presenta el demo"]
+requires = []
+produces = ["Cinco alumnos de primaria, ocho de universidad y sus datos de ejemplo"]
+evidence = [
+  "symbol:lib/grupo:ALUMNOS",
+  "symbol:lib/grupo:GRUPO_UNI",
+  "symbol:lib/demo:SESIONES_DEMO",
+  "symbol:lib/demo:REVISIONES_DEMO",
+  "symbol:lib/demo:ANALISIS_DEMO",
+  "file:lib/grupo.ts:4",
+]
+completion = [
+  "No hay altas de escuela, grupo, alumno ni consentimiento fuera de scripts/sembrar.ts.",
+  "Los modelos solo aceptan los grupos «primaria» y «universidad» (lib/grupo-prompt.ts:3).",
+  "Los datos de ejemplo se mezclan con los reales en localStorage: quien no ha guardado nada ve el ejemplo como si fuera suyo (lib/almacen.ts:22).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[rules]]
+id = "groups.no-ranking"
+title = "Nadie se ordena por puntaje"
+condition = "Se muestra una lista de alumnos."
+exceptions = "Ninguna conocida: las listas van en orden alfabético y la comparación es contra el promedio del grupo."
+outcome = "La maestra ve cómo va cada alumno contra sí mismo, no una tabla de posiciones."
+capabilities = ["groups.group-view", "groups.student-profile"]
+domains = ["groups"]
+certainty = "confirmed"
+evidence = ["file:app/grupo/_componentes/calculos.ts:2", "file:app/alumno/_componentes/ficha.ts:2", "doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[rules]]
+id = "groups.hypothesis-teacher-confirms"
+title = "La maestra decide sobre la hipótesis de error"
+condition = "El modelo supone un tipo de error."
+exceptions = "Ninguna conocida."
+outcome = "La maestra la confirma, la descarta o dice «no sé»; el sistema no la da por cierta."
+capabilities = ["groups.hypothesis-judgement"]
+domains = ["groups"]
+certainty = "confirmed"
+evidence = ["file:app/alumno/_componentes/HipotesisError.tsx:2"]
+
+[[relationships]]
+from = "groups"
+to = "panel"
+kind = "shares-contract"
+mode = "sync"
+title = "Grupo usa las métricas y el diagnóstico del panel"
+why = "Los cuadrantes, el diagnóstico y las misiones salen del panel."
+data = "Métricas por alumno y el análisis guardado."
+operations = "calcularMetricas, getAnalisis."
+failure = "Sin datos propios en el navegador, se ven los de ejemplo."
+evidence = ["symbol:lib/almacen:calcularMetricas", "symbol:app/_lib/vista:getAnalisis"]
+
+[[flows]]
+id = "groups.student-review"
+name = "De la lista del grupo a la decisión sobre un alumno"
+summary = "Cómo la maestra pasa del resumen del grupo a confirmar una hipótesis sobre un alumno."
+trigger = "La maestra abre Tu grupo y elige a un alumno."
+capabilities = ["groups.group-view", "groups.student-profile", "groups.hypothesis-judgement"]
+nature = "static"
+
+[[flows.steps]]
+domain = "groups"
+kind = "query"
+title = "La pantalla calcula el resumen del grupo"
+detail = "Lee clases y hojas del navegador y arma el promedio, los cuadrantes y los errores más frecuentes."
+evidence = ["symbol:app/grupo/_componentes/calculos:resumenGrupo", "page:/grupo"]
+branches = [{ when = "No hay datos propios en el navegador", outcome = "Se calculan sobre los datos de ejemplo." }]
+
+[[flows.steps]]
+domain = "groups"
+kind = "operation"
+title = "La maestra abre la ficha de un alumno"
+detail = "Ve su participación y su papel contra sí mismo y contra el promedio del grupo."
+evidence = ["page:/alumno/{id}", "symbol:app/alumno/_componentes/ficha:resumenAlumno"]
+branches = [{ when = "El identificador no existe", outcome = "Muestra «No encontramos a este alumno» con código 200." }]
+
+[[flows.steps]]
+domain = "groups"
+kind = "state-change"
+title = "Confirma o descarta la hipótesis"
+detail = "Marca Sí, No o No sé; la respuesta se guarda en el navegador."
+evidence = ["symbol:app/_lib/vista:confirmar", "storage:sinapsis:vista:confirmaciones"]
+branches = []
