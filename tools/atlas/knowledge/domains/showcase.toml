@@ -1,0 +1,140 @@
+# Dominio Presentación: lo que se enseña para explicar Sinapsis, no lo que la maestra usa a diario.
+# Los datos son ficticios.
+
+[domain]
+id = "showcase"
+name = "Presentación"
+kind = "supporting"
+summary = "La portada, el recorrido del demo, la guía de estilo y la visión de «Tu rutina de hoy»."
+responsibility = """
+Son las pantallas pensadas para explicar el producto a un jurado, a una escuela o a quien llegue por primera vez. No procesan nada: cuentan la historia (papel, datos, papel) y llevan a las pantallas reales.
+
+La portada vive en la raíz del sitio y en /inicio. /demo es el guion del pitch, con cada paso y qué tocar. /estilo muestra los componentes de la marca. /rutina es una visión de cómo se vería el gimnasio para un alumno universitario, con datos ficticios fijos.
+"""
+owns = ["app/inicio", "app/page!", "app/demo", "app/estilo", "app/rutina"]
+
+[[capabilities]]
+id = "showcase.landing"
+group = "Portada"
+name = "Explicar Sinapsis en la portada"
+summary = "Una página que cuenta qué es Sinapsis, cómo funciona el ciclo, por qué no se le da la respuesta al niño y responde preguntas frecuentes."
+actors = ["Visitante"]
+requires = []
+produces = ["La portada pública, también disponible en /inicio"]
+evidence = [
+  "page:/",
+  "page:/inicio",
+  "file:app/page.tsx:2",
+  "symbol:app/inicio/page:metadata",
+]
+completion = [
+  "La portada dice que el audio de la clase no se guarda (app/inicio/page.tsx:513); con base de datos y almacén, el registro sí lo guarda (lib/registro/captura.ts:141).",
+  "Las cifras de la portada (por ejemplo, 63.7 % en el nivel más bajo de PLANEA 2018 en Chihuahua) citan su fuente en pantalla y vienen de docs/; no se volvieron a verificar contra la fuente original (app/inicio/page.tsx:491).",
+  "No hay aviso de privacidad público en ninguna página (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/alcance.md#Decidido", "doc:docs/pitch/cifras.md"]
+
+[[capabilities]]
+id = "showcase.demo-tour"
+group = "Demo"
+name = "Recorrer el demo paso por paso"
+summary = "Una lista ordenada de las pantallas del pitch, con qué decir y qué tocar en cada una, y un botón para reiniciar los datos."
+actors = ["Quien presenta el demo"]
+requires = []
+produces = ["Un guion en pantalla con enlaces a cada paso"]
+evidence = [
+  "page:/demo",
+  "symbol:app/demo/page:PASOS",
+  "file:app/demo/page.tsx:43",
+]
+completion = [
+  "La página es pública y la portada la enlaza como «Ver el demo» (app/inicio/_Creacion.tsx:131).",
+  "El botón de reinicio borra los datos del navegador sin pedir confirmación (app/demo/page.tsx:43).",
+  "El guion dice que el audio «se procesa y se descarta» (app/demo/page.tsx:22), igual que la portada.",
+]
+sources = ["doc:docs/alcance.md#Decidido", "doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+
+[[capabilities]]
+id = "showcase.style-guide"
+group = "Marca"
+name = "Mostrar los componentes de la marca"
+summary = "Una página con cada componente de la interfaz tal como se usa, para que el equipo reutilice en vez de crear otro."
+actors = ["Equipo"]
+requires = []
+produces = ["Un catálogo visual de los componentes"]
+depends_on = ["platform.ui-kit"]
+evidence = ["page:/estilo", "symbol:app/estilo/demos:DemoTabs"]
+completion = [
+  "Es una página pública sin enlace desde el menú.",
+]
+sources = ["doc:AGENTS.md#Rule #3 — visual style"]
+
+[[capabilities]]
+id = "showcase.routine-vision"
+group = "Visión"
+name = "Ver «Tu rutina de hoy»"
+summary = "Una pantalla de visión: series de problemas como en un gimnasio, con una racha y una fuerza que crecen al terminar cada serie."
+actors = ["Alumno de universidad"]
+requires = []
+produces = ["Una pantalla con datos ficticios fijos"]
+evidence = ["page:/rutina", "symbol:app/rutina/Rutina:Rutina"]
+completion = [
+  "Es una visión: no usa datos reales ni se conecta con el chat del alumno (app/rutina/page.tsx:1).",
+  "Acepta ?estado=… para mostrar estados de prueba (app/rutina/Rutina.tsx:5).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[rules]]
+id = "showcase.figures-from-docs"
+title = "Toda cifra de la portada viene de docs/"
+condition = "Se escribe un número en la portada o en el pitch."
+exceptions = "Las cifras marcadas «est.», «B» o «sin verificar» no se usan sin confirmarlas."
+outcome = "La portada cita la fuente de la cifra en pantalla."
+capabilities = ["showcase.landing"]
+domains = ["showcase"]
+certainty = "inferred"
+evidence = ["file:app/inicio/page.tsx:496", "doc:AGENTS.md#Rules for coding agents"]
+
+[[relationships]]
+from = "showcase"
+to = "panel"
+kind = "shares-contract"
+mode = "sync"
+title = "El demo reinicia los datos que usa el panel"
+why = "Para volver a presentar desde cero, el demo borra clases, hojas y diagnóstico del navegador."
+data = "Las claves sinapsis:* del navegador."
+operations = "reiniciarDemo, reiniciarVista."
+failure = "Si se pulsa por error, los datos se pierden sin confirmación."
+evidence = ["symbol:lib/almacen:reiniciarDemo", "symbol:app/_lib/vista:reiniciarVista"]
+
+[[flows]]
+id = "showcase.pitch-tour"
+name = "El recorrido del demo"
+summary = "Los pasos que sigue quien presenta, de la portada a la universidad."
+trigger = "Quien presenta abre /demo."
+capabilities = ["showcase.landing", "showcase.demo-tour"]
+nature = "static"
+
+[[flows.steps]]
+domain = "showcase"
+kind = "query"
+title = "Se abre el guion del demo"
+detail = "Una lista de ocho pasos: panel, clase, revisión de hojas, panel de nuevo, fichas, ficha de un alumno, grupo y universidad."
+evidence = ["page:/demo", "symbol:app/demo/page:PASOS"]
+branches = []
+
+[[flows.steps]]
+domain = "showcase"
+kind = "operation"
+title = "Cada paso lleva a una pantalla real"
+detail = "El paso dice qué contar y qué tocar, por ejemplo «Usar hojas de ejemplo» en la revisión."
+evidence = ["page:/panel", "page:/clase", "page:/revision", "page:/fichas", "page:/grupo", "page:/universidad"]
+branches = [{ when = "No hay llave del modelo", outcome = "Los pasos usan las clases y las hojas de ejemplo." }]
+
+[[flows.steps]]
+domain = "showcase"
+kind = "state-change"
+title = "Se reinicia para presentar otra vez"
+detail = "Borra las clases, las hojas y el diagnóstico del navegador."
+evidence = ["symbol:lib/almacen:reiniciarDemo"]
+branches = [{ when = "Se pulsa por error", outcome = "Se pierde todo lo guardado sin confirmar." }]

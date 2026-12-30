@@ -1,0 +1,172 @@
+# Dominio Familias: lo que la maestra le comunica a la casa y lo que la casa le regresa.
+# Los alumnos y sus familias de los ejemplos son ficticios.
+
+[domain]
+id = "families"
+name = "Familias"
+kind = "supporting"
+summary = "Una vista pensada para el celular de la familia, con lo que se vio hoy, cómo ayudar en casa y la misión de la semana."
+responsibility = """
+Traduce el diagnóstico de la maestra a un lenguaje que una mamá o un papá entiende, sin etiquetas ni calificaciones, y le propone una misión de unos 15 minutos fuera de la pantalla. La familia puede mostrar el avance de su hijo como una subida a una montaña por campamentos.
+
+La maestra comparte la misión por WhatsApp desde el panel: el enlace abre WhatsApp con el texto ya escrito. La familia elige una foto de lo que hizo, la revisa y la «envía».
+
+Hoy nada sale del navegador: la foto queda guardada en el mismo navegador donde se subió, así que la maestra solo la vería si abre la página en esa misma computadora o teléfono. Los textos en lenguaje de familia de los alumnos de ejemplo están escritos a mano.
+"""
+owns = ["app/papas", "app/_lib/papas"]
+
+[[capabilities]]
+id = "families.index"
+group = "Vista de familia"
+name = "Elegir la familia de un alumno"
+summary = "Una lista con las cinco familias del grupo de ejemplo para abrir la vista de cada una."
+actors = ["Quien presenta el demo"]
+requires = []
+produces = ["Enlaces a la vista de cada familia"]
+evidence = ["page:/papas", "symbol:app/papas/page:Familias"]
+completion = [
+  "Es un índice para el demo: la familia real recibiría solo su propio enlace.",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "families.view"
+group = "Vista de familia"
+name = "Ver cómo va mi hijo y qué hacer en casa"
+summary = "La familia lee qué se trabajó hoy, en qué necesita ayuda su hijo, un consejo concreto y la misión de la semana."
+actors = ["Familia"]
+requires = ["Un diagnóstico generado o el de ejemplo"]
+produces = ["Una pantalla de celular con lenguaje de casa y la montaña de progreso"]
+depends_on = ["panel.diagnose"]
+evidence = [
+  "page:/papas/{alumno}",
+  "symbol:app/papas/[alumno]/PanelPapas:PanelPapas",
+  "symbol:app/_lib/papas:COPY_DEMO",
+  "symbol:app/papas/[alumno]/Montana:Montana",
+]
+completion = [
+  "La dirección es el nombre del alumno (/papas/sofia): cualquiera puede adivinarla y la página no pide sesión ni código. Hoy los datos son ficticios.",
+  "Un identificador desconocido sí responde con una página de no encontrado (app/papas/[alumno]/page.tsx:24).",
+  "El texto en lenguaje de familia solo existe escrito a mano para los alumnos de ejemplo (app/_lib/papas.ts:13).",
+  "La página acepta ?estado=… para mostrar estados de prueba (app/papas/[alumno]/PanelPapas.tsx:6).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "families.share-mission"
+group = "Enviar a la familia"
+name = "Compartir la misión por WhatsApp"
+summary = "Desde el panel, la maestra abre WhatsApp con el mensaje de la misión ya escrito para mandarlo a la familia."
+actors = ["Maestra"]
+requires = ["Una misión generada o la de ejemplo"]
+produces = ["Un enlace a WhatsApp con el texto de la misión"]
+depends_on = ["panel.missions"]
+evidence = [
+  "symbol:app/_componentes/panel:MisionCard",
+  "symbol:app/_componentes/Flujo:VistaFamilia",
+  "file:app/_componentes/panel.tsx:230",
+]
+completion = [
+  "El enlace no lleva número: la maestra elige a quién se lo manda dentro de WhatsApp.",
+  "Sin llave del modelo la misión es la de ejemplo.",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "families.submit-evidence"
+group = "Evidencia desde casa"
+name = "Mandar la foto de lo que hizo en casa"
+summary = "La familia elige una foto, revisa que se lea y la «envía»; la misión queda marcada como cumplida."
+actors = ["Familia"]
+requires = ["Una misión generada o la de ejemplo", "Una foto"]
+produces = ["Una misión cumplida con su foto, reducida a unos 800 px, guardada en el navegador"]
+depends_on = ["families.view"]
+evidence = [
+  "symbol:app/_lib/misiones:marcarCumplida",
+  "symbol:app/_lib/misiones:reducirFoto",
+  "storage:sinapsis:misiones",
+  "file:app/papas/[alumno]/PanelPapas.tsx:27",
+]
+completion = [
+  "No sale nada del navegador: la foto se guarda en localStorage y el aviso «Avisándole a la maestra…» es solo un texto de espera y al final dice que «ya está con la maestra» (app/papas/[alumno]/PanelPapas.tsx:352, app/_lib/misiones.ts:40).",
+  "Si el navegador no tiene espacio, la foto no se guarda (app/_lib/misiones.ts:39).",
+  "Nada impide que la foto sea de una persona; la regla de no pedir fotos del alumno depende de lo que pide el texto de la misión.",
+]
+sources = ["doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[rules]]
+id = "families.parents-dont-grade"
+title = "La familia acompaña, no califica"
+condition = "Se redacta un mensaje o una misión para la familia."
+exceptions = "Es una instrucción al modelo y un texto fijo: nada en el código comprueba la respuesta."
+outcome = "Los mensajes son cortos, sin calificaciones ni etiquetas, y no piden que la familia califique."
+capabilities = ["families.view", "families.share-mission"]
+domains = ["families"]
+certainty = "inferred"
+evidence = ["file:app/api/analisis/route.ts:21", "file:app/api/componer/route.ts:26"]
+
+[[rules]]
+id = "families.mission-limit"
+title = "La misión dura unos 15 minutos"
+condition = "Se muestra una misión."
+exceptions = "Ninguna conocida."
+outcome = "Se muestra «unos 15 minutos», mucho menos que el tope de 60 minutos diarios de la referencia china."
+capabilities = ["families.view"]
+domains = ["families", "panel"]
+certainty = "confirmed"
+evidence = ["symbol:app/_componentes/panel:MINUTOS_MISION", "doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[relationships]]
+from = "families"
+to = "panel"
+kind = "shares-contract"
+mode = "sync"
+title = "Familias lee el diagnóstico del panel"
+why = "Lo que ve la familia es el diagnóstico y la misión que la maestra ya generó o editó."
+data = "Análisis, sesiones y revisiones guardados en el navegador."
+operations = "getAnalisis, getSesiones, getRevisiones."
+failure = "Sin datos propios se muestran los de ejemplo."
+evidence = ["symbol:app/_lib/vista:getAnalisis", "symbol:lib/almacen:getRevisiones"]
+
+[[flows]]
+id = "families.mission-home"
+name = "De la misión de la maestra a la foto de la familia"
+summary = "Cómo una misión llega a la casa y regresa con evidencia. La familia del ejemplo es ficticia."
+trigger = "La maestra comparte la misión de un alumno."
+capabilities = ["families.share-mission", "families.view", "families.submit-evidence"]
+nature = "static"
+
+[[flows.steps]]
+domain = "panel"
+kind = "operation"
+title = "La maestra abre WhatsApp con el mensaje"
+detail = "El panel arma el texto de la misión y abre un enlace de WhatsApp."
+evidence = ["symbol:app/_componentes/panel:MisionCard", "file:app/_componentes/panel.tsx:230"]
+branches = []
+
+[[flows.steps]]
+domain = "families"
+kind = "query"
+title = "La familia abre su vista"
+detail = "Lee qué se vio hoy, cómo ayudar y la misión, todo del navegador."
+evidence = ["page:/papas/{alumno}", "symbol:app/papas/[alumno]/PanelPapas:PanelPapas"]
+branches = [
+  { when = "El alumno no existe", outcome = "Muestra una página de no encontrado." },
+  { when = "La maestra aún no generó la misión", outcome = "Dice que la misión llega pronto." },
+]
+
+[[flows.steps]]
+domain = "families"
+kind = "operation"
+title = "La familia elige y revisa una foto"
+detail = "La foto se muestra antes de enviarla para que revise que se lea."
+evidence = ["file:app/papas/[alumno]/PanelPapas.tsx:27"]
+branches = [{ when = "No tiene una foto a la mano", outcome = "Puede usar una foto de ejemplo en el demo." }]
+
+[[flows.steps]]
+domain = "families"
+kind = "state-change"
+title = "La foto se guarda y la misión se marca cumplida"
+detail = "Se reduce a unos 800 px y se guarda en el navegador."
+evidence = ["symbol:app/_lib/misiones:marcarCumplida", "storage:sinapsis:misiones"]
+branches = [{ when = "El navegador no tiene espacio", outcome = "No se guarda y se muestra un error de envío." }]

@@ -1,0 +1,310 @@
+# Dominio Panel y papeleo: donde la maestra cruza voz y papel, decide, edita misiones y baja el Word para firmar.
+# Los alumnos de los ejemplos son ficticios.
+
+[domain]
+id = "panel"
+name = "Panel y papeleo"
+kind = "core"
+summary = "El tablero de la maestra: ve quién necesita qué, genera el diagnóstico, edita las misiones y descarga el Word para firmar."
+responsibility = """
+Junta lo que dijo la clase y lo que escribieron los alumnos en papel, y lo vuelve una decisión para la maestra. Cada alumno cae en uno de cuatro cuadrantes según si habló y si le fue bien en papel.
+
+De ese cruce, el modelo redacta un diagnóstico por alumno, una misión fuera de la pantalla y una planeación de cinco días. La maestra edita las misiones, las imprime y baja un Word para revisar y firmar. La caja «Pídele algo a Sinapsis…» le devuelve borradores (ficha, mensaje, planeación, para mañana, misión).
+
+Hoy todo se lee y se guarda en el navegador (localStorage), partiendo de datos de ejemplo. El panel todavía no lee el registro de evidencia.
+"""
+owns = ["app/panel", "app/_componentes", "app/_lib/vista", "app/_lib/misiones", "app/_lib/compositor", "lib/almacen", "app/api/analisis", "app/api/papeleo", "app/api/componer"]
+
+[[domain.glossary]]
+term = "Cuadrante"
+meaning = "El lugar de un alumno al cruzar voz y papel: domina, callado pero bien en papel, parece que entiende, o rezago oculto."
+evidence = ["symbol:lib/almacen:CUADRANTES"]
+
+[[domain.glossary]]
+term = "Misión"
+meaning = "Una actividad de unos 15 minutos fuera de la pantalla, hecha con materiales de casa y que deja evidencia en papel."
+evidence = ["symbol:app/_componentes/panel:MINUTOS_MISION", "file:app/api/analisis/route.ts:16"]
+
+[[domain.glossary]]
+term = "Papeleo"
+meaning = "El documento Word con la planeación de la semana y el reporte por alumno, para que la maestra lo revise y firme."
+evidence = ["endpoint:POST /api/papeleo"]
+
+[[capabilities]]
+id = "panel.quadrants"
+group = "Ver al grupo"
+name = "Ubicar a cada alumno en voz por papel"
+summary = "Muestra cuatro grupos de alumnos y una lista de a quién retar, animar o mirar de cerca, según lo que dijeron en clase y lo que hicieron en papel."
+actors = ["Maestra"]
+requires = ["Clases y hojas guardadas en el navegador"]
+produces = ["Una métrica por alumno (intervenciones, desempeño en papel y cuadrante)"]
+depends_on = ["class.save-session", "sheets.confirm-and-save"]
+evidence = [
+  "page:/panel",
+  "symbol:lib/almacen:calcularMetricas",
+  "symbol:app/_componentes/VozPorPapel:VozPorPapel",
+  "symbol:app/_componentes/Hoy:Hoy",
+  "file:lib/almacen.ts:68",
+]
+completion = [
+  "«Habla» significa 2 o más intervenciones, aunque estén mal; la calidad de lo dicho se calcula y no entra al cuadrante (lib/almacen.ts:64).",
+  "Quien no tiene hojas cae en «rezago oculto» dentro de calcularMetricas (lib/almacen.ts:69). El panel los aparta antes de mostrarlos (app/panel/page.tsx:59), pero la vista de grupo no (app/grupo/_componentes/calculos.ts:107).",
+  "Lee solo del navegador y de datos de ejemplo; no consulta el registro.",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Front"]
+
+[[capabilities]]
+id = "panel.flow-steps"
+group = "Ver al grupo"
+name = "Ver en qué paso del ciclo va la semana"
+summary = "Una franja de cinco pasos (escucha, revisa, decide, envía, firma) dice qué falta y cuál es la siguiente acción."
+actors = ["Maestra"]
+requires = []
+produces = ["Cinco pasos con su estado y un botón al siguiente"]
+evidence = [
+  "symbol:app/_componentes/Flujo:Flujo",
+  "file:app/panel/page.tsx:140",
+]
+completion = [
+  "El paso «Firma» nunca se marca como hecho: su estado está fijo en falso (app/panel/page.tsx:188).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Front"]
+
+[[capabilities]]
+id = "panel.diagnose"
+group = "Diagnosticar"
+name = "Generar el diagnóstico, las misiones y la planeación"
+summary = "El modelo cruza lo oral con lo escrito y devuelve un diagnóstico por alumno, una misión fuera de la pantalla y una planeación de cinco días."
+actors = ["Maestra"]
+requires = ["Llave del modelo (ANTHROPIC_API_KEY)", "Clases y hojas guardadas"]
+produces = ["Un análisis con reportes por alumno y una planeación semanal, guardado en el navegador"]
+depends_on = ["panel.quadrants"]
+evidence = [
+  "endpoint:POST /api/analisis",
+  "symbol:app/api/analisis/route:POST",
+  "symbol:lib/tipos:AnalisisSchema",
+  "symbol:app/_lib/vista:guardarAnalisis",
+  "storage:sinapsis:vista:analisis",
+]
+completion = [
+  "Solo el grupo se valida; las clases y las hojas del cuerpo no tienen esquema. Un cuerpo inválido da error 500 y el texto interno vuelve al navegador (app/api/analisis/route.ts:28, app/api/analisis/route.ts:47).",
+  "Cualquiera puede llamar la ruta y no hay límite de uso (app/api/analisis/route.ts:26).",
+  "El esquema de la misión pide «qué foto o producto debe entregar», contra la regla de no pedir fotos (lib/tipos.ts:49).",
+  "Sin llave del modelo la pantalla sigue mostrando el diagnóstico de ejemplo (app/panel/page.tsx:85).",
+  "En la auditoría, la ruta respondió 401 en producción; puede ser la llave del modelo (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "panel.missions"
+group = "Diagnosticar"
+name = "Revisar, editar e imprimir las misiones"
+summary = "La maestra elige a un alumno, lee su misión, la edita y la imprime en una hoja carta, o ve cómo la verá la familia."
+actors = ["Maestra"]
+requires = ["Un análisis generado o el de ejemplo"]
+produces = ["Misiones editadas en el navegador y una hoja imprimible por alumno"]
+depends_on = ["panel.diagnose"]
+evidence = [
+  "symbol:app/_componentes/panel:MisionCard",
+  "symbol:app/_componentes/MisionesCarrusel:MisionesCarrusel",
+  "symbol:app/panel/page:HojasImprimibles",
+  "symbol:app/_lib/misiones:getMisiones",
+  "storage:sinapsis:misiones",
+]
+completion = [
+  "Pulsar «Actualizar» sin llave del modelo da error 500 (docs/mvp/auditoria-2026-12-30.md).",
+  "Una falla de contraste grave en la pantalla de misiones (docs/mvp/auditoria-2026-12-30.md; no se volvió a comprobar).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "panel.planning-view"
+group = "Diagnosticar"
+name = "Ver la planeación de cinco días"
+summary = "Muestra, por día, la actividad y el ajuste para el grupo."
+actors = ["Maestra"]
+requires = ["Un análisis generado o el de ejemplo"]
+produces = ["Una tabla de cinco días en pantalla"]
+depends_on = ["panel.diagnose"]
+evidence = ["page:/panel", "file:app/panel/page.tsx:267"]
+completion = [
+  "La planeación solo se lee: no tiene ningún campo para editarla, a diferencia de las misiones (app/panel/page.tsx:267).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+
+[[capabilities]]
+id = "panel.word"
+group = "Firmar"
+name = "Descargar el Word para revisar y firmar"
+summary = "Arma un documento Word con la planeación y un reporte por alumno, con un espacio para la firma de la maestra."
+actors = ["Maestra"]
+requires = ["Un análisis generado o el de ejemplo"]
+produces = ["Un archivo .docx editable"]
+depends_on = ["panel.diagnose"]
+evidence = [
+  "endpoint:POST /api/papeleo",
+  "symbol:app/api/papeleo/route:POST",
+  "file:app/panel/page.tsx:103",
+]
+completion = [
+  "El documento dice «Aprendizaje esperado», que es vocabulario del plan 2017; el plan vigente usa «Contenido» y «PDA» (app/api/papeleo/route.ts:26).",
+  "Todos los alumnos llevan el título «Reporte de rezago», aunque les vaya bien (app/api/papeleo/route.ts:35).",
+  "Un cuerpo inválido da error 500 y no se valida con un esquema (app/api/papeleo/route.ts:12).",
+  "El grupo, la escuela y la maestra salen de constantes fijas, no del grupo real (app/api/papeleo/route.ts:3).",
+]
+sources = ["doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[capabilities]]
+id = "panel.compose"
+group = "Pedirle algo a Sinapsis"
+name = "Pedir un borrador a la caja de órdenes"
+summary = "La maestra escribe lo que necesita y recibe un borrador que puede editar: ficha, mensaje a la familia, planeación, para mañana o misión."
+actors = ["Maestra"]
+requires = ["Llave del modelo (ANTHROPIC_API_KEY)"]
+produces = ["Un borrador editable guardado en el navegador"]
+evidence = [
+  "endpoint:POST /api/componer",
+  "symbol:app/api/componer/route:POST",
+  "symbol:app/_componentes/Compositor:Compositor",
+  "symbol:app/_lib/compositor:BorradorSchema",
+  "storage:sinapsis:borradores",
+]
+completion = [
+  "La petición solo se revisa a mano, sin esquema; el contexto se recorta a 24,000 caracteres (app/api/componer/route.ts:37).",
+  "Si la llamada falla, «Ver un ejemplo» arma un borrador sin conexión con lo que hay en el panel (app/_componentes/Compositor.tsx:196).",
+  "Cualquiera puede llamar la ruta y no hay límite de uso.",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "panel.reset"
+group = "Ver al grupo"
+name = "Reiniciar el demo"
+summary = "Un botón al pie borra las clases, las hojas y el diagnóstico del navegador."
+actors = ["Quien presenta el demo"]
+requires = []
+produces = ["El navegador vuelve a los datos de ejemplo"]
+evidence = ["symbol:lib/almacen:reiniciarDemo", "symbol:app/_lib/vista:reiniciarVista", "file:app/panel/page.tsx:291"]
+completion = [
+  "Borra sin pedir confirmación (app/panel/page.tsx:291).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+
+[[rules]]
+id = "panel.quadrant-rule"
+title = "El cuadrante sale de hablar y de ir bien en papel"
+condition = "Se calcula la métrica de un alumno."
+exceptions = "Con menos de 2 intervenciones cuenta como que no habla. Sin hojas, el desempeño en papel se toma como 0."
+outcome = "Habla y le va bien (70 % o más): domina. Habla y no: parece que entiende. Calla y le va bien: callado, pero bien. Calla y no: rezago oculto."
+capabilities = ["panel.quadrants"]
+domains = ["panel"]
+certainty = "confirmed"
+evidence = ["file:lib/almacen.ts:68", "file:lib/almacen.ts:69"]
+
+[[rules]]
+id = "panel.teacher-decides"
+title = "La maestra revisa y firma; el modelo no decide"
+condition = "El modelo genera un diagnóstico, una misión o un borrador."
+exceptions = "El diagnóstico nuevo reemplaza al anterior al llegar, antes de que ella lo revise."
+outcome = "El Word se llama borrador y pide revisar y firmar. Las misiones y los borradores se pueden editar. La planeación no se puede editar."
+capabilities = ["panel.diagnose", "panel.word", "panel.missions"]
+domains = ["panel"]
+certainty = "confirmed"
+evidence = ["file:app/api/papeleo/route.ts:22", "doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[rules]]
+id = "panel.mission-shape"
+title = "Una misión dura unos 15 minutos, sale de la pantalla y deja evidencia en papel"
+condition = "El modelo diseña una misión."
+exceptions = "Es una instrucción al modelo: nada en el código comprueba que la respuesta la cumpla."
+outcome = "La misión usa materiales de casa y los intereses del alumno, y nunca pide foto del alumno, de su casa ni de un adulto. La tarea mide menos que el tope de 60 minutos por día de 3.º a 6.º."
+capabilities = ["panel.diagnose"]
+domains = ["panel"]
+certainty = "inferred"
+evidence = ["file:app/api/analisis/route.ts:16", "file:app/api/analisis/route.ts:17", "symbol:app/_componentes/panel:MINUTOS_MISION"]
+
+[[rules]]
+id = "panel.hypothesis-not-verdict"
+title = "El tipo de error es una hipótesis"
+condition = "El modelo nombra el tipo de error de un alumno."
+exceptions = "Es una instrucción al modelo: nada en el código comprueba el tono de la respuesta."
+outcome = "Se presenta como «parece que» para que la maestra lo confirme, lo rechace o diga «no sé»."
+capabilities = ["panel.diagnose"]
+domains = ["panel"]
+certainty = "inferred"
+evidence = ["file:app/api/analisis/route.ts:21", "file:app/api/componer/route.ts:19"]
+
+[[relationships]]
+from = "panel"
+to = "platform"
+kind = "invokes"
+mode = "sync"
+title = "Panel usa el cliente del modelo para el diagnóstico y los borradores"
+why = "El diagnóstico, la misión, la planeación y los borradores los redacta Claude."
+data = "Un JSON con las sesiones y las revisiones; vuelve el análisis o el borrador."
+operations = "claudeJSON, grupoParaPrompt."
+failure = "Sin llave la pantalla avisa y sigue con el diagnóstico de ejemplo."
+evidence = ["symbol:lib/claude:claudeJSON", "symbol:lib/grupo-prompt:grupoParaPrompt"]
+
+[[relationships]]
+from = "panel"
+to = "groups"
+kind = "shares-contract"
+mode = "sync"
+title = "Panel usa la lista del grupo y el progreso"
+why = "Los nombres, los intereses y la línea de tiempo de cada alumno vienen del grupo."
+data = "Alumnos de ejemplo, nombre de la escuela y de la maestra, y el avance por alumno."
+operations = "ALUMNOS, nombreDe, recientes."
+failure = "Un alumno que no está en la lista fija aparece solo por su identificador."
+evidence = ["symbol:lib/grupo:ALUMNOS", "symbol:app/_lib/progreso:recientes"]
+
+[[flows]]
+id = "panel.week-cycle"
+name = "De la evidencia a la planeación firmada"
+summary = "Lo que pasa cuando la maestra pide el diagnóstico y baja el Word."
+trigger = "La maestra pulsa «Generar misiones» o «Actualizar» en el panel."
+capabilities = ["panel.diagnose", "panel.missions", "panel.word"]
+nature = "static"
+
+[[flows.steps]]
+domain = "panel"
+kind = "request"
+title = "El navegador manda las clases y las hojas"
+detail = "Manda todo lo guardado, sin el grupo: el servidor usa el de primaria."
+evidence = ["endpoint:POST /api/analisis", "file:app/panel/page.tsx:77"]
+branches = [{ when = "El cuerpo no es un JSON válido", outcome = "La ruta responde 500 con el texto del error." }]
+
+[[flows.steps]]
+domain = "platform"
+kind = "operation"
+title = "El modelo cruza lo oral con lo escrito"
+detail = "Devuelve un diagnóstico por alumno, una misión y una planeación de cinco días."
+evidence = ["symbol:lib/claude:claudeJSON", "file:app/api/analisis/route.ts:43"]
+branches = [
+  { when = "No hay llave o la rechaza", outcome = "La pantalla avisa que no se puede generar uno nuevo y mantiene el de ejemplo." },
+  { when = "El modelo no devuelve un JSON válido", outcome = "La ruta responde 500." },
+]
+
+[[flows.steps]]
+domain = "panel"
+kind = "state-change"
+title = "El diagnóstico se guarda en el navegador"
+detail = "El análisis reemplaza al anterior y las misiones y la planeación se muestran."
+evidence = ["symbol:app/_lib/vista:guardarAnalisis", "storage:sinapsis:vista:analisis"]
+branches = []
+
+[[flows.steps]]
+domain = "panel"
+kind = "operation"
+title = "La maestra edita las misiones y las imprime"
+detail = "Cada misión se puede editar. La planeación no."
+evidence = ["symbol:app/_componentes/panel:MisionCard", "symbol:app/panel/page:HojasImprimibles"]
+branches = []
+
+[[flows.steps]]
+domain = "panel"
+kind = "response"
+title = "Descarga el Word para firmar"
+detail = "El servidor arma el documento con el análisis; no llama a ningún modelo. El paso «Firma» sigue sin marcarse."
+evidence = ["endpoint:POST /api/papeleo", "file:app/panel/page.tsx:103"]
+branches = [{ when = "La generación falla", outcome = "Se muestra «No se pudo generar el Word»." }]

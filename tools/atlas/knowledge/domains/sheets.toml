@@ -1,0 +1,465 @@
+# Dominio Hojas: de la foto de una hoja escrita a mano a los aciertos que ve la maestra, y las hojas que ella imprime.
+# Todo lo que aparece aquí describe lo que el código hace hoy. Los ejemplos son ficticios.
+
+[domain]
+id = "sheets"
+name = "Hojas"
+kind = "core"
+summary = "La maestra toma fotos de las hojas de sus alumnos, el modelo las lee y ella confirma lo que se guarda. También imprime las fichas para el siguiente ciclo de papel."
+responsibility = """
+Es la mitad «papel» del ciclo papel, datos, papel. La maestra sube fotos de hojas escritas a mano en la pantalla Revisar hojas. El modelo (Claude) lee lo que cada alumno escribió y, aparte, cuenta aciertos y errores. La maestra revisa el resultado, elige de quién es la hoja si el nombre no se leyó y confirma. Lo confirmado se guarda en el navegador y lo usa el panel.
+
+Hay dos caminos de guardado. El que se usa hoy es el navegador (localStorage). El otro es el registro en Postgres: cada hoja entra como foto, lectura y una observación por ejercicio, con la corrección y la atribución de la maestra. Ese camino está construido y probado, pero la producción no tiene base y ninguna pantalla lo consulta ni lo corrige.
+
+La pantalla Fichas es la otra cara: genera e imprime cinco tipos de hoja por alumno a partir de las hojas ya revisadas.
+"""
+owns = ["app/revision", "app/api/revision", "app/fichas"]
+
+[[domain.glossary]]
+term = "Hoja"
+meaning = "Una hoja de ejercicios que el alumno contesta a mano. Una foto es una hoja."
+evidence = ["file:app/revision/page.tsx:2"]
+
+[[domain.glossary]]
+term = "Lectura"
+meaning = "Lo que el modelo ve escrito en cada ejercicio, sin decir si está bien o mal."
+evidence = ["file:app/api/revision/route.ts:25"]
+
+[[domain.glossary]]
+term = "Revisión"
+meaning = "El juicio del modelo sobre la hoja: cuántos ejercicios hay, cuántos están bien y qué tipo de error aparece."
+evidence = ["file:app/api/revision/route.ts:31"]
+
+# ----------------------------------------------------------------------------------------------
+# Capacidades
+# ----------------------------------------------------------------------------------------------
+
+[[capabilities]]
+id = "sheets.prepare-photos"
+group = "Revisar hojas"
+name = "Preparar las fotos en el navegador"
+summary = "La maestra toma o elige fotos, o las arrastra a la pantalla. El navegador las reduce antes de mandarlas."
+actors = ["Maestra"]
+requires = ["Una o más fotos de hojas", "Un navegador con cámara o archivos"]
+produces = ["Fotos JPEG de lado largo máximo 2,576 px, listas para enviarse de 3 en 3"]
+evidence = [
+  "page:/revision",
+  "symbol:app/revision/page:reducir",
+  "file:app/revision/page.tsx:14",
+  "file:app/revision/page.tsx:15",
+]
+completion = [
+  "No hay un tope de hojas por sesión ni aviso si una foto no se puede reducir: si falla, se envía la original.",
+]
+sources = ["doc:AGENTS.md#Known technical limits"]
+
+[[capabilities]]
+id = "sheets.read-with-model"
+group = "Revisar hojas"
+name = "Leer y revisar las hojas con el modelo"
+summary = "El modelo lee cada foto y devuelve lo que está escrito, junto con un conteo de aciertos y errores."
+actors = ["Maestra"]
+requires = ["Llave del modelo (ANTHROPIC_API_KEY)", "Fotos preparadas"]
+produces = ["Una revisión por hoja: alumno, tema, aciertos, total y tipos de error"]
+depends_on = ["sheets.prepare-photos"]
+evidence = [
+  "endpoint:POST /api/revision",
+  "symbol:app/api/revision/route:POST",
+  "symbol:app/api/revision/route:RespuestaSchema",
+  "symbol:lib/claude:claudeJSON",
+  "symbol:lib/claude:imagenDeArchivo",
+  "symbol:lib/tipos:RevisionPapelSchema",
+]
+completion = [
+  "Cualquiera puede llamar la ruta: no pide sesión ni limita cuántas fotos llegan (app/api/revision/route.ts:67).",
+  "No comprueba que el modelo devuelva tantas hojas como fotos recibió; la foto se une a la lectura por posición (app/api/revision/route.ts:83).",
+  "La pantalla nunca manda grupoId, así que siempre se usa el grupo de primaria (app/revision/page.tsx:80).",
+  "Si algo falla, el texto interno del error vuelve al navegador (app/api/revision/route.ts:111).",
+  "Nadie ha medido cuánto acierta el modelo leyendo hojas (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "sheets.confirm-and-save"
+group = "Revisar hojas"
+name = "Revisar el resultado y guardarlo en el panel"
+summary = "La maestra ve cada hoja con sus aciertos y errores, elige de quién es la que no tiene nombre y confirma. Lo confirmado queda en el navegador."
+actors = ["Maestra"]
+requires = ["Hojas ya leídas"]
+produces = ["Revisiones guardadas en localStorage (sinapsis:revisiones) que usa el panel"]
+depends_on = ["sheets.read-with-model"]
+evidence = [
+  "page:/revision",
+  "symbol:app/revision/page:Revision",
+  "symbol:lib/almacen:agregarRevisiones",
+  "storage:sinapsis:revisiones",
+  "file:app/revision/page.tsx:99",
+]
+completion = [
+  "La maestra no puede corregir el puntaje, los errores ni un alumno mal asignado; solo puede elegir alumno si no se leyó el nombre (app/revision/page.tsx:288).",
+  "Si se cargan y se confirman otra vez las mismas fotos, las hojas se agregan de nuevo: nada compara con lo ya guardado (lib/almacen.ts:28). Tras confirmar, el botón desaparece (app/revision/page.tsx:342); el duplicado ocurre al volver a elegir fotos o usar los ejemplos y confirmar.",
+  "Si una hoja se asigna al alumno equivocado, no hay forma de deshacerlo desde la pantalla.",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Auditoría visual"]
+
+[[capabilities]]
+id = "sheets.sample-sheets"
+group = "Revisar hojas"
+name = "Usar hojas de ejemplo sin llave del modelo"
+summary = "Un botón carga tres hojas ficticias (dos de Mateo, una de Camila) que pasan por la misma confirmación."
+actors = ["Maestra", "Quien presenta el demo"]
+requires = []
+produces = ["Tres revisiones de ejemplo en pantalla"]
+evidence = [
+  "symbol:app/revision/page:HOJAS_EJEMPLO",
+  "file:app/revision/page.tsx:117",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "sheets.registry-capture"
+group = "Registro de hojas"
+name = "Guardar cada hoja en el registro de evidencia"
+summary = "Si hay base de datos, cada hoja se guarda como foto, lectura y una observación por ejercicio, y se atribuye a un alumno solo si es posible."
+actors = ["Maestra"]
+requires = ["DATABASE_URL", "Almacén de objetos (carpeta local; en Vercel no hay)", "Consentimiento de trabajo escrito del alumno"]
+produces = ["Artefacto de foto, lectura oficial, observaciones y, si procede, la entrega a un alumno"]
+depends_on = ["sheets.read-with-model"]
+evidence = [
+  "symbol:lib/registro/captura:registrarHoja",
+  "symbol:lib/registro/captura:problemaDe",
+  "symbol:lib/registro/almacen-objetos:almacen",
+  "table:artefacto",
+  "table:lectura",
+  "table:observacion",
+  "table:entrega",
+  "table:instrumento",
+  "table:instrumento_item",
+  "table:problema",
+  "function:promover_lectura",
+]
+tests = ["lib/motor/problemas.test.ts"]
+completion = [
+  "La producción no tiene base de datos, así que hoy ninguna hoja real llega a este camino (app/api/clase/route.ts).",
+  "La pantalla no usa el artefactoId que devuelve la ruta: lo guardado en la base no se vuelve a ver (app/revision/page.tsx:84).",
+  "El alumno se busca por nombre de pila y se toma la primera coincidencia; con dos alumnos con el mismo nombre la hoja puede quedar con el equivocado (lib/registro/captura.ts:105).",
+  "Solo los ejercicios de fracciones se validan con el motor; los demás se guardan como texto y nunca se valoran (lib/registro/captura.ts:55).",
+  "En Vercel no hay almacén de objetos: la hoja no se registra (lib/registro/almacen-objetos.ts:31).",
+  "La foto llega al modelo antes de saber de quién es y si hay consentimiento (app/api/revision/route.ts:76).",
+  "Sin prueba de integración de la ruta con la base: db/prueba.sql prueba el esquema, no esta ruta.",
+]
+sources = ["doc:docs/mvp/plan.md#Riesgos hallados al planear", "doc:db/README.md#Registro de evidencia"]
+
+[[capabilities]]
+id = "sheets.registry-correction"
+group = "Registro de hojas"
+name = "Corregir una lectura o cambiar el dueño de una hoja"
+summary = "La maestra puede corregir lo que leyó el modelo en un ejercicio, retirar su corrección o decir de quién es una hoja. Cada cambio es una fila nueva; nada se edita."
+actors = ["Maestra"]
+requires = ["DATABASE_URL", "Una hoja ya registrada"]
+produces = ["Una corrección o una entrega nueva; lo vigente queda a la vista"]
+depends_on = ["sheets.registry-capture"]
+evidence = [
+  "endpoint:POST /api/registro/correcciones",
+  "endpoint:POST /api/registro/entregas",
+  "symbol:lib/registro/escrituras:corregir",
+  "symbol:lib/registro/escrituras:entregar",
+  "table:correccion",
+  "table:entrega",
+]
+completion = [
+  "Ninguna pantalla llama estas rutas: la maestra todavía no puede corregir desde la interfaz.",
+  "Las rutas no comprueban quién llama; la docente es siempre la primera del grupo (lib/registro/ciclo.ts:30).",
+]
+sources = ["doc:docs/mvp/plan.md#2. Lo que ya existe y se reutiliza"]
+
+[[capabilities]]
+id = "sheets.registry-list"
+group = "Registro de hojas"
+name = "Listar las hojas de un grupo con su resultado"
+summary = "Devuelve cada hoja con su fecha, su alumno, aciertos, total y los ejercicios omitidos, ilegibles o pendientes."
+actors = ["Maestra"]
+requires = ["DATABASE_URL"]
+produces = ["Lista de hojas con aciertos solo de las respuestas que la evaluación publicada ya vio"]
+depends_on = ["sheets.registry-capture"]
+evidence = [
+  "endpoint:GET /api/registro/grupos/{grupoId}/hojas",
+  "symbol:lib/registro/lecturas:hojas",
+  "table:v_revision_papel",
+]
+completion = [
+  "Ninguna pantalla la consulta.",
+  "Con muchas observaciones la vista tarda: de 5.7 ms a 2.39 s con unos 1,000 alumnos, medido en una base desechable (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "sheets.printable-sheets"
+group = "Fichas"
+name = "Imprimir las fichas del siguiente ciclo"
+summary = "En Fichas, la maestra elige uno de cinco tipos de hoja y un alumno (o todo el grupo) e imprime. Las fichas usan los errores de las hojas ya revisadas."
+actors = ["Maestra"]
+requires = ["Hojas revisadas guardadas en el navegador (si no hay, se ven datos de ejemplo)"]
+produces = ["Ficha semanal, Boleto de salida, Dos rondas, Práctica a la medida y Hoja para la familia, en tamaño carta"]
+depends_on = ["sheets.confirm-and-save"]
+evidence = [
+  "page:/fichas",
+  "symbol:app/fichas/page:FichasPage",
+  "symbol:app/fichas/page:PracticaMedida",
+  "symbol:app/fichas/page:BANCO",
+  "storage:sinapsis:revisiones",
+]
+completion = [
+  "La pantalla se desborda en celular (docs/mvp/auditoria-2026-12-30.md, auditoría visual, sin volver a comprobar).",
+  "El banco de práctica y los ejercicios de las fichas son fijos y de fracciones; no cambian con otro tema (app/fichas/page.tsx:49).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+# ----------------------------------------------------------------------------------------------
+# Reglas
+# ----------------------------------------------------------------------------------------------
+
+[[rules]]
+id = "sheets.read-before-judge"
+title = "Leer y juzgar van separados"
+condition = "El modelo procesa una hoja."
+exceptions = "La ruta le pide las dos cosas en la misma llamada; solo se separan al guardar en el registro."
+outcome = "La lectura dice qué está escrito en cada ejercicio, sin juzgarlo. El acierto es otra cosa: es una valoración posterior."
+capabilities = ["sheets.read-with-model", "sheets.registry-capture"]
+domains = ["sheets", "registry"]
+certainty = "confirmed"
+evidence = ["file:app/api/revision/route.ts:25", "file:lib/registro/captura.ts:2"]
+
+[[rules]]
+id = "sheets.owner-needs-consent"
+title = "Una hoja solo se atribuye a un alumno inscrito con consentimiento"
+condition = "Se guarda una hoja en el registro."
+exceptions = "Si el nombre no coincide con ningún alumno inscrito, o falta el consentimiento de trabajo escrito, la hoja se guarda sin dueño y se avisa."
+outcome = "La base rechaza la entrega sin consentimiento vigente; el código lo atrapa y deja la hoja sin dueño."
+capabilities = ["sheets.registry-capture", "sheets.registry-correction"]
+domains = ["sheets", "registry"]
+certainty = "confirmed"
+evidence = ["file:lib/registro/captura.ts:102", "function:entrega_exige_consentimiento", "table:consentimiento"]
+
+[[rules]]
+id = "sheets.one-official-reading"
+title = "Cada foto tiene a lo más una lectura oficial"
+condition = "Se promueve una lectura de un artefacto."
+exceptions = "Una relectura queda como candidata hasta que alguien la promueve."
+outcome = "La base impide dos lecturas oficiales a la vez para la misma foto."
+capabilities = ["sheets.registry-capture"]
+domains = ["sheets", "registry"]
+certainty = "confirmed"
+evidence = ["file:db/esquema.sql:253", "table:lectura"]
+
+[[rules]]
+id = "sheets.confirm-before-save"
+title = "El modelo no guarda nada por su cuenta"
+condition = "El modelo devuelve la revisión de una hoja."
+exceptions = "Con base de datos, la ruta ya guardó la hoja en el registro antes de que la maestra confirme (app/api/revision/route.ts:88)."
+outcome = "Lo que ve el panel solo cambia cuando la maestra pulsa «Confirmar»; ella no puede editar el puntaje, solo aceptar o descartar."
+capabilities = ["sheets.confirm-and-save"]
+domains = ["sheets", "panel"]
+certainty = "confirmed"
+evidence = ["file:app/revision/page.tsx:99", "doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[rules]]
+id = "sheets.missing-is-not-wrong"
+title = "Omitido o ilegible no cuenta como error"
+condition = "Un ejercicio está en blanco o no se alcanza a leer."
+exceptions = "Solo se cumple en el registro. En el camino que usa hoy la pantalla, el modelo devuelve únicamente aciertos y total, y el total incluye los ejercicios en blanco o ilegibles (el modelo cuenta todos los ejercicios de la hoja, app/api/revision/route.ts:32), así que bajan el porcentaje."
+outcome = "En el registro se cuentan aparte como omitido o ilegible y no se registran como error. En el panel actual no se distinguen de un ejercicio mal contestado."
+capabilities = ["sheets.registry-list"]
+domains = ["sheets"]
+certainty = "confirmed"
+evidence = ["file:app/api/revision/route.ts:32", "file:lib/registro/lecturas.ts:214", "table:v_revision_papel"]
+
+[[rules]]
+id = "sheets.retention"
+title = "Las fotos se conservan hasta el fin del ciclo escolar"
+condition = "Se guarda una foto en el registro."
+exceptions = "Si el ciclo no tiene el formato AAAA-AAAA, se usa el año siguiente al actual."
+outcome = "La foto queda retenida hasta el 31 de julio del segundo año del ciclo."
+capabilities = ["sheets.registry-capture"]
+domains = ["sheets", "registry"]
+certainty = "confirmed"
+evidence = ["file:lib/registro/captura.ts:22"]
+
+[[rules]]
+id = "sheets.no-answer-key"
+title = "Las fichas nunca llevan la clave de respuestas"
+condition = "Se imprime una ficha."
+exceptions = "Ninguna conocida."
+outcome = "Las fichas traen ejercicios y pistas, no la solución."
+capabilities = ["sheets.printable-sheets"]
+domains = ["sheets"]
+certainty = "confirmed"
+evidence = ["file:app/fichas/page.tsx:28", "file:app/fichas/page.tsx:48"]
+
+# ----------------------------------------------------------------------------------------------
+# Relaciones con otros dominios
+# ----------------------------------------------------------------------------------------------
+
+[[relationships]]
+from = "sheets"
+to = "platform"
+kind = "invokes"
+mode = "sync"
+title = "Hojas usa el cliente del modelo"
+why = "Para leer las fotos hace falta llamar a Claude con el esquema de salida y el grupo."
+data = "Fotos en base64 y el texto con el grupo; vuelve un JSON con la lectura y la revisión."
+operations = "claudeJSON, imagenDeArchivo, grupoParaPrompt."
+failure = "Sin llave o con la llave rechazada la ruta responde 500 y la pantalla avisa que falta la llave."
+evidence = ["symbol:lib/claude:claudeJSON", "symbol:lib/grupo-prompt:grupoParaPrompt"]
+
+[[relationships]]
+from = "sheets"
+to = "registry"
+kind = "accesses-data"
+mode = "sync"
+title = "Hojas guarda en el registro cuando hay base"
+why = "El registro conserva la foto, la lectura y las correcciones, y hace cumplir el consentimiento."
+data = "La foto, la salida completa del modelo y una observación por ejercicio."
+operations = "registrarHoja, corregir, entregar y la lectura de hojas."
+failure = "Sin DATABASE_URL la ruta de hojas responde igual y no guarda; con la base caída devuelve la hoja con un aviso."
+evidence = ["symbol:lib/registro/captura:registrarHoja", "file:app/api/revision/route.ts:86"]
+
+[[relationships]]
+from = "sheets"
+to = "panel"
+kind = "shares-contract"
+mode = "async"
+title = "Hojas alimenta el panel a través del navegador"
+why = "El panel calcula los cuadrantes con las revisiones guardadas."
+data = "Revisiones (alumno, tema, aciertos, total, errores) en localStorage."
+operations = "agregarRevisiones al confirmar; getRevisiones al abrir el panel."
+failure = "Si el navegador borra sus datos, las revisiones se pierden: no hay copia en otro lugar."
+evidence = ["symbol:lib/almacen:agregarRevisiones", "symbol:lib/almacen:getRevisiones"]
+
+[[relationships]]
+from = "sheets"
+to = "engine"
+kind = "invokes"
+mode = "sync"
+title = "Hojas valida los problemas de fracciones con el motor"
+why = "Un ejercicio de fracciones leído se guarda tipado solo si el motor lo reconoce."
+data = "El tipo de problema y sus datos (por ejemplo, dos fracciones a comparar)."
+operations = "validarProblema."
+failure = "Si el motor no lo reconoce, el ejercicio se guarda solo como texto."
+evidence = ["symbol:lib/motor/problemas:validarProblema", "file:lib/registro/captura.ts:59"]
+
+# ----------------------------------------------------------------------------------------------
+# Flujos
+# ----------------------------------------------------------------------------------------------
+
+[[flows]]
+id = "sheets.cycle"
+name = "De la foto de una hoja a los aciertos del panel"
+summary = "El camino completo de una hoja que la maestra revisa. Los alumnos del ejemplo son ficticios."
+trigger = "La maestra abre Revisar hojas y elige fotos."
+capabilities = ["sheets.prepare-photos", "sheets.read-with-model", "sheets.confirm-and-save", "sheets.registry-capture"]
+nature = "static"
+
+[[flows.steps]]
+domain = "sheets"
+kind = "operation"
+title = "La maestra elige o toma las fotos"
+detail = "Una foto por hoja, desde la cámara, los archivos o arrastrándolas."
+evidence = ["page:/revision", "file:app/revision/page.tsx:110"]
+branches = [
+  { when = "No tiene fotos a la mano", outcome = "Puede usar las hojas de ejemplo." },
+  { when = "Arrastra un archivo que no es imagen", outcome = "Se ignora." },
+]
+
+[[flows.steps]]
+domain = "sheets"
+kind = "operation"
+title = "El navegador reduce cada foto"
+detail = "Lado largo máximo de 2,576 px y JPEG al 80 %. Si la copia pesa más que el original, se manda el original."
+evidence = ["symbol:app/revision/page:reducir"]
+branches = [{ when = "El navegador no puede procesar la imagen", outcome = "Se manda tal cual." }]
+
+[[flows.steps]]
+domain = "sheets"
+kind = "request"
+title = "Las fotos salen de 3 en 3 hacia el servidor"
+detail = "Cada lote es una petición con las imágenes. La pantalla muestra «Leyendo hojas 1–3 de 7…»."
+evidence = ["endpoint:POST /api/revision", "file:app/revision/page.tsx:76"]
+branches = [
+  { when = "Un lote falla", outcome = "Las hojas de lotes anteriores se conservan y se muestra el error." },
+  { when = "El servidor responde 413", outcome = "Se explica que las fotos pesan demasiado." },
+]
+
+[[flows.steps]]
+domain = "platform"
+kind = "operation"
+title = "El modelo lee y revisa cada hoja"
+detail = "Por hoja devuelve la lectura (qué está escrito) y la revisión (aciertos, total, errores). Si no lee el nombre, el alumno es «desconocido»."
+evidence = ["symbol:lib/claude:claudeJSON", "file:app/api/revision/route.ts:76"]
+branches = [
+  { when = "No hay llave o el modelo la rechaza", outcome = "La ruta responde 500 y la pantalla avisa que falta la llave." },
+  { when = "El modelo rechaza la petición o no devuelve un JSON válido", outcome = "La ruta responde 500 con el texto del error." },
+]
+
+[[flows.steps]]
+domain = "registry"
+kind = "state-change"
+title = "Con base de datos, cada hoja se registra"
+detail = "Se guarda la foto, la lectura y una observación por ejercicio; se atribuye al alumno solo si está inscrito y con consentimiento."
+evidence = ["symbol:lib/registro/captura:registrarHoja", "file:app/api/revision/route.ts:86"]
+branches = [
+  { when = "No hay base de datos", outcome = "No se guarda y la respuesta sigue igual." },
+  { when = "No hay almacén de objetos o la base falla", outcome = "La hoja no se registra y la respuesta trae un aviso." },
+  { when = "El nombre no coincide o falta el consentimiento", outcome = "La hoja queda sin dueño." },
+]
+
+[[flows.steps]]
+domain = "sheets"
+kind = "validation"
+title = "La maestra revisa cada hoja"
+detail = "Ve el alumno, el tema, los aciertos y los errores. Si no se leyó el nombre, elige de quién es."
+evidence = ["file:app/revision/page.tsx:288", "file:app/revision/page.tsx:350"]
+branches = [
+  { when = "Hay hojas sin alumno", outcome = "No puede confirmar hasta elegirlo." },
+  { when = "El puntaje o los errores están mal", outcome = "No se pueden corregir; solo queda descartar y empezar de nuevo." },
+]
+
+[[flows.steps]]
+domain = "sheets"
+kind = "state-change"
+title = "La maestra confirma y las revisiones se guardan"
+detail = "Las revisiones se agregan al navegador y el panel las toma al abrirse. Después de confirmar, el botón desaparece."
+evidence = ["symbol:lib/almacen:agregarRevisiones", "storage:sinapsis:revisiones"]
+branches = [{ when = "Vuelve a elegir las mismas fotos o los ejemplos y confirma otra vez", outcome = "Las hojas se agregan de nuevo, porque nada las compara con lo guardado." }]
+
+[[flows]]
+id = "sheets.print"
+name = "De las hojas revisadas a las fichas impresas"
+summary = "Cómo las revisiones guardadas se convierten en papel para el siguiente ciclo."
+trigger = "La maestra abre Fichas."
+capabilities = ["sheets.printable-sheets"]
+nature = "static"
+
+[[flows.steps]]
+domain = "sheets"
+kind = "query"
+title = "La pantalla lee las revisiones y las sesiones guardadas"
+detail = "Las toma del navegador."
+evidence = ["symbol:lib/almacen:getRevisiones", "file:app/fichas/page.tsx:208"]
+branches = [{ when = "El navegador no tiene datos propios", outcome = "Las fichas se arman con los datos de ejemplo del demo." }]
+
+[[flows.steps]]
+domain = "sheets"
+kind = "operation"
+title = "La maestra elige tipo de hoja y alumno"
+detail = "Cinco tipos (Ficha semanal, Boleto de salida, Dos rondas, Práctica a la medida, Hoja para la familia) y todo el grupo o un alumno."
+evidence = ["page:/fichas", "file:app/fichas/page.tsx:30"]
+branches = []
+
+[[flows.steps]]
+domain = "sheets"
+kind = "response"
+title = "Imprime en tamaño carta"
+detail = "El botón Imprimir abre el diálogo del navegador; los márgenes los pone la regla de impresión de la página."
+evidence = ["file:app/fichas/page.tsx:235"]
+branches = [{ when = "Imprime a todo el grupo", outcome = "Cada alumno sale en su propia hoja." }]

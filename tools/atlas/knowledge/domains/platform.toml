@@ -1,0 +1,239 @@
+# Dominio Plataforma: lo que usan todos los demás dominios y que no pertenece a uno solo.
+
+[domain]
+id = "platform"
+name = "Plataforma"
+kind = "foundation"
+summary = "El marco de la aplicación: el cliente del modelo, los tipos compartidos, el menú, los componentes de la marca y el despliegue."
+responsibility = """
+Reúne lo común. El cliente de Claude manda un texto o unas fotos al modelo y exige una respuesta con una forma exacta. Los tipos compartidos de lib/tipos.ts son el contrato entre las pantallas y los modelos: cambiar uno rompe ambos a la vez. Los componentes de components/ui son la marca (Inter, blanco y gris, un azul como único acento, iconos Material Symbols, sin emojis).
+
+El menú, la barra superior y el diseño base envuelven todas las pantallas. La aplicación es Next.js 16 con React 19; la producción corre en Vercel con llaves de Claude y Gemini.
+
+Hoy no existe nada de acceso: no hay inicio de sesión, ni middleware, ni cabeceras de seguridad propias, ni páginas de error, ni CI. Todo lo que se dice de «cualquiera puede llamar la ruta» en los otros dominios nace aquí.
+"""
+owns = ["lib/claude", "lib/tipos", "lib/grupo-prompt", "components/ui", "app/layout", "app/_componentes/Navegacion", "app/_componentes/BarraSuperior", "app/_componentes/Avatar", "app/_lib/Grafica"]
+
+[[domain.glossary]]
+term = "Contrato compartido"
+meaning = "Los tipos de lib/tipos.ts que las pantallas, las rutas y el modelo usan a la vez; también son el formato exacto que se le pide al modelo."
+evidence = ["symbol:lib/tipos:AnalisisSchema", "symbol:lib/tipos:SesionClaseSchema", "symbol:lib/tipos:RevisionPapelSchema"]
+
+[[capabilities]]
+id = "platform.model-client"
+group = "Modelos"
+name = "Pedirle al modelo una respuesta con forma exacta"
+summary = "Manda un texto o unas fotos al modelo y devuelve una respuesta que ya cumple el esquema pedido."
+actors = ["Sistema"]
+requires = ["Llave del modelo (ANTHROPIC_API_KEY)"]
+produces = ["Una respuesta validada con el esquema, o un error"]
+evidence = [
+  "symbol:lib/claude:claudeJSON",
+  "symbol:lib/claude:imagenDeArchivo",
+  "symbol:lib/claude:MODELO_CLAUDE",
+  "env:ANTHROPIC_API_KEY",
+  "env:CLAUDE_MODEL",
+]
+completion = [
+  "Cinco rutas lo usan y ninguna limita cuánto se gasta: sin sesión ni cuota, cualquiera que conozca la dirección consume la llave.",
+  "Si el modelo rechaza la petición o no devuelve un JSON válido, lanza un error que algunas rutas devuelven tal cual al navegador (lib/claude.ts:27).",
+  "El modelo por omisión es claude-opus-5-5; cambiarlo requiere CLAUDE_MODEL (lib/claude.ts:7).",
+  "En la auditoría, /api/analisis respondió 401 en producción; el resto de rutas con este cliente no se probó (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "platform.group-prompt"
+group = "Modelos"
+name = "Dar al modelo el contexto del grupo"
+summary = "Convierte «primaria» o «universidad» en la escuela, el tema y la lista de alumnos que se le dan al modelo."
+actors = ["Sistema"]
+requires = []
+produces = ["Nivel, tema, contexto y lista de alumnos para el prompt"]
+evidence = ["symbol:lib/grupo-prompt:grupoParaPrompt"]
+completion = [
+  "Solo acepta «primaria» y «universidad», con grupos fijos escritos en el código; un grupo real no cabe (lib/grupo-prompt.ts:3).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "platform.shared-contract"
+group = "Contrato"
+name = "Un contrato único para pantallas y modelos"
+summary = "Los esquemas definen a la vez los tipos de TypeScript y el formato que se le exige al modelo."
+actors = ["Equipo"]
+requires = []
+produces = ["Esquemas de alumno, sesión de clase, revisión de papel y análisis"]
+evidence = [
+  "symbol:lib/tipos:AlumnoSchema",
+  "symbol:lib/tipos:SesionClaseSchema",
+  "symbol:lib/tipos:RevisionPapelSchema",
+  "symbol:lib/tipos:AnalisisSchema",
+]
+completion = [
+  "La misión pide «qué foto o producto debe entregar», contra la regla de no pedir fotos (lib/tipos.ts:49).",
+  "El análisis usa el término «aprendizajeEsperado», que es el del plan 2017 (lib/tipos.ts:55).",
+  "Cambiar un esquema obliga a cambiar páginas y prompts en el mismo cambio, y a avisar al equipo (AGENTS.md).",
+]
+sources = ["doc:AGENTS.md#Rules for coding agents"]
+
+[[capabilities]]
+id = "platform.ui-kit"
+group = "Marca"
+name = "Componentes de la marca"
+summary = "Botones, tarjetas, encabezados, iconos y métricas con el estilo de Sinapsis, para reutilizar en cualquier pantalla."
+actors = ["Equipo"]
+requires = []
+produces = ["Componentes de components/ui"]
+evidence = [
+  "symbol:components/ui/Boton:Boton",
+  "symbol:components/ui/EncabezadoPagina:EncabezadoPagina",
+  "symbol:components/ui/Icono:Icono",
+  "symbol:components/ui/Tarjeta:Tarjeta",
+  "symbol:app/_lib/Grafica:Grafica",
+]
+completion = [
+  "Hay una falla grave de contraste en misiones y tres en /revision, según una revisión automática; no se repitió (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:AGENTS.md#Rule #3 — visual style", "doc:AGENTS.md#Rule #5 — one page header"]
+
+[[capabilities]]
+id = "platform.shell"
+group = "Marco"
+name = "Menú, barra superior y diseño base"
+summary = "Un menú lateral con las pantallas, una barra con migas y el diseño que envuelve cada página."
+actors = ["Maestra", "Familia", "Alumno"]
+requires = []
+produces = ["La navegación de todo el sitio"]
+evidence = [
+  "symbol:app/layout:RootLayout",
+  "symbol:app/_componentes/Navegacion:Navegacion",
+  "symbol:app/_componentes/BarraSuperior:BarraSuperior",
+]
+completion = [
+  "No hay app/error.tsx, app/global-error.tsx, app/loading.tsx ni app/not-found.tsx: ante un error de la página se muestra la pantalla por omisión de Next.",
+  "En celular el menú esconde «Panel» y varias pantallas se desbordan (docs/mvp/auditoria-2026-12-30.md, de una revisión visual en producción que no se repitió).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[capabilities]]
+id = "platform.build-deploy"
+group = "Construcción y despliegue"
+name = "Construir y publicar la aplicación"
+summary = "La aplicación se construye con Next.js y se publica en Vercel; las llaves viven como variables de entorno."
+actors = ["Equipo"]
+requires = ["Cuenta de Vercel", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"]
+produces = ["La producción en sinapsis-green.vercel.app"]
+evidence = [
+  "file:package.json:6",
+  "file:next.config.ts:3",
+  "file:.env.example:2",
+  "env:VERCEL",
+]
+completion = [
+  "No hay CI: no existe la carpeta .github, así que nada corre tsc, lint ni las pruebas en cada cambio.",
+  "next.config.ts no define cabeceras de seguridad; en la auditoría solo apareció HSTS, que pone el proveedor.",
+  "No hay middleware ni proxy: ninguna ruta se protege con sesión.",
+  "COMPOSER_CLAVE, PRUEBA_PREFIJO y SINAPSIS_COMMIT se usan en el código y no están en .env.example.",
+  "El repositorio es público y no tiene licencia (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:AGENTS.md#Commands", "doc:docs/mvp/auditoria-2026-12-30.md#Proceso y negocio"]
+
+[[rules]]
+id = "platform.no-forbidden-word"
+title = "Nunca se escribe el nombre prohibido de la tecnología"
+condition = "Se escribe código, texto, commit o documento."
+exceptions = "Las direcciones web de dependencias en package-lock.json."
+outcome = "Se usa «SI», «modelo» o «motor». No se instala el paquete npm de Vercel para modelos."
+capabilities = ["platform.model-client"]
+domains = ["platform"]
+certainty = "confirmed"
+evidence = ["doc:AGENTS.md#Rule #1 — forbidden word"]
+
+[[rules]]
+id = "platform.no-emojis"
+title = "Nada de emojis; los iconos son Material Symbols"
+condition = "Se escribe texto de interfaz."
+exceptions = "Ninguna conocida."
+outcome = "Los iconos salen del componente Icono, con la fuente servida desde la aplicación."
+capabilities = ["platform.ui-kit"]
+domains = ["platform"]
+certainty = "confirmed"
+evidence = ["symbol:components/ui/Icono:Icono", "doc:AGENTS.md#Rule #2 — no emojis: Material Symbols icons"]
+
+[[rules]]
+id = "platform.one-page-header"
+title = "Cada página empieza con el mismo encabezado"
+condition = "Se crea una página."
+exceptions = "Las vistas del alumno y la familia (/papas, /rutina) tienen su propio encabezado."
+outcome = "La página usa EncabezadoPagina con contexto, título y acciones."
+capabilities = ["platform.ui-kit", "platform.shell"]
+domains = ["platform"]
+certainty = "confirmed"
+evidence = ["symbol:components/ui/EncabezadoPagina:EncabezadoPagina", "file:app/_componentes/BarraSuperior.tsx:3"]
+
+[[rules]]
+id = "platform.keys-server-only"
+title = "Las llaves del modelo solo viven en el servidor"
+condition = "Una página necesita llamar al modelo."
+exceptions = "Ninguna conocida."
+outcome = "La página llama a una ruta de /api y esta usa la llave desde variables de entorno; el navegador nunca la recibe."
+capabilities = ["platform.model-client"]
+domains = ["platform"]
+certainty = "confirmed"
+evidence = ["file:lib/claude.ts:1", "file:lib/gemini.ts:1"]
+
+[[relationships]]
+from = "platform"
+to = "groups"
+kind = "shares-contract"
+mode = "sync"
+title = "El menú y la barra usan la lista del grupo"
+why = "La barra superior muestra el nombre del grupo y de cada alumno."
+data = "ALUMNOS, GRUPO y GRUPO_UNI."
+operations = "Lectura de constantes."
+failure = "Un alumno que no está en la lista fija aparece solo por su identificador."
+evidence = ["symbol:lib/grupo:ALUMNOS", "file:app/_componentes/BarraSuperior.tsx:7"]
+
+[[flows]]
+id = "platform.model-call"
+name = "Una llamada al modelo desde cualquier ruta"
+summary = "Lo común que pasa cuando una ruta le pide algo a Claude."
+trigger = "Una ruta llama a claudeJSON."
+capabilities = ["platform.model-client", "platform.group-prompt"]
+nature = "static"
+
+[[flows.steps]]
+domain = "platform"
+kind = "validation"
+title = "La ruta arma el contexto del grupo"
+detail = "Toma «primaria» o «universidad» y arma nivel, tema y alumnos para el prompt."
+evidence = ["symbol:lib/grupo-prompt:grupoParaPrompt"]
+branches = [{ when = "El grupo no es primaria ni universidad", outcome = "La ruta responde 400 «grupoId debe ser primaria o universidad»." }]
+
+[[flows.steps]]
+domain = "platform"
+kind = "request"
+title = "Se manda la petición al modelo"
+detail = "Con el esquema esperado, esfuerzo medio y hasta 16,000 tokens. Si un filtro de seguridad la rechaza, el servidor del modelo reintenta con otro modelo."
+evidence = ["symbol:lib/claude:claudeJSON", "file:lib/claude.ts:17"]
+branches = [{ when = "No hay llave o la rechazan", outcome = "Se lanza un error de autenticación." }]
+
+[[flows.steps]]
+domain = "platform"
+kind = "validation"
+title = "Se valida la respuesta"
+detail = "Solo se devuelve si cumple el esquema."
+evidence = ["file:lib/claude.ts:27", "file:lib/claude.ts:28"]
+branches = [
+  { when = "El modelo rechaza la petición", outcome = "Lanza «Claude rechazó la petición»." },
+  { when = "La respuesta no es un JSON válido", outcome = "Lanza «Respuesta sin JSON válido»." },
+]
+
+[[flows.steps]]
+domain = "platform"
+kind = "response"
+title = "La ruta devuelve el resultado o el error"
+detail = "Cada ruta decide qué muestra al navegador."
+evidence = ["file:app/api/revision/route.ts:109", "file:app/api/analisis/route.ts:45"]
+branches = [{ when = "Cualquier error", outcome = "Varias rutas devuelven el texto del error con un 500." }]

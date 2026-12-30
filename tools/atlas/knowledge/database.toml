@@ -1,0 +1,505 @@
+# Base de datos del registro de evidencia: lo que significa cada tabla, columna y enlace.
+# La estructura sale de db/esquema.sql; aquí solo va el significado. No hay ejemplos de filas: cada columna se explica en [columns].
+
+[[zones]]
+id = "org"
+title = "Organización"
+color = "#2f7d6d"
+summary = "Escuelas, grupos, docentes, alumnos, inscripciones y consentimientos."
+
+[[zones]]
+id = "proc"
+title = "Procedencia y catálogo"
+color = "#a14a3d"
+summary = "Qué corrida produjo cada cosa, qué tipos de contenido existen y qué hipótesis se manejan."
+
+[[zones]]
+id = "task"
+title = "Tareas y decisiones"
+color = "#2340c8"
+summary = "Los problemas, las hojas que se aplican y lo que el sistema propone antes de aplicarlo."
+
+[[zones]]
+id = "raw"
+title = "Lo capturado"
+color = "#b4691f"
+summary = "Fotos y audios, lo que se leyó en ellos y lo que la maestra corrigió o juzgó."
+
+[[zones]]
+id = "eval"
+title = "Evaluación"
+color = "#3b6ea5"
+summary = "Lo que el motor concluyó de cada alumno y la evidencia que lo sostiene."
+
+[[zones]]
+id = "views"
+title = "Vistas"
+color = "#78859b"
+summary = "Consultas guardadas sobre la evidencia y las hojas."
+
+[[zones]]
+id = "rights"
+title = "Derechos y borrado"
+color = "#8a6f3c"
+summary = "Solicitudes de las familias y la cola de objetos por borrar."
+
+[tables.escuela]
+zone = "org"
+at = [0, 0]
+title = "Escuela"
+purpose = "Cada escuela y su nivel (primaria, secundaria, media superior o universidad)."
+rows = []
+
+[tables.grupo]
+zone = "org"
+at = [1, 0]
+title = "Grupo"
+purpose = "Un grupo de una escuela en un ciclo escolar, como 3.º B."
+rows = []
+
+[tables.docente]
+zone = "org"
+at = [2, 0]
+title = "Docente"
+purpose = "Una maestra o un profesor. Hoy solo guarda el nombre."
+rows = []
+
+[tables.persona]
+zone = "org"
+at = [0, 1]
+title = "Persona"
+purpose = "Un alumno. Solo se guarda el nombre de pila y sus intereses."
+rows = []
+
+[tables.inscripcion]
+zone = "org"
+at = [1, 1]
+title = "Inscripción"
+purpose = "Dice en qué grupo estuvo un alumno y desde cuándo hasta cuándo."
+rows = []
+
+[tables.grupo_docente]
+zone = "org"
+at = [2, 1]
+title = "Docentes del grupo"
+purpose = "Qué docentes dan clase a cada grupo."
+rows = []
+
+[tables.consentimiento]
+zone = "org"
+at = [0, 2]
+title = "Consentimiento"
+purpose = "La autorización de la familia para capturar trabajo escrito o audio, con fechas y comprobante."
+rows = []
+
+[tables.ejecucion]
+zone = "proc"
+at = [4, 0]
+title = "Ejecución"
+purpose = "Una corrida del modelo o del motor: leer, evaluar o diseñar. Se abre, produce resultados y se cierra."
+rows = []
+
+[tables.arquetipo]
+zone = "proc"
+at = [5, 0]
+title = "Arquetipo"
+purpose = "La lista de tipos de contenido que la base acepta para observaciones y problemas."
+rows = []
+
+[tables.constructo]
+zone = "proc"
+at = [6, 0]
+title = "Constructo"
+purpose = "Cada hipótesis sobre cómo piensa un alumno, por revisión, como un error de concepto."
+rows = []
+
+[tables.problema]
+zone = "task"
+at = [4, 2]
+title = "Problema"
+purpose = "Un ejercicio concreto: su contenido, su clave y de dónde salió."
+rows = []
+
+[tables.instrumento]
+zone = "task"
+at = [5, 2]
+title = "Instrumento"
+purpose = "Una hoja, misión o defensa que se aplica a un grupo."
+rows = []
+
+[tables.instrumento_item]
+zone = "task"
+at = [6, 2]
+title = "Ejercicio de un instrumento"
+purpose = "Un problema colocado en un lugar de una hoja."
+rows = []
+
+[tables.decision]
+zone = "task"
+at = [4, 3]
+title = "Decisión"
+purpose = "Algo que el sistema propone (siguiente problema, misión o planeación) y que la maestra acepta o rechaza."
+rows = []
+
+[tables.prediccion]
+zone = "task"
+at = [5, 3]
+title = "Predicción"
+purpose = "Qué respondería un alumno a cada ejercicio bajo cada hipótesis, congelada antes de aplicar."
+rows = []
+
+[tables.aplicacion]
+zone = "task"
+at = [6, 3]
+title = "Aplicación"
+purpose = "La entrega de una hoja a un alumno, con su propósito, lugar y código impreso."
+rows = []
+
+[tables.artefacto]
+zone = "raw"
+at = [0, 4]
+title = "Artefacto"
+purpose = "Lo capturado tal cual: una foto de hoja, un audio de clase o un texto. Guarda la llave del objeto, no los bytes."
+rows = []
+
+[tables.lectura]
+zone = "raw"
+at = [1, 4]
+title = "Lectura"
+purpose = "Una corrida que leyó un artefacto, con su salida completa. A lo más una es la oficial."
+rows = []
+
+[tables.observacion]
+zone = "raw"
+at = [2, 4]
+title = "Observación"
+purpose = "Lo que una lectura dice que hay: una respuesta a un ejercicio o un turno de voz. Nunca cambia."
+rows = []
+
+[tables.entrega]
+zone = "raw"
+at = [0, 5]
+title = "Entrega"
+purpose = "De quién es una hoja. Cambiar el dueño es una fila nueva; la de la maestra gana."
+rows = []
+
+[tables.correccion]
+zone = "raw"
+at = [1, 5]
+title = "Corrección"
+purpose = "Lo que la maestra corrige de una lectura o el retiro de una corrección anterior."
+rows = []
+
+[tables.juicio_docente]
+zone = "raw"
+at = [2, 5]
+title = "Juicio de la maestra"
+purpose = "Si la maestra confirma, refuta o dice «no sé» sobre una hipótesis. Solo crece."
+rows = []
+
+[tables.evaluacion]
+zone = "eval"
+at = [4, 5]
+title = "Evaluación"
+purpose = "Lo que una corrida del motor concluyó de un alumno en un dominio. Solo una está publicada por alumno y dominio."
+rows = []
+
+[tables.evaluacion_insumo]
+zone = "eval"
+at = [5, 5]
+title = "Insumo de una evaluación"
+purpose = "Exactamente qué evidencia vio una evaluación (su manifiesto)."
+rows = []
+
+[tables.valoracion]
+zone = "eval"
+at = [6, 5]
+title = "Valoración"
+purpose = "Un valor por observación, como si fue acierto."
+rows = []
+
+[tables.estimacion]
+zone = "eval"
+at = [4, 6]
+title = "Estimación"
+purpose = "La probabilidad de una hipótesis en una evaluación, con su creencia previa."
+rows = []
+
+[tables.estimacion_evidencia]
+zone = "eval"
+at = [5, 6]
+title = "Evidencia de una estimación"
+purpose = "Qué observaciones apoyan o contradicen una estimación y con qué peso."
+rows = []
+
+[tables.decision_evaluacion]
+zone = "eval"
+at = [6, 6]
+title = "Evaluaciones de una decisión"
+purpose = "En qué evaluaciones se apoyó una decisión."
+rows = []
+
+[tables.evidencia_vigente]
+zone = "views"
+at = [0, 7]
+title = "Evidencia vigente"
+purpose = "La única definición de qué observaciones cuentan hoy, con la última corrección y el dueño aplicados."
+rows = []
+
+[tables.v_revision_papel]
+zone = "views"
+at = [1, 7]
+title = "Revisión de hojas"
+purpose = "Una fila por hoja con aciertos, omitidos, ilegibles, pendientes y errores, para la pantalla de hojas."
+rows = []
+
+[tables.solicitud_derechos]
+zone = "rights"
+at = [4, 8]
+title = "Solicitud de derechos"
+purpose = "Una petición de acceso, rectificación, cancelación u oposición de una familia."
+rows = []
+
+[tables.borrado_objeto]
+zone = "rights"
+at = [5, 8]
+title = "Objeto por borrar"
+purpose = "La cola de fotos y audios que hay que eliminar del almacén."
+rows = []
+
+[columns]
+"id" = "Identificador único de la fila."
+"nombre" = "Nombre del grupo, la escuela o la persona que da clase."
+"nivel" = "Nivel de la escuela: primaria, secundaria, media superior o universidad."
+"escuela_id" = "La escuela a la que pertenece."
+"ciclo" = "Ciclo escolar, como 2026-2027."
+"grado" = "Grado del grupo."
+"grupo_id" = "El grupo al que pertenece."
+"docente_id" = "La docente que hizo o registró esto."
+"nombre_pila" = "Nombre de pila del alumno; no se guarda apellido."
+"intereses" = "Lista de intereses del alumno, que sirven para armar misiones."
+"creada_en" = "Momento en que se creó la fila; lo pone la base."
+"persona_id" = "El alumno al que se refiere."
+"desde" = "Fecha en que empieza."
+"hasta" = "Fecha en que termina; vacía mientras sigue abierta."
+"alcance" = "Qué autoriza el consentimiento: trabajo escrito, audio de clase o audio individual."
+"otorgado_en" = "Momento desde el que vale el consentimiento."
+"retirado_en" = "Momento en que se retiró el consentimiento; vacío si sigue vigente."
+"version_aviso" = "Versión del aviso de privacidad que firmó la familia."
+"comprobante" = "Referencia al formato firmado que conserva la escuela."
+"registrado_por" = "La docente que registró el consentimiento."
+"tipo" = "Tipo de contenido, de ejecución o de solicitud, según la tabla."
+"proposito" = "Para qué se hizo: operación o reanálisis, o diagnóstico, práctica, misión o defensa."
+"modelo" = "Identificador del modelo que participó, si participó uno."
+"prompt_version" = "Versión de las instrucciones que se le dieron al modelo."
+"codigo_commit" = "Versión del código que corrió."
+"parametros" = "Ajustes de la corrida; nunca datos personales."
+"iniciada_en" = "Momento en que empezó la corrida."
+"terminada_en" = "Momento en que terminó la corrida."
+"estado" = "En qué punto está: en curso, terminada o fallida; o leída, ilegible u omitida; o catálogo, propuesto o retirado."
+"clase" = "Clase de la fila dentro de su tabla, como foto de hoja o audio de clase."
+"version" = "Versión del tipo de contenido."
+"codigo" = "Código corto: el de una hipótesis o el que se imprime en una hoja."
+"revision" = "Número de revisión de la definición; una definición no se edita, se revisa."
+"dominio" = "Tema o área de conocimiento, como fracciones."
+"familia" = "Área de la cognición a la que pertenece la hipótesis."
+"categoria" = "Etiqueta corta que ve la maestra, como Comparación o Representación."
+"descripcion" = "Texto que explica la hipótesis."
+"simulador" = "Módulo que resuelve problemas como lo haría un alumno con ese error."
+"simulador_commit" = "Versión del código del simulador."
+"fuente" = "De dónde sale la definición."
+"creado_en" = "Momento en que se creó la fila; lo pone la base."
+"contenido" = "El contenido en sí, guardado como datos estructurados."
+"clave" = "La respuesta correcta del problema."
+"origen" = "De dónde salió: catálogo, generado o leído de una hoja; o quién atribuyó una entrega."
+"creado_por" = "La ejecución que lo creó."
+"clase_arquetipo" = "Clase del arquetipo (observación o problema); la base la fija."
+"titulo" = "Título que ve la maestra."
+"instrumento_id" = "La hoja, misión o defensa a la que corresponde."
+"problema_id" = "El problema que se coloca en la hoja."
+"orden" = "Lugar dentro de la hoja o del audio, empezando en 1."
+"ejecucion_id" = "La corrida que lo produjo."
+"razon" = "Por qué se propuso: candidatos considerados, criterio y puntuación."
+"resolucion" = "Cómo se resolvió: aceptada o rechazada, o procedente, improcedente o bloqueo."
+"resuelta_por" = "La docente que resolvió la decisión."
+"resuelta_en" = "Momento en que se resolvió; lo pone la base."
+"decision_id" = "La decisión de la que viene."
+"instrumento_item_id" = "El ejercicio concreto de la hoja."
+"constructo_codigo" = "Código de la hipótesis."
+"constructo_revision" = "Revisión de la hipótesis."
+"respuesta" = "La respuesta que se predice bajo esa hipótesis."
+"probabilidad" = "Qué tan probable se cree la hipótesis, de 0 a 1."
+"condicion" = "Si el alumno trabajó sin SI o con SI."
+"lugar" = "Dónde se hizo: aula, casa u otro."
+"modalidad" = "Cómo se hizo: individual, colaborativa o con ayuda de un adulto."
+"asignada_en" = "Momento en que se entregó al alumno."
+"almacen_clave" = "Llave del objeto en el almacén; nunca lleva el nombre del alumno."
+"sha256" = "Huella del archivo, para saber que no cambió."
+"bytes" = "Tamaño del archivo."
+"capturado_en" = "Momento en que se tomó la foto o se grabó el audio."
+"registrado_en" = "Momento en que entró al sistema; lo pone la base."
+"capturado_por" = "La docente que capturó el archivo."
+"retener_hasta" = "Fecha hasta la que se conserva el archivo."
+"artefacto_id" = "La foto, el audio o el texto al que se refiere."
+"salida" = "Todo lo que devolvió el lector, completo y sin recortar."
+"oficial_desde" = "Momento desde el que esta lectura es la oficial."
+"oficial_hasta" = "Momento hasta el que fue la oficial."
+"lectura_id" = "La lectura de la que viene."
+"hablante_id" = "El alumno que habló en un turno de clase."
+"hablante_rol" = "Quién habló: alumno, docente, coro o desconocido."
+"confianza" = "Qué tan seguro estaba el lector, de 0 a 1."
+"region" = "Zona de la imagen donde se leyó."
+"ocurrio_en" = "Momento en que ocurrió lo observado."
+"registrada_en" = "Momento en que se registró; lo pone la base."
+"aplicacion_id" = "La hoja entregada a un alumno."
+"secuencia" = "Orden inequívoco de registro; lo pone la base."
+"tipo_observacion" = "Tipo de observación que se corrige."
+"accion" = "Qué hace la corrección: cambiar contenido, cambiar hablante, anular o retirar."
+"retira_id" = "La corrección que esta deshace."
+"estado_corregido" = "Cómo queda el ejercicio tras la corrección: leída, ilegible u omitida."
+"juicio" = "Confirma, refuta o no sé."
+"nota" = "Comentario opcional de la maestra."
+"evaluacion_id" = "La evaluación a la que pertenece."
+"referida_a" = "Momento del alumno al que se refiere el diagnóstico."
+"formulacion" = "La explicación en texto para la maestra."
+"publicada_desde" = "Momento desde el que está publicada."
+"publicada_hasta" = "Momento hasta el que estuvo publicada."
+"invalidada_en" = "Momento en que perdió evidencia por un borrado."
+"observacion_id" = "La observación que se usó."
+"correccion_id" = "La corrección de contenido que se le aplicó."
+"entrega_id" = "La entrega que dice de quién es la hoja."
+"correccion_hablante_id" = "La corrección que dice quién habló."
+"juicio_id" = "El juicio de la maestra que se usó."
+"dimension" = "Qué se valora, como acierto o calidad oral."
+"rubrica" = "Quién o qué valoró, con su versión."
+"valor" = "El valor asignado."
+"previa" = "Creencia en la hipótesis antes de ver la evidencia."
+"estimacion_id" = "La estimación que se sostiene."
+"sentido" = "Si la observación apoya o contradice la hipótesis."
+"peso" = "Cuánto pesa la observación en la estimación."
+"persona_ref" = "Identificador del alumno; sin llave foránea para que sobreviva al borrado."
+"recibida_en" = "Momento en que llegó la solicitud."
+"fundamento" = "Razón de la resolución."
+"ejecutada_en" = "Momento en que se cumplió la solicitud."
+"motivo" = "Por qué se borra el objeto."
+"solicitud_id" = "La solicitud de derechos que lo originó."
+"solicitado_en" = "Momento en que se pidió el borrado."
+"confirmado_en" = "Momento en que se confirmó que el objeto se borró."
+"intentos" = "Cuántas veces se intentó borrar."
+"fecha" = "Fecha de la hoja."
+"alumnoId" = "Identificador del alumno dueño de la hoja; vacío si no tiene dueño."
+"tema" = "Tema de la hoja."
+"aciertos" = "Ejercicios con acierto confirmado por la evaluación vigente."
+"total" = "Ejercicios de la hoja."
+"omitidos" = "Ejercicios que el alumno dejó en blanco."
+"ilegibles" = "Ejercicios que no se pudieron leer."
+"pendientes" = "Ejercicios aún sin valorar por la evaluación vigente."
+"errores" = "Errores de concepto con evidencia a favor en esa hoja."
+
+[types]
+"uuid" = "Identificador único universal."
+"text" = "Texto."
+"text[]" = "Lista de textos."
+"int" = "Número entero."
+"bigint" = "Número entero grande."
+"real" = "Número con decimales."
+"jsonb" = "Datos estructurados."
+"date" = "Fecha sin hora."
+"timestamptz" = "Fecha y hora con zona horaria."
+
+[roles]
+"sinapsis_app" = "El rol con el que entra la aplicación: puede leer e insertar y solo actualiza unas pocas columnas; no borra ni trunca."
+
+[functions]
+"al_nacer" = "Pone la fecha de registro con el reloj de la base y rechaza que alguien fije a mano columnas que deben nacer vacías."
+"aplicacion_exige_prediccion" = "No deja entregar una decisión que no esté cerrada, aceptada y con la predicción completa de cada ejercicio."
+"artefacto_exige_consentimiento" = "No deja grabar el audio de una clase si algún inscrito no tiene consentimiento de audio de clase."
+"correccion_corresponde" = "Exige que una corrección cite un ejercicio o una lectura que sí son de ese artefacto."
+"ejecucion_transicion" = "Una ejecución nace en curso y se cierra una sola vez."
+"entrega_exige_consentimiento" = "No deja atribuir un trabajo sin consentimiento vigente, ni una hoja registrada antes de aceptar la decisión."
+"hablante_exige_consentimiento" = "No deja atribuir un turno de clase a un alumno sin consentimiento de audio de clase."
+"instrumento_cerrado" = "Una hoja que ya se aplicó con una decisión no recibe ejercicios nuevos."
+"insumo_corresponde" = "Exige que lo que se cita en el manifiesto de una evaluación sea de la persona evaluada."
+"otorgamiento_no_retroactivo" = "Un consentimiento nuevo no puede empezar antes del último retiro del mismo alcance."
+"pone_secuencia" = "Asigna el número de orden de registro con el que se decide qué entrega o corrección es la última."
+"resuelve_ahora" = "Pone la fecha de resolución cuando se resuelve una decisión o una solicitud."
+"retiro_ahora" = "Fecha el retiro de un consentimiento en el momento en que se registra."
+"salida_no_retroactiva" = "La salida de un grupo no puede fecharse antes de un audio grabado mientras el alumno estaba inscrito."
+"solo_por_funcion" = "La lectura oficial y la publicación de una evaluación solo cambian por medio de sus funciones."
+"una_sola_escritura" = "Las columnas listadas se fijan una vez y ya no cambian."
+
+[links]
+"grupo.escuela_id>escuela" = "Cada grupo es de una escuela."
+"grupo_docente.grupo_id>grupo" = "Une un grupo con una docente."
+"grupo_docente.docente_id>docente" = "Une una docente con un grupo."
+"inscripcion.persona_id>persona" = "Dice qué alumno está inscrito."
+"inscripcion.grupo_id>grupo" = "Dice en qué grupo está inscrito."
+"consentimiento.persona_id>persona" = "De qué alumno es la autorización."
+"consentimiento.registrado_por>docente" = "Qué docente registró la autorización."
+"problema.creado_por>ejecucion" = "Qué corrida creó el problema."
+"problema.clase_arquetipo,tipo,version>arquetipo" = "El tipo de problema debe existir en el registro de arquetipos."
+"instrumento.grupo_id>grupo" = "A qué grupo se aplica la hoja."
+"instrumento.creado_por>ejecucion" = "Qué corrida creó la hoja."
+"instrumento_item.instrumento_id>instrumento" = "En qué hoja está el ejercicio."
+"instrumento_item.problema_id>problema" = "Qué problema es el ejercicio."
+"decision.ejecucion_id>ejecucion" = "Qué corrida de diseño produjo la decisión."
+"decision.grupo_id>grupo" = "Para qué grupo es la decisión."
+"decision.persona_id>persona" = "Para qué alumno es la decisión, si es individual."
+"decision.instrumento_id>instrumento" = "Qué hoja nació de la decisión."
+"decision.resuelta_por>docente" = "Qué docente la aceptó o rechazó."
+"prediccion.decision_id,instrumento_id>decision" = "La predicción pertenece a una decisión y a su hoja."
+"prediccion.instrumento_item_id,instrumento_id>instrumento_item" = "Qué ejercicio de la hoja se predice."
+"prediccion.constructo_codigo,constructo_revision>constructo" = "Bajo qué hipótesis se predice."
+"aplicacion.instrumento_id>instrumento" = "Qué hoja se entrega."
+"aplicacion.persona_id>persona" = "A qué alumno se entrega."
+"aplicacion.decision_id,instrumento_id>decision" = "Qué decisión originó esta entrega y su hoja."
+"aplicacion.decision_id,persona_id>decision" = "La decisión debe ser del mismo alumno al que se entrega."
+"artefacto.grupo_id>grupo" = "De qué grupo es la foto o el audio."
+"artefacto.instrumento_id>instrumento" = "Qué hoja es; vacío en un audio de clase."
+"artefacto.capturado_por>docente" = "Qué docente lo capturó."
+"lectura.artefacto_id>artefacto" = "Qué foto o audio leyó."
+"lectura.ejecucion_id>ejecucion" = "Qué corrida hizo la lectura."
+"lectura.artefacto_id,instrumento_id>artefacto" = "La hoja de la lectura debe ser la del artefacto."
+"observacion.lectura_id>lectura" = "De qué lectura sale la observación."
+"observacion.hablante_id>persona" = "Qué alumno habló, en un turno de clase."
+"observacion.lectura_id,instrumento_id>lectura" = "La hoja de la observación debe ser la de su lectura."
+"observacion.instrumento_item_id,instrumento_id>instrumento_item" = "A qué ejercicio responde la observación."
+"observacion.clase_arquetipo,tipo,version>arquetipo" = "El tipo de observación debe existir en el registro de arquetipos."
+"entrega.docente_id>docente" = "Qué docente asignó el dueño, si lo hizo ella."
+"entrega.artefacto_id,instrumento_id>artefacto" = "Qué hoja se entrega."
+"entrega.aplicacion_id,instrumento_id>aplicacion" = "A qué aplicación pertenece, o sea a qué alumno."
+"correccion.artefacto_id>artefacto" = "Qué foto o audio corrige."
+"correccion.instrumento_item_id>instrumento_item" = "Qué ejercicio corrige."
+"correccion.lectura_id>lectura" = "Qué lectura corrige, en un audio."
+"correccion.hablante_id>persona" = "A quién atribuye el turno."
+"correccion.docente_id>docente" = "Qué docente la hizo."
+"correccion.retira_id>correccion" = "Qué corrección anterior deshace."
+"juicio_docente.persona_id>persona" = "Sobre qué alumno es el juicio."
+"juicio_docente.docente_id>docente" = "Qué docente juzgó."
+"juicio_docente.constructo_codigo,constructo_revision>constructo" = "Sobre qué hipótesis juzgó."
+"juicio_docente.evaluacion_id,persona_id>evaluacion" = "Qué evaluación estaba viendo, del mismo alumno."
+"evaluacion.ejecucion_id>ejecucion" = "Qué corrida del motor la calculó."
+"evaluacion.persona_id>persona" = "De qué alumno es."
+"evaluacion_insumo.evaluacion_id>evaluacion" = "A qué evaluación pertenece el insumo."
+"evaluacion_insumo.observacion_id>observacion" = "Qué observación vio la evaluación."
+"evaluacion_insumo.correccion_id>correccion" = "Qué corrección de contenido se le aplicó."
+"evaluacion_insumo.entrega_id>entrega" = "Qué entrega dijo de quién es la hoja."
+"evaluacion_insumo.correccion_hablante_id>correccion" = "Qué corrección dijo quién habló."
+"evaluacion_insumo.juicio_id>juicio_docente" = "Qué juicio de la maestra se usó."
+"valoracion.evaluacion_id,observacion_id>evaluacion_insumo" = "La valoración es de una observación que la evaluación sí vio."
+"estimacion.evaluacion_id>evaluacion" = "A qué evaluación pertenece la estimación."
+"estimacion.constructo_codigo,constructo_revision>constructo" = "Qué hipótesis estima."
+"estimacion_evidencia.estimacion_id,evaluacion_id>estimacion" = "Qué estimación sostiene la evidencia."
+"estimacion_evidencia.evaluacion_id,observacion_id>evaluacion_insumo" = "La evidencia debe ser una observación que la evaluación vio."
+"decision_evaluacion.decision_id>decision" = "Qué decisión se apoyó."
+"decision_evaluacion.evaluacion_id>evaluacion" = "En qué evaluación se apoyó."
+"borrado_objeto.solicitud_id>solicitud_derechos" = "Qué solicitud originó el borrado."
+"v_revision_papel>artefacto" = "La vista lee de esta tabla."
+"v_revision_papel>constructo" = "La vista lee de esta tabla."
+"v_revision_papel>estimacion" = "La vista lee de esta tabla."
+"v_revision_papel>estimacion_evidencia" = "La vista lee de esta tabla."
+"v_revision_papel>evaluacion" = "La vista lee de esta tabla."
+"v_revision_papel>evaluacion_insumo" = "La vista lee de esta tabla."
+"v_revision_papel>evidencia_vigente" = "La vista lee de esta tabla."
+"v_revision_papel>instrumento" = "La vista lee de esta tabla."
+"v_revision_papel>valoracion" = "La vista lee de esta tabla."
