@@ -1,0 +1,444 @@
+# Plan: lo que está hecho, en curso, siguiente y por decidir. Cada elemento cita su fuente.
+# El plan del MVP (docs/mvp/plan.md) NO está aprobado: sus elementos están por decidir. El trabajo de una PR abierta es provisional.
+
+[[items]]
+id = "plan.paper-missions"
+title = "Misiones con evidencia en papel"
+summary = "Las misiones piden un producto en papel de unos 15 minutos con materiales de casa, una pista sin respuesta y una pregunta final de reflexión."
+goal = "Que ninguna misión pida fotos de niños y que todas se puedan hacer sin gastar."
+state = "done"
+order = 1
+domains = ["panel"]
+capabilities = ["panel.diagnose", "panel.missions"]
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["El prompt de análisis pide evidencia en papel, 15 minutos y materiales gratuitos."]
+before = "La misión pedía «una foto» como evidencia."
+after = "La misión pide un dibujo, una tabla o una frase en papel."
+example = "Para Mateo, que es fan del futbol, la misión es medir con una tira de papel cuántos pasos mide la cancha y dibujar la tabla; no hay foto."
+provisional = false
+sources = ["file:app/api/analisis/route.ts:16", "file:app/api/analisis/route.ts:17", "doc:docs/para-walter.md#Para el demo de hoy"]
+
+[[items]]
+id = "plan.group-in-routes"
+title = "Grupo de primaria o de universidad en las rutas del modelo"
+summary = "Las rutas de clase, hojas, análisis y borradores arman el prompt con el grupo pedido, primaria por omisión."
+goal = "Que el demo de universidad use sus propios alumnos y tema."
+state = "done"
+order = 2
+domains = ["platform"]
+capabilities = ["platform.group-prompt"]
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["grupoParaPrompt acepta «primaria» o «universidad» y rechaza lo demás con un 400."]
+before = "Todas las rutas usaban los alumnos de primaria."
+after = "Cada ruta recibe el grupo y arma el prompt con él."
+example = "La revisión de una hoja de Cálculo con grupoId «universidad» usa los ocho alumnos de universidad."
+provisional = false
+sources = ["file:lib/grupo-prompt.ts:4", "doc:docs/para-walter.md#Para el demo de hoy"]
+
+[[items]]
+id = "plan.print-cycle"
+title = "Ciclo fuera de la pantalla: imprimir, fichas y regreso por Revisar hojas"
+summary = "La maestra imprime las misiones y las fichas, el alumno las contesta en papel y la hoja vuelve a entrar por Revisar hojas."
+goal = "Cerrar el ciclo papel, datos, papel, datos."
+state = "done"
+order = 3
+domains = ["panel", "sheets"]
+capabilities = ["panel.missions", "sheets.printable-sheets", "sheets.confirm-and-save"]
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["El panel imprime misiones, hay cinco tipos de ficha y Revisar hojas lee la hoja de regreso."]
+before = "La misión se quedaba en la pantalla de la maestra."
+after = "La misión sale en una hoja carta y su resultado regresa como una hoja revisada."
+example = "Sofía lleva su hoja de misión a casa, la contesta y la maestra la fotografía al día siguiente."
+provisional = false
+sources = ["doc:docs/alcance.md#Decidido", "page:/fichas"]
+
+[[items]]
+id = "plan.demo-chats"
+title = "Chats del demo: borradores de la maestra y chat de universidad"
+summary = "El panel tiene una caja para pedir borradores y el alumno de universidad tiene un chat con tarjetas; las dos entran al demo."
+goal = "Que el demo muestre las dos formas de conversar con Sinapsis."
+state = "done"
+order = 4
+domains = ["panel", "student-chat"]
+capabilities = ["panel.compose", "student-chat.university-chat", "student-chat.primary-guided"]
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["Las dos funcionan con llave del modelo y tienen un respaldo sin ella."]
+before = "Solo había un panel de lectura."
+after = "La maestra pide una ficha o un mensaje y el alumno conversa con tarjetas dentro del chat."
+example = "La maestra escribe «arma una ficha para Camila» y recibe un borrador que puede editar."
+provisional = false
+sources = ["doc:docs/alcance.md#Decidido", "pr:#4"]
+
+[[items]]
+id = "plan.registry-built"
+title = "Registro de evidencia y motor construidos y probados, sin conectar"
+summary = "La base de datos, sus rutas y el motor de fracciones existen y pasan sus pruebas, pero no están conectados al demo ni a producción."
+goal = "Tener el cimiento de largo plazo para cuando haya datos reales."
+state = "done"
+order = 5
+domains = ["registry", "engine"]
+capabilities = ["registry.schema-rules", "registry.evaluate", "engine.estimate", "engine.design"]
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["db/prueba.sql termina con «TODAS LAS PRUEBAS PASARON» y las pruebas del motor pasan."]
+before = "Nada guardaba la historia de un alumno."
+after = "Existe un registro que no borra ni reescribe; falta usarlo."
+example = "La siembra deja cuatro semanas de hojas de Sofía y su evaluación publicada, pero ninguna pantalla las muestra."
+provisional = false
+sources = ["doc:docs/alcance.md#Decidido", "doc:db/README.md#Registro de evidencia (Postgres)"]
+
+[[items]]
+id = "plan.pr2-pendientes"
+title = "PR #2: vocabulario NEM, métricas sin hojas, turnos del profesor y datos en vivo"
+summary = "Una PR abierta con cinco commits de la cola de back; espera que Walter decida cuáles toma."
+goal = "Corregir el vocabulario, evitar la falsa alarma de «rezago oculto» y que los datos reales reemplacen al ejemplo."
+state = "doing"
+order = 6
+domains = ["panel", "groups"]
+capabilities = ["panel.word", "panel.quadrants", "class.save-session"]
+depends_on = []
+blocked_by = []
+problems = ["P-08", "P-17", "P-40"]
+done_when = ["Walter revisa la PR y se integran los commits que se decidan."]
+before = "El Word dice «Aprendizaje esperado» y quien no tiene hojas cae en «rezago oculto»."
+after = "El Word dice «Contenido» y «PDA», y quien no tiene hojas queda sin cuadrante."
+example = "El Word de Mateo muestra «PDA» en lugar de «Aprendizaje esperado» y Diego, sin hojas, ya no sale como atención urgente."
+provisional = true
+sources = ["pr:#2", "doc:docs/mvp/plan.md#3. Las tres PR abiertas"]
+
+[[items]]
+id = "plan.pr3-composer-primaria"
+title = "PR #3: composer de primaria con rutina, misión y marca"
+summary = "Una PR en borrador con una primera versión de la práctica de primaria para el celular de la familia."
+goal = "Explorar la práctica de primaria; el plan del MVP propone dejarla en pausa."
+state = "doing"
+order = 7
+domains = ["student-chat"]
+capabilities = ["student-chat.primary-guided"]
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["Se decide si se retoma, se fusiona con el chat de primaria de main o se cierra."]
+before = "La práctica de primaria de main es un chat guiado con botones."
+after = "Habría una segunda versión con rutina, misión y marca."
+example = "La familia de Sofía abriría una tarjeta «Tu rutina de hoy» en su celular."
+provisional = true
+sources = ["pr:#3", "doc:docs/mvp/plan.md#3. Las tres PR abiertas"]
+
+[[items]]
+id = "plan.mvp-approval"
+title = "Aprobar el plan del MVP"
+summary = "Una maestra real entra con su cuenta, da de alta su grupo, sube fotos de hojas, corrige, ve el diagnóstico y baja el Word. El plan está propuesto y sin aprobar."
+goal = "Que Jorge apruebe, recorte o rechace el plan; si lo aprueba, primero se actualiza docs/alcance.md."
+state = "undecided"
+order = 8
+domains = ["platform"]
+capabilities = []
+depends_on = []
+blocked_by = []
+problems = []
+done_when = ["Jorge aprueba el plan por escrito.", "docs/alcance.md refleja que el registro entra al MVP."]
+before = "El registro y el motor están fuera del demo."
+after = "El registro es la fuente de todo el ciclo de la maestra."
+example = "La maestra Carolina inicia sesión, crea 3.º B con 30 alumnos y sus datos quedan en la base, no en su navegador."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#1. Qué se entrega", "doc:docs/mvp/plan.md#5. Orden de trabajo"]
+
+[[items]]
+id = "plan.pr-triage"
+title = "Ordenar las tres PR abiertas"
+summary = "El plan propone cerrar la PR #1, tomar tres commits de la #2 y cerrarla, y dejar en pausa la #3."
+goal = "Dejar el repositorio sin trabajo duplicado."
+state = "undecided"
+order = 9
+domains = ["platform"]
+capabilities = []
+depends_on = ["plan.pr2-pendientes", "plan.pr3-composer-primaria", "plan.mvp-approval"]
+blocked_by = ["plan.mvp-approval"]
+problems = []
+done_when = ["Cada PR se cierra, se integra o se pausa por una decisión."]
+before = "Tres PR abiertas con contenido repetido."
+after = "Ninguna PR abierta sin dueño."
+example = "La PR #1 se cierra porque su contenido ya está en main por otros commits."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#3. Las tres PR abiertas", "pr:#1"]
+
+[[items]]
+id = "plan.mvp-a-base-access"
+title = "MVP hilo A: base y acceso"
+summary = "Se agregan migraciones, seguridad por fila, la sesión de la docente, las rutas de alta de grupo y de borrado, y la evaluación fuera de la transacción."
+goal = "Que una maestra tenga cuenta y solo llegue a sus grupos."
+state = "undecided"
+order = 10
+domains = ["registry", "groups"]
+capabilities = ["registry.teacher-actions", "registry.schema-rules", "registry.erase"]
+depends_on = ["plan.mvp-approval"]
+blocked_by = ["plan.mvp-approval", "decision.provider"]
+decision = "decision.provider"
+problems = ["P-01", "P-02", "P-03", "P-22", "P-23", "P-24", "P-26", "P-27", "P-32", "P-43", "P-44"]
+done_when = ["Una prueba con dos docentes recibe 404 al pedir recursos ajenos y 401 sin sesión.", "La migración corre en una base vacía y en una sembrada.", "db:probar, tsc y lint pasan."]
+before = "Todas las rutas del registro atribuyen a la primera docente y no piden sesión."
+after = "Cada ruta exige la docente de la sesión y su grupo."
+example = "La maestra 2 pide la hoja de Mateo con su identificador y recibe «no encontrado»."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#Hilo A: base y acceso"]
+
+[[items]]
+id = "plan.mvp-b-sheets-models"
+title = "MVP hilo B: hojas y modelos"
+summary = "Se conecta la lectura a la base, se atribuye por identificador, se guarda el acierto que confirma la maestra, el análisis sale de la evidencia guardada y todas las rutas validan y limitan."
+goal = "Que una foto se vuelva una lectura guardada y corregible."
+state = "undecided"
+order = 11
+domains = ["sheets", "panel", "platform"]
+capabilities = ["sheets.read-with-model", "sheets.registry-capture", "panel.diagnose", "panel.word"]
+depends_on = ["plan.mvp-approval"]
+blocked_by = ["plan.mvp-approval"]
+problems = ["P-01", "P-04", "P-05", "P-06", "P-11", "P-12", "P-13", "P-17", "P-18", "P-19", "P-25", "P-41"]
+done_when = ["Cada hoja se guarda en una transacción y la misma foto no se duplica.", "El Word dice «Contenido» y «PDA» y titula «Seguimiento».", "Existe una medición real del acierto de lectura, o el guion para hacerla.", "Las rutas del modelo validan el cuerpo y limitan el tamaño y el uso diario."]
+before = "La hoja de Mateo se lee, pero lo que se muestra vive en el navegador y se puede duplicar."
+after = "La hoja queda guardada con una lectura por ejercicio y la misma foto no se repite."
+example = "Con dos Sofías en el grupo, la hoja queda sin dueño y la maestra elige."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#Hilo B: hojas y modelos"]
+
+[[items]]
+id = "plan.mvp-e-order-tests"
+title = "MVP hilo E: orden y pruebas"
+summary = "Se acomoda el menú, se corrige la portada, se agregan el aviso de privacidad, las páginas de error, las cabeceras de seguridad y la revisión automática."
+goal = "Que la aplicación muestre solo lo que se ofrece y cada PR se revise sola."
+state = "undecided"
+order = 12
+domains = ["platform", "showcase"]
+capabilities = ["platform.shell", "platform.build-deploy", "showcase.landing"]
+depends_on = ["plan.mvp-approval"]
+blocked_by = ["plan.mvp-approval"]
+problems = ["P-10", "P-28", "P-29", "P-30", "P-31", "P-32", "P-33", "P-35", "P-44"]
+done_when = ["El menú muestra Panel, Revisión, Grupo y Fichas, y Panel se ve a 390 px.", "Hay un borrador de aviso de privacidad marcado como pendiente de revisión legal.", "Existen las páginas de error y las cabeceras de seguridad.", "Cada PR corre tsc, lint, pruebas del motor, db:probar y el build."]
+before = "El menú ofrece todo, incluidas pantallas de visión, y nada se prueba solo."
+after = "El menú ofrece lo que se vende y cada PR pasa por una revisión automática."
+example = "Una PR con un error de tipos falla antes de llegar a producción."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#Hilo E: orden y pruebas"]
+
+[[items]]
+id = "plan.mvp-c-access-group"
+title = "MVP hilo C: acceso y grupo (pantallas)"
+summary = "Se crea la pantalla de entrada, el alta de grupo y alumnos con sus consentimientos, el borrado de un alumno y un solo promedio del grupo."
+goal = "Que se pase del primer inicio de sesión a un grupo listo sin ayuda."
+state = "undecided"
+order = 13
+domains = ["groups"]
+capabilities = ["groups.group-view", "groups.student-profile", "groups.fixed-group"]
+depends_on = ["plan.mvp-a-base-access", "plan.mvp-b-sheets-models"]
+blocked_by = ["plan.mvp-a-base-access", "plan.mvp-b-sheets-models"]
+problems = ["P-07", "P-26", "P-43"]
+done_when = ["Una cuenta nueva crea su grupo y pega la lista de nombres.", "Una dirección de alumno desconocido devuelve 404 de verdad.", "Las dos pantallas muestran el mismo promedio del grupo.", "Borrar a un alumno pide escribir su nombre y dice qué se borra."]
+before = "El grupo y sus alumnos están escritos en el código."
+after = "Cada maestra da de alta su grupo y sus alumnos."
+example = "La maestra pega «Sofía, Mateo, Valentina» y el sistema crea tres alumnos y pide su consentimiento."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#Hilo C: acceso y grupo (bloque 2)"]
+
+[[items]]
+id = "plan.mvp-d-teacher-cycle"
+title = "MVP hilo D: ciclo de la maestra (pantallas)"
+summary = "Revisar hojas muestra la foto junto a sus ejercicios y guarda cada cambio al momento; el panel lee del registro, y el paso «Firma» se marca al bajar el Word."
+goal = "Que foto, corrección, diagnóstico y Word salgan del registro."
+state = "undecided"
+order = 14
+domains = ["sheets", "panel"]
+capabilities = ["sheets.confirm-and-save", "panel.quadrants", "panel.missions", "panel.planning-view", "panel.flow-steps"]
+depends_on = ["plan.mvp-a-base-access", "plan.mvp-b-sheets-models"]
+blocked_by = ["plan.mvp-a-base-access", "plan.mvp-b-sheets-models"]
+problems = ["P-04", "P-05", "P-11", "P-15", "P-33", "P-34", "P-36", "P-37", "P-40"]
+done_when = ["Antes de subir se ve qué alumnos no tienen consentimiento.", "Cada cambio de una respuesta o de un alumno se guarda al instante y un segundo clic no duplica la hoja.", "El panel no muestra datos de ejemplo si no hay evidencia.", "La planeación y las misiones se editan, con historial."]
+before = "La maestra solo puede confirmar o descartar una hoja y el panel parte de datos de ejemplo."
+after = "La maestra corrige ejercicio por ejercicio y el panel lee su registro."
+example = "La maestra cambia la respuesta del ejercicio 9 de Valentina y el diagnóstico se actualiza."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#Hilo D: ciclo de la maestra (bloque 2)"]
+
+[[items]]
+id = "plan.mvp-integration"
+title = "MVP bloque 3: integración, tres revisiones y pruebas en la Mac"
+summary = "Cuando todo está integrado se hacen tres ciclos de revisión de seguridad y rendimiento, cada uno por un revisor sin contexto previo, y las pruebas de punta a punta."
+goal = "Llegar al criterio de terminado del plan sin hallazgos graves abiertos."
+state = "undecided"
+order = 15
+domains = ["platform"]
+capabilities = []
+depends_on = ["plan.mvp-c-access-group", "plan.mvp-d-teacher-cycle"]
+blocked_by = ["plan.mvp-c-access-group", "plan.mvp-d-teacher-cycle"]
+problems = []
+done_when = ["Tres revisiones sin hallazgos graves abiertos.", "Las pruebas de punta a punta pasan en la Mac y el Word se revisó."]
+before = "Cada hilo se prueba por separado."
+after = "Todo integrado se prueba una sola vez, con las pruebas pesadas al final."
+example = "Una cuenta nueva completa el recorrido en producción con datos ficticios."
+provisional = false
+sources = ["doc:docs/mvp/plan.md#8. Cuándo está terminado", "doc:docs/mvp/plan.md#5. Orden de trabajo"]
+
+[[items]]
+id = "plan.pilot-8-weeks"
+title = "Pedir un grupo piloto de 8 semanas"
+summary = "La petición final del pitch: un grupo piloto de 8 semanas, con consentimiento de los tutores y llave de pago."
+goal = "Medir con un grupo real cuánto papeleo ahorra y cómo avanzan los alumnos."
+state = "next"
+order = 16
+domains = ["platform", "groups"]
+capabilities = []
+depends_on = ["plan.mvp-integration", "decision.customer"]
+blocked_by = ["plan.mvp-integration", "decision.customer"]
+problems = []
+done_when = ["Existe una escuela dispuesta y los tutores firman el consentimiento.", "Hay un aviso de privacidad revisado por un abogado."]
+before = "Solo hay datos ficticios."
+after = "Un grupo real usa Sinapsis ocho semanas."
+example = "El grupo 3.º B de una escuela piloto sube hojas cada semana durante ocho semanas."
+provisional = false
+sources = ["doc:docs/alcance.md#Decidido", "doc:docs/pitch/preguntas-jueces.md#modelo de negocio"]
+
+[[items]]
+id = "plan.pilot-metacognition"
+title = "Piloto: campos de metacognición por alumno"
+summary = "Guardar la causa que el alumno cree, qué tan seguro estaba y la serie, como campos opcionales."
+goal = "Medir metacognición, que es la mitad de lo que mide el gimnasio."
+state = "next"
+order = 17
+domains = ["groups", "student-chat"]
+capabilities = ["groups.hypothesis-judgement", "student-chat.send-answers"]
+depends_on = ["plan.mvp-integration"]
+blocked_by = []
+problems = []
+done_when = ["causaAlumno, confianzaAntes y serie se guardan por alumno y «no sé» es una respuesta válida."]
+before = "La causa del error la teclea la maestra en el navegador."
+after = "El alumno la escribe antes de ver la hipótesis y queda en el registro."
+example = "Mateo escribe «creo que me equivoqué porque 4 es más que 2» antes de ver el diagnóstico."
+provisional = false
+sources = ["doc:docs/para-walter.md#Piloto (no es para hoy)"]
+
+[[items]]
+id = "plan.pilot-progress-metrics"
+title = "Piloto: métricas de progreso en el servidor"
+summary = "Pasar «mi marca», «errores que se van» y «voz con calidad» del navegador al servidor."
+goal = "Que la serie de avance de cada alumno sea de todos los dispositivos."
+state = "next"
+order = 18
+domains = ["groups", "registry"]
+capabilities = ["groups.student-profile", "registry.read"]
+depends_on = ["plan.mvp-integration"]
+blocked_by = []
+problems = []
+done_when = ["Las tres métricas salen del registro y no del navegador."]
+before = "Las tres métricas se calculan en el navegador."
+after = "Las tres métricas vienen del registro."
+example = "Sofía ve su marca igual en el celular de su mamá y en la computadora de la maestra."
+provisional = false
+sources = ["doc:docs/para-walter.md#Piloto (no es para hoy)", "file:app/_lib/progreso.ts:105"]
+
+[[items]]
+id = "plan.pilot-consent-and-tier"
+title = "Piloto: consentimiento de tutores y nivel de pago de los modelos"
+summary = "Antes de usar datos de niños reales, revisar el nivel de servicio de cada modelo y obtener el consentimiento de los tutores."
+goal = "Que ningún dato real entre sin permiso ni a un servicio sin las condiciones adecuadas."
+state = "next"
+order = 19
+domains = ["platform", "registry"]
+capabilities = ["registry.schema-rules"]
+depends_on = ["plan.mvp-integration"]
+blocked_by = []
+problems = ["P-31"]
+done_when = ["Hay un abogado que revisa el aviso y los términos de los modelos.", "Los tutores firman el consentimiento por alcance."]
+before = "El esquema exige consentimiento, pero no hay aviso ni formato firmado."
+after = "Cada alumno tiene su consentimiento firmado y registrado."
+example = "La mamá de Camila firma el consentimiento de trabajo escrito y la escuela guarda el comprobante."
+provisional = false
+sources = ["doc:docs/para-walter.md#Piloto (no es para hoy)", "doc:docs/investigacion/03-contexto-mexico-legal-y-operativo.md"]
+
+[[decisions]]
+id = "decision.customer"
+title = "¿Quién es el cliente que paga Sinapsis?"
+problem = "El pitch dice que todavía no hay modelo de negocio validado: la hipótesis es que paga la escuela o la secretaría estatal, y que ni la familia paga ni la maestra califica. Falta decidir con quién se negocia el piloto."
+state = "open"
+reason = "Sin decidir, no se sabe con quién firmar el aviso, el contrato y el consentimiento. Las tres opciones salen de la hipótesis del pitch y de quién es responsable de los datos (documento 03); no hay precio validado."
+consequences = "La elección cambia quién firma el contrato, quién hace la evaluación de impacto y por dónde llega Sinapsis al aula."
+sources = ["doc:docs/pitch/preguntas-jueces.md#modelo de negocio", "doc:docs/investigacion/03-contexto-mexico-legal-y-operativo.md", "doc:docs/investigacion/10-costo-por-grupo.md"]
+cases = ["Un grupo de 30 de primaria quiere probar Sinapsis ocho semanas.", "Una madre pregunta quién responde por los datos de su hijo.", "El equipo quiere saber quién cubre el costo de los modelos de un grupo."]
+
+[[decisions.options]]
+id = "school"
+title = "La escuela contrata y paga"
+how = "La escuela firma el contrato; la maestra lo usa; la familia no paga."
+pros = "Es la ruta de un piloto de un solo grupo y la escuela ya es la responsable de los datos de sus alumnos."
+cons = "Cada escuela es una negociación aparte y necesita firmar el aviso y el consentimiento antes de capturar datos."
+cost = "Costo variable estimado de unos 700 pesos al mes por grupo de 30, solo modelos y copias; no es un precio."
+recommended = true
+answers = ["La escuela firma, la maestra sube las hojas y las familias firman el consentimiento.", "La escuela, como responsable, y Sinapsis, como encargada de los datos.", "La escuela cubre el costo variable durante el piloto."]
+
+[[decisions.options]]
+id = "state"
+title = "La secretaría estatal adopta y paga"
+how = "La secretaría contrata para sus escuelas y las maestras lo usan; la familia no paga."
+pros = "Un solo contrato podría cubrir muchas escuelas."
+cons = "La secretaría tendría que hacer una evaluación de impacto de protección de datos antes de operar la plataforma."
+cost = "Mismo costo variable por grupo, más el contrato y la evaluación de impacto."
+recommended = false
+answers = ["La secretaría designa la escuela piloto y firma; el grupo participa por ese programa.", "La secretaría, como sujeto obligado, y la escuela como usuaria.", "La secretaría cubre el costo variable de todos los grupos."]
+
+[[decisions.options]]
+id = "teacher"
+title = "La maestra lo contrata por su cuenta"
+how = "La maestra se registra y usa Sinapsis sin que la escuela firme nada."
+pros = "Se puede empezar sin esperar a una escuela."
+cons = "La escuela sigue siendo la responsable de los datos aunque la maestra lo use por su cuenta, y la maestra asumiría un costo sin ahorro en efectivo."
+cost = "La maestra pagaría el costo variable del grupo; el ahorro es de tiempo, no de dinero."
+recommended = false
+answers = ["La maestra empieza sola con su grupo y la escuela puede no enterarse.", "La escuela, aunque no haya firmado nada, y eso es un riesgo para la maestra.", "La maestra cubre el costo variable con su propio dinero."]
+
+[[decisions]]
+id = "decision.provider"
+title = "¿Dónde vive la base de datos y el almacén de fotos?"
+problem = "La base y el almacén de fotos y audio todavía no tienen un proveedor elegido. La fuente fija los criterios (región, retención y operación) pero no nombra proveedores; las tres opciones son clases de proveedor que el Atlas propone para compararlas con los mismos casos."
+state = "open"
+reason = "Sin proveedor, producción no tiene base y el registro no puede guardar fotos. Las fotos y la voz de menores guardadas fuera de México son una transferencia que necesita contrato."
+consequences = "La elección fija dónde están los datos de los niños, quién los opera y qué contrato hay que firmar."
+sources = ["doc:db/investigacion-esquema.md", "doc:docs/investigacion/03-contexto-mexico-legal-y-operativo.md", "file:lib/registro/almacen-objetos.ts:31"]
+cases = ["Se guarda la foto de la hoja de una niña de 8 años.", "Una familia pide borrar todos los datos de su hijo.", "La escuela pregunta en qué país están los datos."]
+
+[[decisions.options]]
+id = "mx-managed"
+title = "Servicio administrado con región en México"
+how = "Un proveedor opera Postgres y el almacén de objetos en un centro de datos en México."
+pros = "La foto no sale del país, así que no se agrega una transferencia internacional; el equipo no opera servidores."
+cons = "Hay menos proveedores con región en México y hay que comparar su retención y operación; los modelos de lenguaje siguen corriendo en el extranjero."
+cost = "Pago mensual del servicio; falta cotizar."
+recommended = true
+answers = ["Se guarda en México con una llave opaca, y la base solo conserva la llave y la huella.", "Se ejecuta la función de borrado de la base y se vacía la cola de objetos en el almacén.", "En México; el modelo que lee la foto sí corre fuera del país."]
+
+[[decisions.options]]
+id = "abroad-managed"
+title = "Servicio administrado fuera de México con contrato"
+how = "Un proveedor opera Postgres y el almacén fuera de México, con un contrato de transferencia."
+pros = "Hay más proveedores donde elegir y el equipo no opera servidores."
+cons = "Fotos y voz de menores fuera de México son una transferencia que exige cláusulas contractuales y comunicar el aviso al receptor."
+cost = "Pago mensual del servicio, más el costo legal del contrato; falta cotizar."
+recommended = false
+answers = ["Se guarda fuera de México y se necesita el contrato y el aviso antes de la primera foto.", "Se ejecuta el borrado y se confirma con el proveedor que el objeto desapareció.", "Fuera de México, con un contrato de transferencia que la escuela puede consultar."]
+
+[[decisions.options]]
+id = "self-hosted"
+title = "Postgres propio en un servidor que opera el equipo"
+how = "El equipo instala y opera Postgres y el almacén en un servidor propio, en el país que elija."
+pros = "El equipo decide la región, la retención y el acceso."
+cons = "El equipo tendría que operar respaldos, actualizaciones y seguridad, además de construir el resto."
+cost = "El costo del servidor y el tiempo del equipo; falta cotizar."
+recommended = false
+answers = ["Se guarda en el servidor del equipo; si falla, el equipo responde.", "Se ejecuta el borrado y el equipo debe asegurarse de que los respaldos también se borren.", "En el país donde el equipo ponga el servidor, y el equipo lo certifica."]
