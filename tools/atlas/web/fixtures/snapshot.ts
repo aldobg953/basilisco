@@ -170,14 +170,14 @@ export const snapshot: Snapshot = {
         summary: "Guarda una hoja capturada.",
         dependencies: [],
         validates: ["HojaCaptura"],
-        services: ["postgres", "objetos"],
+        services: ["postgres", "object-store"],
         max_duration: 60,
         trace: {
           truncated: false,
           nodes: [
             nodo("app/api/hojas/route", "POST", "api", "app/api/hojas/route.ts", 12, "Recibe la hoja y responde 201.", 0, null, [], ["lib/hojas/contrato", "lib/hojas/captura"]),
             nodo("lib/hojas/contrato", "HojaCaptura", "contract", "lib/hojas/contrato.ts", 5, "Valida la forma de la hoja.", 1, 0, [], []),
-            nodo("lib/hojas/captura", "guardarHoja", "service", "lib/hojas/captura.ts", 10, "Guarda la hoja con su alumno.", 1, 0, ["hoja"], ["postgres", "objetos"]),
+            nodo("lib/hojas/captura", "guardarHoja", "service", "lib/hojas/captura.ts", 10, "Guarda la hoja con su alumno.", 1, 0, ["hoja"], ["postgres", "object-store"]),
             nodo("lib/db", "insertarHoja", "data", "lib/db.ts", 21, "INSERT en la tabla hoja.", 2, 2, ["hoja"], ["postgres"]),
           ],
         },
@@ -705,14 +705,14 @@ export const snapshot: Snapshot = {
           endpoints: [],
         },
         {
-          id: "navegador",
+          id: "browser",
           name: "Almacenamiento del navegador",
           kind: "storage",
           evidence: [ev("code", true, "Clave de sesiones", "app/panel/page.tsx", 9)],
           endpoints: [],
         },
         {
-          id: "objetos",
+          id: "object-store",
           name: "Almacén de objetos",
           kind: "storage",
           evidence: [],

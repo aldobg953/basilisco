@@ -11,6 +11,7 @@ import { Timeline } from "./Timeline";
 import { PagesView } from "./PagesView";
 import { DbView } from "./DbView";
 import { ContractsView, DATA_TABS } from "./ContractsView";
+import { DbList } from "./DbList";
 import { Home } from "./Home";
 import { Mark, PLAN_ORDER, PLAN_STATE, SEVERITY, SEVERITY_ORDER } from "./marks";
 import { PlanView } from "./PlanView";
@@ -100,9 +101,21 @@ export function App() {
     loadSnapshot(baseEntry).then(setBase).catch(() => setBase(null));
   }, [baseEntry]);
 
+  // In Evolución the diff against the previous snapshot is computed here, so it also covers pages, plan and problems.
+  const prevEntry = useMemo(() => {
+    if (!index || view.cmp || view.lens !== "evolution" || !currentEntry) return null;
+    return index.snapshots[index.snapshots.findIndex((s) => s.id === currentEntry.id) - 1] ?? null;
+  }, [index, view.cmp, view.lens, currentEntry]);
+  const [prev, setPrev] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    if (!prevEntry) { setPrev(null); return; }
+    loadSnapshot(prevEntry).then(setPrev).catch(() => setPrev(null));
+  }, [prevEntry]);
+
   const baseLayout = useMemo(() => (base ? computeLayout(base) : null), [base]);
   const layout = useMemo(() => (snap ? computeLayout(snap) : null), [snap]);
   const diff = useMemo(() => (snap && base ? diffSnapshots(base, snap) : null), [snap, base]);
+  const evoDiff = useMemo(() => (snap && prev ? diffSnapshots(prev, snap) : null), [snap, prev]);
 
   const sel = view.sel;
   const effectiveSel: Selection | null = previewRule ? { type: "rule", id: previewRule } : sel;
@@ -245,7 +258,7 @@ export function App() {
               <button key={t.id} role="tab" aria-selected={view.dtab === t.id} className={view.dtab === t.id ? "active" : ""} onClick={() => update({ dtab: t.id, sel: null })}>{t.label}</button>
             ))}
           </div>
-          {view.dtab === "tables" ? <DbView snap={snap} view={view} onUpdate={update} /> : <ContractsView snap={snap} tab={view.dtab} sel={sel} onSelect={select} />}
+          {view.dtab === "tables" && narrow ? <DbList snap={snap} sel={sel} onSelect={select} /> : view.dtab === "tables" ? <DbView snap={snap} view={view} onUpdate={update} /> : <ContractsView snap={snap} tab={view.dtab} sel={sel} onSelect={select} />}
         </>
       ) : view.lens === "pages" ? (
         <PagesView snap={snap} onOpenEndpoint={(id) => { update({ lens: "system" }); select({ type: "endpoint", id }); }} onOpenPage={(route) => { update({ lens: "system" }); select({ type: "page", id: route }); }} />
@@ -307,7 +320,7 @@ export function App() {
 
       {!isLatest && (
         <div className="history-banner" onClick={(e) => e.stopPropagation()}>
-          Viendo la revisión <code>{snap.meta.short}</code> · {snap.meta.subject}
+          Viendo la revisión <code>{snap.meta.short || "sin commit"}</code> · {snap.meta.subject}
           <button className="link" onClick={() => update({ snap: null })}>volver a la actual</button>
         </div>
       )}
@@ -346,7 +359,7 @@ export function App() {
         lens={panelLens}
         sel={sel}
         step={view.step}
-        diff={diff}
+        diff={diff ?? evoDiff}
         compareId={view.cmp}
         onStep={(n) => update({ step: n })}
         onSelect={select}
@@ -412,7 +425,7 @@ export function App() {
 
       {view.lens !== "data" && <div className="snapshot-chip" style={{ right: panelWidth + 80, bottom: bottomInset + 14 }} onClick={(e) => e.stopPropagation()}>
         <span className={`dot ${snap.meta.integrated ? "ok" : "warn"}`} />
-        <span title={snap.meta.knowledge_mode}>{snap.meta.kind === "worktree" ? "checkout con cambios" : snap.meta.short} · {new Date(snap.meta.built_at).toLocaleString("es", { dateStyle: "short", timeStyle: "short" })}</span>
+        <span title={snap.meta.knowledge_mode}>{snap.meta.kind === "worktree" ? "checkout con cambios" : snap.meta.short || "sin commit"} · {new Date(snap.meta.built_at).toLocaleString("es", { dateStyle: "short", timeStyle: "short" })}</span>
         {isLatest && <button className="link" disabled={rebuilding} onClick={rebuild} title="Vuelve a analizar el checkout actual">{rebuilding ? "analizando…" : "reanalizar"}</button>}
       </div>}
 

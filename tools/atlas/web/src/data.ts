@@ -346,6 +346,10 @@ export interface Diff {
   endpoints: { added: string[]; removed: string[] };
   tables: { added: string[]; removed: string[] };
   tests: { files_added: string[]; files_removed: string[]; functions_delta: number };
+  /** Added in schema 6; older engine diffs may lack them. */
+  pages?: { added: string[]; removed: string[] };
+  plan?: { added: string[]; removed: string[]; state_changed: { id: string; from: PlanState; to: PlanState }[] };
+  problems?: { added: string[]; removed: string[]; state_changed: { id: string; from: ProblemState; to: ProblemState }[] };
   empty: boolean;
 }
 
@@ -469,12 +473,23 @@ export function diffSnapshots(a: Snapshot, b: Snapshot): Diff {
     },
     empty: false,
   };
+  const pa = new Set((a.structure.pages ?? []).filter((p) => p.kind === "page").map((p) => p.route));
+  const pb = new Set((b.structure.pages ?? []).filter((p) => p.kind === "page").map((p) => p.route));
+  d.pages = { added: added(pa, pb), removed: removed(pa, pb) };
+  const mapOf = <T extends { id: string; state: string }>(xs: T[] | undefined) => new Map((xs ?? []).map((x) => [x.id, x.state]));
+  const changed = <S extends string>(ma: Map<string, string>, mb: Map<string, string>) =>
+    [...ma.keys()].filter((k) => mb.has(k) && ma.get(k) !== mb.get(k)).map((k) => ({ id: k, from: ma.get(k) as S, to: mb.get(k) as S }));
+  const pla = mapOf(ka.plan?.items), plb = mapOf(kb.plan?.items), pra = mapOf(ka.problems), prb = mapOf(kb.problems);
+  d.plan = { added: added(new Set(pla.keys()), new Set(plb.keys())), removed: removed(new Set(pla.keys()), new Set(plb.keys())), state_changed: changed<PlanState>(pla, plb) };
+  d.problems = { added: added(new Set(pra.keys()), new Set(prb.keys())), removed: removed(new Set(pra.keys()), new Set(prb.keys())), state_changed: changed<ProblemState>(pra, prb) };
   d.empty =
     !d.domains.added.length && !d.domains.removed.length && !d.domains.changed.length &&
     !d.capabilities.added.length && !d.capabilities.removed.length && !d.capabilities.status_changed.length &&
     !d.rules.added.length && !d.rules.removed.length && !d.relationships.added.length && !d.relationships.removed.length &&
     !d.relationships.changed.length && !d.endpoints.added.length && !d.endpoints.removed.length &&
-    !d.tables.added.length && !d.tables.removed.length && d.tests.functions_delta === 0;
+    !d.tables.added.length && !d.tables.removed.length && d.tests.functions_delta === 0 &&
+    !d.pages.added.length && !d.pages.removed.length && !d.plan.added.length && !d.plan.removed.length && !d.plan.state_changed.length &&
+    !d.problems.added.length && !d.problems.removed.length && !d.problems.state_changed.length;
   return d;
 }
 
@@ -482,4 +497,10 @@ export function evidenceUrl(meta: SnapshotMeta | undefined, ev: { file: string |
   if (!meta?.repo_url || !ev.file) return null;
   const ref = meta.kind === "worktree" ? meta.branch || meta.sha : meta.sha;
   return `${meta.repo_url}/blob/${ref}/${ev.file}${ev.line ? `#L${ev.line}` : ""}`;
+}
+
+/** A date that may be missing or invalid (provisional records have no commit). */
+export function fmtDate(s: string | undefined): string {
+  const t = s ? new Date(s) : null;
+  return t && !Number.isNaN(t.getTime()) ? t.toLocaleString("es") : "sin fecha";
 }

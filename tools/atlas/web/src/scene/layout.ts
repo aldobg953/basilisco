@@ -114,7 +114,7 @@ export function endpointKey(e: { method: string; path: string }) {
 }
 
 /** Infrastructure that holds the browser's own keys (pages read and write it). */
-const isBrowserStore = (p: SystemPart) => /navegador|browser|local/i.test(`${p.id} ${p.name}`);
+const isBrowserStore = (p: SystemPart) => p.id === "browser";
 
 export function buildScene(snap: Snapshot): Scene {
   const k = snap.knowledge;
