@@ -262,3 +262,21 @@ Verify: tsc, lint, tests for state changes in the correction flow.
 - [ ] e2e en la Mac en verde y Word revisado.
 
 Antes de usar datos de niños reales también hacen falta la revisión legal del aviso, el contrato con la escuela y los permisos firmados. Eso no lo resuelve el código.
+
+## 9. Decisiones que espera este plan
+
+Planteadas a Jorge el 30-dic-2026. Siguen abiertas. Los costos salen de `docs/investigacion/10-costo-por-grupo.md` y son estimados. El precio, la región y las condiciones de los proveedores no se han revisado.
+
+**Primer cliente**
+
+| Opción | A favor | En contra |
+|---|---|---|
+| A. Primaria privada (recomendada) | El motor de fracciones y las hojas ya son de primaria | Requiere permiso de los tutores; unos MXN 23.57 por alumno al mes |
+| B. Universidad | Unos MXN 10.95 por alumno al mes; normalmente firma el propio alumno | No hay motor de Cálculo ni hojas cargadas |
+
+**Base, fotos y acceso**
+
+| Opción | A favor | En contra |
+|---|---|---|
+| A. Supabase (recomendada) | Base, fotos y acceso en un solo proveedor | Hay que cerrar su API pública; más dependencia de un proveedor |
+| B. Neon y almacén aparte | Solo Postgres, sin API que cerrar; piezas fáciles de cambiar | Dos proveedores, y hay que construir el acceso |
