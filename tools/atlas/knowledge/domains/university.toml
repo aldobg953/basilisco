@@ -1,0 +1,186 @@
+# Dominio Universidad: la clase de Cálculo I vista por el profesor, el tutor y la institución.
+# Todo es un prototipo con datos ficticios fijos; no hay institución piloto.
+
+[domain]
+id = "university"
+name = "Universidad"
+kind = "supporting"
+summary = "Las pantallas del profesor, del tutor y de la institución para una clase universitaria de ejemplo, con una ruta de complemento por carrera."
+responsibility = """
+Aplica el mismo cruce de voz y papel de primaria a una clase de Cálculo I de ejemplo. El profesor ve quién participa y quién falla en los ejercicios, el tutor ve una alerta temprana por alumno y la institución ve un semáforo de carreras.
+
+Además, cada alumno tiene una ruta de complemento: certificaciones, programas duales o proyectos con empresas que podrían complementar su carrera con demanda local. El semáforo y la ruta son un prototipo de metodología, no un dato oficial.
+
+Todo sale de datos ficticios escritos en el código (ocho alumnos; el grupo real tendría unos 40). Las pantallas no leen lo que se graba en /clase ni lo que se revisa en /revision: tienen sus propias clases y hojas de ejemplo.
+"""
+owns = ["app/universidad"]
+
+[[domain.glossary]]
+term = "Semáforo de carreras"
+meaning = "Una lista de áreas de estudio con un color (falta, equilibrio, sobra o sin señal clara) según la demanda local; es un prototipo para la institución."
+evidence = ["symbol:app/universidad/_lib/semaforo:FILAS_SEMAFORO", "file:app/universidad/_lib/semaforo.ts:5"]
+
+[[domain.glossary]]
+term = "Ruta de complemento"
+meaning = "Opciones para sumar a una carrera algo con demanda local: una certificación, un programa dual o un proyecto con una empresa."
+evidence = ["symbol:app/universidad/_lib/ruta:RUTAS_POR_CARRERA"]
+
+[[capabilities]]
+id = "university.professor-panel"
+group = "Profesor"
+name = "Ver quién participa y quién falla en la clase"
+summary = "El panel del profesor muestra los cuadrantes de voz por papel de ocho alumnos de ejemplo, misiones y la caja para pedir borradores."
+actors = ["Profesor"]
+requires = []
+produces = ["Cuadrantes, misiones y planeación de ejemplo para Cálculo I"]
+evidence = [
+  "page:/universidad",
+  "symbol:app/universidad/_lib/datos:calcularMetricasUni",
+  "symbol:lib/demo:SESIONES_DEMO_UNI",
+  "symbol:lib/demo:ANALISIS_DEMO_UNI",
+]
+completion = [
+  "Usa datos fijos: no lee lo que se graba o se revisa en las otras pantallas (app/universidad/page.tsx:2).",
+  "calcularMetricasUni copia calcularMetricas para el grupo universitario; está pendiente parametrizar por grupo (app/universidad/_lib/datos.ts:9).",
+  "Sin institución piloto: es un prototipo (docs/alcance.md).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "university.tutoring-alert"
+group = "Tutor"
+name = "Ver una alerta temprana por alumno"
+summary = "Muestra quién del grupo necesita atención esta semana, en el orden fijo del grupo y sin ranking."
+actors = ["Tutor"]
+requires = []
+produces = ["Alertas por alumno de ejemplo"]
+depends_on = ["university.professor-panel"]
+evidence = ["page:/universidad/tutoria"]
+completion = [
+  "Usa los mismos datos fijos de ejemplo.",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "university.student-profile"
+group = "Tutor"
+name = "Ver la ficha de un alumno y su ruta de complemento"
+summary = "La ficha del alumno muestra su avance, la hipótesis de error que el tutor confirma, y las opciones de complemento para su carrera."
+actors = ["Tutor"]
+requires = []
+produces = ["Una ficha con avance, hipótesis y ruta de complemento"]
+depends_on = ["university.professor-panel"]
+evidence = [
+  "page:/universidad/alumno/{id}",
+  "symbol:app/universidad/_componentes/RutaComplemento:RutaComplemento",
+  "symbol:app/universidad/_lib/ruta:RUTAS_POR_CARRERA",
+]
+completion = [
+  "Las cifras de la ruta se copiaron a mano de docs/ y solo las marcadas «V» se afirman como hecho; el resto se muestra con su marca de no verificado o estimación (app/universidad/_lib/ruta.ts:2).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "university.career-traffic-light"
+group = "Institución"
+name = "Ver el semáforo de carreras"
+summary = "Una lista de 16 áreas de estudio con un color según la brecha entre matrícula y demanda en Chihuahua."
+actors = ["Institución"]
+requires = []
+produces = ["Semáforo con fuente y matrícula por área"]
+evidence = [
+  "page:/universidad/semaforo",
+  "symbol:app/universidad/_lib/semaforo:FILAS_SEMAFORO",
+  "symbol:app/universidad/semaforo/Semaforo:Semaforo",
+]
+completion = [
+  "El pie de la pantalla imprime la ruta de un archivo del repositorio («docs/datos/brechas_carreras_chihuahua.csv (est.)»), que no tiene sentido para quien lo ve (app/universidad/_lib/semaforo.ts:20).",
+  "Las cifras son estimaciones del prototipo y no hay vacantes por carrera en Chihuahua (docs/alcance.md).",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[rules]]
+id = "university.traffic-light-colour"
+title = "El semáforo solo pone color cuando hay señal clara"
+condition = "Se muestra el color de un área de estudio."
+exceptions = "Ninguna conocida."
+outcome = "Hay color solo si el ámbito es Chihuahua, la confianza es alta o media, no depende del supuesto de stock estatal y se clasifica como falta, equilibrio o sobra. Todo lo demás es gris."
+capabilities = ["university.career-traffic-light"]
+domains = ["university"]
+certainty = "confirmed"
+evidence = ["file:app/universidad/_lib/semaforo.ts:5", "file:app/universidad/_lib/semaforo.ts:6"]
+
+[[rules]]
+id = "university.facts-need-verification"
+title = "Solo se afirma lo verificado"
+condition = "Se muestra una cifra o una opción de la ruta de complemento."
+exceptions = "Ninguna conocida."
+outcome = "Solo lo marcado «V» (verificado abriendo la fuente) se presenta como hecho. Las demandas y los salarios no se muestran."
+capabilities = ["university.student-profile"]
+domains = ["university"]
+certainty = "confirmed"
+evidence = ["file:app/universidad/_lib/ruta.ts:3", "file:app/universidad/_lib/ruta.ts:4"]
+
+[[relationships]]
+from = "university"
+to = "panel"
+kind = "shares-contract"
+mode = "sync"
+title = "Universidad reutiliza los componentes y las métricas del panel"
+why = "El profesor ve los mismos cuadrantes y misiones que la maestra de primaria."
+data = "Métricas, misiones y el tipo de análisis."
+operations = "VozPorPapel, MisionCard, Compositor, CUADRANTES."
+failure = "Ninguna conocida: son datos fijos."
+evidence = ["symbol:app/_componentes/VozPorPapel:VozPorPapel", "symbol:lib/almacen:CUADRANTES"]
+
+[[relationships]]
+from = "university"
+to = "groups"
+kind = "shares-contract"
+mode = "sync"
+title = "Universidad usa el grupo universitario y el progreso"
+why = "La lista de alumnos y las funciones de progreso son compartidas."
+data = "GRUPO_UNI, la línea de tiempo y las hipótesis de error."
+operations = "lineaDeTiempo, erroresDe, recientes."
+failure = "Ninguna conocida: son datos fijos."
+evidence = ["symbol:lib/grupo:GRUPO_UNI", "symbol:app/_lib/progreso:lineaDeTiempo"]
+
+[[flows]]
+id = "university.professor-to-tutor"
+name = "De la clase de Cálculo al semáforo de la institución"
+summary = "El recorrido de las pantallas con datos de ejemplo, de la clase a la institución."
+trigger = "El profesor abre su panel."
+capabilities = ["university.professor-panel", "university.tutoring-alert", "university.student-profile", "university.career-traffic-light"]
+nature = "static"
+
+[[flows.steps]]
+domain = "university"
+kind = "query"
+title = "El profesor ve su clase"
+detail = "Cuadrantes de ocho alumnos de ejemplo, con misiones y planeación."
+evidence = ["page:/universidad", "symbol:app/universidad/_lib/datos:calcularMetricasUni"]
+branches = []
+
+[[flows.steps]]
+domain = "university"
+kind = "query"
+title = "El tutor ve quién necesita atención"
+detail = "Una alerta por alumno en el orden fijo del grupo."
+evidence = ["page:/universidad/tutoria"]
+branches = [{ when = "Nadie está en alerta", outcome = "Dice «Nadie en alerta esta semana»." }]
+
+[[flows.steps]]
+domain = "university"
+kind = "query"
+title = "El tutor abre la ficha de un alumno"
+detail = "Ve su avance, confirma la hipótesis de error y ve su ruta de complemento."
+evidence = ["page:/universidad/alumno/{id}", "symbol:app/universidad/_componentes/RutaComplemento:RutaComplemento"]
+branches = [{ when = "La carrera no tiene ruta", outcome = "No se muestran opciones." }]
+
+[[flows.steps]]
+domain = "university"
+kind = "response"
+title = "La institución ve el semáforo"
+detail = "Una lista de áreas con color, matrícula y fuente."
+evidence = ["page:/universidad/semaforo", "symbol:app/universidad/_lib/semaforo:FILAS_SEMAFORO"]
+branches = [{ when = "El área no tiene señal clara", outcome = "Aparece en gris." }]
