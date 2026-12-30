@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { AtlasIndex, IndexEntry } from "./data";
+import { fmtDate, type AtlasIndex, type IndexEntry } from "./data";
 
 interface Props {
   index: AtlasIndex;
@@ -22,7 +22,9 @@ export function Timeline(p: Props) {
   const changes = (e: IndexEntry) => {
     const d = e.diff_from_previous;
     if (!d) return 0;
-    return d.capabilities.added.length + d.capabilities.removed.length + d.capabilities.status_changed.length + d.relationships.added.length + d.relationships.removed.length + d.endpoints.added.length + d.endpoints.removed.length + d.tables.added.length + d.tables.removed.length;
+    const n = (x?: { added: string[]; removed: string[] }) => (x ? x.added.length + x.removed.length : 0);
+    return d.capabilities.added.length + d.capabilities.removed.length + d.capabilities.status_changed.length + d.relationships.added.length + d.relationships.removed.length +
+      n(d.endpoints) + n(d.tables) + n(d.pages) + n(d.plan) + (d.plan?.state_changed.length ?? 0) + n(d.problems) + (d.problems?.state_changed.length ?? 0);
   };
   const max = Math.max(1, ...snaps.map(changes));
   return (
@@ -46,13 +48,13 @@ export function Timeline(p: Props) {
           const caps = e.status_counts;
           return (
             <div key={e.id} className={`tl-item ${cur ? "cur" : ""} ${base ? "base" : ""} ${e.integrated ? "" : "prov"}`}>
-              <button className="tl-dot-btn" onClick={() => p.onPick(e.id)} title={`${e.short} · ${e.subject}\n${new Date(e.date).toLocaleString("es")}${e.integrated ? "" : "\nprovisional: no integrado"}`}>
+              <button className="tl-dot-btn" onClick={() => p.onPick(e.id)} title={`${e.short || "sin commit"} · ${e.subject}\n${fmtDate(e.date)}${e.integrated ? "" : "\nprovisional: no integrado"}`}>
                 <span className="tl-bar" style={{ height: 4 + (n / max) * 22 }} />
                 <span className="tl-dot" />
               </button>
               {p.expanded && (
                 <div className="tl-label">
-                  <code>{e.short}</code>
+                  <code>{e.short || "sin commit"}</code>
                   <span className="tl-subject">{e.label ?? e.subject}</span>
                   <span className="tl-stats muted">
                     {(caps.implemented ?? 0) + (caps.verified ?? 0)} impl. · {e.totals.endpoints} endpoints

@@ -19,6 +19,10 @@ const { PagesView } = await load("/src/PagesView.tsx");
 const { ContractsView } = await load("/src/ContractsView.tsx");
 const { PlanDetail, DecisionDetail, ProblemDetail } = await load("/src/PlanPanel.tsx");
 const { NO_FILTER } = await load("/src/state.ts");
+const { DbList } = await load("/src/DbList.tsx");
+const { Panel } = await load("/src/Panel.tsx");
+const { diffSnapshots } = await load("/src/data.ts");
+const index = JSON.parse(readFileSync(new URL("./out/data/index.json", import.meta.url), "utf8"));
 const noop = () => {};
 let failed = 0;
 const check = (name, html, ...must) => {
@@ -43,6 +47,23 @@ check("plan detail", renderToString(h(PlanDetail, { ...props, id: p0 })), "Fuent
 check("decision detail", renderToString(h(DecisionDetail, { ...props, id: d0 })), "Opciones");
 check("problem detail", renderToString(h(ProblemDetail, { ...props, id: q0 })), "Evidencia", "Dónde ocurre");
 check("problem detail (unknown)", renderToString(h(ProblemDetail, { ...props, id: "nope" })), "No se encontró");
+
+check("db list (phone)", renderToString(h(DbList, { snap, sel: null, onSelect: noop })), "Tablas por zona", "Columnas:");
+check("db list (no database)", renderToString(h(DbList, { snap: { ...snap, database: undefined }, sel: null, onSelect: noop })), "no incluye tablas");
+
+// Evolution: one snapshot with no commit, then a changed copy.
+const evo = (s, diff, idx = index) => renderToString(h(Panel, { snap: s, index: idx, lens: "evolution", sel: null, step: 0, diff, compareId: null, onStep: noop, onSelect: noop, onPreviewRule: noop, onGo: noop, onClose: noop }));
+const bare = structuredClone(snap); bare.meta.short = ""; bare.meta.sha = ""; bare.meta.date = "";
+check("evolution (single snapshot, no commit)", evo(bare, null), "Solo hay un snapshot", "sin commit", "sin fecha");
+const after = structuredClone(snap);
+after.knowledge.plan.items[0].state = after.knowledge.plan.items[0].state === "done" ? "doing" : "done";
+after.knowledge.problems.pop();
+after.knowledge.problems.push({ ...snap.knowledge.problems[0], id: "new-one", title: "Problema nuevo" });
+after.structure.pages = after.structure.pages.slice(1);
+const d = diffSnapshots(snap, after);
+console.log("diff:", JSON.stringify({ pages: d.pages, plan: d.plan.state_changed.length, problems: [d.problems.added, d.problems.removed], empty: d.empty }));
+check("evolution (changes)", evo(after, d), "Plan: cambios de estado", "Problemas nuevos", "Pantallas eliminadas");
+check("diff empty when equal", String(diffSnapshots(snap, structuredClone(snap)).empty), "true");
 
 await vite.close();
 process.exit(failed ? 1 : 0);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { STATUS_ORDER, evidenceUrl, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status } from "./data";
+import { STATUS_ORDER, evidenceUrl, fmtDate, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status } from "./data";
+import { Mark, PLAN_STATE, PROBLEM_STATE } from "./marks";
 import { DecisionDetail, PermissionDetail, PlanDetail, ProblemDetail, TermDetail } from "./PlanPanel";
 import type { Lens, Selection } from "./state";
 import { buildSystem, endpointKey, LAYER_LABEL, shortName, type SystemModel } from "./system";
@@ -555,7 +556,7 @@ function EvolutionView(p: Props) {
         <div className="eyebrow">Perspectiva · Evolución</div>
         <h1>{p.snap.meta.subject}</h1>
         <p className="lede">
-          <code>{p.snap.meta.short}</code> · {new Date(p.snap.meta.date).toLocaleString("es")} · {p.snap.meta.author}
+          <code>{p.snap.meta.short || "sin commit"}</code> · {fmtDate(p.snap.meta.date)}{p.snap.meta.author ? ` · ${p.snap.meta.author}` : ""}
           {p.snap.meta.kind === "worktree" && " · cambios sin confirmar"}
           {!p.snap.meta.integrated && <span className="tag-warn"> · provisional (no integrado en {p.index.integration_ref})</span>}
         </p>
@@ -563,7 +564,13 @@ function EvolutionView(p: Props) {
       <div className="notice">
         Cada snapshot aplica las declaraciones actuales al código de esa revisión: lo que cambia entre snapshots es lo que el código demuestra. {p.compareId ? "Comparando con la revisión base elegida en la línea de tiempo." : "Comparado con el snapshot anterior. Usa «Comparar» en la línea de tiempo para elegir otra base."}
       </div>
-      {!d && <div className="empty">Es el primer snapshot de la línea de tiempo: no hay revisión anterior con la que comparar.</div>}
+      {!d && (
+        <div className="empty">
+          {p.index.snapshots.length <= 1
+            ? "Solo hay un snapshot. La comparación aparece cuando haya otra revisión: ejecuta de nuevo el análisis después de un cambio."
+            : "Es el primer snapshot de la línea de tiempo: no hay revisión anterior con la que comparar."}
+        </div>
+      )}
       {d && base && <p className="muted small">Desde <code>{base.short}</code> {base.subject}</p>}
       {d && base && !!base.test_run !== !!p.snap.meta.test_run && (
         <div className="notice warn">
@@ -577,6 +584,9 @@ function EvolutionView(p: Props) {
             <DiffStat label="Capacidades" add={d.capabilities.added.length} rem={d.capabilities.removed.length} chg={d.capabilities.status_changed.length} />
             <DiffStat label="Reglas" add={d.rules.added.length} rem={d.rules.removed.length} chg={d.rules.certainty_changed.length} />
             <DiffStat label="Relaciones" add={d.relationships.added.length} rem={d.relationships.removed.length} chg={d.relationships.changed.length} />
+            {d.pages && <DiffStat label="Pantallas" add={d.pages.added.length} rem={d.pages.removed.length} />}
+            {d.plan && <DiffStat label="Plan" add={d.plan.added.length} rem={d.plan.removed.length} chg={d.plan.state_changed.length} />}
+            {d.problems && <DiffStat label="Problemas" add={d.problems.added.length} rem={d.problems.removed.length} chg={d.problems.state_changed.length} />}
             <DiffStat label="Endpoints" add={d.endpoints.added.length} rem={d.endpoints.removed.length} />
             <DiffStat label="Tablas" add={d.tables.added.length} rem={d.tables.removed.length} />
             <DiffStat label="Pruebas" add={d.tests.files_added.length} rem={d.tests.files_removed.length} extra={`${d.tests.functions_delta >= 0 ? "+" : ""}${d.tests.functions_delta} funciones`} />
@@ -602,6 +612,32 @@ function EvolutionView(p: Props) {
           )}
           <DiffList title="Capacidades que aparecen" items={d.capabilities.added.map(capName)} color={ADDED} />
           <DiffList title="Capacidades que desaparecen" items={d.capabilities.removed} color={REMOVED} />
+          {d.plan && d.plan.state_changed.length > 0 && (
+            <Section title="Plan: cambios de estado">
+              {d.plan.state_changed.map((s) => (
+                <button key={s.id} className="row-btn" onClick={() => p.onSelect({ type: "plan", id: s.id })}>
+                  <Mark meta={PLAN_STATE[s.from]} /> <span className="arrow">→</span> <Mark meta={PLAN_STATE[s.to]} />
+                  <span><b>{k.plan?.items.find((i) => i.id === s.id)?.title ?? s.id}</b><small>{PLAN_STATE[s.from].label} → {PLAN_STATE[s.to].label}</small></span>
+                </button>
+              ))}
+            </Section>
+          )}
+          {d.problems && d.problems.state_changed.length > 0 && (
+            <Section title="Problemas: cambios de estado">
+              {d.problems.state_changed.map((s) => (
+                <button key={s.id} className="row-btn" onClick={() => p.onSelect({ type: "problem", id: s.id })}>
+                  <Mark meta={PROBLEM_STATE[s.from]} /> <span className="arrow">→</span> <Mark meta={PROBLEM_STATE[s.to]} />
+                  <span><b>{k.problems?.find((i) => i.id === s.id)?.title ?? s.id}</b><small>{PROBLEM_STATE[s.from].label} → {PROBLEM_STATE[s.to].label}</small></span>
+                </button>
+              ))}
+            </Section>
+          )}
+          <DiffList title="Pantallas nuevas" items={d.pages?.added ?? []} color={ADDED} mono />
+          <DiffList title="Pantallas eliminadas" items={d.pages?.removed ?? []} color={REMOVED} mono />
+          <DiffList title="Puntos del plan nuevos" items={(d.plan?.added ?? []).map((id) => k.plan?.items.find((i) => i.id === id)?.title ?? id)} color={ADDED} />
+          <DiffList title="Puntos del plan que desaparecen" items={d.plan?.removed ?? []} color={REMOVED} />
+          <DiffList title="Problemas nuevos" items={(d.problems?.added ?? []).map((id) => k.problems?.find((i) => i.id === id)?.title ?? id)} color={ADDED} />
+          <DiffList title="Problemas que desaparecen del registro" items={d.problems?.removed ?? []} color={REMOVED} />
           <DiffList title="Relaciones nuevas" items={d.relationships.added} color={ADDED} />
           <DiffList title="Relaciones eliminadas" items={d.relationships.removed} color={REMOVED} />
           <DiffList title="Endpoints nuevos" items={d.endpoints.added} color={ADDED} mono />
@@ -611,14 +647,14 @@ function EvolutionView(p: Props) {
         </>
       )}
       <Section title={`Iteraciones registradas por agentes · ${iterations.length}`} hint="Declaraciones de quien hizo el cambio. Atlas comprueba sus commits y afirmaciones; no las da por ciertas.">
-        {iterations.length === 0 && <div className="muted small">Ninguna todavía. Ver tools/atlas/README.md#registrar-una-iteración.</div>}
+        {iterations.length === 0 && <div className="muted small">Ninguna todavía. Se registran con «atlas.py iteration»; ver tools/atlas/README.md.</div>}
         {iterations.map((it) => (
           <div key={it.id} className="iteration">
             <div className="iteration-head">
               <b>{it.goal ?? it.id}</b>
               <span className={`chip ${it.state === "integrated" ? "ok" : "warn"}`}>{it.state === "integrated" ? "integrada" : it.state === "provisional" ? "provisional" : "solo declarada"}</span>
             </div>
-            <small className="muted">{[it.agent, it.date, it.branch, it.pr].filter(Boolean).join(" · ")}</small>
+            <small className="muted">{[it.agent, it.date, it.branch, it.pr].filter(Boolean).join(" · ")}{it.commit_checks.length === 0 ? " · sin commits registrados" : ""}</small>
             {it.claim_checks.length > 0 && (
               <ul className="claims">
                 {it.claim_checks.map((c, i) => <li key={i} className={c.ok ? "ok" : "bad"}>{c.ok ? "✓" : "✗"} {c.claim}{c.note ? ` — ${c.note}` : ""}</li>)}
