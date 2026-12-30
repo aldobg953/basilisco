@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { STATUS_ORDER, evidenceUrl, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status } from "./data";
+import { STATUS_ORDER, evidenceUrl, fmtDate, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status } from "./data";
+import { Mark, PLAN_STATE, PROBLEM_STATE } from "./marks";
+import { DecisionDetail, PermissionDetail, PlanDetail, ProblemDetail, TermDetail } from "./PlanPanel";
 import type { Lens, Selection } from "./state";
 import { buildSystem, endpointKey, LAYER_LABEL, shortName, type SystemModel } from "./system";
 import { ADDED, CERTAINTY, domainHue, domainInk, EDGE_KIND, IN_COLOR, KIND_LABEL, OUT_COLOR, REMOVED, STATUS, STEP_KIND } from "./theme";
@@ -15,6 +17,7 @@ interface Props {
   onStep: (n: number) => void;
   onSelect: (s: Selection | null) => void;
   onPreviewRule: (id: string | null) => void;
+  onGo: (lens: Lens, sel: Selection | null) => void;
   onClose: () => void;
 }
 
@@ -39,6 +42,16 @@ export function Panel(p: Props) {
   } else if (sel?.type === "flow") {
     const f = k.flows.find((x) => x.id === sel.id);
     body = f ? <FlowView {...p} flow={f} /> : <Missing what="flujo" />;
+  } else if (sel?.type === "plan") {
+    body = <PlanDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "decision") {
+    body = <DecisionDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "term") {
+    body = <TermDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "permission") {
+    body = <PermissionDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
+  } else if (sel?.type === "problem") {
+    body = <ProblemDetail snap={snap} id={sel.id} onSelect={p.onSelect} onGo={p.onGo} />;
   } else if (sel?.type === "module" || sel?.type === "table" || sel?.type === "endpoint" || sel?.type === "component") {
     body = <SystemDetail {...p} sel={sel} />;
     const domain = sel.type === "module" || sel.type === "table" || sel.type === "endpoint" ? ownerDomain(snap, sel) : null;
@@ -129,7 +142,7 @@ function DomainView(p: Props & { id: string }) {
         <Section title="Flujos en los que participa">
           {flows.map((f) => (
             <button key={f.id} className="row-btn" onClick={() => p.onSelect({ type: "flow", id: f.id })}>
-              <span className="play">▶</span>
+              <span className="play">›</span>
               <span>
                 <b>{f.name}</b>
                 <small>{f.steps.length} pasos · {f.steps.filter((s) => s.domain === d.id).length} en {d.name}</small>
@@ -229,7 +242,7 @@ function CapabilityView(p: Props & { cap: Capability }) {
         <Section title="Recorrer en un flujo">
           {flows.map((f) => (
             <button key={f.id} className="row-btn" onClick={() => p.onSelect({ type: "flow", id: f.id })}>
-              <span className="play">▶</span><span><b>{f.name}</b><small>{f.steps.length} pasos</small></span>
+              <span className="play">›</span><span><b>{f.name}</b><small>{f.steps.length} pasos</small></span>
             </button>
           ))}
         </Section>
@@ -331,7 +344,7 @@ function RelationshipView(p: Props & { id: string }) {
             <ul className="contacts">
               {r.evidence.map((e, i) => (
                 <li key={i}>
-                  <a href={evidenceUrl(p.snap.meta, e) ?? undefined} target="_blank" rel="noreferrer"><code>{e.file.replace("src/app/", "")}:{e.line}</code></a>
+                  <a href={evidenceUrl(p.snap.meta, e) ?? undefined} target="_blank" rel="noreferrer"><code>{e.file}:{e.line}</code></a>
                   <small>{e.detail}</small>
                 </li>
               ))}
@@ -382,7 +395,7 @@ function FlowList(p: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Perspectiva · Flujos</div>
-        <h1>Cómo se comporta HG Admin Agencies</h1>
+        <h1>Cómo se comporta el sistema</h1>
         <p className="lede">Elige un proceso y recórrelo paso a paso sobre el mapa: qué lo dispara, qué dominio actúa, qué se valida, qué cambia y qué pasa si algo falla.</p>
       </header>
       <div className="notice">
@@ -437,7 +450,7 @@ function FlowView(p: Props & { flow: Flow }) {
       </header>
       <div className="player">
         <button className="icon-btn" onClick={() => p.onStep(Math.max(0, step - 1))} disabled={step === 0} title="Paso anterior (←)">‹</button>
-        <button className="icon-btn primary" onClick={() => { if (step >= f.steps.length - 1) p.onStep(0); setPlaying(!playing); }} title="Reproducir (espacio)">{playing ? "❚❚" : "▶"}</button>
+        <button className="icon-btn primary" onClick={() => { if (step >= f.steps.length - 1) p.onStep(0); setPlaying(!playing); }} title="Reproducir (espacio)">{playing ? "Pausa" : "Reproducir"}</button>
         <button className="icon-btn" onClick={() => p.onStep(Math.min(f.steps.length - 1, step + 1))} disabled={step >= f.steps.length - 1} title="Paso siguiente (→)">›</button>
         <div className="player-track">
           {f.steps.map((x, i) => (
@@ -495,8 +508,8 @@ function CapabilitiesOverview(p: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Perspectiva · Capacidades</div>
-        <h1>¿Qué puede hacer HG Admin Agencies hoy?</h1>
-        <p className="lede">Cada punto del mapa es algo que el backend permite hacer. Su forma y color dicen cuánta evidencia lo respalda.</p>
+        <h1>¿Qué puede hacer hoy?</h1>
+        <p className="lede">Cada punto del mapa es algo que el sistema permite hacer. Su forma y color dicen cuánta evidencia lo respalda.</p>
       </header>
       <StatusStrip caps={declared} onFilter={setFilter} filter={filter} />
       <div className="criteria">
@@ -543,7 +556,7 @@ function EvolutionView(p: Props) {
         <div className="eyebrow">Perspectiva · Evolución</div>
         <h1>{p.snap.meta.subject}</h1>
         <p className="lede">
-          <code>{p.snap.meta.short}</code> · {new Date(p.snap.meta.date).toLocaleString("es")} · {p.snap.meta.author}
+          <code>{p.snap.meta.short || "sin commit"}</code> · {fmtDate(p.snap.meta.date)}{p.snap.meta.author ? ` · ${p.snap.meta.author}` : ""}
           {p.snap.meta.kind === "worktree" && " · cambios sin confirmar"}
           {!p.snap.meta.integrated && <span className="tag-warn"> · provisional (no integrado en {p.index.integration_ref})</span>}
         </p>
@@ -551,7 +564,13 @@ function EvolutionView(p: Props) {
       <div className="notice">
         Cada snapshot aplica las declaraciones actuales al código de esa revisión: lo que cambia entre snapshots es lo que el código demuestra. {p.compareId ? "Comparando con la revisión base elegida en la línea de tiempo." : "Comparado con el snapshot anterior. Usa «Comparar» en la línea de tiempo para elegir otra base."}
       </div>
-      {!d && <div className="empty">Es el primer snapshot de la línea de tiempo: no hay revisión anterior con la que comparar.</div>}
+      {!d && (
+        <div className="empty">
+          {p.index.snapshots.length <= 1
+            ? "Solo hay un snapshot. La comparación aparece cuando haya otra revisión: ejecuta de nuevo el análisis después de un cambio."
+            : "Es el primer snapshot de la línea de tiempo: no hay revisión anterior con la que comparar."}
+        </div>
+      )}
       {d && base && <p className="muted small">Desde <code>{base.short}</code> {base.subject}</p>}
       {d && base && !!base.test_run !== !!p.snap.meta.test_run && (
         <div className="notice warn">
@@ -565,6 +584,9 @@ function EvolutionView(p: Props) {
             <DiffStat label="Capacidades" add={d.capabilities.added.length} rem={d.capabilities.removed.length} chg={d.capabilities.status_changed.length} />
             <DiffStat label="Reglas" add={d.rules.added.length} rem={d.rules.removed.length} chg={d.rules.certainty_changed.length} />
             <DiffStat label="Relaciones" add={d.relationships.added.length} rem={d.relationships.removed.length} chg={d.relationships.changed.length} />
+            {d.pages && <DiffStat label="Pantallas" add={d.pages.added.length} rem={d.pages.removed.length} />}
+            {d.plan && <DiffStat label="Plan" add={d.plan.added.length} rem={d.plan.removed.length} chg={d.plan.state_changed.length} />}
+            {d.problems && <DiffStat label="Problemas" add={d.problems.added.length} rem={d.problems.removed.length} chg={d.problems.state_changed.length} />}
             <DiffStat label="Endpoints" add={d.endpoints.added.length} rem={d.endpoints.removed.length} />
             <DiffStat label="Tablas" add={d.tables.added.length} rem={d.tables.removed.length} />
             <DiffStat label="Pruebas" add={d.tests.files_added.length} rem={d.tests.files_removed.length} extra={`${d.tests.functions_delta >= 0 ? "+" : ""}${d.tests.functions_delta} funciones`} />
@@ -590,6 +612,32 @@ function EvolutionView(p: Props) {
           )}
           <DiffList title="Capacidades que aparecen" items={d.capabilities.added.map(capName)} color={ADDED} />
           <DiffList title="Capacidades que desaparecen" items={d.capabilities.removed} color={REMOVED} />
+          {d.plan && d.plan.state_changed.length > 0 && (
+            <Section title="Plan: cambios de estado">
+              {d.plan.state_changed.map((s) => (
+                <button key={s.id} className="row-btn" onClick={() => p.onSelect({ type: "plan", id: s.id })}>
+                  <Mark meta={PLAN_STATE[s.from]} /> <span className="arrow">→</span> <Mark meta={PLAN_STATE[s.to]} />
+                  <span><b>{k.plan?.items.find((i) => i.id === s.id)?.title ?? s.id}</b><small>{PLAN_STATE[s.from].label} → {PLAN_STATE[s.to].label}</small></span>
+                </button>
+              ))}
+            </Section>
+          )}
+          {d.problems && d.problems.state_changed.length > 0 && (
+            <Section title="Problemas: cambios de estado">
+              {d.problems.state_changed.map((s) => (
+                <button key={s.id} className="row-btn" onClick={() => p.onSelect({ type: "problem", id: s.id })}>
+                  <Mark meta={PROBLEM_STATE[s.from]} /> <span className="arrow">→</span> <Mark meta={PROBLEM_STATE[s.to]} />
+                  <span><b>{k.problems?.find((i) => i.id === s.id)?.title ?? s.id}</b><small>{PROBLEM_STATE[s.from].label} → {PROBLEM_STATE[s.to].label}</small></span>
+                </button>
+              ))}
+            </Section>
+          )}
+          <DiffList title="Pantallas nuevas" items={d.pages?.added ?? []} color={ADDED} mono />
+          <DiffList title="Pantallas eliminadas" items={d.pages?.removed ?? []} color={REMOVED} mono />
+          <DiffList title="Puntos del plan nuevos" items={(d.plan?.added ?? []).map((id) => k.plan?.items.find((i) => i.id === id)?.title ?? id)} color={ADDED} />
+          <DiffList title="Puntos del plan que desaparecen" items={d.plan?.removed ?? []} color={REMOVED} />
+          <DiffList title="Problemas nuevos" items={(d.problems?.added ?? []).map((id) => k.problems?.find((i) => i.id === id)?.title ?? id)} color={ADDED} />
+          <DiffList title="Problemas que desaparecen del registro" items={d.problems?.removed ?? []} color={REMOVED} />
           <DiffList title="Relaciones nuevas" items={d.relationships.added} color={ADDED} />
           <DiffList title="Relaciones eliminadas" items={d.relationships.removed} color={REMOVED} />
           <DiffList title="Endpoints nuevos" items={d.endpoints.added} color={ADDED} mono />
@@ -599,14 +647,14 @@ function EvolutionView(p: Props) {
         </>
       )}
       <Section title={`Iteraciones registradas por agentes · ${iterations.length}`} hint="Declaraciones de quien hizo el cambio. Atlas comprueba sus commits y afirmaciones; no las da por ciertas.">
-        {iterations.length === 0 && <div className="muted small">Ninguna todavía. Ver tools/atlas/README.md#registrar-una-iteración.</div>}
+        {iterations.length === 0 && <div className="muted small">Ninguna todavía. Se registran con «atlas.py iteration»; ver tools/atlas/README.md.</div>}
         {iterations.map((it) => (
           <div key={it.id} className="iteration">
             <div className="iteration-head">
               <b>{it.goal ?? it.id}</b>
               <span className={`chip ${it.state === "integrated" ? "ok" : "warn"}`}>{it.state === "integrated" ? "integrada" : it.state === "provisional" ? "provisional" : "solo declarada"}</span>
             </div>
-            <small className="muted">{[it.agent, it.date, it.branch, it.pr].filter(Boolean).join(" · ")}</small>
+            <small className="muted">{[it.agent, it.date, it.branch, it.pr].filter(Boolean).join(" · ")}{it.commit_checks.length === 0 ? " · sin commits registrados" : ""}</small>
             {it.claim_checks.length > 0 && (
               <ul className="claims">
                 {it.claim_checks.map((c, i) => <li key={i} className={c.ok ? "ok" : "bad"}>{c.ok ? "✓" : "✗"} {c.claim}{c.note ? ` — ${c.note}` : ""}</li>)}
@@ -698,7 +746,7 @@ function Certainty({ c }: { c: string }) {
   return <span className="chip" style={{ color: m.color, borderColor: m.color + "55" }} title={m.description}>{m.label}</span>;
 }
 
-function EvidenceList({ items, snap, compact }: { items: Evidence[]; snap: Snapshot; compact?: boolean }) {
+export function EvidenceList({ items, snap, compact }: { items: Evidence[]; snap: Snapshot; compact?: boolean }) {
   if (!items.length) return null;
   return (
     <ul className={`evidence ${compact ? "compact" : ""}`}>
@@ -717,16 +765,16 @@ function EvidenceList({ items, snap, compact }: { items: Evidence[]; snap: Snaps
   );
 }
 
-const EV_KIND: Record<string, string> = { endpoint: "endpoint", symbol: "código", table: "tabla", test: "prueba", file: "archivo", doc: "doc", pr: "PR", decision: "decisión" };
+const EV_KIND: Record<string, string> = { page: "pantalla", env: "variable", storage: "navegador", endpoint: "endpoint", symbol: "código", table: "tabla", test: "prueba", file: "archivo", doc: "doc", pr: "PR", decision: "decisión" };
 
 function shortRef(e: Evidence) {
   if (e.kind === "symbol") return e.label.replace(/^app\./, "");
   if (e.kind === "test") return e.ref.slice(5).replace("tests/", "");
-  if (e.kind === "file") return e.ref.slice(5).replace("src/app/", "");
+  if (e.kind === "file") return e.ref.slice(5);
   return e.label;
 }
 
-function Section({ title, hint, children, accent }: { title: string; hint?: string; children: ReactNode; accent?: string }) {
+export function Section({ title, hint, children, accent }: { title: string; hint?: string; children: ReactNode; accent?: string }) {
   return (
     <section className="section">
       <h3 style={accent ? { color: accent } : undefined}>{title}</h3>
@@ -755,7 +803,7 @@ function TechList({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function Field({ label, text }: { label: string; text: string }) {
+export function Field({ label, text }: { label: string; text: string }) {
   return (
     <div className="field">
       <div className="field-label">{label}</div>
@@ -764,7 +812,7 @@ function Field({ label, text }: { label: string; text: string }) {
   );
 }
 
-function Bullets({ items }: { items: string[] }) {
+export function Bullets({ items }: { items: string[] }) {
   return <ul className="bullets">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 }
 
@@ -800,7 +848,7 @@ function ModLink({ sys, id, onSelect }: { sys: SystemModel; id: string; onSelect
     <button className="row-btn" onClick={() => onSelect({ type: "module", id })}>
       <span>
         <b>{m ? shortName(m) : id}</b>
-        <small>{m ? `${LAYER_LABEL[m.layer] ?? m.layer} · ${m.path.replace("src/app/", "")}` : id}</small>
+        <small>{m ? `${LAYER_LABEL[m.layer] ?? m.layer} · ${m.path}` : id}</small>
       </span>
     </button>
   );
@@ -858,18 +906,29 @@ function ModuleDetail(p: Props & { sys: SystemModel; id: string }) {
 function TableDetail(p: Props & { sys: SystemModel; id: string }) {
   const { sys, snap } = p;
   const t = sys.tables.get(p.id);
-  if (!t) return <Missing what="tabla" />;
+  if (!t) {
+    const d = snap.database?.tables.find((x) => x.name === p.id);
+    if (!d) return <Missing what="tabla" />;
+    return (
+      <>
+        <header className="ph"><div className="eyebrow">{d.kind === "view" ? "Vista" : "Tabla"}</div><h1><code>{d.name}</code></h1><p className="lede">{d.purpose || d.title}</p></header>
+        <Section title={`Columnas · ${d.columns.length}`}>
+          <ul className="bullets mono-list">{d.columns.map((c) => <li key={c.name}><code>{c.name}</code> <span className="muted small">{c.type}</span></li>)}</ul>
+        </Section>
+      </>
+    );
+  }
   const domain = sys.tableDomain.get(t.table) ?? "";
   const incoming = snap.structure.tables.flatMap((o) => o.foreign_keys.filter((fk) => fk.target_table === t.table).map((fk) => ({ table: o.table, fk })));
-  const users = (sys.modules.get(t.module)?.importedBy ?? []).filter((x) => ["repository", "service"].includes(sys.modules.get(x)?.layer ?? ""));
+  const users = snap.structure.endpoints.filter((e) => e.trace?.nodes.some((n) => n.tables.includes(t.table)));
   const url = evidenceUrl(snap.meta, { file: t.path, line: t.line });
   return (
     <>
       <header className="ph" style={{ ["--hue" as string]: domainHue(domain) }}>
         <div className="eyebrow">Tabla</div>
         <h1><code>{t.table}</code></h1>
-        <p className="lede">{t.doc || `Modelo ${t.class}.`}</p>
-        <p className="muted small">Modelo {url ? <a href={url} target="_blank" rel="noreferrer"><code>{t.class}</code></a> : <code>{t.class}</code>}</p>
+        <p className="lede">{t.doc}</p>
+        <p className="muted small">Definida en {url ? <a href={url} target="_blank" rel="noreferrer"><code>{t.path}:{t.line}</code></a> : <code>{t.path}:{t.line}</code>}</p>
       </header>
       <Section title={`Columnas · ${t.columns.length}`}>
         <ul className="bullets mono-list">{t.columns.map((c) => {
@@ -878,12 +937,9 @@ function TableDetail(p: Props & { sys: SystemModel; id: string }) {
         })}</ul>
       </Section>
       {incoming.length > 0 && <Section title={`La referencian · ${incoming.length}`}>{incoming.map(({ table, fk }) => <TableLink key={`${table}.${fk.column}`} name={table} note={`${table}.${fk.column}${fk.ondelete ? ` · ${fk.ondelete}` : ""}`} onSelect={p.onSelect} />)}</Section>}
-      {sys.hasImports && (
-        <Section title="Quién la lee o escribe" hint="Repositorios y servicios que importan su modelo.">
-          {users.length ? users.map((x) => <ModLink key={x} sys={sys} id={x} onSelect={p.onSelect} />) : <p className="muted small">Ningún repositorio ni servicio importa su modelo directamente.</p>}
-          <ModLink sys={sys} id={t.module} onSelect={p.onSelect} />
-        </Section>
-      )}
+      <Section title="Quién la toca" hint="Endpoints cuyo recorrido llega a esta tabla.">
+        {users.length ? users.map((e) => <EndpointLink key={endpointKey(e)} ep={e} onSelect={p.onSelect} />) : <p className="muted small">Ningún endpoint llega a ella en los recorridos analizados.</p>}
+      </Section>
     </>
   );
 }

@@ -1,0 +1,89 @@
+# Única fuente de nombres, rutas, rama y puerto del Atlas. Todas las rutas son relativas a la raíz del repositorio.
+name = "Sinapsis"
+port = 8777
+# Ramas de integración, en orden de preferencia (la variable ATLAS_REF tiene prioridad).
+refs = ["origin/develop", "origin/main", "main"]
+# Carpetas con código de la aplicación (módulos TypeScript y JavaScript).
+code = ["app", "components", "lib", "scripts"]
+# Carpeta con las rutas de Next (app router).
+pages = "app"
+# Archivos SQL con el esquema de la base de datos.
+schema = ["db/esquema.sql"]
+# Carpetas y archivos con documentación Markdown que se puede citar como `doc:`.
+docs = ["docs", "db", "README.md", "AGENTS.md"]
+# Archivos con las variables de entorno documentadas (solo se leen los nombres).
+env_example = ".env.example"
+# Archivos de prueba. Cada patrón tiene su capa en [test_layers].
+tests = ["lib/**/*.test.ts", "db/prueba.sql"]
+# Carpetas que nunca se analizan.
+ignore = ["node_modules", ".next", "tools"]
+
+# Capa de cada archivo de prueba: unit | integration | contract | matrix | e2e_site | schema.
+# Solo integration, contract, matrix y e2e_site pueden dar una capacidad por verificada.
+[test_layers]
+"lib/**/*.test.ts" = "unit"
+"db/prueba.sql" = "schema"
+
+# Capa de cada módulo; gana el primer patrón que coincida.
+# Los módulos que tocan SQL o localStorage pasan a "data" si no son page ni api.
+[layers]
+"app/**/page.tsx" = "page"
+"app/**/layout.tsx" = "page"
+"app/**/not-found.tsx" = "page"
+"app/**/loading.tsx" = "page"
+"app/**/error.tsx" = "page"
+"app/**/route.ts" = "api"
+"components/**" = "component"
+"app/**/_componentes/**" = "component"
+"app/**/_piezas/**" = "component"
+"app/**/*.tsx" = "component"
+"lib/tipos.ts" = "contract"
+"lib/registro/contrato.ts" = "contract"
+"lib/motor/**" = "core"
+"lib/registro/**" = "service"
+"lib/**" = "service"
+"app/**" = "service"
+"scripts/**" = "script"
+
+# Infraestructura que alcanza el código: cada id lista prefijos de módulo o nombres de paquete.
+[services]
+claude = ["lib/claude", "app/composer/_motor/servidor"]
+gemini = ["lib/gemini", "@google/genai"]
+postgres = ["lib/registro/db", "pg"]
+object-store = ["lib/registro/almacen-objetos"]
+
+# Avisos del lector que ya se revisaron y se aceptan (el archivo y un fragmento del mensaje).
+[[acknowledged]]
+file = "db/esquema.sql"
+contains = "Bloque do que construye sentencias"
+reason = "Crea disparadores y permisos en bucle sobre las tablas; el lector no los expande y no cuentan como disparadores estáticos."
+
+[[acknowledged]]
+file = "db/esquema.sql"
+contains = "Bloque do sin sentencias dinámicas"
+reason = "Crea el rol de la aplicación solo si no existe; no define tablas ni columnas."
+
+[[acknowledged]]
+file = "db/esquema.sql"
+contains = "Columna sin nombre en la vista evidencia_vigente"
+reason = "La vista usa select *; sus columnas son las de la función evidencia_al."
+
+[[acknowledged]]
+file = "scripts/db.mjs"
+contains = "Variable de entorno con nombre dinámico"
+reason = "El script carga el archivo de entorno línea por línea; los nombres reales están documentados en .env.example."
+
+[[acknowledged]]
+file = "scripts/sembrar.ts"
+contains = "Variable de entorno con nombre dinámico"
+reason = "El script carga el archivo de entorno línea por línea; los nombres reales están documentados en .env.example."
+
+[[acknowledged]]
+file = "app/composer/_motor/useMotor.ts"
+contains = "no es literal"
+reason = "El gancho recibe la ruta y las claves de almacenamiento como parámetros del chat; cada chat las fija con valores propios."
+
+[[acknowledged]]
+file = "app/composer/_motor/useMotor.ts"
+contains = "no tiene una ruta literal"
+reason = "El gancho recibe la ruta del endpoint como parámetro; cada chat la fija con un valor propio."

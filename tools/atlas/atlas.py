@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""HG-ADMIN-AGENCIES Architecture Atlas command line.
+"""Architecture Atlas: línea de comandos.
 
-Run from the repository root with ``python3 tools/atlas/atlas.py <command>``
-(or ``uv run python tools/atlas/atlas.py``). See tools/atlas/README.md.
+Ejecútalo desde la raíz del repositorio con ``python3 tools/atlas/atlas.py <comando>``
+(o ``uv run python tools/atlas/atlas.py``). Ver tools/atlas/README.md.
 """
 
 from __future__ import annotations
@@ -21,15 +21,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from atlas_engine import context as C  # noqa: E402
 from atlas_engine import snapshot as S  # noqa: E402
+from atlas_engine.config import CFG  # noqa: E402
 
 WEB_DIST = S.ATLAS_DIR / "web" / "dist"
+CODE_EXTENSIONS = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
 
 
 def cmd_build(args: argparse.Namespace) -> None:
     if args.junit:
         sha = S.git("rev-parse", "HEAD")
         out = S.ingest_junit([Path(j) for j in args.junit], sha, note=args.note or "")
-        print(f"test results recorded for {sha[:8]} -> {out.relative_to(S.ATLAS_DIR)}")
+        print(f"resultados de pruebas registrados para {sha[:8]} -> {out.relative_to(S.ATLAS_DIR)}")
     snap = S.build_worktree()
     path = S.save(snap)
     index = S.rebuild_index()
@@ -52,7 +54,7 @@ def cmd_history(args: argparse.Namespace) -> None:
         S.save(snap)
         print(f"  {sid}  {meta['subject'][:70]}")
     index = S.rebuild_index()
-    print(f"{len(index['snapshots'])} snapshots in timeline")
+    print(f"{len(index['snapshots'])} instantáneas en la línea de tiempo")
 
 
 def cmd_branch(args: argparse.Namespace) -> None:
@@ -69,21 +71,22 @@ def cmd_diff(args: argparse.Namespace) -> None:
 
 def cmd_check(args: argparse.Namespace) -> None:
     snap = S.build_worktree()
-    issues = snap["knowledge"]["issues"]
+    k = snap["knowledge"]
+    issues = k["issues"]
     broken = [i for i in issues if i["severity"] == "warning"]
     undeclared = [i for i in issues if i["severity"] == "undeclared"]
     if broken:
-        print("Evidence that no longer resolves (fix or remove the reference):")
+        print("Referencias que no se resuelven (corregir o quitar):")
         for i in broken:
             print(f"  {i['subject']}: {i['message']}")
     if undeclared:
-        print("Code that no declaration explains (declare a capability or extend `owns`):")
+        print("Código que ninguna declaración explica (declarar una capacidad o ampliar `owns`):")
         for i in undeclared:
             print(f"  {i['subject']}: {i['message']}")
-    caps = [c for c in snap["knowledge"]["capabilities"] if not c.get("undeclared")]
+    caps = [c for c in k["capabilities"] if not c.get("undeclared")]
     print(
-        f"{len(caps)} capabilities, {len(snap['knowledge']['rules'])} rules, "
-        f"{len(broken)} broken reference(s), {len(undeclared)} undeclared item(s)"
+        f"{len(caps)} capacidades, {len(k['rules'])} reglas, {len(k['plan']['items'])} elementos del plan, "
+        f"{len(k['problems'])} problemas, {len(broken)} rotas, {len(undeclared)} sin declarar"
     )
     if args.strict and (broken or undeclared):
         sys.exit(1)
@@ -97,7 +100,7 @@ def cmd_context(args: argparse.Namespace) -> None:
         return
     found = C.resolve_target(k, args.target)
     if not found:
-        sys.exit(f"Atlas does not know '{args.target}'.\n{C.suggestions(k)}")
+        sys.exit(f"Atlas no conoce '{args.target}'.\n{C.suggestions(k)}")
     print(C.render(snap, *found), end="")
 
 
@@ -105,33 +108,33 @@ def cmd_iteration(args: argparse.Namespace) -> None:
     slug = args.slug
     path = S.KNOWLEDGE_DIR / "iterations" / f"{date.today().isoformat()}-{slug}.toml"
     if path.exists():
-        sys.exit(f"{path} already exists")
+        sys.exit(f"{path} ya existe")
     template = (S.ATLAS_DIR / "knowledge" / "iterations" / "_TEMPLATE.toml.txt").read_text()
     path.write_text(
         template.replace("{{ID}}", f"{date.today().isoformat()}-{slug}").replace("{{DATE}}", str(date.today()))
     )
-    print(f"created {path.relative_to(S.REPO_ROOT)}")
+    print(f"creado {path.relative_to(S.REPO_ROOT)}")
 
 
 def _report(snap: dict, path: Path, index: dict) -> None:
     k = snap["knowledge"]
     m = snap["meta"]
-    print(f"snapshot {m['id']} ({m['kind']}, {m['short']}: {m['subject'][:60]})")
+    print(f"instantánea {m['id']} ({m['kind']}, {m['short']}: {m['subject'][:60]})")
     print(
-        f"  domains {len(k['domains'])}, capabilities {len(k['capabilities'])}, "
-        f"rules {len(k['rules'])}, flows {len(k['flows'])}"
+        f"  dominios {len(k['domains'])}, capacidades {len(k['capabilities'])}, reglas {len(k['rules'])}, "
+        f"flujos {len(k['flows'])}, elementos del plan {len(k['plan']['items'])}, problemas {len(k['problems'])}"
     )
-    print(f"  issues {len(k['issues'])} (run `atlas.py check` to list)")
+    print(f"  avisos {len(k['issues'])} (ejecuta `atlas.py check` para verlos)")
     entry = next((e for e in index["snapshots"] if e["id"] == m["id"]), None)
     d = entry and entry.get("diff_from_previous")
     if d and not d["empty"]:
         caps = d["capabilities"]
         print(
-            f"  vs previous: +{len(caps['added'])}/-{len(caps['removed'])} capabilities, "
-            f"{len(caps['status_changed'])} status change(s), "
+            f"  frente a la anterior: +{len(caps['added'])}/-{len(caps['removed'])} capacidades, "
+            f"{len(caps['status_changed'])} cambio(s) de estado, "
             f"+{len(d['endpoints']['added'])}/-{len(d['endpoints']['removed'])} endpoints"
         )
-    print(f"  written {path.relative_to(S.REPO_ROOT)}")
+    print(f"  escrito {path.relative_to(S.REPO_ROOT)}")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -190,12 +193,19 @@ class Handler(SimpleHTTPRequestHandler):
             super().log_message(format, *args)
 
 
+def _watched_files() -> list[Path]:
+    """Declarations, configuration, analysed code and schema files whose changes rebuild the snapshot."""
+    files = [*S.KNOWLEDGE_DIR.rglob("*.toml"), S.ATLAS_DIR / "atlas.toml"]
+    files += [p for folder in CFG.code for p in (S.REPO_ROOT / folder).rglob("*") if p.suffix in CODE_EXTENSIONS]
+    files += [S.REPO_ROOT / name for name in CFG.schema]
+    return [f for f in files if f.is_file()]
+
+
 def _watch() -> None:
     """Rebuild the snapshot when knowledge or the analysed code changes."""
 
     def stamp() -> float:
-        roots = ((S.KNOWLEDGE_DIR, "*.toml"), (S.REPO_ROOT / "backend" / "migrations", "*.py"), (S.REPO_ROOT / "backend" / "app", "*.py"))
-        return max(p.stat().st_mtime for root, pattern in roots for p in root.rglob(pattern))
+        return max((p.stat().st_mtime for p in _watched_files()), default=0.0)
 
     seen = 0.0
     while True:
@@ -215,15 +225,15 @@ def _watch() -> None:
 def cmd_serve(args: argparse.Namespace) -> None:
     if not (WEB_DIST / "index.html").exists():
         sys.exit(
-            "web/dist is missing: run `npm --prefix tools/atlas/web install && npm --prefix tools/atlas/web run build`"
+            "Falta web/dist: ejecuta `npm --prefix tools/atlas/web install && npm --prefix tools/atlas/web run build`"
         )
     if not (S.DATA_DIR / "index.json").exists():
-        print("no snapshots yet; building one from the current checkout")
+        print("no hay instantáneas todavía; se construye una desde la copia actual")
         S.save(S.build_worktree())
         S.rebuild_index()
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     threading.Thread(target=_watch, daemon=True).start()
-    print(f"Architecture Atlas on http://{args.host}:{args.port}/")
+    print(f"Architecture Atlas de {CFG.name} en http://{args.host}:{args.port}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -231,48 +241,54 @@ def cmd_serve(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="atlas", description=__doc__.splitlines()[0])
+    p = argparse.ArgumentParser(prog="atlas", description=f"Architecture Atlas de {CFG.name}.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    b = sub.add_parser("build", help="snapshot the current checkout and refresh the timeline")
-    b.add_argument("--junit", action="append", help="pytest --junitxml report for HEAD (repeatable)")
-    b.add_argument("--note", help="note stored with the test results (e.g. how the suite was run)")
+    b = sub.add_parser("build", help="instantánea de la copia actual y actualización de la línea de tiempo")
+    b.add_argument("--junit", action="append", help="informe JUnit del Node test reporter para HEAD (repetible)")
+    b.add_argument("--note", help="nota guardada con los resultados de pruebas (p. ej. cómo se ejecutó la suite)")
     b.set_defaults(fn=cmd_build)
 
-    h = sub.add_parser("history", help="backfill snapshots for first-parent commits of a ref")
-    h.add_argument("--ref", help="default: origin/stage/e15 (env ATLAS_REF overrides)")
+    h = sub.add_parser("history", help="instantáneas retroactivas de los commits de primer nivel de una rama")
+    h.add_argument(
+        "--ref",
+        help=f"por defecto, la primera rama de {', '.join(CFG.refs)} que exista; la variable ATLAS_REF tiene prioridad",
+    )
     h.add_argument("--limit", type=int, default=15)
-    h.add_argument("--rebuild", action="store_true", help="rebuild even if up to date")
+    h.add_argument("--rebuild", action="store_true", help="reconstruir aunque esté al día")
     h.set_defaults(fn=cmd_history)
 
-    br = sub.add_parser("branch", help="snapshot an unmerged branch or commit (marked provisional)")
+    br = sub.add_parser("branch", help="instantánea de una rama o commit sin integrar (marcada como provisional)")
     br.add_argument("ref")
     br.set_defaults(fn=cmd_branch)
 
-    d = sub.add_parser("diff", help="print relevant differences between two snapshot ids")
+    d = sub.add_parser("diff", help="diferencias relevantes entre dos ids de instantánea")
     d.add_argument("a")
     d.add_argument("b")
     d.set_defaults(fn=cmd_diff)
 
-    c = sub.add_parser("check", help="validate declarations against the current code")
+    c = sub.add_parser("check", help="valida las declaraciones contra el código actual")
     c.add_argument(
-        "--strict", action="store_true", help="exit 1 on evidence that does not resolve or code nobody declared"
+        "--strict", action="store_true", help="sale con código 1 si hay referencias rotas o código sin declarar"
     )
     c.set_defaults(fn=cmd_check)
 
-    cx = sub.add_parser("context", help="print what Atlas knows about a domain, capability, flow or source path")
+    cx = sub.add_parser("context", help="muestra lo que Atlas sabe de un dominio, capacidad, flujo, problema o ruta")
     cx.add_argument(
-        "target", nargs="?", help="domain id or name, capability id, flow id, backend/app/... path; omit for overview"
+        "target",
+        nargs="?",
+        help="id o nombre de dominio, id de capacidad, flujo, problema, elemento del plan, decisión o ruta de archivo; "
+        "sin argumento, resumen general",
     )
     cx.set_defaults(fn=cmd_context)
 
-    it = sub.add_parser("iteration", help="create an iteration record from the template")
+    it = sub.add_parser("iteration", help="crea un registro de iteración a partir de la plantilla")
     it.add_argument("slug")
     it.set_defaults(fn=cmd_iteration)
 
-    s = sub.add_parser("serve", help="serve the explorer and snapshots")
+    s = sub.add_parser("serve", help="sirve el explorador y las instantáneas")
     s.add_argument("--host", default="127.0.0.1")
-    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--port", type=int, default=CFG.port)
     s.set_defaults(fn=cmd_serve)
 
     args = p.parse_args()

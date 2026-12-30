@@ -1,4 +1,4 @@
-"""Plain-text context for agents: what Atlas knows about a domain, capability or file.
+"""Plain-text context for agents: what Atlas knows about a domain, capability, problem, plan item, decision or file.
 
 The explorer shows the same knowledge visually; this renders it as Markdown so an agent can
 read it before changing code and know which declaration to update afterwards.
@@ -18,45 +18,66 @@ STATUS_LABEL = {
     "unknown": "sin evidencia",
 }
 STATUS_ORDER = list(STATUS_LABEL)
+PLAN_LABEL = {
+    "done": "hecho",
+    "doing": "en curso",
+    "next": "siguiente",
+    "undecided": "por decidir",
+    "dropped": "descartado",
+}
+PROBLEM_LABEL = {
+    "open": "abierto",
+    "decided": "decidido",
+    "doing": "en curso",
+    "resolved": "resuelto",
+    "discarded": "descartado",
+}
+DECISION_LABEL = {"open": "abierta", "decided": "decidida"}
+CERTAINTY_LABEL = {"verified": "verificado", "suspected": "sospechoso"}
+SEVERITY_ORDER = ["critical", "high", "medium", "low"]
+SEVERITY_LABEL = {"critical": "crítica", "high": "alta", "medium": "media", "low": "baja"}
+SEVERITY_RANK = {s: i for i, s in enumerate(SEVERITY_ORDER)}
 
 
 def resolve_target(k: dict, target: str) -> tuple[str, str] | None:
-    """Return (kind, id) for a domain, capability, flow, source path or module name."""
+    """Return (kind, id) for a domain, capability, flow, problem, plan item, decision or source path."""
     t = target.strip()
     low = t.lower()
     for d in k["domains"]:
         if low in {d["id"].lower(), d["name"].lower()}:
             return "domain", d["id"]
-    for c in k["capabilities"]:
-        if low == c["id"].lower():
-            return "capability", c["id"]
-    for f in k["flows"]:
-        if low == f["id"].lower():
-            return "flow", f["id"]
-    module = _module_for(t)
-    if module:
-        dom = _domain_for_module(k["module_domain"], module)
-        if dom:
-            return "domain", dom
+    for kind, items in (
+        ("capability", k["capabilities"]),
+        ("flow", k["flows"]),
+        ("problem", k["problems"]),
+        ("plan", k["plan"]["items"]),
+        ("decision", k["plan"]["decisions"]),
+    ):
+        for item in items:
+            if low == item["id"].lower():
+                return kind, item["id"]
+    if resolve_path(k, t):
+        return "path", t
     return None
 
 
-def _module_for(target: str) -> str | None:
-    if target.endswith(".py") or "/" in target:
-        p = PurePosixPath(target.replace("\\", "/"))
-        parts = list(p.with_suffix("").parts)
-        if "backend" in parts:
-            parts = parts[parts.index("backend") + 1 :]
-        if parts and parts[-1] == "__init__":
-            parts = parts[:-1]
-        return ".".join(parts) if parts and parts[0] == "app" else None
-    return target if target.startswith("app.") or target == "app" else None
+def resolve_path(k: dict, target: str) -> str | None:
+    """Return the id of the domain that owns the source file ``target``, or None."""
+    return _domain_for_module(k["module_domain"], _module_id(_normalize(target)))
+
+
+def _normalize(path: str) -> str:
+    return path.strip().replace("\\", "/").removeprefix("./")
+
+
+def _module_id(path: str) -> str:
+    return str(PurePosixPath(path).with_suffix(""))
 
 
 def _domain_for_module(module_domain: dict, module: str) -> str | None:
-    parts = module.split(".")
+    parts = module.split("/")
     while parts:
-        dom = module_domain.get(".".join(parts))
+        dom = module_domain.get("/".join(parts))
         if dom:
             return dom
         parts.pop()
@@ -64,9 +85,14 @@ def _domain_for_module(module_domain: dict, module: str) -> str | None:
 
 
 def suggestions(k: dict) -> str:
-    doms = ", ".join(f"{d['id']} ({d['name']})" for d in k["domains"])
+    def ejemplo(items: list[dict]) -> str:
+        return items[0]["id"] if items else "—"
+
     return (
-        f"Dominios: {doms}\nTambién acepta ids de capacidad (p. ej. sites.branch-edit), ids de flujo o rutas backend/app/..."
+        f"Dominios: {', '.join(d['id'] for d in k['domains'])}\n"
+        f"Ejemplos: capacidad {ejemplo(k['capabilities'])}, problema {ejemplo(k['problems'])}, "
+        f"elemento del plan {ejemplo(k['plan']['items'])}\n"
+        "También acepta rutas de archivo, p. ej. app/panel/page.tsx."
     )
 
 
@@ -77,23 +103,48 @@ def render(snap: dict, kind: str, ident: str) -> str:
         return head + _domain(k, ident)
     if kind == "capability":
         return head + _capability(k, ident, full=True)
+    if kind == "problem":
+        return head + _problem(k, ident)
+    if kind == "plan":
+        return head + _plan_item(k, ident)
+    if kind == "decision":
+        return head + _decision(k, ident)
+    if kind == "path":
+        return head + _path(snap, ident)
     return head + _flow(k, ident)
 
 
 def render_overview(snap: dict) -> str:
     k = snap["knowledge"]
-    out = [_header(snap), "# Mapa de dominios\n"]
+    out = [_header(snap)]
+    purpose = k.get("product", {}).get("purpose")
+    if purpose:
+        out.append(purpose.strip() + "\n")
+    out.append("# Mapa de dominios\n")
     for d in sorted(k["domains"], key=lambda d: (d["kind"] == "foundation", d["name"])):
         counts = ", ".join(f"{n} {STATUS_LABEL[s]}" for s, n in _sorted_counts(d.get("status_counts", {})))
         flag = "" if d["declared"] else " — **descubierto, sin declarar**"
         out.append(f"- **{d['name']}** (`{d['id']}`, {d['kind']}){flag}: {d['summary']}")
         if counts:
             out.append(f"  Capacidades: {counts}")
+    items = k["plan"]["items"]
+    counts = {s: sum(i["state"] == s for i in items) for s in PLAN_LABEL if s != "dropped"}
+    out += ["\n## Plan\n", "- " + " · ".join(f"{PLAN_LABEL[s]}: {n}" for s, n in counts.items())]
+    open_problems = [p for p in k["problems"] if p["state"] == "open"]
+    by_severity = [
+        f"{SEVERITY_LABEL[s]}: {n}"
+        for s in SEVERITY_ORDER
+        if (n := sum(p["severity"] == s for p in open_problems))
+    ]
+    detail = f" ({', '.join(by_severity)})" if by_severity else ""
+    out += ["\n## Problemas\n", f"- Abiertos: {len(open_problems)}{detail}"]
+    for p in sorted(open_problems, key=lambda p: SEVERITY_RANK.get(p["severity"], len(SEVERITY_RANK)))[:3]:
+        out.append(f"- [{SEVERITY_LABEL.get(p['severity'], p['severity'])}] {p['title']} (`{p['id']}`)")
     undeclared = [c for c in k["capabilities"] if c.get("undeclared")]
     if undeclared:
         n = sum(len(c["evidence"]) for c in undeclared)
         out.append(f"\n{n} endpoint(s) sin capacidad declarada; ver `atlas.py check`.")
-    out.append("\nDetalle: `atlas.py context <dominio | capacidad | flujo | ruta>`.")
+    out.append("\nDetalle: `atlas.py context <dominio | capacidad | flujo | problema | elemento | decisión | ruta>`.")
     return "\n".join(out) + "\n"
 
 
@@ -117,8 +168,34 @@ def _sorted_counts(counts: dict) -> list[tuple[str, int]]:
     return sorted(counts.items(), key=lambda kv: STATUS_ORDER.index(kv[0]))
 
 
+def _marca(ok: bool | None) -> str:
+    return "✓" if ok else "✗" if ok is False else "·"
+
+
+def _refs(items: list[dict]) -> list[str]:
+    return [f"- {_marca(e.get('ok'))} {e['ref']}" for e in items]
+
+
+def _campos(*pares: tuple[str, object]) -> list[str]:
+    """Lines 'label: value' for the pairs with a value; lists are joined with commas."""
+    return [f"{label}: {', '.join(v) if isinstance(v, list) else v}" for label, v in pares if v not in (None, "", [])]
+
+
+def _cierre(source: str | None) -> list[str]:
+    return [
+        "## Al terminar un cambio\n",
+        f"- Declaración: `tools/atlas/{source}`" if source else "- Sin declaración todavía.",
+        "- Actualiza capacidades, reglas, flujos, plan y problemas si cambió el comportamiento; "
+        "después `python3 tools/atlas/atlas.py check --strict`.",
+    ]
+
+
+def _find(items: list[dict], ident: str) -> dict:
+    return next(x for x in items if x["id"] == ident)
+
+
 def _domain(k: dict, dom_id: str) -> str:
-    d = next(x for x in k["domains"] if x["id"] == dom_id)
+    d = _find(k["domains"], dom_id)
     names = {x["id"]: x["name"] for x in k["domains"]}
     out = [f"# {d['name']} (`{d['id']}`)\n", d["summary"], ""]
     if not d["declared"]:
@@ -173,19 +250,17 @@ def _domain(k: dict, dom_id: str) -> str:
         f"- Módulos ({len(s['modules'])}): "
         + ", ".join(m["path"] for m in s["modules"][:15])
         + (" …" if len(s["modules"]) > 15 else ""),
+        f"- Páginas ({len(s['pages'])}): {', '.join(s['pages'][:15]) or '—'}",
         f"- Endpoints ({len(s['endpoints'])}), tablas: {', '.join(s['tables']) or '—'}",
         f"- Pruebas asociadas: {', '.join(tests[:12]) or '—'}" + (" …" if len(tests) > 12 else ""),
         "",
-        "## Al terminar un cambio en este dominio\n",
-        f"- Declaración: `tools/atlas/{d['source']}`" if d.get("source") else "- Sin declaración todavía.",
-        "- Actualiza capacidades, reglas, flujos y `completion` si cambió el comportamiento; "
-        "después `python3 tools/atlas/atlas.py check --strict`.",
+        *_cierre(d.get("source")),
     ]
     return "\n".join(out) + "\n"
 
 
 def _capability(k: dict, cap_id: str, full: bool) -> str:
-    c = next(x for x in k["capabilities"] if x["id"] == cap_id)
+    c = _find(k["capabilities"], cap_id)
     status = STATUS_LABEL[c["status"]]
     if c.get("undeclared"):
         eps = ", ".join(e["label"] for e in c["evidence"])
@@ -203,13 +278,13 @@ def _capability(k: dict, cap_id: str, full: bool) -> str:
     if c.get("plan_source"):
         lines.append(f"{ind}Fuente del plan: {c['plan_source']}")
     if full:
-        dom = next(d for d in k["domains"] if d["id"] == c["domain"])
+        dom = _find(k["domains"], c["domain"])
         lines.insert(1, f"Dominio: {dom['name']} (`{dom['id']}`) · grupo: {c.get('group') or '—'}\n")
         for label, key in (("Actores", "actors"), ("Requiere", "requires"), ("Produce", "produces")):
             if c.get(key):
                 lines.append(f"{label}: " + "; ".join(c[key]))
         lines.append("\nEvidencia:")
-        lines += [f"- {'✓' if e['ok'] else '✗' if e['ok'] is False else '·'} {e['ref']}" for e in c["evidence"]]
+        lines += _refs(c["evidence"])
         if c.get("tests"):
             lines.append("\nPruebas:")
             lines += [f"- {t['path']} ({t.get('layer') or '?'}, {t.get('how', '')})" for t in c["tests"]]
@@ -223,6 +298,124 @@ def _capability(k: dict, cap_id: str, full: bool) -> str:
         if dom.get("source"):
             lines.append(f"\nDeclaración: `tools/atlas/{dom['source']}`")
     return "\n".join(lines) + "\n"
+
+
+def _problem(k: dict, problem_id: str) -> str:
+    p = _find(k["problems"], problem_id)
+    out = [f"# Problema: {p['title']} (`{p['id']}`)\n", p["summary"], ""]
+    out += _campos(
+        ("Tipo", p.get("type")),
+        ("Gravedad", SEVERITY_LABEL.get(p.get("severity"), p.get("severity"))),
+        ("Estado", PROBLEM_LABEL.get(p["state"], p["state"])),
+        ("Motivo", p.get("reason")),
+        ("Afecta a", p.get("affects")),
+        ("Ejemplo", p.get("example")),
+        ("Certeza", CERTAINTY_LABEL.get(p.get("certainty"), p.get("certainty"))),
+        ("Cómo se verificó", p.get("verified_how")),
+    )
+    if p.get("evidence"):
+        out += ["\nEvidencia:", *_refs(p["evidence"])]
+    out += _campos(
+        ("\nSolución", p.get("solution")),
+        ("Decisión", p.get("decision")),
+        ("Elementos del plan", p.get("plan")),
+        ("Comprobación", p.get("check")),
+        ("Motivo del descarte", p.get("state_reason")),
+        ("Resuelto en", p.get("resolved_commit")),
+        ("Comprobación de la resolución", p.get("resolved_check")),
+    )
+    return "\n".join(out) + "\n"
+
+
+def _plan_item(k: dict, item_id: str) -> str:
+    i = _find(k["plan"]["items"], item_id)
+    out = [f"# Elemento del plan: {i['title']} (`{i['id']}`)\n", i["summary"], ""]
+    out += _campos(
+        ("Estado", PLAN_LABEL.get(i["state"], i["state"])),
+        ("Orden", i["order"]),
+        ("Provisional", "sí" if i.get("provisional") else None),
+        ("Meta", i.get("goal")),
+        ("Dominios", i.get("domains")),
+        ("Capacidades", i.get("capabilities")),
+        ("Depende de", i.get("depends_on")),
+        ("Bloqueado por", i.get("blocked_by")),
+        ("Bloquea a", i.get("blocking")),
+        ("Esperando", i.get("waiting_on")),
+        ("Decisión", i.get("decision")),
+        ("Problemas", i.get("problems")),
+        ("Antes", i.get("before")),
+        ("Después", i.get("after")),
+        ("Ejemplo", i.get("example")),
+    )
+    if i.get("done_when"):
+        out += ["\nTerminado cuando:", *[f"- {item}" for item in i["done_when"]]]
+    if i.get("sources"):
+        out += ["\nFuentes:", *_refs(i["sources"])]
+    return "\n".join(out) + "\n"
+
+
+def _decision(k: dict, decision_id: str) -> str:
+    d = _find(k["plan"]["decisions"], decision_id)
+    out = [f"# Decisión `{d['id']}` — {DECISION_LABEL.get(d['state'], d['state'])}\n"]
+    out += _campos(
+        ("Problema", d.get("problem")),
+        ("Motivo", d.get("reason")),
+        ("Consecuencias", d.get("consequences")),
+        ("Elección", d.get("choice")),
+    )
+    if d.get("cases"):
+        out += ["\nCasos:", *[f"- {caso}" for caso in d["cases"]]]
+    for o in d.get("options", []):
+        mark = " (recomendada)" if o.get("recommended") else ""
+        out += ["", f"## Opción `{o['id']}`{mark}"]
+        out += _campos(
+            ("Cómo", o.get("how")),
+            ("Ventajas", o.get("pros")),
+            ("Desventajas", o.get("cons")),
+            ("Costo", o.get("cost")),
+        )
+        out.append("Respuesta por caso:")
+        out += [f"- {caso}: {respuesta}" for caso, respuesta in zip(d.get("cases", []), o.get("answers", []))]
+    if d.get("sources"):
+        out += ["\nFuentes:", *_refs(d["sources"])]
+    return "\n".join(out) + "\n"
+
+
+def _path(snap: dict, path: str) -> str:
+    k = snap["knowledge"]
+    s = snap["structure"]
+    norm = _normalize(path)
+    mod = _module_id(norm)
+    dom = _find(k["domains"], resolve_path(k, norm))
+    file_ = next((m["path"] for m in s["modules"] if m["module"] == mod), norm)
+    out = [f"# Archivo `{file_}`\n", f"Dominio: {dom['name']} (`{dom['id']}`)\n"]
+
+    caps = [
+        c
+        for c in k["capabilities"]
+        if not c.get("undeclared") and any(e.get("file") == file_ for e in c["evidence"])
+    ]
+    if caps:
+        out.append("## Capacidades que lo citan\n")
+        out += [f"- **{c['name']}** (`{c['id']}`) — {STATUS_LABEL[c['status']]}" for c in caps]
+        out.append("")
+
+    problems = [p for p in k["problems"] if any(e.get("file") == file_ for e in p.get("evidence", []))]
+    if problems:
+        out.append("## Problemas con evidencia en este archivo\n")
+        out += [f"- [{SEVERITY_LABEL.get(p['severity'], p['severity'])}] {p['title']} (`{p['id']}`)" for p in problems]
+        out.append("")
+
+    endpoints = [e for e in s["endpoints"] if e["module"] == mod]
+    pages = [p for p in s["pages"] if p["module"] == mod and p.get("kind") == "page"]
+    if endpoints or pages:
+        out.append("## Endpoints y páginas\n")
+        out += [f"- `{e['method']} {e['path']}` ({e['file']}:{e['line']})" for e in endpoints]
+        out += [f"- página `{p['route']}` ({p['file']}:{p['line']})" for p in pages]
+        out.append("")
+
+    out += _cierre(dom.get("source"))
+    return "\n".join(out) + "\n"
 
 
 def _rule(r: dict) -> str:
@@ -244,7 +437,7 @@ def _relation(r: dict) -> str:
 
 
 def _flow(k: dict, flow_id: str) -> str:
-    f = next(x for x in k["flows"] if x["id"] == flow_id)
+    f = _find(k["flows"], flow_id)
     names = {x["id"]: x["name"] for x in k["domains"]}
     out = [
         f"# Flujo: {f['name']} (`{f['id']}`)\n",

@@ -142,6 +142,8 @@ export interface Issue {
 
 export interface SnapshotMeta {
   id: string;
+  /** Product name, copied from atlas.toml by the build. */
+  product: string;
   sha: string;
   short: string;
   date: string;
@@ -266,18 +268,54 @@ export interface Database {
   functions: Record<string, string>;
 }
 
+export type PlanState = "done" | "doing" | "next" | "undecided" | "dropped";
+export interface PlanItem {
+  id: string; title: string; summary: string; goal: string; state: PlanState; order: number;
+  domains: string[]; capabilities: string[]; depends_on: string[]; blocked_by: string[];
+  decision: string | null; problems: string[]; done_when: string[];
+  before: string; after: string; example: string;
+  /** Lives in an unmerged branch or PR. */
+  provisional: boolean;
+  sources: Evidence[]; blocking: string[];
+}
+export interface PlanDecision {
+  id: string; title: string; problem: string; state: "open" | "decided"; choice: string | null;
+  reason: string; consequences: string; sources: Evidence[];
+  /** The same example cases for every option. */
+  cases: string[];
+  options: { id: string; title: string; how: string; pros: string; cons: string; cost: string; recommended: boolean; answers: string[] }[];
+}
+export type ProblemType = "error" | "security" | "performance" | "accessibility" | "data" | "debt" | "missing-test" | "contradiction";
+export type Severity = "critical" | "high" | "medium" | "low";
+export type ProblemState = "open" | "decided" | "doing" | "resolved" | "discarded";
+export interface Problem {
+  id: string; title: string; summary: string; type: ProblemType;
+  severity: Severity; severity_reason: string;
+  affects: string; example: string; certainty: "verified" | "suspected"; verified_how: string;
+  domains: string[]; capabilities: string[]; evidence: Evidence[];
+  solution: string; decision: string | null; plan: string[]; check: string;
+  state: ProblemState; state_reason: string;
+  resolved_commit: string | null; resolved_check: string | null;
+}
+export interface Permission { id: string; action: string; who: string; enforced: "yes" | "no" | "partial"; how: string; evidence: Evidence[] }
+
 export interface Snapshot {
   database?: Database;
   schema: number;
   meta: SnapshotMeta;
   structure: {
-    endpoints: { method: string; path: string; module: string; function: string; file: string; line: number; summary: string; dependencies: string[]; calls?: string[]; status_code?: number | null; trace?: EndpointTrace }[];
+    endpoints: { method: string; path: string; module: string; function: string; file: string; line: number; summary: string; dependencies: string[]; validates: string[]; services: string[]; max_duration?: number | null; calls?: string[]; status_code?: number | null; trace?: EndpointTrace }[];
     tables: { table: string; class: string; module: string; path: string; line: number; doc: string; kind?: string; columns: string[]; foreign_keys: { column: string; target: string; target_table: string; ondelete: string | null }[] }[];
     tests: { path: string; layer: string; count: number }[];
     worker_tasks?: { module: string; function: string; line: number; doc: string }[];
     // Schema 2+: modules with their app imports. Older snapshots lack it.
     modules?: ModuleNode[];
-    pages?: { route: string; kind: string; file: string; calls: { method: string; path: string; file: string; line: number }[] }[];
+    pages?: { route: string; kind: "page" | "layout" | "not-found" | "loading" | "error"; file: string; client: boolean; layout: string | null; storage: string[]; components: string[]; calls: { method: string; path: string; file: string; line: number }[] }[];
+    env?: { name: string; uses: { file: string; line: number }[]; documented: boolean }[];
+    storage?: { key: string; uses: { file: string; line: number; mode: "R" | "W" | "RW" }[] }[];
+    schemas?: { name: string; module: string; file: string; line: number; fields: { name: string; type: string }[]; used_by: string[] }[];
+    warnings?: { file: string; line: number; message: string }[];
+    markers?: { file: string; line: number; text: string }[];
     totals: Record<string, number>;
   };
   knowledge: {
@@ -289,6 +327,11 @@ export interface Snapshot {
     issues: Issue[];
     status_criteria: Record<Status, string>;
     system?: SystemDecl;
+    plan?: { items: PlanItem[]; decisions: PlanDecision[] };
+    problems?: Problem[];
+    glossary?: { term: string; meaning: string; evidence: Evidence[] }[];
+    permissions?: Permission[];
+    product?: { purpose: string; users: { name: string; need: string }[] };
   };
 }
 
@@ -303,6 +346,10 @@ export interface Diff {
   endpoints: { added: string[]; removed: string[] };
   tables: { added: string[]; removed: string[] };
   tests: { files_added: string[]; files_removed: string[]; functions_delta: number };
+  /** Added in schema 6; older engine diffs may lack them. */
+  pages?: { added: string[]; removed: string[] };
+  plan?: { added: string[]; removed: string[]; state_changed: { id: string; from: PlanState; to: PlanState }[] };
+  problems?: { added: string[]; removed: string[]; state_changed: { id: string; from: ProblemState; to: ProblemState }[] };
   empty: boolean;
 }
 
@@ -426,12 +473,23 @@ export function diffSnapshots(a: Snapshot, b: Snapshot): Diff {
     },
     empty: false,
   };
+  const pa = new Set((a.structure.pages ?? []).filter((p) => p.kind === "page").map((p) => p.route));
+  const pb = new Set((b.structure.pages ?? []).filter((p) => p.kind === "page").map((p) => p.route));
+  d.pages = { added: added(pa, pb), removed: removed(pa, pb) };
+  const mapOf = <T extends { id: string; state: string }>(xs: T[] | undefined) => new Map((xs ?? []).map((x) => [x.id, x.state]));
+  const changed = <S extends string>(ma: Map<string, string>, mb: Map<string, string>) =>
+    [...ma.keys()].filter((k) => mb.has(k) && ma.get(k) !== mb.get(k)).map((k) => ({ id: k, from: ma.get(k) as S, to: mb.get(k) as S }));
+  const pla = mapOf(ka.plan?.items), plb = mapOf(kb.plan?.items), pra = mapOf(ka.problems), prb = mapOf(kb.problems);
+  d.plan = { added: added(new Set(pla.keys()), new Set(plb.keys())), removed: removed(new Set(pla.keys()), new Set(plb.keys())), state_changed: changed<PlanState>(pla, plb) };
+  d.problems = { added: added(new Set(pra.keys()), new Set(prb.keys())), removed: removed(new Set(pra.keys()), new Set(prb.keys())), state_changed: changed<ProblemState>(pra, prb) };
   d.empty =
     !d.domains.added.length && !d.domains.removed.length && !d.domains.changed.length &&
     !d.capabilities.added.length && !d.capabilities.removed.length && !d.capabilities.status_changed.length &&
     !d.rules.added.length && !d.rules.removed.length && !d.relationships.added.length && !d.relationships.removed.length &&
     !d.relationships.changed.length && !d.endpoints.added.length && !d.endpoints.removed.length &&
-    !d.tables.added.length && !d.tables.removed.length && d.tests.functions_delta === 0;
+    !d.tables.added.length && !d.tables.removed.length && d.tests.functions_delta === 0 &&
+    !d.pages.added.length && !d.pages.removed.length && !d.plan.added.length && !d.plan.removed.length && !d.plan.state_changed.length &&
+    !d.problems.added.length && !d.problems.removed.length && !d.problems.state_changed.length;
   return d;
 }
 
@@ -439,4 +497,10 @@ export function evidenceUrl(meta: SnapshotMeta | undefined, ev: { file: string |
   if (!meta?.repo_url || !ev.file) return null;
   const ref = meta.kind === "worktree" ? meta.branch || meta.sha : meta.sha;
   return `${meta.repo_url}/blob/${ref}/${ev.file}${ev.line ? `#L${ev.line}` : ""}`;
+}
+
+/** A date that may be missing or invalid (provisional records have no commit). */
+export function fmtDate(s: string | undefined): string {
+  const t = s ? new Date(s) : null;
+  return t && !Number.isNaN(t.getTime()) ? t.toLocaleString("es") : "sin fecha";
 }

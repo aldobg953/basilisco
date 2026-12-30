@@ -1,54 +1,63 @@
-"""Function-level path of each endpoint through the monolith.
+"""Paths from each endpoint through the code, and the enrichment of the index.
 
-Starting at the handler, follow the calls the code makes, in source order, into
-guards, services and repositories, and record which tables each step touches
-(through the model classes it references). It is a static reconstruction: every
-branch the code *can* take appears, whether or not a given request takes it.
+Starting at a handler, follow the symbols it references, in source order, through the layers
+that carry business logic, and record which tables each step touches. It is a static
+reconstruction: every branch the code *can* take appears, whether or not a request takes it.
 """
 
 from __future__ import annotations
 
-from .knowledge import Index, module_layer
+from typing import TYPE_CHECKING
+
+from . import dbaccess
+from .config import CFG
+
+if TYPE_CHECKING:
+    from .knowledge import Index
 
 MAX_DEPTH = 7
 MAX_NODES = 60
+TRACE_LAYERS = {"api", "service", "data", "core"}
 
 
-def _follow(module: str) -> bool:
-    """Steps worth showing: business code, not schemas, exceptions or plumbing."""
-    layer = module_layer(module)
-    return layer in {"api", "service"} or module.startswith("app.core.guards")
+def _services(modules: set[str], packages: set[str]) -> set[str]:
+    """Service ids with a prefix that is one of these module ids (or a folder above them) or package names."""
+    return {
+        sid
+        for sid, prefixes in CFG.services.items()
+        for p in prefixes
+        if p in packages or any(m == p or m.startswith(p + "/") for m in modules)
+    }
 
 
-def _resolve(idx: Index, dotted: str) -> tuple[str, str] | None:
-    """Resolve a call target to (module, function qualname), through module-level instances."""
-    parts = dotted.split(".")
-    for i in range(len(parts), 1, -1):
-        found = idx.canonical(".".join(parts[:i]))
-        if not found or not found[1] or found[1].split(".")[-1] != parts[i - 1]:
-            continue
-        mod, qual = found
-        rest = parts[i:]
-        sym = idx.modules[mod]["symbols"].get(qual)
-        if sym and sym["kind"] == "instance" and rest:
-            cls = idx.canonical(sym["class"])
-            if not cls or not cls[1]:
-                return None
-            mod, qual = cls[0], ".".join([cls[1], *rest])
-        elif rest:
-            qual = ".".join([qual, *rest])
-        sym = idx.modules[mod]["symbols"].get(qual)
-        return (mod, qual) if sym and sym["kind"] == "function" else None
-    return None
+def _enterable(idx: Index, found: tuple[str, str] | None) -> bool:
+    """A target the trace follows: a named symbol of a business layer, not a type."""
+    if not found or not found[1]:
+        return False
+    sym = idx.symbol(*found)
+    return bool(sym) and sym["kind"] != "type" and idx.modules[found[0]]["layer"] in TRACE_LAYERS
 
 
-def _model_table(idx: Index, tables: dict[tuple[str, str], str], dotted: str) -> str | None:
-    found = idx.canonical(dotted)
-    return tables.get(found) if found else None
+def reach(idx: Index, start: tuple[str, str]) -> list[tuple[str, str, int, int | None]]:
+    """Breadth-first list of ``(module, qual, depth, parent_index)`` reachable from ``start``."""
+    out = [(start[0], start[1], 0, None)]
+    seen = {start}
+    for i, (mod, qual, depth, _parent) in enumerate(out):
+        refs = sorted(idx.modules[mod].get("refs", {}).get(qual, []), key=lambda r: r["line"])
+        for ref in refs:
+            found = idx.target(ref["target"])
+            if not found or not found[1] or found in seen:
+                continue
+            sym = idx.symbol(*found)
+            if sym is None or sym["kind"] == "type":
+                continue
+            seen.add(found)
+            out.append((found[0], found[1], depth + 1, i))
+    return out
 
 
 def trace_endpoint(idx: Index, ep: dict) -> dict:
-    tables = {(t["module"], t["class"]): t["table"] for t in idx.x["tables"] if t["module"]}
+    """Depth-first path from the handler of ``ep``, in source order, through the business layers."""
     nodes: list[dict] = []
     seen: set[tuple[str, str]] = set()
     truncated = False
@@ -63,44 +72,119 @@ def trace_endpoint(idx: Index, ep: dict) -> dict:
         seen.add((mod, qual))
         info = idx.modules[mod]
         sym = info["symbols"][qual]
-        touched = set()
-        for ref in info.get("refs", {}).get(qual, []):
-            if t := _model_table(idx, tables, ref):
-                touched.add(t)
-        calls = sorted(info["calls"].get(qual, []), key=lambda c: c["line"])
-        for c in calls:
-            if t := _model_table(idx, tables, c["target"]):
-                touched.add(t)
-        touched.update(t for t in info.get("sql", {}).get(qual, []) if t in idx.tables)
-        # Shared infrastructure the step calls into (storage provider, cache, queue).
-        uses = sorted(
-            {
-                t[0]
-                for c in calls
-                if (t := idx.canonical(c["target"]))
-                and t[0].startswith(("app.core.storage", "app.core.utils", "app.core.worker"))
-            }
-        )
+        reads, writes = dbaccess.symbol_access(idx, mod, qual)
+        refs = sorted(info.get("refs", {}).get(qual, []), key=lambda r: r["line"])
+        targets = [idx.target(r["target"]) for r in refs]
         index = len(nodes)
         nodes.append(
             {
                 "module": mod,
                 "qual": qual,
-                "layer": "guard" if mod.startswith("app.core.guards") else module_layer(mod),
+                "layer": info["layer"],
                 "file": info["path"],
                 "line": sym["line"],
                 "doc": sym["doc"],
                 "depth": depth,
                 "parent": parent,
-                "tables": sorted(touched),
-                "uses": uses,
+                "tables": sorted(reads | writes),
+                "uses": sorted(
+                    _services(
+                        {t[0] for t in targets if t},
+                        {imp["package"] for imp in info["imports"] if imp.get("package")},
+                    )
+                ),
             }
         )
-        for c in calls:
-            target = _resolve(idx, c["target"])
-            if target and _follow(target[0]):
-                visit(target[0], target[1], depth + 1, index)
+        for found in targets:
+            if _enterable(idx, found):
+                visit(found[0], found[1], depth + 1, index)
 
     if ep["module"] in idx.modules and ep["function"] in idx.modules[ep["module"]]["symbols"]:
         visit(ep["module"], ep["function"], 0, None)
     return {"nodes": nodes, "truncated": truncated}
+
+
+def _data_layer(idx: Index) -> None:
+    """Modules that touch storage or SQL, outside the page and api layers, become ``data``."""
+    for mid, info in idx.modules.items():
+        if info["layer"] in {"page", "api"}:
+            continue
+        storage = any(info.get("storage", {}).values())
+        sql = False
+        for qual in info.get("sql", {}):
+            reads, writes = dbaccess.symbol_access(idx, mid, qual)
+            sql = sql or bool(reads or writes)
+        if storage or sql:
+            info["layer"] = "data"
+
+
+def _endpoint(idx: Index, ep: dict) -> None:
+    reached = reach(idx, (ep["module"], ep["function"]))
+    mods = {m for m, _q, _d, _p in reached}
+    packages = {imp["package"] for m in mods for imp in idx.modules[m]["imports"] if imp.get("package")}
+    ep["validates"] = sorted(
+        f"symbol:{m}:{q}"
+        for m, q, depth, _p in reached
+        if depth <= 2 and idx.modules[m]["symbols"][q]["kind"] == "schema"
+    )
+    ep["services"] = sorted(_services(mods, packages))
+    calls = set()
+    for ref in idx.modules[ep["module"]].get("refs", {}).get(ep["function"], []):
+        found = idx.target(ref["target"])
+        if ref["kind"] not in {"call", "new", "ref"} or not found or not found[1]:
+            continue
+        sym = idx.symbol(*found)
+        if sym and sym["kind"] != "type":
+            calls.add(f"{found[0]}:{found[1]}")
+    ep["calls"] = sorted(calls)
+    ep["trace"] = trace_endpoint(idx, ep)
+
+
+def _page(idx: Index, page: dict) -> None:
+    """Storage keys, components, and endpoint calls reached from every symbol of the page module."""
+    nodes = {
+        (m, q)
+        for qual in idx.modules[page["module"]]["symbols"]
+        for m, q, _d, _p in reach(idx, (page["module"], qual))
+    }
+    page["storage"] = sorted({s["key"] for m, q in nodes for s in idx.modules[m].get("storage", {}).get(q, [])})
+    page["components"] = sorted(
+        f"symbol:{m}:{q}" for m, q in nodes if idx.modules[m]["symbols"][q]["kind"] == "component"
+    )
+    calls: dict[tuple[str, str], dict] = {}
+    for m, q in sorted(nodes):
+        for f in idx.modules[m].get("fetches", {}).get(q, []):
+            key = (f["method"], f["path"])
+            if key in calls:
+                continue
+            ep = idx.endpoint_for_url(f["method"], f["path"])
+            calls[key] = {
+                "method": f["method"],
+                "path": f["path"],
+                "file": idx.modules[m]["path"],
+                "line": f["line"],
+                "endpoint": f"{ep['method']} {ep['path']}" if ep else None,
+            }
+    page["calls"] = sorted(calls.values(), key=lambda c: (c["path"], c["method"]))
+
+
+def enrich(idx: Index) -> None:
+    """Add layers, endpoint paths and calls, page usage and schema users to ``idx.x`` in place."""
+    _data_layer(idx)
+    for ep in idx.x["endpoints"]:
+        _endpoint(idx, ep)
+    for page in idx.x["pages"]:
+        if page["kind"] == "page":
+            _page(idx, page)
+    inbound: dict[str, set[str]] = {}
+    for mid, info in idx.modules.items():
+        for qual, refs in info.get("refs", {}).items():
+            for ref in refs:
+                found = idx.target(ref["target"])
+                if found and found != (mid, qual):
+                    inbound.setdefault(f"symbol:{found[0]}:{found[1]}", set()).add(f"symbol:{mid}:{qual}")
+    for ep in idx.x["endpoints"]:
+        for schema_id in ep["validates"]:
+            inbound.setdefault(schema_id, set()).add(f"endpoint:{ep['method']} {ep['path']}")
+    for schema in idx.x["schemas"]:
+        schema["used_by"] = sorted(inbound.get(f"symbol:{schema['module']}:{schema['name']}", set()))

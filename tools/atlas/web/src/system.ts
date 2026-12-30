@@ -1,23 +1,22 @@
-// The system lens: the backend drawn literally, as a monolith split into domains
-// (columns) and layers (rows), above the database that holds every table.
+// The system lens: the product drawn as domains (columns) and layers (rows),
+// from screens down to the database that holds every table.
 // Everything here is derived from the snapshot; nothing is specific to any product.
 
 import type { Snapshot } from "./data";
 
-export type Layer = "api" | "service" | "repository" | "model" | "schema" | "core" | "admin" | "middleware";
+export type Layer = "page" | "component" | "api" | "service" | "data" | "contract" | "core" | "script";
 type Endpoint = Snapshot["structure"]["endpoints"][number];
 type Table = Snapshot["structure"]["tables"][number];
 
 export const LAYER_LABEL: Record<string, string> = {
-  api: "API",
-  guard: "Guard",
+  page: "Pantallas",
+  component: "Componentes",
+  api: "Endpoints",
   service: "Servicios",
-  repository: "Repositorios",
-  model: "Modelos",
-  schema: "Esquemas",
+  data: "Acceso a datos",
+  contract: "Contratos",
   core: "Núcleo",
-  admin: "Administración",
-  middleware: "Middleware",
+  script: "Scripts",
 };
 
 export interface ModuleInfo {
@@ -40,18 +39,6 @@ export interface SystemModel {
   hasImports: boolean;
 }
 
-/** Python-style layer of a dotted module: app.<layer-package>.… */
-const LAYER_DIRS: Record<string, Layer> = {
-  api: "api",
-  services: "service",
-  repositories: "repository",
-  models: "model",
-  schemas: "schema",
-  core: "core",
-  admin: "admin",
-  middleware: "middleware",
-};
-
 export function buildSystem(snap: Snapshot): SystemModel {
   const modules = new Map<string, ModuleInfo>();
   const nodes = new Map((snap.structure.modules ?? []).map((m) => [m.module, m]));
@@ -63,7 +50,7 @@ export function buildSystem(snap: Snapshot): SystemModel {
         path: m.path,
         doc: node?.doc ?? "",
         loc: node?.loc ?? 0,
-        layer: (m.layer as Layer) ?? LAYER_DIRS[m.module.split(".")[1]] ?? "core",
+        layer: (m.layer as Layer) ?? "core",
         domain: d.id,
         imports: node?.imports ?? [],
         importedBy: [],
@@ -87,10 +74,11 @@ export function buildSystem(snap: Snapshot): SystemModel {
   };
 }
 
-/** Short, readable name for a module inside its layer: app.services.visits.visit_creation_service -> visit_creation. */
+/** Short, readable name for a module: lib/registro/captura -> captura; app/api/clase/route -> clase. */
 export function shortName(m: ModuleInfo): string {
-  const leaf = m.module.split(".").pop() ?? m.module;
-  return leaf.replace(/_(router|service|services|repository|model|models|schema|schemas)$/, "");
+  const parts = m.module.split("/");
+  const leaf = parts[parts.length - 1];
+  return ["route", "page", "index", "layout"].includes(leaf) && parts.length > 1 ? parts[parts.length - 2] : leaf;
 }
 
 export function endpointKey(e: { method: string; path: string }) {
