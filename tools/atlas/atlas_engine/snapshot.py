@@ -150,6 +150,20 @@ def load_iterations(knowledge: dict | None, integration: str) -> list[dict]:
     return records
 
 
+def iteration_issues(knowledge: dict) -> list[dict]:
+    """Unreadable iteration records and claims about things that do not exist."""
+    try:
+        records = load_iterations(knowledge, integration_ref())
+    except tomllib.TOMLDecodeError as exc:
+        return [{"severity": "warning", "subject": "iterations", "message": f"Registro de iteración ilegible: {exc}"}]
+    return [
+        {"severity": "warning", "subject": r["file"], "message": f"No existe: {c['claim']}"}
+        for r in records
+        for c in r["claim_checks"]
+        if not c["ok"]
+    ]
+
+
 # -- build ----------------------------------------------------------------------------
 def _module_graph(modules: dict) -> list[dict]:
     """Modules with their file, layer and the resolved modules they import."""

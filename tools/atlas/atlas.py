@@ -72,7 +72,7 @@ def cmd_diff(args: argparse.Namespace) -> None:
 def cmd_check(args: argparse.Namespace) -> None:
     snap = S.build_worktree()
     k = snap["knowledge"]
-    issues = k["issues"]
+    issues = k["issues"] + S.iteration_issues(k)
     broken = [i for i in issues if i["severity"] == "warning"]
     undeclared = [i for i in issues if i["severity"] == "undeclared"]
     if broken:
