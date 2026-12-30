@@ -1,0 +1,32 @@
+# Registro de iteración para Architecture Atlas.
+# Es una DECLARACIÓN de quien hizo el cambio: Atlas comprueba commits, dominios
+# y capacidades contra el código; nunca lo da por verificado por estar aquí.
+# Guía: tools/atlas/README.md#registrar-una-iteración
+
+id = "{{ID}}"
+date = "{{DATE}}"
+agent = ""            # p. ej. "Claude Opus 5.5", "Codex", "Walter"
+goal = ""             # qué se buscaba, en una frase
+branch = ""
+pr = ""               # p. ej. "#77"
+commits = []          # SHAs (cortos o completos) que introducen el cambio
+domains = []          # ids de dominio afectados: loyalty, visits, business…
+
+# Una entrada por capacidad añadida, modificada o cuyo estado debería cambiar.
+# change: added | modified | status | removed
+# [[capabilities]]
+# id = "loyalty.visit-accrual"
+# change = "modified"
+# note = "…"
+
+rules = []            # ids de reglas añadidas o cambiadas
+relationships = []    # p. ej. "visits->loyalty"
+evidence = []         # refs como en las declaraciones: "symbol:…", "test:…"
+
+# Qué se ejecutó para verificar y con qué resultado.
+# [[verification]]
+# command = "docker compose -f docker-compose.test.yml run --rm --no-deps integration"
+# result = "passed"
+# summary = "652 passed"
+
+pending = []          # lo que queda conocido y sin hacer

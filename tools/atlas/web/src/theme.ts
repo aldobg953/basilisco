@@ -1,0 +1,108 @@
+import type { Status } from "./data";
+
+// Hues for domains known today; unknown (new or discovered) domains get a stable
+// colour from the fallback palette, so new domains need no UI change.
+const KNOWN_HUES: Record<string, string> = {
+  visits: "#109e96",
+  business: "#4c6fe0",
+  identity: "#8f5ce0",
+  insights: "#4f9f3a",
+  media: "#e0457b",
+  locations: "#1c98d4",
+  classification: "#e07a3f",
+  platform: "#78859b",
+  foundation: "#8d8d8d",
+};
+const FALLBACK = ["#c99a1e", "#2a9d7c", "#5b7be0", "#c157b0", "#7c9a2a", "#d9793f", "#2b8fbf", "#8a68d8"];
+
+export function domainHue(id: string): string {
+  if (KNOWN_HUES[id]) return KNOWN_HUES[id];
+  if (id.startsWith("discovered:")) return "#9e9e9e";
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return FALLBACK[h % FALLBACK.length];
+}
+
+export interface StatusMeta {
+  label: string;
+  short: string;
+  color: string;
+  fill: "solid" | "half" | "hollow";
+  dash?: string;
+  description: string;
+}
+
+export const STATUS: Record<Status, StatusMeta> = {
+  verified: { label: "Verificada", short: "Verif.", color: "#1da23e", fill: "solid", description: "Código completo y pruebas de integración que pasaron en la ejecución registrada." },
+  implemented: { label: "Implementada", short: "Impl.", color: "#3a63d8", fill: "solid", description: "Código completo, sin validación suficiente registrada." },
+  in_progress: { label: "En implementación", short: "En curso", color: "#d99a00", fill: "half", description: "Parte del código existe, o el trabajo está en una rama sin integrar." },
+  blocked: { label: "Bloqueada", short: "Bloq.", color: "#ff0d00", fill: "hollow", description: "No implementada y depende de algo que tampoco lo está." },
+  planned: { label: "Planeada", short: "Plan", color: "#7c4dde", fill: "hollow", dash: "3 3", description: "Objetivo declarado con fuente citada; sin código todavía." },
+  deprecated: { label: "Obsoleta", short: "Obs.", color: "#9e9e9e", fill: "hollow", description: "Declarada como reemplazada." },
+  unknown: { label: "Sin evidencia", short: "?", color: "#a8a8a8", fill: "hollow", dash: "1 3", description: "Sin evidencia resoluble y sin plan citado. Atlas no adivina." },
+};
+
+export const CERTAINTY: Record<string, { label: string; color: string; description: string }> = {
+  confirmed: { label: "Confirmada", color: "#1da23e", description: "Toda su evidencia de código existe en esta revisión." },
+  inferred: { label: "Inferida", color: "#b07d00", description: "Interpretación razonable del código que necesita confirmación." },
+  planned: { label: "Planeada", color: "#7c4dde", description: "Declarada como objetivo; no implementada." },
+  stale: { label: "Desactualizada", color: "#ff0d00", description: "Declarada como confirmada, pero su evidencia ya no existe." },
+  unconfirmed: { label: "Sin confirmar", color: "#b07d00", description: "Declarada, pero el código no muestra la conexión." },
+};
+
+// Structural edge kinds are derived from imports and foreign keys.
+export const EDGE_KIND: Record<string, string> = {
+  invokes: "invoca servicios",
+  "accesses-data": "accede a sus datos",
+  "uses-model": "usa sus modelos",
+  "shares-contract": "comparte contratos",
+  "uses-dependency": "usa sus dependencias HTTP",
+  "uses-core": "usa su núcleo",
+  references: "referencia sus tablas (FK)",
+  triggers: "dispara",
+  "belongs-to": "pertenece a",
+  reads: "lee",
+  copies: "copia",
+  "guarded-by": "protegido por",
+  planned: "planeada",
+};
+
+export const STEP_KIND: Record<string, string> = {
+  request: "Petición",
+  validation: "Validación",
+  query: "Consulta",
+  "state-change": "Cambio de estado",
+  event: "Evento",
+  response: "Respuesta",
+  error: "Error",
+  operation: "Operación",
+};
+
+export const KIND_LABEL: Record<string, string> = {
+  core: "Dominio central",
+  supporting: "Dominio de soporte",
+  foundation: "Fundación técnica",
+  discovered: "Descubierto sin declarar",
+};
+
+export const OUT_COLOR = "#ca3500"; // this domain depends on…
+export const IN_COLOR = "#2b7fd4"; // …depends on this domain
+export const ADDED = "#1da23e";
+export const REMOVED = "#ff0d00";
+export const CHANGED = "#d99a00";
+
+// Tokens follow the design-tokens approach of the original atlas (no external design system dependency): theme colors used inside the SVG map,
+// where CSS variables are not available to every attribute.
+export const INK = "#1e1e1e"; // Content/Text/primary
+export const PAPER = "#ffffff"; // Surface/raised
+export const CANVAS = "#fafafa"; // Surface/base
+export const BRAND = "#fe0038"; // Surface/brand
+export const EDGE = "#9e9e9e"; // Content/Text/muted
+export const FAINT = "#e0e0e0"; // Border/default
+
+// Domain hues are mid-tones for fills and strokes; text on white needs a darker ink.
+export function domainInk(id: string): string {
+  const hex = domainHue(id).slice(1);
+  const mix = (i: number) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.68 + 0x1e * 0.32);
+  return `#${[0, 2, 4].map((i) => mix(i).toString(16).padStart(2, "0")).join("")}`;
+}
