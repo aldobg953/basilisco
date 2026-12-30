@@ -149,7 +149,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return str(target)
             return str(S.DATA_DIR / "__missing__")
         target = (WEB_DIST / clean.lstrip("/")).resolve()
-        if not target.exists() or target.is_dir() and not (target / "index.html").exists():
+        outside = target != WEB_DIST.resolve() and WEB_DIST.resolve() not in target.parents
+        if outside or not target.exists() or target.is_dir() and not (target / "index.html").exists():
             return str(WEB_DIST / "index.html")
         return str(target)
 
