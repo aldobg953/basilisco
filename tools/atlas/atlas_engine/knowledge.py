@@ -58,6 +58,7 @@ PROBLEM_SEVERITIES = {"critical", "high", "medium", "low"}
 PROBLEM_CERTAINTIES = {"verified", "suspected"}
 PROBLEM_STATES = {"open", "decided", "doing", "resolved", "discarded"}
 ENFORCEMENT = {"yes", "no", "partial"}
+FLOW_KINDS = {"request", "validation", "query", "state-change", "event", "response", "error", "operation"}
 
 ITEM_DEFAULTS = {
     "title": "",
@@ -637,23 +638,31 @@ def _resolve_flow(idx: Index, domain: str, f: dict) -> dict:
     for i, s in enumerate(f.get("steps", [])):
         ev = [idx.resolve(x) for x in s.get("evidence", [])]
         code_ev = [e for e in ev if e["ok"] is not None]
+        raw = s.get("branches", [])
+        raw = raw if isinstance(raw, list) else [raw]
+        branches = [
+            {"when": b["when"], "outcome": b["outcome"]}
+            for b in raw
+            if isinstance(b, dict) and isinstance(b.get("when"), str) and isinstance(b.get("outcome"), str)
+        ]
         steps.append(
             {
                 "index": i,
-                "domain": s["domain"],
-                "title": s["title"],
+                "domain": s.get("domain", ""),
+                "title": s.get("title", ""),
                 "detail": s.get("detail", ""),
                 "kind": s.get("kind", "operation"),
                 "mode": s.get("mode", "sync"),
-                "branches": s.get("branches", []),
+                "branches": branches,
+                "malformed_branches": len(raw) - len(branches),
                 "evidence": ev,
                 "grounded": bool(code_ev) and all(e["ok"] for e in code_ev),
             }
         )
     return {
-        "id": f["id"],
+        "id": f.get("id", "(sin id)"),
         "domain": domain,
-        "name": f["name"],
+        "name": f.get("name", ""),
         "summary": f.get("summary", ""),
         "trigger": f.get("trigger", ""),
         "capabilities": f.get("capabilities", []),
@@ -774,7 +783,16 @@ def _issues(
             warn(r["id"], "La evidencia de la regla ya no resuelve.")
     for f in flows:
         for s in f["steps"]:
-            missing(f"{f['id']}#{s['index']}", s["evidence"])
+            subject = f"{f['id']}#{s['index']}"
+            missing(subject, s["evidence"])
+            if s["malformed_branches"] > 0:
+                warn(subject, "Rama mal formada (se espera when y outcome)")
+            if s["kind"] not in FLOW_KINDS:
+                warn(subject, f"Tipo de paso desconocido: {s['kind']}")
+            if not s["domain"] or not s["title"]:
+                warn(subject, "El paso no tiene dominio ni título")
+            if s["domain"] and s["domain"] not in domain_ids:
+                warn(subject, f"Dominio desconocido en el paso: {s['domain']}")
     for item in system["clients"] + system["infrastructure"]:
         missing(f"system.{item.get('id')}", item["evidence"] + item["endpoints"])
     missing("system.internal", system["internal"])
