@@ -7,7 +7,9 @@ name = "Hojas"
 kind = "core"
 summary = "La maestra toma fotos de las hojas de sus alumnos, el modelo las lee y ella confirma lo que se guarda. También imprime las fichas para el siguiente ciclo de papel."
 responsibility = """
-Es la mitad «papel» del ciclo papel, datos, papel. La maestra sube fotos de hojas escritas a mano en la pantalla Revisar hojas. El modelo (Claude) lee lo que cada alumno escribió y, aparte, cuenta aciertos y errores. La maestra revisa el resultado, elige de quién es la hoja si el nombre no se leyó y confirma. Lo confirmado se guarda en el navegador y lo usa el panel.
+Es la mitad «papel» del ciclo papel, datos, papel. La maestra sube fotos de hojas escritas a mano en la pantalla Revisar hojas.
+
+El modelo (Claude) lee lo que cada alumno escribió y, aparte, cuenta aciertos y errores. La maestra revisa el resultado, elige de quién es la hoja si el nombre no se leyó y confirma. Lo confirmado se guarda en el navegador y lo usa el panel.
 
 Hay dos caminos de guardado. El que se usa hoy es el navegador (localStorage). El otro es el registro en Postgres: cada hoja entra como foto, lectura y una observación por ejercicio, con la corrección y la atribución de la maestra. Ese camino está construido y probado, pero la producción no tiene base y ninguna pantalla lo consulta ni lo corrige.
 

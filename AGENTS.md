@@ -67,6 +67,11 @@ Production (https://sinapsis-green.vercel.app) has both keys and runs live; it u
 | `lib/motor/**` | Pure TypeScript engine: fraction error simulators, exact estimation, next-problem designer (`node --test`) |
 | `docs/` | Research, data and scope. **Read-only for coding agents** |
 
+## Atlas (shared memory of the project)
+`tools/atlas` explains what exists, what comes next and what is broken. It is not part of the app. Guide: `tools/atlas/README.md`.
+- **Before changing code**, read the area: `python3 tools/atlas/atlas.py context <domain | file | problem | plan item>` (no argument: overview). If the code disagrees, the code wins: fix the declaration.
+- **After a change in behavior**, update `tools/atlas/knowledge/`, run `python3 tools/atlas/atlas.py check --strict` and record it with `python3 tools/atlas/atlas.py iteration <slug>`.
+
 ## Ownership (do not step on each other in git)
 | Who | Role | Files |
 |---|---|---|

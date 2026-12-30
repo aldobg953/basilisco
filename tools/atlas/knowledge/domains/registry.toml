@@ -4,12 +4,14 @@
 [domain]
 id = "registry"
 name = "Registro de evidencia"
-kind = "foundation"
+kind = "core"
 summary = "Una base de datos que conserva cada foto, lectura, corrección, evaluación y decisión como una fila nueva, y hace cumplir el consentimiento."
 responsibility = """
 Es la memoria de largo plazo que el demo todavía no usa. Guarda lo que se captura (fotos de hojas, audio de la clase, respuestas del alumno), lo que la maestra corrige o juzga, lo que el motor evalúa y lo que el sistema propone.
 
-Nada se borra ni se reescribe: cada cambio es una fila nueva y la base misma rechaza lo que rompe las reglas (sin consentimiento no se captura ni se atribuye, una ejecución cerrada no admite resultados, la maestra acepta antes de aplicar). Para borrar a una persona o purgar un artefacto existen funciones de la base que ninguna ruta ni pantalla llama todavía.
+Nada se borra ni se reescribe: cada cambio es una fila nueva y la base misma rechaza lo que rompe las reglas (sin consentimiento no se captura ni se atribuye, una ejecución cerrada no admite resultados, la maestra acepta antes de aplicar).
+
+Para borrar a una persona o purgar un artefacto existen funciones de la base que ninguna ruta ni pantalla llama todavía.
 
 Las rutas de /api/registro responden 503 sin DATABASE_URL, y la producción no la tiene. Ninguna pantalla visible las usa, salvo el chat de universidad, que intenta leer el registro y cae a datos de ejemplo.
 """

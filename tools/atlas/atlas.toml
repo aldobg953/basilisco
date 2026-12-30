@@ -52,6 +52,13 @@ gemini = ["lib/gemini", "@google/genai"]
 postgres = ["lib/registro/db", "pg"]
 object-store = ["lib/registro/almacen-objetos"]
 
+# Nombre que se muestra de cada servicio (por defecto, el id).
+[service_names]
+claude = "Claude"
+gemini = "Gemini"
+postgres = "PostgreSQL"
+object-store = "Almacén de objetos"
+
 # Avisos del lector que ya se revisaron y se aceptan (el archivo y un fragmento del mensaje).
 [[acknowledged]]
 file = "db/esquema.sql"

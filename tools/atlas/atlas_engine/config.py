@@ -27,6 +27,7 @@ class Config:
     test_layers: dict[str, str] = field(default_factory=dict)
     layers: dict[str, str] = field(default_factory=dict)
     services: dict[str, list[str]] = field(default_factory=dict)
+    service_names: dict[str, str] = field(default_factory=dict)
     acknowledged: list[dict[str, str]] = field(default_factory=list)
 
 

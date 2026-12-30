@@ -7,7 +7,9 @@ name = "Motor de fracciones"
 kind = "core"
 summary = "Un cálculo que, con las respuestas de un alumno, estima qué errores de concepto tiene y elige el siguiente problema que mejor los distingue."
 responsibility = """
-Cada error de concepto (por ejemplo, creer que el denominador mayor hace mayor la fracción) es un simulador: dice qué respondería un alumno que lo tiene. El motor compara lo que el alumno respondió con lo que cada simulador predice y calcula la probabilidad de cada error. No usa un modelo de lenguaje: es matemática exacta y siempre da el mismo resultado con los mismos datos.
+Cada error de concepto (por ejemplo, creer que el denominador mayor hace mayor la fracción) es un simulador: dice qué respondería un alumno que lo tiene.
+
+El motor compara lo que el alumno respondió con lo que cada simulador predice y calcula la probabilidad de cada error. No usa un modelo de lenguaje: es matemática exacta y siempre da el mismo resultado con los mismos datos.
 
 Después diseña el siguiente problema: el que más separa a las hipótesis que siguen vivas. Cada hipótesis es algo que la maestra debe confirmar; el motor no califica a nadie.
 

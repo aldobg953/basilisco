@@ -6,7 +6,11 @@ name = "Plataforma"
 kind = "foundation"
 summary = "El marco de la aplicación: el cliente del modelo, los tipos compartidos, el menú, los componentes de la marca y el despliegue."
 responsibility = """
-Reúne lo común. El cliente de Claude manda un texto o unas fotos al modelo y exige una respuesta con una forma exacta. Los tipos compartidos de lib/tipos.ts son el contrato entre las pantallas y los modelos: cambiar uno rompe ambos a la vez. Los componentes de components/ui son la marca (Inter, blanco y gris, un azul como único acento, iconos Material Symbols, sin emojis).
+Reúne lo común. El cliente de Claude manda un texto o unas fotos al modelo y exige una respuesta con una forma exacta.
+
+Los tipos compartidos de lib/tipos.ts son el contrato entre las pantallas y los modelos: cambiar uno rompe ambos a la vez.
+
+Los componentes de components/ui son la marca (Inter, blanco y gris, un azul como único acento, iconos Material Symbols, sin emojis).
 
 El menú, la barra superior y el diseño base envuelven todas las pantallas. La aplicación es Next.js 16 con React 19; la producción corre en Vercel con llaves de Claude y Gemini.
 
