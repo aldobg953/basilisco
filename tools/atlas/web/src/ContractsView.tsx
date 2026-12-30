@@ -1,7 +1,7 @@
 // The data lens for what is not a table: browser keys, Zod contracts and environment variable names.
 
 import { useEffect, useRef } from "react";
-import { evidenceUrl, type Snapshot } from "./data";
+import { evidenceUrl, type Snapshot, pl } from "./data";
 import type { Selection } from "./state";
 
 export type DataTab = "tables" | "keys" | "contracts" | "env";
@@ -64,7 +64,7 @@ export function ContractsView({ snap, tab, sel, onSelect }: Props) {
           {!(st.schemas ?? []).length && <p className="muted">El código no declara esquemas Zod, o el lector no encontró ninguno.</p>}
           {(st.schemas ?? []).map((s) => (
             <details key={s.name} className="page-item" {...props("schema", s.name)}>
-              <summary><code>{s.name}</code><span className="chip">{s.fields.length} campos</span><span className="chip">{s.used_by.length} {s.used_by.length === 1 ? "uso" : "usos"}</span></summary>
+              <summary><code>{s.name}</code><span className="chip">{pl(s.fields.length, "campo", "campos")}</span><span className="chip">{s.used_by.length} {s.used_by.length === 1 ? "uso" : "usos"}</span></summary>
               <p className="small">Se define en <Where snap={snap} file={s.file} line={s.line} />.</p>
               <table className="mini"><thead><tr><th>Campo</th><th>Tipo</th></tr></thead><tbody>{s.fields.map((f) => <tr key={f.name}><td><code>{f.name}</code></td><td>{f.type}</td></tr>)}</tbody></table>
               {s.used_by.length > 0 ? <p className="small">Lo usan: {s.used_by.map((u) => <code key={u}>{u}</code>)}</p> : <p className="small muted">Nada lo usa todavía.</p>}

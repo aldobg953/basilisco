@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { pl } from "./data";
 import type { Snapshot } from "./data";
 import { Mark, PLAN_ORDER, PLAN_STATE, SEVERITY, SEVERITY_ORDER } from "./marks";
 import { StatusStrip } from "./Panel";
@@ -61,7 +62,7 @@ export function Home({ snap, onGo }: Props) {
               <span><b>{d.name}</b><small>{d.summary}</small></span>
             </button>
           ))}
-          <button className="link" onClick={() => onGo("architecture", null)}>Ver los {k.domains.length} dominios</button>
+          <button className="link" onClick={() => onGo("architecture", null)}>Ver los {pl(k.domains.length, "dominio", "dominios")}</button>
         </section>
 
         <section className="home-col" aria-label="Qué sigue">
@@ -81,7 +82,7 @@ export function Home({ snap, onGo }: Props) {
           ))}
           {decisionRows.map((d) => (
             <button key={d.id} className="row-btn" onClick={() => onGo("plan", { type: "decision", id: d.id })}>
-              <Mark meta={PLAN_STATE.undecided} /><span><b>{d.title}</b><small>Por decidir · {d.options.length} opciones</small></span>
+              <Mark meta={PLAN_STATE.undecided} /><span><b>{d.title}</b><small>Por decidir · {pl(d.options.length, "opción", "opciones")}</small></span>
             </button>
           ))}
           <button className="link" onClick={() => onGo("plan", null)}>Ver el plan completo</button>

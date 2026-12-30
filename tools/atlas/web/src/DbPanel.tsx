@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { pl } from "./data";
 import type { Database, DbDecision, DbLink, DbOption, DbTable, DbTour, Snapshot } from "./data";
 import type { ViewState } from "./state";
 
@@ -170,15 +171,15 @@ function Home({ db, onUpdate }: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Base de datos · hoy</div>
-        <h1>{db.tables.length - views} tablas y {views} vistas</h1>
+        <h1>{pl(db.tables.length - views, "tabla", "tablas")} y {views} vistas</h1>
         <p className="lede">Una <b>tabla</b> guarda filas del mismo tipo, como una hoja de cálculo. Una <b>vista</b> (borde punteado) es una consulta guardada: no almacena nada. Una <b>flecha</b> dice «cada fila de aquí apunta a una fila de allá».</p>
       </header>
-      <Section title="Recorridos">
+      {db.tours.length > 0 && <Section title="Recorridos">
         {db.tours.map((t) => (
           <button key={t.id} className="row-btn" onClick={() => onUpdate({ tour: t.id, dec: null, opt: null, step: 0, sel: null })}><span className="play">›</span><span><b>{t.title}</b><small>{t.summary}</small></span></button>
         ))}
-      </Section>
-      {db.proposed && <Section title={`Avance: ${count(db, "decidida")} de ${db.proposed.roadmap.flatMap((x) => x.items).length} decisiones`} hint="Decides en el chat. Las que tienen flecha ya se pueden ver en el mapa. Nada está implementado.">
+      </Section>}
+      {db.proposed && db.proposed.roadmap.some((x) => x.items.length > 0) && <Section title={`Avance: ${count(db, "decidida")} de ${db.proposed.roadmap.flatMap((x) => x.items).length} decisiones`} hint="Las decisiones con flecha se pueden ver en el mapa.">
         {db.proposed.roadmap.map((stage, i) => <div key={stage.title} className="db-stage"><b>{i + 1}. {stage.title}</b>{stage.items.map((x) => {
           const d = db.proposed!.decisions.find((y) => y.id === x.id);
           return <button key={x.id} className={`db-road ${x.state}`} disabled={!d} onClick={() => d && onUpdate({ dec: d.id, opt: d.options[0].id, tour: null, step: 0, sel: null })}><i /><code>{x.id}</code><span>{x.title}{x.covers && <small>Incluye {x.covers}</small>}</span>{d && "→"}</button>;
@@ -187,7 +188,7 @@ function Home({ db, onUpdate }: Props) {
       <Section title="Zonas">
         {db.zones.map((z) => <p key={z.id} className="db-zone-row"><i style={{ background: z.color }} /><span><b>{z.title}.</b> {z.summary}</span></p>)}
       </Section>
-      <Section title="Ver qué tablas usa un endpoint" hint="Un endpoint es una dirección de la API: una acción que el panel o el sitio pueden pedir.">
+      <Section title="Ver qué tablas usa un endpoint" hint="Un endpoint es un punto de entrada del servidor: una acción que una pantalla puede pedir.">
         <select className="db-select" value="" onChange={(e) => onUpdate({ sel: { type: "endpoint", id: e.target.value } })}>
           <option value="" disabled>Elige uno de {db.endpoints.length}…</option>
           {db.endpoints.map((e) => <option key={e.id} value={e.id}>{e.id.replace("/api/admin/v1", "")}</option>)}
@@ -220,7 +221,7 @@ function TourStep({ db, tour, view, onPick }: Props & { tour: DbTour }) {
       <header className="ph"><h1>{step.title}</h1><p className="lede"><Code text={step.text} /></p></header>
       <Section title="Filas de ejemplo"><Owners db={db} />
         {shown.map((t) => <div key={t.name} className="db-example"><TableName db={db} name={t.name} onPick={onPick} /><Rows db={db} t={t} mark={["site_id", "brand_id"]} /></div>)}
-        {step.tables.length > shown.length && <p className="hint">Y {step.tables.length - shown.length} tablas más, iluminadas en el mapa.</p>}
+        {step.tables.length > shown.length && <p className="hint">Y {pl(step.tables.length - shown.length, "tabla", "tablas")} más, iluminadas en el mapa.</p>}
       </Section>
     </>
   );

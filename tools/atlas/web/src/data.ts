@@ -315,6 +315,8 @@ export interface Snapshot {
     storage?: { key: string; uses: { file: string; line: number; mode: "R" | "W" | "RW" }[] }[];
     schemas?: { name: string; module: string; file: string; line: number; fields: { name: string; type: string }[]; used_by: string[] }[];
     warnings?: { file: string; line: number; message: string }[];
+    /** Display names of the infrastructure ids an endpoint can reach ("postgres" -> "PostgreSQL"). */
+    service_names?: Record<string, string>;
     markers?: { file: string; line: number; text: string }[];
     totals: Record<string, number>;
   };
@@ -507,4 +509,9 @@ export function evidenceUrl(meta: SnapshotMeta | undefined, ev: { file: string |
 export function fmtDate(s: string | undefined): string {
   const t = s ? new Date(s) : null;
   return t && !Number.isNaN(t.getTime()) ? t.toLocaleString("es") : "sin fecha";
+}
+
+/** "1 módulo" / "2 módulos": the count with its word in the right number. */
+export function pl(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
 }

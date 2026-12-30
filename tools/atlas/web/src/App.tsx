@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { diffSnapshots, loadIndex, loadSnapshot, type AtlasIndex, type Snapshot } from "./data";
+import { diffSnapshots, loadIndex, loadSnapshot, type AtlasIndex, type Snapshot, pl } from "./data";
 import { focusFor, searchMatches } from "./highlight";
 import { computeLayout } from "./layout";
 import { MapView, StatusGlyph, type FocusRequest } from "./MapView";
@@ -59,6 +59,11 @@ export function App() {
   const [intro, setIntro] = useState(true);
   const [rebuilding, setRebuilding] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // The active lens tab scrolls into view (the tab strip scrolls on phones).
+  useEffect(() => {
+    document.querySelector(".lenses button.active")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [view.lens, snap]);
 
   const update = useCallback((patch: Partial<ViewState>) => setView((v) => ({ ...v, ...patch })), []);
   useEffect(() => writeHash(view), [view]);
@@ -130,7 +135,7 @@ export function App() {
 
   const panelLens = view.lens;
   // In the system view a request plays in the scene with its own step list; no side panel.
-  const panelHidden = view.lens === "data" || (view.lens === "system" && (sel?.type === "endpoint" || sel?.type === "page"));
+  const panelHidden = view.lens === "data" || (view.lens === "plan" && sel?.type === "decision") || (view.lens === "system" && (sel?.type === "endpoint" || sel?.type === "page"));
   const listLens = ["home", "plan", "problems", "architecture", "system", "pages"];
   const panelOpen = !panelHidden && (!!sel || !listLens.includes(panelLens));
   const panelWidth = panelOpen ? (narrow ? window.innerWidth : Math.min(440, Math.max(340, window.innerWidth * 0.3))) : 0;
@@ -252,7 +257,7 @@ export function App() {
       {view.lens === "home" ? (
         <Home snap={snap} onGo={go} />
       ) : view.lens === "plan" ? (
-        <PlanView snap={snap} panelWidth={panelWidth} onSelect={select} />
+        <PlanView snap={snap} sel={sel} panelWidth={panelWidth} onSelect={select} />
       ) : view.lens === "problems" ? (
         <ProblemsView snap={snap} filter={view.pf} panelWidth={panelWidth} onFilter={(pf) => update({ pf })} onSelect={select} />
       ) : view.lens === "system" ? (
@@ -320,7 +325,7 @@ export function App() {
         </div>
         <div className="actions">
           <button className="search-trigger" onClick={() => setSearchOpen(true)} title="Buscar (/ o Ctrl+K)">
-            <span>Buscar concepto…</span><kbd>/</kbd>
+            <span>Buscar</span><kbd>/</kbd>
           </button>
           <button className="chip-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "Copiado" : "Enlace"}</button>
         </div>
@@ -345,7 +350,7 @@ export function App() {
           <div className="eyebrow">Mapa vivo del sistema</div>
           <h2>{snap.meta.product}, explicado por su propio código</h2>
           <p>
-            {k.domains.filter((d) => d.kind !== "foundation").length} dominios y {declaredCaps.length} capacidades. Cada círculo es un dominio de negocio; su anillo muestra cuánto de lo que promete está respaldado por código y pruebas.
+            {pl(k.domains.length, "dominio", "dominios")} y {pl(declaredCaps.length, "capacidad", "capacidades")}. Cada círculo es un dominio de negocio; su anillo muestra cuánto de lo que promete está respaldado por código y pruebas.
             Las flechas indican quién depende de quién.
           </p>
           <div className="intro-actions">

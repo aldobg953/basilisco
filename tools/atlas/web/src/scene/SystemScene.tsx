@@ -186,7 +186,7 @@ export function SystemScene(p: Props) {
           <b className="sim-run-title">{current.title}</b>
           {current.detail && <p>{current.detail}</p>}
           {current.tables.length > 0 && <p className="sim-tables">Toca tablas: {current.tables.map((t) => <code key={t}>{t}</code>)}</p>}
-          {current.infra.length > 0 && <p className="sim-tables">Usa: {current.infra.map((i) => <code key={i}>{scene.infra.find((x) => x.part.id === i)?.part.name ?? i}</code>)}</p>}
+          {current.infra.length > 0 && <p className="sim-tables">Usa: {current.infra.map((i) => <code key={i}>{scene.infra.find((x) => x.part.id === i)?.part.name ?? snap.structure.service_names?.[i] ?? i}</code>)}</p>}
           <div className="sim-steps">
             {steps.map((s, i) => (
               <button key={i} className={`${i === step ? "on" : ""} ${i < step ? "done" : ""}`} style={{ marginLeft: (s.node?.depth ?? 0) * 8 }} onClick={() => { setPlaying(false); setStep(i); }} title={s.title}>
@@ -202,7 +202,7 @@ export function SystemScene(p: Props) {
                   <b>{s.title}</b>
                   {s.detail && <> — {s.detail}</>}
                   {s.tables.length > 0 && <> Toca las tablas: {s.tables.join(", ")}.</>}
-                  {s.infra.length > 0 && <> Usa: {s.infra.map((id) => scene.infra.find((x) => x.part.id === id)?.part.name ?? id).join(", ")}.</>}
+                  {s.infra.length > 0 && <> Usa: {s.infra.map((id) => scene.infra.find((x) => x.part.id === id)?.part.name ?? snap.structure.service_names?.[id] ?? id).join(", ")}.</>}
                 </li>
               ))}
             </ol>
@@ -264,7 +264,7 @@ function Controls({ scene, left, right }: { scene: Scene; left: number; right: n
     const target = new THREE.Vector3(0, 0, (front + back) / 2);
     const free = Math.max(320, size.width - (size.width > (left + right) * 2 ? left + right : 0));
     const tanV = Math.tan((FOV * Math.PI) / 360), tanH = tanV * (free / size.height);
-    const dist = Math.max((scene.width / 2 + 10) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.15;
+    const dist = Math.max((scene.width / 2 + 16) / tanH, (((front - back) / 2) * 0.9) / tanV) * 1.15;
     camera.position.copy(target).addScaledVector(new THREE.Vector3(0, 0.78, 0.63).normalize(), dist);
     const c = new OrbitControls(camera, gl.domElement);
     c.enableDamping = true;

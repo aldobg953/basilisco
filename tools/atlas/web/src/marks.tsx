@@ -15,8 +15,8 @@ export const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low"];
 
 export const PLAN_STATE: Record<PlanState, MarkMeta> = {
   done: { label: "Hecho", color: "#1a7f37", shape: "check", description: "Ya está en el código integrado." },
-  doing: { label: "En curso", color: "#8a6a00", shape: "half", description: "Alguien lo está construyendo ahora." },
-  next: { label: "Siguiente", color: "#2340c8", shape: "ring", description: "Decidido y listo para empezar." },
+  doing: { label: "En curso", color: "#8a6a00", shape: "half", description: "Hay trabajo en una rama o PR sin integrar." },
+  next: { label: "Siguiente", color: "#2340c8", shape: "ring", description: "Decidido; puede esperar a otro trabajo." },
   undecided: { label: "Por decidir", color: "#0e7490", shape: "dashed", description: "Falta elegir entre opciones antes de empezar." },
   dropped: { label: "Descartado", color: "#757575", shape: "dash", description: "Se decidió no hacerlo." },
 };
