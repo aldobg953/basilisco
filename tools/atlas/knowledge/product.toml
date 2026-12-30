@@ -1,0 +1,165 @@
+# Producto: para qué existe Sinapsis, quién la usa, qué palabras usa y quién puede hacer qué.
+# Hoy nadie inicia sesión: la columna «enforced» de cada permiso dice si algo lo hace cumplir de verdad.
+
+[product]
+purpose = """
+Sinapsis es un gimnasio para la mente. Lo que pasa en el aula física (la voz de la clase y el papel de los alumnos) entra al sistema. Sale un diagnóstico por alumno que mide materia y metacognición, misiones fuera de la pantalla y el papeleo de la maestra, que ella revisa y firma.
+
+El diseño sigue el ciclo papel, datos, papel del modelo chino, sin su vigilancia: sin cámaras, sin biometría y sin rankings. La base es primaria; la universidad entra al demo con una clase de Cálculo I de ejemplo. Es un prototipo del hackathon con datos ficticios: ningún niño real lo usa todavía.
+"""
+
+[[users]]
+name = "Maestra de primaria"
+need = "Entender quién entiende de verdad y quién solo lo parece, sin pasar horas en papeleo, y decidir qué hacer mañana."
+
+[[users]]
+name = "Alumno de primaria"
+need = "Practicar con pistas, decir cómo cree que se equivocó y llevar una misión en papel a casa."
+
+[[users]]
+name = "Familia"
+need = "Saber qué se vio, cómo ayudar sin calificar y qué misión hacer en casa."
+
+[[users]]
+name = "Alumno de universidad"
+need = "Ver sus tareas y practicar con un tutor que da pistas y nunca la respuesta."
+
+[[users]]
+name = "Profesor y tutor universitario"
+need = "Ver quién participa y quién falla en la clase, y quién necesita atención temprana."
+
+[[users]]
+name = "Dirección o consejo técnico"
+need = "Ver el grupo en conjunto, sin nombres comparados ni rankings."
+
+[[users]]
+name = "Institución universitaria"
+need = "Una referencia de qué carreras tienen demanda local; es un prototipo de metodología, no un dato oficial."
+
+# ---------------------------------------------------------------------------------------------
+# Palabras del producto
+# ---------------------------------------------------------------------------------------------
+
+[[glossary]]
+term = "SI"
+meaning = "Super Intelligence: la forma en que Sinapsis nombra al modelo. Nunca se escribe el nombre largo de la tecnología."
+evidence = ["doc:AGENTS.md#Rule #1 — forbidden word"]
+
+[[glossary]]
+term = "Ciclo papel, datos, papel"
+meaning = "Lo que la maestra hace en papel entra al sistema como datos y vuelve al papel como fichas, misiones y papeleo."
+evidence = ["doc:docs/alcance.md#Decidido"]
+
+[[glossary]]
+term = "Metacognición"
+meaning = "Que el alumno sepa explicar cómo resolvió algo y por qué se equivocó. Se le pregunta antes de ver la hipótesis del sistema."
+evidence = ["doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[glossary]]
+term = "NEM"
+meaning = "Nueva Escuela Mexicana, el plan de estudios vigente. Usa campo formativo, contenido y PDA, no «aprendizaje esperado»."
+evidence = ["doc:AGENTS.md#Glossary"]
+
+[[glossary]]
+term = "PDA"
+meaning = "Proceso de Desarrollo de Aprendizaje: la unidad con que el plan NEM describe lo que se aprende."
+evidence = ["doc:AGENTS.md#Glossary"]
+
+[[glossary]]
+term = "Campo formativo"
+meaning = "Una de las grandes áreas del plan NEM, como Saberes y pensamiento científico."
+evidence = ["doc:AGENTS.md#Glossary"]
+
+[[glossary]]
+term = "CTE"
+meaning = "Consejo Técnico Escolar: la reunión de la dirección y los maestros que ve el grupo en conjunto."
+evidence = ["doc:docs/alcance.md#Decidido"]
+
+[[glossary]]
+term = "Doble reducción"
+meaning = "La política china que limita la tarea escrita. Sinapsis la usa de referencia y es más estricta: una misión de unos 15 minutos."
+evidence = ["doc:docs/alcance.md#Decidido"]
+
+# ---------------------------------------------------------------------------------------------
+# Permisos
+# ---------------------------------------------------------------------------------------------
+
+[[permissions]]
+id = "perm.open-screens"
+action = "Abrir las pantallas de la maestra (panel, clase, revisión, grupo, fichas, alumno)"
+who = "Maestra"
+enforced = "no"
+how = "No hay inicio de sesión, middleware ni proxy: cualquier persona que conozca la dirección abre la pantalla. Los datos son de ejemplo o del propio navegador."
+evidence = ["file:app/panel/page.tsx:25", "file:app/layout.tsx:1"]
+
+[[permissions]]
+id = "perm.call-model-routes"
+action = "Llamar las rutas que usan los modelos (revisión, clase, análisis, papeleo, borradores, chat)"
+who = "Maestra o alumno"
+enforced = "no"
+how = "Ninguna ruta pide sesión ni limita el uso: cualquiera puede gastar las llaves del modelo."
+evidence = ["file:app/api/revision/route.ts:67", "file:app/api/clase/route.ts:28", "file:app/api/analisis/route.ts:26"]
+
+[[permissions]]
+id = "perm.student-expedient"
+action = "Ver el expediente de un alumno en el chat"
+who = "Ese alumno"
+enforced = "no"
+how = "El alumno elige quién es en una lista. La ruta acepta el identificador de cualquiera sin comprobar quién pregunta."
+evidence = ["file:app/api/composer/universidad/route.ts:106", "file:app/composer/universidad/page.tsx:1"]
+
+[[permissions]]
+id = "perm.family-view"
+action = "Ver la vista de la familia de un alumno"
+who = "La familia de ese alumno"
+enforced = "no"
+how = "La dirección es el nombre del alumno (/papas/sofia); no hay código ni sesión."
+evidence = ["file:app/papas/[alumno]/page.tsx:24"]
+
+[[permissions]]
+id = "perm.direction-view"
+action = "Ver la vista agregada para Dirección"
+who = "Dirección o consejo técnico"
+enforced = "no"
+how = "Se activa con ?vista=cte en la dirección de /grupo; cualquiera la abre."
+evidence = ["file:app/grupo/page.tsx:47"]
+
+[[permissions]]
+id = "perm.registry-routes"
+action = "Leer y escribir en el registro de evidencia por sus rutas"
+who = "Maestra, alumno"
+enforced = "no"
+how = "Ninguna ruta de /api/registro comprueba identidad; toda acción se atribuye a la primera docente del grupo. Sin DATABASE_URL todas responden 503."
+evidence = ["file:lib/registro/ciclo.ts:30", "file:lib/registro/ruta.ts:48"]
+
+[[permissions]]
+id = "perm.consent-before-capture"
+action = "Capturar o atribuir trabajo y audio de un alumno"
+who = "Sistema"
+enforced = "yes"
+how = "La base rechaza guardar audio de clase o atribuir un trabajo si falta el consentimiento vigente. Aplica solo cuando hay base de datos."
+evidence = ["function:artefacto_exige_consentimiento", "function:entrega_exige_consentimiento"]
+
+[[permissions]]
+id = "perm.no-delete-rewrite"
+action = "Borrar o reescribir la historia del registro"
+who = "Aplicación"
+enforced = "yes"
+how = "El rol de la aplicación solo lee e inserta, y los disparadores detienen también a quien tenga más permisos. Borrar a una persona pasa por una función de la base."
+evidence = ["file:db/esquema.sql:1180", "function:no_se_borra", "function:no_se_actualiza"]
+
+[[permissions]]
+id = "perm.accept-before-apply"
+action = "Aplicar una decisión (siguiente problema, misión o planeación) a un alumno"
+who = "Maestra"
+enforced = "partial"
+how = "La base exige que la decisión esté aceptada antes de aplicarse, pero no comprueba que quien la aceptó sea una docente del grupo."
+evidence = ["function:aplicacion_exige_prediccion", "table:decision"]
+
+[[permissions]]
+id = "perm.hide-answers"
+action = "Ver la respuesta correcta de un ejercicio"
+who = "Alumno"
+enforced = "yes"
+how = "El navegador solo recibe el enunciado, las pistas y una referencia sellada; el servidor compara."
+evidence = ["symbol:app/composer/_motor/servidor:sellar", "file:app/composer/universidad/_lib/herramientas.ts:11"]
