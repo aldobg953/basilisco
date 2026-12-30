@@ -1,12 +1,24 @@
-"""The database perspective: schema read from migrations + ``knowledge/database.toml``."""
+"""The database perspective: schema read from the SQL files + ``knowledge/database.toml``."""
 
 from __future__ import annotations
 
 import tomllib
 from pathlib import Path
 
-from .dbaccess import Access
+from .dbaccess import endpoint_access
 from .knowledge import Index
+
+DECL_DEFAULTS = {
+    "owners": {},
+    "zones": [],
+    "tables": {},
+    "columns": {},
+    "types": {},
+    "roles": {},
+    "functions": {},
+    "links": {},
+    "tours": [],
+}
 
 
 def link_id(table: str, fk: dict) -> str:
@@ -14,15 +26,15 @@ def link_id(table: str, fk: dict) -> str:
 
 
 def build_database(idx: Index, root: Path, knowledge_dir: Path) -> tuple[dict, list[dict]]:
-    with (knowledge_dir / "database.toml").open("rb") as fh:
-        decl = tomllib.load(fh)
+    decl = {**DECL_DEFAULTS}
+    path = knowledge_dir / "database.toml"
+    if path.exists():
+        with path.open("rb") as fh:
+            decl.update(tomllib.load(fh))
     issues: list[dict] = []
 
     def issue(subject: str, message: str, severity: str = "warning") -> None:
         issues.append({"severity": severity, "subject": f"database:{subject}", "message": message})
-
-    for text in idx.x["schema_issues"]:
-        issue("migrations", f"statement not understood: {text}")
 
     zones = {z["id"] for z in decl["zones"]}
     declared = decl["tables"]
@@ -55,7 +67,7 @@ def build_database(idx: Index, root: Path, knowledge_dir: Path) -> tuple[dict, l
                 "title": d["title"],
                 "purpose": d["purpose"],
                 "rows": d["rows"],
-                **{k: t[k] for k in ("pk", "uniques", "checks", "rls", "policies", "triggers", "grants", "changes")},
+                **{k: t[k] for k in ("pk", "uniques", "checks", "indexes", "rls", "policies", "triggers", "grants", "changes")},
                 "columns": [{k: c[k] for k in ("name", "type", "nullable", "default", "origin")} for c in t["columns"]],
             }
         )
@@ -96,20 +108,32 @@ def build_database(idx: Index, root: Path, knowledge_dir: Path) -> tuple[dict, l
                     issue(f"tour {tour['id']}", f"unknown table {name}")
 
     proposed = _proposed(knowledge_dir, set(idx.tables), {x["id"] for x in links}, issue)
-    access = Access(idx, root)
     endpoints = [
         {
             "id": f"{ep['method']} {ep['path']}",
             "summary": ep["summary"],
             "origin": f"{ep['file']}:{ep['line']}",
-            "tables": access.endpoint(ep),
+            "tables": endpoint_access(idx, ep),
         }
         for ep in idx.x["endpoints"]
+    ]
+    sql_functions = [
+        {
+            "name": f["name"],
+            "origin": f["origin"],
+            "language": f["language"],
+            "definer": f["definer"],
+            "trigger": f["trigger"],
+            "reads": f["reads"],
+            "writes": f["writes"],
+        }
+        for f in idx.x["functions"]
     ]
     return {
         **{k: decl[k] for k in ("owners", "zones", "columns", "types", "roles", "functions", "tours")},
         "proposed": proposed,
         "tables": tables,
+        "sql_functions": sql_functions,
         "links": links,
         "endpoints": endpoints,
     }, issues
