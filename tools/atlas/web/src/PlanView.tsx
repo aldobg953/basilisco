@@ -1,18 +1,19 @@
 import { Fragment } from "react";
 import type { PlanDecision, PlanItem, Snapshot } from "./data";
 import { planRef } from "./links";
-import { Mark, MarkLabel, PLAN_ORDER, PLAN_STATE } from "./marks";
+import { Mark, MarkLabel, PLAN_ORDER, PLAN_STATE, PROBLEM_STATE } from "./marks";
 import type { Selection } from "./state";
 
 interface Props {
   snap: Snapshot;
+  sel: Selection | null;
   panelWidth: number;
   onSelect: (s: Selection | null) => void;
 }
 
 const COLUMNS = PLAN_ORDER.filter((s) => s !== "done" && s !== "dropped");
 
-export function PlanView({ snap, panelWidth, onSelect }: Props) {
+export function PlanView({ snap, sel, panelWidth, onSelect }: Props) {
   const plan = snap.knowledge.plan;
   const items = [...(plan?.items ?? [])].sort((a, b) => a.order - b.order);
   const open = (plan?.decisions ?? []).filter((d) => d.state === "open");
@@ -24,6 +25,15 @@ export function PlanView({ snap, panelWidth, onSelect }: Props) {
         <div className="eyebrow">Qué haremos</div>
         <h1>Plan</h1>
       </header>
+      {sel?.type === "decision" && (() => {
+        const d = plan?.decisions.find((x) => x.id === sel.id);
+        return d ? (
+          <section className="section" aria-label="Decisión elegida">
+            <button className="link" onClick={() => onSelect(null)}>Volver al plan</button>
+            <DecisionCompare d={d} />
+          </section>
+        ) : null;
+      })()}
       {!items.length ? (
         <p className="muted">Todavía no hay trabajo planeado. Se declara en <code>knowledge/plan.toml</code>, siempre con su fuente.</p>
       ) : (
@@ -82,7 +92,7 @@ function Card({ snap, item, onSelect }: { snap: Snapshot; item: PlanItem; onSele
       {item.depends_on.length > 0 && (
         <span className="plan-rel small">Depende de: {item.depends_on.map((id) => <span key={id} className="rel">{dep(id) ? <Mark meta={PLAN_STATE[dep(id)!.state]} size={12} /> : null} {dep(id)?.title ?? "Punto que ya no existe en el plan"}</span>)}</span>
       )}
-      {item.blocked_by.length > 0 && <span className="plan-rel small bad">Bloqueado por: {item.blocked_by.map((id) => dep(id)?.title ?? id).join(", ")}</span>}
+      {item.blocked_by.length > 0 && <span className="plan-rel small bad"><Mark meta={PROBLEM_STATE.open} size={12} /> Bloqueado por: {item.blocked_by.map((id) => dep(id)?.title ?? id).join(", ")}</span>}
       {item.blocking.length > 0 && <span className="plan-rel small">Bloquea a {item.blocking.length}: {item.blocking.map((id) => dep(id)?.title ?? id).join(", ")}</span>}
     </button>
   );
@@ -94,6 +104,7 @@ function DecisionCompare({ d }: { d: PlanDecision }) {
     <article className="decision">
       <h4>{d.title}</h4>
       <p>{d.problem}</p>
+      {d.state === "decided" && d.choice && <p><b>Elegida:</b> {d.options.find((o) => o.id === d.choice)?.title ?? d.choice}. {d.reason}</p>}
       <div className="options">
         {d.options.map((o) => (
           <div key={o.id} className={`option ${o.recommended ? "rec" : ""}`}>

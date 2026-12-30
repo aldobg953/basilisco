@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { fmtDate, type AtlasIndex, type IndexEntry } from "./data";
+import { fmtDate, type AtlasIndex, type IndexEntry, pl } from "./data";
 
 interface Props {
   index: AtlasIndex;
@@ -57,8 +57,8 @@ export function Timeline(p: Props) {
                   <code>{e.short || "sin commit"}</code>
                   <span className="tl-subject">{e.label ?? e.subject}</span>
                   <span className="tl-stats muted">
-                    {(caps.implemented ?? 0) + (caps.verified ?? 0)} impl. · {e.totals.endpoints} endpoints
-                    {n > 0 && <b className="chg"> · {n} cambios</b>}
+                    {pl((caps.implemented ?? 0) + (caps.verified ?? 0), "capacidad implementada", "capacidades implementadas")} · {pl(e.totals.endpoints, "endpoint", "endpoints")}
+                    {n > 0 && <b className="chg"> · {pl(n, "cambio", "cambios")}</b>}
                   </span>
                   {!cur && (
                     <button className={`link small ${base ? "active" : ""}`} onClick={() => p.onCompare(base ? null : e.id)}>{base ? "base ✓" : "comparar"}</button>

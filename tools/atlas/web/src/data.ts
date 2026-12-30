@@ -508,3 +508,8 @@ export function fmtDate(s: string | undefined): string {
   const t = s ? new Date(s) : null;
   return t && !Number.isNaN(t.getTime()) ? t.toLocaleString("es") : "sin fecha";
 }
+
+/** "1 módulo" / "2 módulos": the count with its word in the right number. */
+export function pl(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}

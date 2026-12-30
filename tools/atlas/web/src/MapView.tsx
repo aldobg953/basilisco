@@ -1,4 +1,5 @@
 import { select } from "d3-selection";
+import { pl } from "./data";
 import "d3-transition";
 import { easeCubicInOut } from "d3-ease";
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from "d3-zoom";
@@ -87,7 +88,7 @@ export function MapView(p: Props) {
 
   const fitAll = (duration = 750) => {
     const b = p.layout.bounds;
-    flyToBox(b.x0, b.y0, b.x1, b.y1, duration, 1.4);
+    flyToBox(b.x0, b.y0, b.x1, b.y1, duration, 2.2);
   };
 
   // Until the user takes the camera, keep the whole map framed (load, resize, intro closing).
@@ -322,15 +323,26 @@ export function MapView(p: Props) {
           <circle r={dn.r} fill={`url(#g-${cssId(d.id)})`} stroke={hue} strokeOpacity={isSel ? 1 : 0.7} strokeWidth={isSel ? 2.2 : 1.4} strokeDasharray={d.kind === "discovered" ? "4 4" : undefined} />
         )}
         {!foundation && !showCaps && selectedDomain !== d.id && <StatusRing r={dn.r + 7} caps={declared} />}
-        <text className="domain-name" textAnchor="middle" y={foundation ? -2 : flow ? -dn.r - 14 : k < 0.7 || lens === "capabilities" ? 6 : -dn.r * 0.18} fontSize={foundation ? 15 : Math.max(15, dn.r * 0.26)}>{d.name}</text>
-        {!foundation && !flow && lens !== "capabilities" && k >= 0.7 && (
-          <>
-            <WrappedText text={d.summary} width={dn.r * 1.55} y={-dn.r * 0.18 + 16} size={Math.max(12, dn.r * 0.105)} maxLines={dn.r > 60 ? 3 : 2} className="domain-summary" />
-            <text className="domain-meta" textAnchor="middle" y={dn.r * 0.62} fontSize={Math.max(12, dn.r * 0.1)}>
-              {declared.length} capacidades · {kn.rules.filter((r) => r.domain === d.id).length} reglas
-            </text>
-          </>
-        )}
+        {(() => {
+          // Names stay at 12.5 px or more on screen: when they no longer fit inside the circle they go under it.
+          const fs = foundation ? Math.max(15, 12.5 / k) : Math.max(15, dn.r * 0.26, 12.5 / k);
+          const detail = !foundation && !flow && lens !== "capabilities" && k >= 1.1;
+          const outside = !foundation && !flow && !detail && fs * 0.58 * d.name.length > dn.r * 1.7;
+          const y = foundation ? -2 : flow ? -dn.r - 14 : outside ? dn.r + 16 + fs : detail ? -dn.r * 0.18 : 6;
+          return (
+            <>
+              <text className="domain-name" textAnchor="middle" y={y} fontSize={fs}>{d.name}</text>
+              {detail && (
+                <>
+                  <WrappedText text={d.summary} width={dn.r * 1.55} y={-dn.r * 0.18 + 16} size={Math.max(12 / k, dn.r * 0.105)} maxLines={dn.r > 60 ? 3 : 2} className="domain-summary" />
+                  <text className="domain-meta" textAnchor="middle" y={dn.r * 0.62} fontSize={Math.max(12 / k, dn.r * 0.1)}>
+                    {pl(declared.length, "capacidad", "capacidades")} · {pl(kn.rules.filter((r) => r.domain === d.id).length, "regla", "reglas")}
+                  </text>
+                </>
+              )}
+            </>
+          );
+        })()}
         {foundation && <text className="domain-meta" textAnchor="middle" y={16} fontSize={12}>{showFoundationEdges ? "conexiones visibles" : "todos dependen de ella · conexiones ocultas"}</text>}
         {!d.declared && <text className="domain-meta warn" textAnchor="middle" y={dn.r + 18} fontSize={12}>sin declarar</text>}
         {changed && !added && <circle cx={dn.r * 0.72} cy={-dn.r * 0.72} r={6} fill={CHANGED} stroke={PAPER} strokeWidth={2} />}

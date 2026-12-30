@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { STATUS_ORDER, evidenceUrl, fmtDate, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status } from "./data";
+import { STATUS_ORDER, evidenceUrl, fmtDate, type AtlasIndex, type Capability, type Diff, type Evidence, type Flow, type Rule, type Snapshot, type Status, pl } from "./data";
 import { Mark, PLAN_STATE, PROBLEM_STATE } from "./marks";
 import { DecisionDetail, PermissionDetail, PlanDetail, ProblemDetail, TermDetail } from "./PlanPanel";
 import type { Lens, Selection } from "./state";
@@ -145,7 +145,7 @@ function DomainView(p: Props & { id: string }) {
               <span className="play">›</span>
               <span>
                 <b>{f.name}</b>
-                <small>{f.steps.length} pasos · {f.steps.filter((s) => s.domain === d.id).length} en {d.name}</small>
+                <small>{pl(f.steps.length, "paso", "pasos")} · {f.steps.filter((s) => s.domain === d.id).length} en {d.name}</small>
               </span>
             </button>
           ))}
@@ -161,7 +161,7 @@ function DomainView(p: Props & { id: string }) {
         </Section>
       )}
       <Details title="Detalles técnicos">
-        <p className="muted small">{d.structure.modules.length} módulos · {d.structure.loc.toLocaleString("es")} líneas · declarado en <code>{d.source ?? "—"}</code></p>
+        <p className="muted small">{pl(d.structure.modules.length, "módulo", "módulos")} · {d.structure.loc.toLocaleString("es")} líneas · declarado en <code>{d.source ?? "—"}</code></p>
         <TechList title="Endpoints" items={d.structure.endpoints} />
         <TechList title="Tablas" items={d.structure.tables} />
         <TechList title="Módulos" items={d.structure.modules.map((m) => `${m.layer.padEnd(10)} ${m.module}`)} />
@@ -241,7 +241,7 @@ function CapabilityView(p: Props & { cap: Capability }) {
         <Section title="Recorrer en un flujo">
           {flows.map((f) => (
             <button key={f.id} className="row-btn" onClick={() => p.onSelect({ type: "flow", id: f.id })}>
-              <span className="play">›</span><span><b>{f.name}</b><small>{f.steps.length} pasos</small></span>
+              <span className="play">›</span><span><b>{f.name}</b><small>{pl(f.steps.length, "paso", "pasos")}</small></span>
             </button>
           ))}
         </Section>
@@ -407,7 +407,7 @@ function FlowList(p: Props) {
           </div>
           <b>{f.name}</b>
           <small>{f.summary}</small>
-          <small className="muted">{f.steps.length} pasos · {new Set(f.steps.map((s) => s.domain)).size} dominios · {f.grounded_steps}/{f.steps.length} pasos con evidencia verificada</small>
+          <small className="muted">{pl(f.steps.length, "paso", "pasos")} · {pl(new Set(f.steps.map((s) => s.domain)).size, "dominio", "dominios")} · {f.grounded_steps}/{pl(f.steps.length, "paso", "pasos")} con evidencia verificada</small>
         </button>
       ))}
     </>
@@ -711,7 +711,7 @@ export function StatusStrip({ caps, onFilter, filter }: { caps: Capability[]; on
   if (!caps.length) return <div className="muted small">Sin capacidades declaradas.</div>;
   return (
     <div className="status-strip">
-      <div className="strip-label">Estado de las {caps.length} capacidades</div>
+      <div className="strip-label">Estado de las {pl(caps.length, "capacidad", "capacidades")}</div>
       <div className="strip-bar">
         {STATUS_ORDER.filter((s) => counts[s]).map((s) => (
           <i key={s} style={{ flex: counts[s], background: STATUS[s].fill === "hollow" ? "transparent" : STATUS[s].color, borderColor: STATUS[s].color }} className={STATUS[s].fill} />

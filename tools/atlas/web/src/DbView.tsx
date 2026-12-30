@@ -11,13 +11,23 @@ import { DbPanel } from "./DbPanel";
 import { roundedPath, routeLinks, type Box } from "./route";
 import type { ViewState } from "./state";
 
+/** A card title on at most two lines of about 19 characters; the rest is cut with an ellipsis. */
+function twoLines(title: string, max = 19): [string, string] {
+  if (title.length <= max) return [title, ""];
+  const words = title.split(" ");
+  let a = "";
+  while (words.length && (a + " " + words[0]).trim().length <= max) a = (a + " " + words.shift()).trim();
+  if (!a) { a = title.slice(0, max); words.splice(0, words.length, title.slice(max)); }
+  const b = words.join(" ");
+  return [a, b.length > max ? b.slice(0, max - 1) + "…" : b];
+}
 const CARD = { w: 192, h: 68 };
 const PITCH = { x: 240, y: 172 };
 const ZONE_PAD = 20;
 const PANEL = 470;
 const TRIGGER = "#d10f0f";
 const STATE = { nueva: "#0a7d33", cambia: "#b25e00", decidida: "#2b5fd4" };
-const TOP = 104; // topbar + toolbar
+const TOOL = 84; // height of the toolbar (search and zone chips, two rows)
 
 interface Focus { tables: Set<string>; links: Set<string>; notes: Map<string, string>; modes?: Map<string, string>; main?: string; rejected?: Set<string> }
 
@@ -166,7 +176,7 @@ function DbMap({ db, decision, option, snap, view, onUpdate }: { db: Database; d
         {(zones.size > 0 || q) && <button className="link" onClick={() => { setZones(new Set()); setQuery(""); }}>Ver todo</button>}
       </div>
 
-      <svg ref={svgRef} className="map db-map" style={{ top: TOP, width: `calc(100vw - ${PANEL}px)`, height: `calc(100vh - ${TOP}px)` }}
+      <svg ref={svgRef} className="map db-map" style={{ top: `calc(var(--top) + ${TOOL}px)`, width: `calc(100vw - ${PANEL}px)`, height: `calc(100vh - var(--top) - ${TOOL}px - var(--inset))` }}
         onClick={(e) => { if (e.target === svgRef.current) pick(null); }}>
         <defs>
           <marker id="db-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L8,4 L0,7.5 Z" fill="context-stroke" /></marker>
@@ -200,8 +210,11 @@ function DbMap({ db, decision, option, snap, view, onUpdate }: { db: Database; d
               <g key={x.name} transform={`translate(${b.x},${b.y})`} opacity={lit(x.name) ? 1 : 0.28} className="db-card"
                 onMouseEnter={() => setHover(x.name)} onMouseLeave={() => setHover(null)} onClick={() => pick({ type: "table", id: x.name })}>
                 <rect width={b.w} height={b.h} rx={10} fill={main ? color : "#fff"} stroke={focus?.rejected?.has(x.name) ? TRIGGER : x.state ? STATE[x.state] : color} strokeWidth={main || focus?.rejected?.has(x.name) ? 3.4 : x.state ? 2.4 : 1.6} strokeDasharray={x.kind === "view" ? "6 4" : undefined} />
-                <text x={13} y={29} className="db-title" fill={main ? "#fff" : undefined}>{x.title}</text>
-                <text x={13} y={51} className="db-name" fill={main ? "#fff" : undefined}>{x.name}</text>
+                {(() => { const [l1, l2] = twoLines(x.title); return <>
+                  <text x={13} y={l2 ? 24 : 29} className="db-title" fill={main ? "#fff" : undefined}>{l1}</text>
+                  {l2 && <text x={13} y={41} className="db-title" fill={main ? "#fff" : undefined}>{l2}</text>}
+                  <text x={13} y={l2 ? 59 : 51} className="db-name" fill={main ? "#fff" : undefined}>{x.name}</text>
+                  <title>{x.title}</title></>; })()}
                 {x.state && <g transform={`translate(${b.w - 10},-9)`}>
                   <rect x={-64} width={64} height={18} rx={9} fill={STATE[x.state]} />
                   <text x={-32} y={13} textAnchor="middle" className="db-mode">{x.state}</text>
@@ -228,7 +241,7 @@ function DbMap({ db, decision, option, snap, view, onUpdate }: { db: Database; d
         <div className="tooltip-title">{linkNote(db, tip.id)}</div>
         <div className="tooltip-body"><code>{tip.id.replace(">", " → ")}</code></div>
       </div>}
-      <div className="zoom-controls" style={{ right: PANEL + 16, bottom: 16 }}>
+      <div className="zoom-controls" style={{ right: PANEL + 16, bottom: "calc(var(--inset) + 16px)" }}>
         <button title="Acercar" onClick={() => select(svgRef.current!).transition().duration(250).call(zoomRef.current!.scaleBy, 1.4)}>+</button>
         <button title="Alejar" onClick={() => select(svgRef.current!).transition().duration(250).call(zoomRef.current!.scaleBy, 1 / 1.4)}>−</button>
         <button title="Ver el mapa completo" onClick={() => fit()}>⤢</button>
