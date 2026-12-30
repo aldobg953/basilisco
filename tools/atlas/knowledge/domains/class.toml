@@ -1,0 +1,241 @@
+# Dominio Clase: la voz del aula. Una grabación de la clase se convierte en quién habló, qué dudas surgieron y un resumen.
+# Los alumnos de los ejemplos son ficticios.
+
+[domain]
+id = "class"
+name = "Clase"
+kind = "core"
+summary = "La maestra graba unos minutos de su clase y el sistema le devuelve un resumen, las dudas del grupo y qué alumnos participaron."
+responsibility = """
+Es la mitad «voz» del ciclo. La maestra graba la clase desde el navegador y el audio se manda a un modelo que lo escucha. El modelo devuelve los temas, las dudas, las participaciones y la transcripción por turnos.
+
+No hay huella de voz: un turno solo se atribuye a un alumno si la maestra dijo su nombre antes o el propio alumno se nombró. Si no, el turno queda como «Alumno sin identificar».
+
+El resultado se guarda en el navegador y el panel lo cruza con las hojas. Con base de datos, el audio entra además al registro, pero la producción no tiene base.
+"""
+owns = ["app/clase", "app/api/clase", "lib/gemini"]
+
+[[domain.glossary]]
+term = "Participación"
+meaning = "Cuántas veces habló un alumno en la clase y si lo que dijo fue correcto, parcial o incorrecto."
+evidence = ["symbol:lib/tipos:ParticipacionSchema"]
+
+[[domain.glossary]]
+term = "Alumno sin identificar"
+meaning = "Un turno de voz al que la maestra no puso nombre. No se cuenta como participación de nadie."
+evidence = ["file:app/api/clase/route.ts:23"]
+
+[[capabilities]]
+id = "class.record"
+group = "Grabar la clase"
+name = "Grabar la clase desde el navegador"
+summary = "La maestra pulsa grabar, ve un cronómetro y detiene cuando termina. El audio se graba en baja calidad para que sea ligero."
+actors = ["Maestra"]
+requires = ["Permiso de micrófono del navegador"]
+produces = ["Un archivo de audio de la clase en memoria del navegador"]
+evidence = [
+  "page:/clase",
+  "symbol:app/clase/page:Clase",
+  "file:app/clase/page.tsx:98",
+]
+completion = [
+  "Si el envío falla, no hay botón para reintentar: el audio queda solo en memoria y la maestra tiene que grabar de nuevo (app/clase/page.tsx:116).",
+  "La dirección /clase?vista=grabando, procesando o resultado muestra estados de prueba a cualquiera que la abra (app/clase/page.tsx:72).",
+  "Sin pruebas de pantalla: no se ha revisado con audio real, ni en Safari ni en teléfono (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:AGENTS.md#Known technical limits"]
+
+[[capabilities]]
+id = "class.listen-with-model"
+group = "Grabar la clase"
+name = "Escuchar la clase con el modelo"
+summary = "El audio se manda a un modelo que devuelve temas, dudas, participaciones, resumen y una transcripción por turnos."
+actors = ["Maestra"]
+requires = ["Llave del modelo (GEMINI_API_KEY)", "Audio grabado"]
+produces = ["Una sesión de clase con temas, dudas del grupo, participaciones, resumen y transcripción"]
+depends_on = ["class.record"]
+evidence = [
+  "endpoint:POST /api/clase",
+  "symbol:app/api/clase/route:POST",
+  "symbol:lib/gemini:geminiAudioJSON",
+  "symbol:lib/tipos:SesionClaseSchema",
+  "env:GEMINI_API_KEY",
+  "env:GEMINI_MODEL",
+]
+completion = [
+  "Cualquiera puede llamar la ruta: no pide sesión ni limita el tamaño del audio (app/api/clase/route.ts:28).",
+  "El audio llega al modelo antes de saber si los alumnos tienen consentimiento de audio (app/api/clase/route.ts:35).",
+  "Si algo falla, el texto interno del error vuelve al navegador (app/api/clase/route.ts:61).",
+  "En una prueba con 2 s de silencio el modelo inventó un resumen y tardó 17.75 s; no se ha repetido (docs/mvp/auditoria-2026-12-30.md).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos comprobados con ejecución"]
+
+[[capabilities]]
+id = "class.save-session"
+group = "Guardar y usar la clase"
+name = "Guardar la clase para el panel"
+summary = "Cuando el modelo responde, la clase queda en el navegador y el panel la usa. También hay una clase de ejemplo para el demo."
+actors = ["Maestra"]
+requires = ["Una sesión de clase"]
+produces = ["Sesiones guardadas en localStorage (sinapsis:sesiones)"]
+depends_on = ["class.listen-with-model"]
+evidence = [
+  "symbol:lib/almacen:agregarSesion",
+  "symbol:app/clase/page:CLASE_EJEMPLO",
+  "storage:sinapsis:sesiones",
+  "file:app/clase/page.tsx:125",
+]
+completion = [
+  "La clase se guarda sola al llegar el resultado; la maestra no la revisa ni la corrige antes (app/clase/page.tsx:125).",
+  "Usar el ejemplo también la guarda: repetirlo agrega la misma clase otra vez.",
+]
+sources = ["doc:docs/alcance.md#Decidido"]
+
+[[capabilities]]
+id = "class.registry-capture"
+group = "Guardar y usar la clase"
+name = "Guardar el audio en el registro de evidencia"
+summary = "Si hay base de datos, la clase entra al registro como audio y un turno por intervención, solo si todos los inscritos dieron consentimiento de audio."
+actors = ["Maestra"]
+requires = ["DATABASE_URL", "Almacén de objetos", "Consentimiento de audio de clase de todos los inscritos"]
+produces = ["Un artefacto de audio, su lectura oficial y una observación por turno"]
+depends_on = ["class.listen-with-model"]
+evidence = [
+  "symbol:lib/registro/captura:registrarClase",
+  "table:artefacto",
+  "table:observacion",
+  "function:artefacto_exige_consentimiento",
+]
+completion = [
+  "La portada dice que el audio no se guarda (app/inicio/page.tsx:513), pero con base y almacén esta ruta sí lo guarda (lib/registro/captura.ts:141).",
+  "La producción no tiene base de datos: hoy esta ruta no guarda nada (app/api/clase/route.ts:2).",
+  "En Vercel no hay almacén de objetos, así que aun con base el audio no se registraría (lib/registro/almacen-objetos.ts:31).",
+  "Un turno solo se atribuye si el nombre coincide con el nombre de pila de un alumno inscrito (lib/registro/captura.ts:150).",
+]
+sources = ["doc:docs/mvp/auditoria-2026-12-30.md#Hallazgos por lectura"]
+
+[[rules]]
+id = "class.name-attribution"
+title = "Un turno es de un alumno solo si dijeron su nombre"
+condition = "El modelo escucha un turno de voz."
+exceptions = "Ninguna conocida: no se usa huella de voz ni cámara."
+outcome = "Si la maestra dijo el nombre justo antes, o el alumno se nombró, el turno es suyo. Si no, queda como «Alumno sin identificar» y no cuenta como participación."
+capabilities = ["class.listen-with-model"]
+domains = ["class"]
+certainty = "confirmed"
+evidence = ["file:app/api/clase/route.ts:22", "file:app/api/clase/route.ts:23", "doc:AGENTS.md#Product invariants (part of the pitch — do not break)"]
+
+[[rules]]
+id = "class.audio-needs-consent"
+title = "No se graba la clase sin consentimiento de audio de todos"
+condition = "Se guarda un audio de clase en el registro."
+exceptions = "Sin base de datos no se aplica: el audio no se guarda."
+outcome = "La base rechaza el audio si algún inscrito no tiene consentimiento de audio de clase. La clase se analiza igual, pero no se guarda y la respuesta lo avisa."
+capabilities = ["class.registry-capture"]
+domains = ["class", "registry"]
+certainty = "confirmed"
+evidence = ["function:artefacto_exige_consentimiento", "file:lib/registro/captura.ts:132"]
+
+[[rules]]
+id = "class.audio-not-stored-without-registry"
+title = "Sin registro, el audio se procesa en memoria y no se guarda"
+condition = "No hay DATABASE_URL, como hoy en producción."
+exceptions = "Con base y almacén el audio sí se guarda; la portada no lo dice así."
+outcome = "El audio viaja al modelo y no queda en ningún sistema de Sinapsis."
+capabilities = ["class.listen-with-model", "class.registry-capture"]
+domains = ["class"]
+certainty = "confirmed"
+evidence = ["file:app/api/clase/route.ts:2", "file:app/api/clase/route.ts:39"]
+
+[[relationships]]
+from = "class"
+to = "platform"
+kind = "invokes"
+mode = "sync"
+title = "Clase usa el cliente del modelo de audio"
+why = "Claude no recibe audio; el audio lo escucha un modelo de Google."
+data = "El audio en base64 y las instrucciones con el grupo; vuelve un JSON con la sesión."
+operations = "geminiAudioJSON, grupoParaPrompt."
+failure = "Sin llave o con un error del modelo la ruta responde 500 y la pantalla ofrece la clase de ejemplo."
+evidence = ["symbol:lib/gemini:geminiAudioJSON", "symbol:lib/grupo-prompt:grupoParaPrompt"]
+
+[[relationships]]
+from = "class"
+to = "registry"
+kind = "accesses-data"
+mode = "sync"
+title = "Clase guarda el audio en el registro cuando hay base"
+why = "El registro conserva el audio, los turnos y hace cumplir el consentimiento."
+data = "Audio, transcripción y un turno por intervención."
+operations = "registrarClase."
+failure = "Si la base rechaza el audio, la clase se devuelve igual con un aviso."
+evidence = ["symbol:lib/registro/captura:registrarClase", "file:app/api/clase/route.ts:39"]
+
+[[relationships]]
+from = "class"
+to = "panel"
+kind = "shares-contract"
+mode = "async"
+title = "Clase alimenta el panel a través del navegador"
+why = "El panel cruza las participaciones con las hojas para ubicar a cada alumno."
+data = "Sesiones (temas, dudas, participaciones, transcripción) en localStorage."
+operations = "agregarSesion al recibir la clase; getSesiones al abrir el panel."
+failure = "Si el navegador borra sus datos, las sesiones se pierden."
+evidence = ["symbol:lib/almacen:agregarSesion", "symbol:lib/almacen:getSesiones"]
+
+[[flows]]
+id = "class.record-to-panel"
+name = "De la grabación de la clase al panel"
+summary = "El camino de una clase grabada. Los alumnos del ejemplo son ficticios."
+trigger = "La maestra abre Grabar clase y pulsa grabar."
+capabilities = ["class.record", "class.listen-with-model", "class.save-session", "class.registry-capture"]
+nature = "static"
+
+[[flows.steps]]
+domain = "class"
+kind = "operation"
+title = "La maestra graba la clase"
+detail = "El navegador pide el micrófono y graba a 16 kbps, que es lo que el modelo usa de todos modos. Un cronómetro muestra el tiempo."
+evidence = ["page:/clase", "file:app/clase/page.tsx:98"]
+branches = [{ when = "La maestra niega el permiso del micrófono", outcome = "Se muestra cómo activarlo y no se graba nada." }]
+
+[[flows.steps]]
+domain = "class"
+kind = "request"
+title = "El audio sale hacia el servidor"
+detail = "Al detener, el audio se manda en una sola petición."
+evidence = ["endpoint:POST /api/clase", "file:app/clase/page.tsx:121"]
+branches = [
+  { when = "El audio es demasiado grande", outcome = "Se pide un clip más corto, de 1 a 3 minutos." },
+  { when = "La petición falla", outcome = "Se muestra el error; el audio no se puede reenviar." },
+]
+
+[[flows.steps]]
+domain = "platform"
+kind = "operation"
+title = "El modelo escucha y arma la sesión"
+detail = "Devuelve temas, dudas, participaciones, resumen y transcripción. Atribuye por nombre, nunca por voz."
+evidence = ["symbol:lib/gemini:geminiAudioJSON", "file:app/api/clase/route.ts:35"]
+branches = [
+  { when = "No hay llave del modelo", outcome = "Se avisa que falta la llave y se ofrece la clase de ejemplo." },
+  { when = "La grabación casi no tiene voz", outcome = "El modelo puede inventar un resumen; se vio una vez y no se ha repetido." },
+]
+
+[[flows.steps]]
+domain = "registry"
+kind = "state-change"
+title = "Con base de datos, la clase se registra"
+detail = "Si todos los inscritos dieron consentimiento de audio, se guarda el audio y un turno por intervención."
+evidence = ["symbol:lib/registro/captura:registrarClase", "function:artefacto_exige_consentimiento"]
+branches = [
+  { when = "No hay base de datos", outcome = "El audio no se guarda en ningún lado." },
+  { when = "Un inscrito no tiene consentimiento de audio", outcome = "No se guarda y la respuesta trae un aviso." },
+]
+
+[[flows.steps]]
+domain = "class"
+kind = "state-change"
+title = "La sesión queda en el navegador"
+detail = "La clase se muestra y se guarda para el panel sin que la maestra la confirme."
+evidence = ["symbol:lib/almacen:agregarSesion", "storage:sinapsis:sesiones"]
+branches = []
