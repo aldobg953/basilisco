@@ -143,8 +143,8 @@ state = "undecided"
 order = 8
 domains = ["platform"]
 capabilities = []
-depends_on = []
-blocked_by = []
+depends_on = ["decision.first-customer", "decision.provider"]
+blocked_by = ["decision.first-customer", "decision.provider"]
 problems = []
 done_when = ["Jorge aprueba el plan por escrito.", "docs/alcance.md refleja que el registro entra al MVP."]
 before = "El registro y el motor están fuera del demo."
@@ -365,80 +365,90 @@ sources = ["doc:docs/para-walter.md#Piloto (no es para hoy)", "doc:docs/investig
 
 [[decisions]]
 id = "decision.customer"
-title = "¿Quién es el cliente que paga Sinapsis?"
-problem = "El pitch dice que todavía no hay modelo de negocio validado: la hipótesis es que paga la escuela o la secretaría estatal, y que ni la familia paga ni la maestra califica. Falta decidir con quién se negocia el piloto."
+title = "¿Quién paga Sinapsis?"
+problem = "El pitch dice que todavía no hay modelo de negocio validado: la hipótesis es que paga la escuela o la secretaría estatal, y que ni la familia paga ni la maestra califica."
 state = "open"
-reason = "Sin decidir, no se sabe con quién firmar el aviso, el contrato y el consentimiento. Las tres opciones salen de la hipótesis del pitch y de quién es responsable de los datos (documento 03); no hay precio validado."
-consequences = "La elección cambia quién firma el contrato, quién hace la evaluación de impacto y por dónde llega Sinapsis al aula."
+reason = "Sin decidir, no se sabe con quién firmar el contrato, el aviso y el consentimiento. Las dos opciones son las que nombra el pitch; no hay precio validado."
+consequences = "Cambia quién firma, quién hace la evaluación de impacto de datos y por dónde llega Sinapsis al aula."
 sources = ["doc:docs/pitch/preguntas-jueces.md#modelo de negocio", "doc:docs/investigacion/03-contexto-mexico-legal-y-operativo.md", "doc:docs/investigacion/10-costo-por-grupo.md"]
 cases = ["Un grupo de 30 de primaria quiere probar Sinapsis ocho semanas.", "Una madre pregunta quién responde por los datos de su hijo.", "El equipo quiere saber quién cubre el costo de los modelos de un grupo."]
 
 [[decisions.options]]
 id = "school"
-title = "La escuela contrata y paga"
+title = "La escuela paga"
 how = "La escuela firma el contrato; la maestra lo usa; la familia no paga."
-pros = "Es la ruta de un piloto de un solo grupo y la escuela ya es la responsable de los datos de sus alumnos."
-cons = "Cada escuela es una negociación aparte y necesita firmar el aviso y el consentimiento antes de capturar datos."
-cost = "Costo variable estimado de unos 700 pesos al mes por grupo de 30, solo modelos y copias; no es un precio."
+pros = "Es la ruta de un piloto de un solo grupo y la escuela ya es responsable de los datos de sus alumnos."
+cons = "Cada escuela es una negociación aparte y debe firmar el aviso y el consentimiento antes de capturar datos."
+cost = "Costo variable estimado, solo modelos y copias, según el documento 10; no es un precio."
 recommended = true
-answers = ["La escuela firma, la maestra sube las hojas y las familias firman el consentimiento.", "La escuela, como responsable, y Sinapsis, como encargada de los datos.", "La escuela cubre el costo variable durante el piloto."]
+answers = ["La escuela firma, la maestra sube las hojas y las familias firman el consentimiento.", "La escuela, como responsable de los datos.", "La escuela cubre el costo variable durante el piloto."]
 
 [[decisions.options]]
 id = "state"
-title = "La secretaría estatal adopta y paga"
+title = "La secretaría estatal paga"
 how = "La secretaría contrata para sus escuelas y las maestras lo usan; la familia no paga."
 pros = "Un solo contrato podría cubrir muchas escuelas."
-cons = "La secretaría tendría que hacer una evaluación de impacto de protección de datos antes de operar la plataforma."
-cost = "Mismo costo variable por grupo, más el contrato y la evaluación de impacto."
+cons = "La secretaría tendría que hacer una evaluación de impacto de protección de datos antes de operar la plataforma (documento 03)."
+cost = "Mismo costo variable por grupo, más el contrato y la evaluación de impacto; sin revisar."
 recommended = false
-answers = ["La secretaría designa la escuela piloto y firma; el grupo participa por ese programa.", "La secretaría, como sujeto obligado, y la escuela como usuaria.", "La secretaría cubre el costo variable de todos los grupos."]
+answers = ["La secretaría designa una escuela piloto y firma; el grupo participa por ese programa.", "La secretaría, como sujeto obligado, y la escuela como usuaria.", "La secretaría cubre el costo variable de todos los grupos."]
+
+[[decisions]]
+id = "decision.first-customer"
+title = "¿Quién es el primer cliente?"
+problem = "El plan del MVP necesita saber con qué tipo de escuela empezar: una primaria privada o una universidad."
+state = "open"
+reason = "Cambia qué motor y qué hojas hay que tener listos y quién da el permiso. Los costos son estimados del documento 10."
+consequences = "Fija el nivel del primer grupo, la forma del consentimiento y el trabajo de contenido que falta."
+sources = ["doc:docs/mvp/plan.md#9. Decisiones que espera este plan", "doc:docs/investigacion/10-costo-por-grupo.md"]
+cases = ["Una escuela quiere probar Sinapsis con un grupo ocho semanas.", "Hay que conseguir el permiso de quien aparece en las hojas.", "Hay que tener lista la lectura de las hojas del primer día."]
 
 [[decisions.options]]
-id = "teacher"
-title = "La maestra lo contrata por su cuenta"
-how = "La maestra se registra y usa Sinapsis sin que la escuela firme nada."
-pros = "Se puede empezar sin esperar a una escuela."
-cons = "La escuela sigue siendo la responsable de los datos aunque la maestra lo use por su cuenta, y la maestra asumiría un costo sin ahorro en efectivo."
-cost = "La maestra pagaría el costo variable del grupo; el ahorro es de tiempo, no de dinero."
+id = "private-primary"
+title = "Primaria privada"
+how = "El primer grupo es de una primaria privada."
+pros = "El motor de fracciones y las hojas ya son de primaria."
+cons = "Requiere permiso de los tutores."
+cost = "Unos MXN 23.57 por alumno al mes (estimado, documento 10)."
+recommended = true
+answers = ["Un grupo de primaria con el motor y las hojas que ya existen.", "Firman los tutores de cada alumno.", "Ya está lista para fracciones; otros temas no se valoran."]
+
+[[decisions.options]]
+id = "university"
+title = "Universidad"
+how = "El primer grupo es de una universidad."
+pros = "Unos MXN 10.95 por alumno al mes; normalmente firma el propio alumno."
+cons = "No hay motor de Cálculo ni hojas cargadas."
+cost = "Unos MXN 10.95 por alumno al mes (estimado, documento 10)."
 recommended = false
-answers = ["La maestra empieza sola con su grupo y la escuela puede no enterarse.", "La escuela, aunque no haya firmado nada, y eso es un riesgo para la maestra.", "La maestra cubre el costo variable con su propio dinero."]
+answers = ["Un grupo universitario, pero el motor y las hojas de Cálculo todavía no existen.", "Firma el propio alumno.", "No está lista: falta el motor de Cálculo y cargar las hojas."]
 
 [[decisions]]
 id = "decision.provider"
-title = "¿Dónde vive la base de datos y el almacén de fotos?"
-problem = "La base y el almacén de fotos y audio todavía no tienen un proveedor elegido. La fuente fija los criterios (región, retención y operación) pero no nombra proveedores; las tres opciones son clases de proveedor que el Atlas propone para compararlas con los mismos casos."
+title = "¿Dónde viven la base, las fotos y el acceso?"
+problem = "El plan del MVP necesita elegir entre dos proveedores. La región importa por la regla de transferencia del documento 03: fotos y voz de menores guardadas fuera de México necesitan contrato. Precio, región y condiciones no se han revisado."
 state = "open"
-reason = "Sin proveedor, producción no tiene base y el registro no puede guardar fotos. Las fotos y la voz de menores guardadas fuera de México son una transferencia que necesita contrato."
-consequences = "La elección fija dónde están los datos de los niños, quién los opera y qué contrato hay que firmar."
-sources = ["doc:db/investigacion-esquema.md", "doc:docs/investigacion/03-contexto-mexico-legal-y-operativo.md", "file:lib/registro/almacen-objetos.ts:31"]
+reason = "Sin proveedor, producción no tiene base y el registro no puede guardar fotos."
+consequences = "Fija dónde están los datos de los niños, quién abre el acceso y qué hay que cerrar o construir."
+sources = ["doc:docs/mvp/plan.md#9. Decisiones que espera este plan", "doc:db/investigacion-esquema.md", "doc:docs/investigacion/03-contexto-mexico-legal-y-operativo.md", "file:lib/registro/almacen-objetos.ts:31"]
 cases = ["Se guarda la foto de la hoja de una niña de 8 años.", "Una familia pide borrar todos los datos de su hijo.", "La escuela pregunta en qué país están los datos."]
 
 [[decisions.options]]
-id = "mx-managed"
-title = "Servicio administrado con región en México"
-how = "Un proveedor opera Postgres y el almacén de objetos en un centro de datos en México."
-pros = "La foto no sale del país, así que no se agrega una transferencia internacional; el equipo no opera servidores."
-cons = "Hay menos proveedores con región en México y hay que comparar su retención y operación; los modelos de lenguaje siguen corriendo en el extranjero."
-cost = "Pago mensual del servicio; falta cotizar."
+id = "supabase"
+title = "Supabase"
+how = "Base, fotos y acceso en un solo proveedor."
+pros = "Un solo proveedor para las tres piezas."
+cons = "Hay que cerrar su API pública y hay más dependencia de un proveedor."
+cost = "Sin revisar."
 recommended = true
-answers = ["Se guarda en México con una llave opaca, y la base solo conserva la llave y la huella.", "Se ejecuta la función de borrado de la base y se vacía la cola de objetos en el almacén.", "En México; el modelo que lee la foto sí corre fuera del país."]
+answers = ["Se guarda en su almacén; región y retención: sin revisar.", "Se ejecuta el borrado de la base y se vacía la cola de objetos; sin revisar si el proveedor confirma el borrado.", "Región: sin revisar; importa por la regla de transferencia del documento 03."]
 
 [[decisions.options]]
-id = "abroad-managed"
-title = "Servicio administrado fuera de México con contrato"
-how = "Un proveedor opera Postgres y el almacén fuera de México, con un contrato de transferencia."
-pros = "Hay más proveedores donde elegir y el equipo no opera servidores."
-cons = "Fotos y voz de menores fuera de México son una transferencia que exige cláusulas contractuales y comunicar el aviso al receptor."
-cost = "Pago mensual del servicio, más el costo legal del contrato; falta cotizar."
+id = "neon"
+title = "Neon y un almacén aparte"
+how = "Postgres en Neon y las fotos en un almacén de otro proveedor."
+pros = "Solo Postgres, sin API que cerrar; piezas fáciles de cambiar."
+cons = "Dos proveedores, y hay que construir el acceso."
+cost = "Sin revisar."
 recommended = false
-answers = ["Se guarda fuera de México y se necesita el contrato y el aviso antes de la primera foto.", "Se ejecuta el borrado y se confirma con el proveedor que el objeto desapareció.", "Fuera de México, con un contrato de transferencia que la escuela puede consultar."]
-
-[[decisions.options]]
-id = "self-hosted"
-title = "Postgres propio en un servidor que opera el equipo"
-how = "El equipo instala y opera Postgres y el almacén en un servidor propio, en el país que elija."
-pros = "El equipo decide la región, la retención y el acceso."
-cons = "El equipo tendría que operar respaldos, actualizaciones y seguridad, además de construir el resto."
-cost = "El costo del servidor y el tiempo del equipo; falta cotizar."
-recommended = false
-answers = ["Se guarda en el servidor del equipo; si falla, el equipo responde.", "Se ejecuta el borrado y el equipo debe asegurarse de que los respaldos también se borren.", "En el país donde el equipo ponga el servidor, y el equipo lo certifica."]
+answers = ["La base y la foto viven en proveedores distintos; región y retención de cada uno: sin revisar.", "Se ejecuta el borrado en la base y en el almacén por separado; sin revisar.", "Región de cada pieza: sin revisar; importa por la regla de transferencia del documento 03."]

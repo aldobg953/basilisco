@@ -15,7 +15,7 @@ evidence = ["file:tools/atlas/knowledge/problems.toml:1", "file:tools/atlas/know
 pending = [
   "Ninguna capacidad es «verificada»: el repositorio no tiene pruebas de integración de las rutas con la base.",
   "Los problemas P-21, P-22, P-33, P-34 y P-42 son sospechas: salen de la auditoría del 30 de diciembre y no se repitieron.",
-  "Las opciones de la decisión del proveedor son clases de proveedor propuestas por el Atlas; la fuente no nombra proveedores.",
+  "Las decisiones de proveedor y de primer cliente salen de la sección 9 del plan del MVP; precio, región y retención están sin revisar.",,
   "Hace falta que una persona revise el texto declarado: el Atlas solo comprueba que la evidencia existe.",
 ]
 
