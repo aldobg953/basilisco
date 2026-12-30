@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "fixture": "node fixtures/write.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

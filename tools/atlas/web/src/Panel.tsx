@@ -331,7 +331,7 @@ function RelationshipView(p: Props & { id: string }) {
             <ul className="contacts">
               {r.evidence.map((e, i) => (
                 <li key={i}>
-                  <a href={evidenceUrl(p.snap.meta, e) ?? undefined} target="_blank" rel="noreferrer"><code>{e.file.replace("src/app/", "")}:{e.line}</code></a>
+                  <a href={evidenceUrl(p.snap.meta, e) ?? undefined} target="_blank" rel="noreferrer"><code>{e.file}:{e.line}</code></a>
                   <small>{e.detail}</small>
                 </li>
               ))}
@@ -382,7 +382,7 @@ function FlowList(p: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Perspectiva · Flujos</div>
-        <h1>Cómo se comporta HG Admin Agencies</h1>
+        <h1>Cómo se comporta el sistema</h1>
         <p className="lede">Elige un proceso y recórrelo paso a paso sobre el mapa: qué lo dispara, qué dominio actúa, qué se valida, qué cambia y qué pasa si algo falla.</p>
       </header>
       <div className="notice">
@@ -495,8 +495,8 @@ function CapabilitiesOverview(p: Props) {
     <>
       <header className="ph">
         <div className="eyebrow">Perspectiva · Capacidades</div>
-        <h1>¿Qué puede hacer HG Admin Agencies hoy?</h1>
-        <p className="lede">Cada punto del mapa es algo que el backend permite hacer. Su forma y color dicen cuánta evidencia lo respalda.</p>
+        <h1>¿Qué puede hacer hoy?</h1>
+        <p className="lede">Cada punto del mapa es algo que el sistema permite hacer. Su forma y color dicen cuánta evidencia lo respalda.</p>
       </header>
       <StatusStrip caps={declared} onFilter={setFilter} filter={filter} />
       <div className="criteria">
@@ -722,7 +722,7 @@ const EV_KIND: Record<string, string> = { endpoint: "endpoint", symbol: "código
 function shortRef(e: Evidence) {
   if (e.kind === "symbol") return e.label.replace(/^app\./, "");
   if (e.kind === "test") return e.ref.slice(5).replace("tests/", "");
-  if (e.kind === "file") return e.ref.slice(5).replace("src/app/", "");
+  if (e.kind === "file") return e.ref.slice(5);
   return e.label;
 }
 
@@ -800,7 +800,7 @@ function ModLink({ sys, id, onSelect }: { sys: SystemModel; id: string; onSelect
     <button className="row-btn" onClick={() => onSelect({ type: "module", id })}>
       <span>
         <b>{m ? shortName(m) : id}</b>
-        <small>{m ? `${LAYER_LABEL[m.layer] ?? m.layer} · ${m.path.replace("src/app/", "")}` : id}</small>
+        <small>{m ? `${LAYER_LABEL[m.layer] ?? m.layer} · ${m.path}` : id}</small>
       </span>
     </button>
   );

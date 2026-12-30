@@ -52,7 +52,7 @@ export function Search(p: Props) {
         <input
           ref={input}
           value={p.query}
-          placeholder="Busca un concepto: cooldown, check-in, reseña, /visits, visit_reviews…"
+          placeholder="Busca un concepto: hoja, /clase, panel, hoja_x…"
           onChange={(e) => p.onQuery(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Escape") p.onClose();

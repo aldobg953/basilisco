@@ -13,9 +13,9 @@ import { PagesView } from "./PagesView";
 import { DbView } from "./DbView";
 
 const LENSES: { id: ViewState["lens"]; label: string; question: string }[] = [
-  { id: "system", label: "Sistema", question: "¿Qué piezas hay y cómo se conectan: apps, backend, base de datos?" },
+  { id: "system", label: "Sistema", question: "¿Qué piezas hay y cómo viaja una petición o una navegación?" },
   { id: "data", label: "Base de datos", question: "¿Dónde se guarda cada dato, cómo se enlaza y qué lo separa?" },
-  { id: "pages", label: "Páginas", question: "¿Qué páginas del panel llaman a qué endpoints, servicios y tablas?" },
+  { id: "pages", label: "Páginas", question: "¿Qué pantallas llaman a qué endpoints, servicios y tablas?" },
   { id: "architecture", label: "Dominios", question: "¿Cómo dependen los dominios entre sí?" },
   { id: "capabilities", label: "Capacidades", question: "¿Qué puede hacer hoy?" },
   { id: "flows", label: "Flujos", question: "¿Cómo se comporta?" },
@@ -39,6 +39,7 @@ export function App() {
 
   const update = useCallback((patch: Partial<ViewState>) => setView((v) => ({ ...v, ...patch })), []);
   useEffect(() => writeHash(view), [view]);
+  useEffect(() => { if (snap) document.title = `${snap.meta.product} · Atlas`; }, [snap]);
   useEffect(() => {
     const onHash = () => setView(readHash());
     window.addEventListener("hashchange", onHash);
@@ -160,8 +161,8 @@ export function App() {
     }
   };
 
-  if (error && !snap) return <div className="fatal"><h1>Architecture Atlas</h1><p>{error}</p></div>;
-  if (!snap || !layout || !index) return <div className="loading"><div className="loading-orb" />Cargando el mapa de HG…</div>;
+  if (error && !snap) return <div className="fatal"><h1>Atlas de arquitectura</h1><p>{error}</p></div>;
+  if (!snap || !layout || !index) return <div className="loading"><div className="loading-orb" />Cargando el mapa…</div>;
 
   const k = snap.knowledge;
   const declaredCaps = k.capabilities.filter((c) => !c.undeclared);
@@ -212,8 +213,8 @@ export function App() {
 
       <header className="topbar" onClick={(e) => e.stopPropagation()}>
         <div className="brand" onClick={() => crumbs[0].onClick?.()}>
-          <span className="brand-logo">HG</span>
-          <span className="brand-product">Architecture Atlas</span>
+          <span className="brand-logo">SI</span>
+          <span className="brand-product">{snap.meta.product}</span>
         </div>
         <nav className="crumbs">
           {crumbs.map((c, i) => (
@@ -234,7 +235,7 @@ export function App() {
           <button className="search-trigger" onClick={() => setSearchOpen(true)} title="Buscar (/ o Ctrl+K)">
             <span>Buscar concepto…</span><kbd>/</kbd>
           </button>
-          <button className="icon-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "✓" : "⇪"}</button>
+          <button className="icon-btn" onClick={share} title="Copiar enlace a esta vista">{copied ? "Copiado" : "Enlace"}</button>
         </div>
       </header>
 
@@ -254,8 +255,8 @@ export function App() {
       {intro && !sel && view.lens === "architecture" && (
         <div className="intro" onClick={(e) => e.stopPropagation()}>
           <button className="icon-btn panel-close" onClick={() => setIntro(false)}>×</button>
-          <div className="eyebrow">Mapa vivo del backend</div>
-          <h2>HG Admin Agencies, explicado por su propio código</h2>
+          <div className="eyebrow">Mapa vivo del sistema</div>
+          <h2>{snap.meta.product}, explicado por su propio código</h2>
           <p>
             {k.domains.filter((d) => d.kind !== "foundation").length} dominios y {declaredCaps.length} capacidades. Cada círculo es un dominio de negocio; su anillo muestra cuánto de lo que promete está respaldado por código y pruebas.
             Las flechas indican quién depende de quién.
@@ -267,7 +268,7 @@ export function App() {
           </div>
           {tourFlow && (
             <button className="intro-flow" onClick={() => { update({ lens: "flows" }); select({ type: "flow", id: tourFlow.id }); }}>
-              ▶ Recorrer: {tourFlow.name}
+              Recorrer: {tourFlow.name}
             </button>
           )}
         </div>

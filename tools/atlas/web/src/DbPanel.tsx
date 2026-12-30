@@ -318,7 +318,7 @@ function LinkInfo({ db, l, onPick }: Props & { l: DbLink }) {
         </Section>
         <Section title="Dato técnico" hint={l.on_delete === "restrict" ? "RESTRICT: no dejar borrar lo que está en uso." : "Sin regla escrita (NO ACTION): en la práctica, tampoco deja borrar lo que está en uso."}>
           <p><code>{l.from} ({l.columns!.join(", ")}) → {l.to} ({l.target_columns!.join(", ")})</code></p>
-          {l.columns!.length > 1 && <p className="hint">Usa varias columnas a la vez.{l.columns!.includes("site_id") && " Como incluye site_id, una fila de GWM no puede apuntar a una de Subaru."}</p>}
+          {l.columns!.length > 1 && <p className="hint">Usa varias columnas a la vez.</p>}
           <p><code>{l.origin}</code></p>
         </Section>
       </> : <Section title="Qué significa"><p>La vista no guarda nada: cada vez que alguien la consulta, lee «{to.title}». Si cambia ahí, cambia aquí.</p><p><code>{l.origin}</code></p></Section>}

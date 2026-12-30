@@ -1,12 +1,21 @@
 // View state lives in the URL hash so any view can be shared as a link.
 
-export type Lens = "system" | "data" | "pages" | "architecture" | "capabilities" | "flows" | "evolution";
-export const LENS_IDS: Lens[] = ["system", "data", "pages", "architecture", "capabilities", "flows", "evolution"];
-export type SelType = "domain" | "capability" | "relationship" | "rule" | "flow" | "module" | "table" | "endpoint" | "component" | "link";
+export type Lens = "home" | "system" | "data" | "pages" | "architecture" | "capabilities" | "flows" | "plan" | "problems" | "evolution";
+export const LENS_IDS: Lens[] = ["home", "system", "data", "pages", "architecture", "capabilities", "flows", "plan", "problems", "evolution"];
+export type SelType = "domain" | "capability" | "relationship" | "rule" | "flow" | "module" | "table" | "endpoint" | "component" | "link" | "page" | "plan" | "problem" | "decision";
 export interface Selection {
   type: SelType;
   id: string;
 }
+
+/** Problem filters; an empty list means "all". Kept in the URL. */
+export interface ProblemFilter {
+  sev: string[];
+  typ: string[];
+  dom: string[];
+  st: string[];
+}
+export const NO_FILTER: ProblemFilter = { sev: [], typ: [], dom: [], st: [] };
 
 export interface ViewState {
   lens: Lens;
@@ -18,9 +27,12 @@ export interface ViewState {
   dec: string | null; // open decision
   opt: string | null; // option shown on the map
   foundation: boolean;
+  pf: ProblemFilter;
 }
 
-export const DEFAULT_VIEW: ViewState = { lens: "system", sel: null, snap: null, cmp: null, step: 0, tour: null, dec: null, opt: null, foundation: false };
+export const DEFAULT_VIEW: ViewState = { lens: "home", sel: null, snap: null, cmp: null, step: 0, tour: null, dec: null, opt: null, foundation: false, pf: NO_FILTER };
+
+const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
 export function readHash(): ViewState {
   const p = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -41,6 +53,7 @@ export function readHash(): ViewState {
     dec: p.get("dec"),
     opt: p.get("opt"),
     foundation: p.get("foundation") === "1",
+    pf: { sev: list(p.get("sev")), typ: list(p.get("typ")), dom: list(p.get("dom")), st: list(p.get("st")) },
   };
 }
 
@@ -55,6 +68,7 @@ export function writeHash(v: ViewState) {
   if (v.dec && v.opt) p.set("opt", v.opt);
   if ((v.sel?.type === "flow" || v.tour || v.dec) && v.step) p.set("step", String(v.step));
   if (v.foundation) p.set("foundation", "1");
+  for (const k of ["sev", "typ", "dom", "st"] as const) if (v.pf[k].length) p.set(k, v.pf[k].join(","));
   const hash = p.toString();
   const url = `${window.location.pathname}${window.location.search}${hash ? "#" + hash : ""}`;
   if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {

@@ -57,7 +57,7 @@ export function PagesView({ snap, onOpenEndpoint }: { snap: Snapshot; onOpenEndp
                               </ul>
                               <button className="chip-btn" onClick={() => onOpenEndpoint(key)}>Ver en Sistema</button>
                             </>
-                          ) : <small className="muted">no encontrado en el backend</small>}
+                          ) : <small className="muted">no encontrado en el código</small>}
                         </div>
                       );
                     })}
