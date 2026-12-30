@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Snapshot } from "./data";
 import { Mark, PLAN_ORDER, PLAN_STATE, SEVERITY, SEVERITY_ORDER } from "./marks";
 import { StatusStrip } from "./Panel";
@@ -10,6 +11,14 @@ interface Props {
 
 const TOP = 4;
 
+/** First sentence as a short title; the rest as a two-line paragraph with "Ver más". */
+function splitPurpose(text: string): [string, string] {
+  const clean = text.trim();
+  const m = /^(.+?[.!?])(\s|$)/s.exec(clean);
+  const first = m ? m[1] : clean;
+  return [first, clean.slice(first.length).trim().replace(/\n+/g, " ")];
+}
+
 /** One screen: what exists, what comes next, what is broken. Each item leads to its detail. */
 export function Home({ snap, onGo }: Props) {
   const k = snap.knowledge;
@@ -19,13 +28,21 @@ export function Home({ snap, onGo }: Props) {
   const upcoming = items.filter((i) => i.state === "doing" || i.state === "next");
   const openDecisions = (k.plan?.decisions ?? []).filter((d) => d.state === "open");
   const live = (k.problems ?? []).filter((p) => p.state !== "resolved" && p.state !== "discarded");
+  const [more, setMore] = useState(false);
+  const [title, rest] = k.product?.purpose ? splitPurpose(k.product.purpose) : ["Qué hay, qué sigue y qué está roto", ""];
+  const base = k.domains.filter((d) => d.kind === "foundation").length;
+  const decisionRows = openDecisions.slice(0, Math.max(0, TOP - upcoming.slice(0, TOP).length));
   const worst = [...live].sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity)).slice(0, TOP);
 
   return (
     <div className="pages-view wide home">
       <header className="ph">
         <div className="eyebrow">{snap.meta.product}</div>
-        <h1>{k.product?.purpose ?? "Qué hay, qué sigue y qué está roto"}</h1>
+        <h1>{title}</h1>
+        {rest && (
+          <p className={`purpose ${more ? "open" : ""}`}>{rest}</p>
+        )}
+        {rest && <button className="link" onClick={() => setMore(!more)}>{more ? "Ver menos" : "Ver más"}</button>}
       </header>
       <div className="home-cols">
         <section className="home-col" aria-label="Qué tenemos">
@@ -33,18 +50,18 @@ export function Home({ snap, onGo }: Props) {
           <p className="muted small">Lo que el código demuestra hoy.</p>
           <ul className="stats">
             <li><b>{t.pages ?? 0}</b> pantallas</li>
-            <li><b>{snap.structure.endpoints.length}</b> endpoints</li>
+            <li><b>{snap.structure.endpoints.length}</b> puntos de entrada del servidor (endpoints)</li>
             <li><b>{snap.database?.tables.length ?? t.tables ?? 0}</b> tablas y vistas</li>
-            <li><b>{k.domains.filter((d) => d.kind !== "foundation").length}</b> dominios</li>
+            <li><b>{k.domains.length}</b> dominios{base > 0 && <> ({base} de base técnica)</>}</li>
             <li><b>{caps.length}</b> capacidades</li>
           </ul>
           {caps.length > 0 && <StatusStrip caps={caps} />}
-          {k.domains.slice(0, TOP * 2).map((d) => (
+          {k.domains.slice(0, TOP).map((d) => (
             <button key={d.id} className="row-btn" onClick={() => onGo("architecture", { type: "domain", id: d.id })}>
               <span><b>{d.name}</b><small>{d.summary}</small></span>
             </button>
           ))}
-          <button className="link" onClick={() => onGo("capabilities", null)}>Ver todas las capacidades</button>
+          <button className="link" onClick={() => onGo("architecture", null)}>Ver los {k.domains.length} dominios</button>
         </section>
 
         <section className="home-col" aria-label="Qué sigue">
@@ -62,7 +79,7 @@ export function Home({ snap, onGo }: Props) {
               <Mark meta={PLAN_STATE[i.state]} /><span><b>{i.title}</b><small>{i.summary}</small></span>
             </button>
           ))}
-          {openDecisions.map((d) => (
+          {decisionRows.map((d) => (
             <button key={d.id} className="row-btn" onClick={() => onGo("plan", { type: "decision", id: d.id })}>
               <Mark meta={PLAN_STATE.undecided} /><span><b>{d.title}</b><small>Por decidir · {d.options.length} opciones</small></span>
             </button>

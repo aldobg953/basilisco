@@ -4,7 +4,7 @@ import { Mark, PLAN_STATE, PROBLEM_STATE } from "./marks";
 import { DecisionDetail, PermissionDetail, PlanDetail, ProblemDetail, TermDetail } from "./PlanPanel";
 import type { Lens, Selection } from "./state";
 import { buildSystem, endpointKey, LAYER_LABEL, shortName, type SystemModel } from "./system";
-import { ADDED, CERTAINTY, domainHue, domainInk, EDGE_KIND, IN_COLOR, KIND_LABEL, OUT_COLOR, REMOVED, STATUS, STEP_KIND } from "./theme";
+import { ADDED, CERTAINTY, STATUS_PLURAL, domainHue, domainInk, EDGE_KIND, IN_COLOR, KIND_LABEL, OUT_COLOR, REMOVED, STATUS, STEP_KIND } from "./theme";
 
 interface Props {
   snap: Snapshot;
@@ -164,7 +164,6 @@ function DomainView(p: Props & { id: string }) {
         <p className="muted small">{d.structure.modules.length} módulos · {d.structure.loc.toLocaleString("es")} líneas · declarado en <code>{d.source ?? "—"}</code></p>
         <TechList title="Endpoints" items={d.structure.endpoints} />
         <TechList title="Tablas" items={d.structure.tables} />
-        {d.structure.workers.length > 0 && <TechList title="Tareas en segundo plano" items={d.structure.workers} />}
         <TechList title="Módulos" items={d.structure.modules.map((m) => `${m.layer.padEnd(10)} ${m.module}`)} />
       </Details>
     </>
@@ -712,6 +711,7 @@ export function StatusStrip({ caps, onFilter, filter }: { caps: Capability[]; on
   if (!caps.length) return <div className="muted small">Sin capacidades declaradas.</div>;
   return (
     <div className="status-strip">
+      <div className="strip-label">Estado de las {caps.length} capacidades</div>
       <div className="strip-bar">
         {STATUS_ORDER.filter((s) => counts[s]).map((s) => (
           <i key={s} style={{ flex: counts[s], background: STATUS[s].fill === "hollow" ? "transparent" : STATUS[s].color, borderColor: STATUS[s].color }} className={STATUS[s].fill} />
@@ -720,7 +720,7 @@ export function StatusStrip({ caps, onFilter, filter }: { caps: Capability[]; on
       <div className="strip-legend">
         {STATUS_ORDER.filter((s) => counts[s]).map((s) => (
           <button key={s} className={`strip-item ${filter === s ? "active" : ""}`} onClick={() => onFilter?.(filter === s ? null : s)} disabled={!onFilter} title={STATUS[s].description}>
-            <StatusDot status={s} small /> {counts[s]} {STATUS[s].label.toLowerCase()}
+            <StatusDot status={s} small /> {counts[s]} {counts[s] === 1 ? STATUS[s].label.toLowerCase() : STATUS_PLURAL[s]}
           </button>
         ))}
       </div>

@@ -1,7 +1,7 @@
 // Side panel details for plan items, decisions and problems.
 
 import type { Snapshot } from "./data";
-import { placesOf } from "./links";
+import { placesOf, planRef } from "./links";
 import { Mark, MarkLabel, PLAN_STATE, PROBLEM_STATE, PROBLEM_TYPE, SEVERITY } from "./marks";
 import { Bullets, EvidenceList, Field, Section } from "./Panel";
 import type { Lens, Selection } from "./state";
@@ -33,10 +33,9 @@ export function PlanDetail({ snap, id, onSelect, onGo }: Props) {
   const plan = snap.knowledge.plan;
   const item = plan?.items.find((i) => i.id === id);
   if (!item) return <Missing what="el punto del plan" />;
-  const byId = new Map((plan?.items ?? []).map((i) => [i.id, i]));
-  const link = (ids: string[]) => ids.map((x) => byId.get(x)).map((o, i) => o
-    ? <button key={o.id} className="row-btn" onClick={() => onSelect({ type: "plan", id: o.id })}><Mark meta={PLAN_STATE[o.state]} /><span><b>{o.title}</b><small>{PLAN_STATE[o.state].label}</small></span></button>
-    : <p key={i} className="muted small">{ids[i]} (no existe)</p>);
+  const link = (ids: string[]) => ids.map((x) => ({ x, o: planRef(snap, x) })).map(({ x, o }) => o
+    ? <button key={x} className="row-btn" onClick={() => onSelect(o.sel)}><Mark meta={PLAN_STATE[o.state]} /><span><b>{o.title}</b><small>{PLAN_STATE[o.state].label}</small></span></button>
+    : <p key={x} className="muted small">Punto que ya no existe en el plan</p>);
   const problems = (snap.knowledge.problems ?? []).filter((p) => item.problems.includes(p.id) || p.plan.includes(item.id));
   return (
     <>
@@ -50,7 +49,7 @@ export function PlanDetail({ snap, id, onSelect, onGo }: Props) {
       {item.example && <Field label="Ejemplo (ficticio)" text={item.example} />}
       {item.done_when.length > 0 && <Section title="Está terminado cuando"><Bullets items={item.done_when} /></Section>}
       {item.depends_on.length > 0 && <Section title="Depende de">{link(item.depends_on)}</Section>}
-      {item.blocked_by.length > 0 && <Section title="Bloqueado por"><Bullets items={item.blocked_by} /></Section>}
+      {item.blocked_by.length > 0 && <Section title="Bloqueado por"><Bullets items={item.blocked_by.map((id) => planRef(snap, id)?.title ?? id)} /></Section>}
       {item.blocking.length > 0 && <Section title="Bloquea a">{link(item.blocking)}</Section>}
       {item.decision && (
         <Section title="Decisión">

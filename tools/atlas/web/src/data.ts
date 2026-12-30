@@ -29,7 +29,7 @@ export interface Domain {
     modules: { module: string; path: string; layer: string }[];
     endpoints: string[];
     tables: string[];
-    workers: string[];
+    workers?: string[];
     loc: number;
   };
 }
@@ -391,22 +391,26 @@ export interface AtlasIndex {
 
 const cache = new Map<string, Promise<Snapshot>>();
 
-export async function loadIndex(): Promise<AtlasIndex> {
-  const res = await fetch("/data/index.json", { cache: "no-store" });
-  if (!res.ok) throw new Error(`No se pudo leer el índice de snapshots (${res.status}). Ejecuta: python3 tools/atlas/atlas.py build`);
-  return res.json();
+const REBUILD = "Vuelve a generarlo con: python3 tools/atlas/atlas.py build";
+
+/** Reads a JSON file and turns a missing file or an HTML fallback page into a clear message. */
+async function readJson<T>(url: string, what: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try { res = await fetch(url, init); } catch { throw new Error(`No se pudo leer ${what}: no hay conexión con el servidor del Atlas. ${REBUILD}`); }
+  if (!res.ok) throw new Error(`No se encontró ${what} (error ${res.status}). ${REBUILD}`);
+  try { return await res.json(); } catch { throw new Error(`${what[0].toUpperCase()}${what.slice(1)} no es un archivo válido. ${REBUILD}`); }
+}
+
+export function loadIndex(): Promise<AtlasIndex> {
+  return readJson("/data/index.json", "el índice de versiones", { cache: "no-store" });
 }
 
 export function loadSnapshot(entry: IndexEntry): Promise<Snapshot> {
   const key = `${entry.id}:${entry.built_at}`;
   if (!cache.has(key)) {
-    cache.set(
-      key,
-      fetch(`/data/${entry.file}`).then((r) => {
-        if (!r.ok) throw new Error(`Snapshot ${entry.id} no disponible`);
-        return r.json();
-      }),
-    );
+    const p = readJson<Snapshot>(`/data/${entry.file}`, `la versión ${entry.short || entry.id}`);
+    cache.set(key, p);
+    p.catch(() => cache.delete(key)); // a failure must not be remembered
   }
   return cache.get(key)!;
 }
