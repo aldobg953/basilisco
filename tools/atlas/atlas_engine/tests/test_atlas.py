@@ -79,8 +79,9 @@ def fixture_files(nombre: str) -> dict[str, str]:
         ),
         "lib/ruta.ts": "export function registro<T>(fn: () => T): T {\n  return fn();\n}\n",
         "lib/svc.ts": (
+            "const SQL_TEXTO = `select id, nombre from a`;\n\n"
             f"export function {nombre}(id: string): string {{\n"
-            "  return `select id, nombre from a where id = '${id}'`;\n"
+            "  return `${SQL_TEXTO} where id = '${id}'`;\n"
             "}\n"
         ),
         "db/esquema.sql": ESQUEMA,
@@ -156,9 +157,19 @@ class ExtractTest(unittest.TestCase):
         self.assertIn("lib/ruta:registro", targets)
 
     def test_sql_template_reads_table_a(self) -> None:
-        reads, writes = dbaccess.symbol_access(self.idx, "lib/svc", "leer")
+        reads, writes = dbaccess.symbol_access(self.idx, "lib/svc", "SQL_TEXTO")
         self.assertIn("a", reads)
         self.assertEqual(writes, set())
+
+    def test_const_folds_into_step_and_is_not_a_node(self) -> None:
+        ep = {"module": ROUTE, "function": "GET"}
+        trace_out = trace.trace_endpoint(self.idx, ep)
+        quals = [n["qual"] for n in trace_out["nodes"]]
+        self.assertNotIn("SQL_TEXTO", quals)
+        for n in trace_out["nodes"]:
+            self.assertEqual(self.idx.modules[n["module"]]["symbols"][n["qual"]]["kind"], "function")
+        leer_node = next(n for n in trace_out["nodes"] if n["qual"] == "leer")
+        self.assertIn("a", leer_node["tables"])
 
     def test_composite_foreign_key_has_two_columns(self) -> None:
         b = next(t for t in self.x["tables"] if t["table"] == "b")
