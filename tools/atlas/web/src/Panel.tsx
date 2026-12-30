@@ -76,7 +76,7 @@ export function Panel(p: Props) {
 }
 
 function Missing({ what }: { what: string }) {
-  return <div className="empty">Este {what} no existe en el snapshot seleccionado. Puede haberse añadido o eliminado en otra revisión.</div>;
+  return <div className="empty">Este {what} no existe en la versión seleccionada. Puede haberse añadido o eliminado en otra versión.</div>;
 }
 
 function Crumb({ snap, domain, onSelect }: { snap: Snapshot; domain: string; onSelect: Props["onSelect"] }) {
@@ -226,7 +226,7 @@ function CapabilityView(p: Props & { cap: Capability }) {
         <Section title="Depende de" hint="Flechas naranjas en el mapa.">
           {[...new Set([...c.blocked_by, ...c.depends_on])].map((id) => {
             const o = capName(id);
-            return o ? <CapRow key={id} cap={o} onSelect={p.onSelect} note={c.blocked_by.includes(id) ? "bloqueante" : undefined} /> : <div key={id} className="muted small">{id} (no existe en este snapshot)</div>;
+            return o ? <CapRow key={id} cap={o} onSelect={p.onSelect} note={c.blocked_by.includes(id) ? "bloqueante" : undefined} /> : <div key={id} className="muted small">{id} (no existe en esta versión)</div>;
           })}
         </Section>
       )}
@@ -561,13 +561,13 @@ function EvolutionView(p: Props) {
         </p>
       </header>
       <div className="notice">
-        Cada snapshot aplica las declaraciones actuales al código de esa revisión: lo que cambia entre snapshots es lo que el código demuestra. {p.compareId ? "Comparando con la revisión base elegida en la línea de tiempo." : "Comparado con el snapshot anterior. Usa «Comparar» en la línea de tiempo para elegir otra base."}
+        Cada versión aplica las declaraciones actuales al código de esa revisión: lo que cambia entre versiones es lo que el código demuestra. {p.compareId ? "Comparando con la revisión base elegida en la línea de tiempo." : "Comparado con la versión anterior. Usa «Comparar» en la línea de tiempo para elegir otra base."}
       </div>
       {!d && (
         <div className="empty">
           {p.index.snapshots.length <= 1
-            ? "Solo hay un snapshot. La comparación aparece cuando haya otra revisión: ejecuta de nuevo el análisis después de un cambio."
-            : "Es el primer snapshot de la línea de tiempo: no hay revisión anterior con la que comparar."}
+            ? "Solo hay una versión. La comparación aparece cuando haya otra: ejecuta de nuevo el análisis después de un cambio."
+            : "Es la primera versión de la línea de tiempo: no hay una anterior con la que comparar."}
         </div>
       )}
       {d && base && <p className="muted small">Desde <code>{base.short}</code> {base.subject}</p>}
@@ -898,7 +898,7 @@ function ModuleDetail(p: Props & { sys: SystemModel; id: string }) {
             {m.importedBy.length ? m.importedBy.map((x) => <ModLink key={x} sys={sys} id={x} onSelect={p.onSelect} />) : <p className="muted small">Ningún módulo lo importa.</p>}
           </Section>
         </>
-      ) : <div className="notice">Este snapshot no incluye el grafo de imports. Reanaliza para ver qué usa este módulo.</div>}
+      ) : <div className="notice">Esta versión no incluye el grafo de imports. Reanaliza para ver qué usa este módulo.</div>}
     </>
   );
 }
@@ -978,7 +978,7 @@ function EndpointDetail(p: Props & { sys: SystemModel; id: string }) {
               );
             })}
           </ul>
-        ) : <p className="muted small">Este snapshot no tiene el recorrido. Reanaliza para verlo.</p>}
+        ) : <p className="muted small">Esta versión no tiene el recorrido. Reanaliza para verlo.</p>}
         {ep.trace?.truncated && <p className="muted small">Recorrido recortado: es más profundo de lo que Atlas sigue.</p>}
       </Section>
       {tables.length > 0 && <Section title={`Tablas que toca · ${tables.length}`}>{tables.map((t) => <TableLink key={t} name={t} onSelect={p.onSelect} />)}</Section>}

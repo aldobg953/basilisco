@@ -63,6 +63,7 @@ export function Search(p: Props) {
       <div className="search" onClick={(e) => e.stopPropagation()}>
         <input
           ref={input}
+          aria-label="Buscar en todo el Atlas"
           value={p.query}
           placeholder="Busca un concepto: hoja, /clase, panel, hoja_x…"
           onChange={(e) => p.onQuery(e.target.value)}
@@ -74,7 +75,7 @@ export function Search(p: Props) {
           }}
         />
         {p.query.trim().length >= 2 && (
-          <div className="search-hint muted small">{results.length ? "El mapa resalta las coincidencias. Enter para ir." : "Sin coincidencias en este snapshot."}</div>
+          <div className="search-hint muted small">{results.length ? "El mapa resalta las coincidencias. Enter para ir." : "Sin coincidencias en esta versión."}</div>
         )}
         <ul className="search-results">
           {results.map((r, i) => (

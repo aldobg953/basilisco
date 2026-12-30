@@ -1,3 +1,4 @@
+import { asButton } from "./a11y";
 import { select } from "d3-selection";
 import { pl } from "./data";
 import "d3-transition";
@@ -274,7 +275,7 @@ export function MapView(p: Props) {
       const state = i < step ? "past" : i === step ? "current" : "future";
       const hue = domainHue(pt.s.domain);
       flowLayer.push(
-        <g key={`step-${i}`} transform={`translate(${pt.x},${pt.y}) scale(${1 / Math.max(0.75, Math.min(k, 1.6))})`} className={`flow-step ${state}`} onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent("atlas:step", { detail: i })); }}>
+        <g key={`step-${i}`} transform={`translate(${pt.x},${pt.y}) scale(${1 / Math.max(0.75, Math.min(k, 1.6))})`} className={`flow-step ${state}`} {...asButton(`Paso ${i + 1}: ${pt.s.title}`, () => window.dispatchEvent(new CustomEvent("atlas:step", { detail: i })))} onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent("atlas:step", { detail: i })); }}>
           {state === "current" && <circle r={22} fill="none" stroke={hue} strokeWidth={2} className="pulse" />}
           <circle r={13} fill={state === "future" ? PAPER : hue} stroke={state === "future" ? hue : PAPER} strokeWidth={2} strokeDasharray={pt.s.grounded ? undefined : "2 2"} />
           <text textAnchor="middle" dy="0.36em" className="step-num" fill={state === "future" ? hue : PAPER}>{i + 1}</text>
@@ -305,6 +306,7 @@ export function MapView(p: Props) {
       <g
         key={d.id}
         className={`domain ${isSel ? "selected" : ""}`}
+        {...asButton(d.name, () => p.onSelect({ type: "domain", id: d.id }))}
         style={{ transform: `translate(${dn.x}px, ${dn.y}px)`, opacity: dim }}
         onClick={(e) => { e.stopPropagation(); p.onSelect({ type: "domain", id: d.id }); }}
         onMouseEnter={() => setHoverDomain(d.id)}
@@ -328,7 +330,7 @@ export function MapView(p: Props) {
           const fs = foundation ? Math.max(15, 12.5 / k) : Math.max(15, dn.r * 0.26, 12.5 / k);
           const detail = !foundation && !flow && lens !== "capabilities" && k >= 1.1;
           const outside = !foundation && !flow && !detail && fs * 0.58 * d.name.length > dn.r * 1.7;
-          const y = foundation ? -2 : flow ? -dn.r - 14 : outside ? dn.r + 16 + fs : detail ? -dn.r * 0.18 : 6;
+          const y = foundation ? (flow ? -dn.r * 0.75 - 10 : -2) : flow ? -dn.r - 14 : outside ? dn.r + 16 + fs : detail ? -dn.r * 0.18 : 6;
           return (
             <>
               <text className="domain-name" textAnchor="middle" y={y} fontSize={fs}>{d.name}</text>
@@ -343,8 +345,8 @@ export function MapView(p: Props) {
             </>
           );
         })()}
-        {foundation && <text className="domain-meta" textAnchor="middle" y={16} fontSize={12}>{showFoundationEdges ? "conexiones visibles" : "todos dependen de ella · conexiones ocultas"}</text>}
-        {!d.declared && <text className="domain-meta warn" textAnchor="middle" y={dn.r + 18} fontSize={12}>sin declarar</text>}
+        {foundation && k >= 1.1 && <text className="domain-meta" textAnchor="middle" y={16} fontSize={12}>{showFoundationEdges ? "conexiones visibles" : "todos dependen de ella · conexiones ocultas"}</text>}
+        {!d.declared && k >= 1.1 && <text className="domain-meta warn" textAnchor="middle" y={dn.r + 18} fontSize={12}>sin declarar</text>}
         {changed && !added && <circle cx={dn.r * 0.72} cy={-dn.r * 0.72} r={6} fill={CHANGED} stroke={PAPER} strokeWidth={2} />}
       </g>,
     );
@@ -362,7 +364,7 @@ export function MapView(p: Props) {
       const isCapSel = sel?.type === "capability" && sel.id === c.id;
       const diffTag = diffInfo?.addedCaps.has(c.id) ? "added" : diffInfo?.statusChanged.has(c.id) ? "changed" : null;
       capNodes.push(
-        <g key={c.id} className="cap" style={{ transform: `translate(${cn.x}px, ${cn.y}px)`, opacity: cd }}
+        <g key={c.id} className="cap" style={{ transform: `translate(${cn.x}px, ${cn.y}px)`, opacity: cd }} {...asButton(c.name, () => p.onSelect({ type: "capability", id: c.id }))}
           onClick={(e) => { e.stopPropagation(); p.onSelect({ type: "capability", id: c.id }); }}
           onMouseMove={(e) => setTip({ x: e.clientX, y: e.clientY, title: c.name, body: c.undeclared ? c.status_reason : c.summary, tag: { label: STATUS[c.status].label, color: STATUS[c.status].color } })}
           onMouseLeave={() => setTip(null)}>

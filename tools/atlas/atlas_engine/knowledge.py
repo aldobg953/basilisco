@@ -36,7 +36,7 @@ STATUS_ORDER = ["verified", "implemented", "in_progress", "blocked", "planned", 
 STATUS_CRITERIA = {
     "verified": (
         "Toda su evidencia de código existe, pruebas de integración la cubren, pasaron en la ejecución registrada "
-        "con este snapshot (a nivel de archivo de prueba) y no declara huecos pendientes."
+        "con esta versión (a nivel de archivo de prueba) y no declara huecos pendientes."
     ),
     "implemented": (
         "Toda su evidencia de código existe, pero falta prueba de integración, falta una ejecución registrada que "
